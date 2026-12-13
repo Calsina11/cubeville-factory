@@ -32,10 +32,17 @@ def plan_shots(story, timeline, seed=0):
             s["set_seed"] = hash((story.get("id", ""), s.get("set"))) % 997  # same set looks identical within a story
             s["start"] = round(t, 3); s["dur"] = round(d, 3)
             shots.append(s); t += d
-    # hook: never open on a wide establishing shot (retention cliff); start close and moving
-    if shots and shots[0].get("camera") in ("wide", "full", "top", "crowd"):
-        shots[0]["camera"] = "closeup" if shots[0].get("crowd", {}).get("count", 0) < 6 else "medium"
-        shots[0]["move"] = "push"
+    # hook: never open on a slow wide establishing shot (retention cliff); vary the opening look every story
+    if shots:
+        intro = rnd.choice([("closeup", "push"), ("closeup", "orbit"), ("low", "push"), ("low", "orbit"),
+                            ("medium", "left"), ("medium", "right"), ("top", "pull"), ("closeup", "shake")])
+        shots[0]["camera"], shots[0]["move"] = intro
+        if intro[0] == "top": shots[0]["camera"] = "top"
+    # the narrator wears a different outfit in every story
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine"))
+    hl = _hero_look(seed)
+    for s in shots: s["hero_look"] = hl
     # frames: accumulate rounding so total matches the audio exactly
     acc = 0.0; prev = 0
     for i, s in enumerate(shots):
@@ -43,6 +50,18 @@ def plan_shots(story, timeline, seed=0):
         s["frames"] = max(2, f - prev); prev = f
         s["id"] = f"s{i:03d}"; s["fps"] = FPS
     return shots
+
+
+def _hero_look(seed):
+    rnd = random.Random(seed * 7 + 3)
+    shirts = ["#E8553A", "#3A6FE8", "#3BB273", "#FFD43B", "#8E5AC8", "#F4A7C0", "#3FB6A8", "#FF8C3A", "#C8323C", "#2E2E3A", "#FFFFFF"]
+    shirt = rnd.choice(shirts); accent = rnd.choice([c for c in shirts if c != shirt])
+    pk = rnd.choice([None, "stripes", "dots", "stars", "checker"])
+    return dict(skin=rnd.choice(["#F6C27E", "#E9B07A", "#C98B5A", "#8D5A3B", "#FAD4A6", "#B87A4B"]), shirt=shirt,
+                pants=rnd.choice(["#2F4A7A", "#3A3A48", "#5A3A1E", "#2E2E3A", "#4A6FA5", "#6B6B6B"]), hat=rnd.choice(shirts),
+                hat_style=rnd.choice(["beanie", "cap", "hair", "hair", "none"]),
+                hair=rnd.choice(["#2B1B12", "#5A3A1E", "#E0B43A", "#1E1E22", "#B5541E"]),
+                pattern=[pk, shirt, accent] if pk else None, logo=False)
 
 
 def shard(shots, k, n):

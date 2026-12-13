@@ -7,13 +7,13 @@ Todo corre gratis en GitHub Actions (repositorio público). Tú solo apruebas en
 
 | Hora (España) | Qué pasa |
 |---|---|
-| ~06:20 | `produce` escribe **5 historias** nuevas con Gemini (sin repetir reglas) |
+| ~06:20 y ~14:20 | `produce` escribe **5 historias** nuevas en cada tanda (10 al día) con Gemini (sin repetir reglas) |
 | ~06:25 | Voz (Kokoro), plan de planos, subtítulos palabra a palabra |
 | ~06:30–07:15 | Render 3D en paralelo (20 máquinas) con Blender |
 | ~07:15 | Montaje final 1080×1920 + música propia + efectos → **te llega cada vídeo a Telegram** |
 | cuando pulses ✅ | `approve` (cada 10 min) lo **programa en YouTube Shorts** en la siguiente franja libre |
 
-Franjas de publicación (hora de Nueva York, público en inglés): 08:30, 11:30, 14:30, 17:30, 20:30.
+Franjas de publicación (hora de Nueva York, público en inglés): 10 al día, de 09:00 a 22:30 cada hora y media.
 
 ## En Telegram
 - **✅ Publicar** → se programa en YouTube (te contesta con día y hora).

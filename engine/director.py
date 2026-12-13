@@ -22,7 +22,17 @@ HAIRS = ["#2B1B12", "#5A3A1E", "#E0B43A", "#1E1E22", "#B5541E", "#D9D9D9"]
 PATTERNS = [None, None, "stripes", "dots", "stars", "checker"]
 
 HERO = dict(skin="#F6C27E", shirt="#2F5BD3", pants="#2F5BD3", hat="#2F5BD3", hat_style="beanie",
-            pattern=("stars", "#2F5BD3", "#FFD43B"), logo=True)
+            pattern=("stars", "#2F5BD3", "#FFD43B"), logo=False)
+
+
+def hero_look_for(seed):
+    """A different narrator outfit for every story (same within the story)."""
+    rnd = random.Random(seed)
+    shirt = rnd.choice(SHIRTS); accent = rnd.choice([c for c in SHIRTS if c != shirt])
+    pk = rnd.choice([None, "stripes", "dots", "stars", "checker"])
+    return dict(skin=rnd.choice(SKINS), shirt=shirt, pants=rnd.choice(PANTS), hat=rnd.choice(SHIRTS),
+                hat_style=rnd.choice(["beanie", "cap", "hair", "hair", "none"]), hair=rnd.choice(HAIRS),
+                pattern=[pk, shirt, accent] if pk else None, logo=False)
 
 
 def npc_look(rnd, hats="random", festive=False):
@@ -233,7 +243,7 @@ def build_shot(spec):
     # hero
     H = tuple(anchors["hero"])
     hs = spec.get("hero", {}) or {}
-    look = dict(HERO); look.update(hs.get("look", {}))
+    look = dict(HERO); look.update(spec.get("hero_look") or {}); look.update(hs.get("look", {}))
     hero = make_char("hero", look, H, hs.get("expr", "happy"), seed=1)
     face_towards(hero, (H[0], H[1] - 10))
     if hs.get("prop"):

@@ -18,6 +18,7 @@ CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top"]
 MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat"]
+USED_NAMES = []
 THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "weather", "holidays and Christmas", "pets",
           "music and dancing", "video games", "family", "first jobs", "gym and fitness", "manners and politeness", "birthdays",
           "shopping", "homework", "talent shows", "time and clocks", "gravity and physics", "colors", "voices and sounds",
@@ -41,6 +42,7 @@ SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larpin
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
 
 Already used rules (do NOT repeat or closely resemble): {used}
+NAMES: invent fresh, varied first names for the locals in every story (mix of cultures, some funny). Do NOT use any of these already used names: {names}
 
 VISUALS: every line has 1-2 "shots". Use ONLY these values:
 - set: {sets}   time: {times} (indoor sets -> "indoor"; bedroom can be "night")
@@ -56,6 +58,7 @@ Vary cameras a lot (closeup reactions, low angle for the win, crowd shots for th
 
 Return ONLY JSON:
 {{"rule": "<the absurd rule, short>",
+  "names": ["every character name used in the story"],
   "youtube_title": "<max 70 chars, starts with 'In this town', may end with one emoji>",
   "description": "<1-2 sentences + 4-6 hashtags incl. #shorts>",
   "tags": ["5-8 tags"],
@@ -85,7 +88,7 @@ def pick_models(key):
 
 
 def generate(key, theme, used, models, brief=""):
-    prompt = PROMPT.format(theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
+    prompt = PROMPT.format(names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
                                                "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
@@ -160,7 +163,14 @@ def sanitize(st):
     if len(lines) < 8: raise ValueError("story too short")
     st["lines"] = lines
     st["youtube_title"] = str(st.get("youtube_title") or ("In this town, " + st.get("rule", "")))[:95]
-    st["tags"] = [str(t)[:30] for t in (st.get("tags") or [])][:10]
+    tags = [str(t).strip("#")[:30] for t in (st.get("tags") or [])]
+    for t in ("shorts", "in this town", "animation", "storytime", "funny", "cartoon"):
+        if t not in [x.lower() for x in tags]: tags.append(t)
+    st["tags"] = tags[:12]
+    desc = str(st.get("description") or "").strip()
+    have = {h.lower() for h in re.findall(r"#\w+", desc)}
+    extra = [h for h in ("#shorts", "#inthistown", "#animation", "#storytime", "#funny", "#cartoon") if h not in have]
+    st["description"] = (desc + "\n\n" + " ".join(extra)).strip()[:4800]
     st["festive"] = bool(st.get("festive"))
     return st
 
@@ -169,6 +179,7 @@ def main():
     n = int(sys.argv[1]); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     key = os.environ["GEMINI_API_KEY"]
     hist = json.load(open(HISTORY)) if os.path.exists(HISTORY) else {"rules": []}
+    USED_NAMES[:] = hist.get("names", [])
     models = pick_models(key); print("[story] models:", models)
     today = datetime.date.today().isoformat()
     themes = [(t, "") for t in random.sample(THEMES, n)]
@@ -188,6 +199,8 @@ def main():
                 st["id"] = f"{today}-{i + 1}"; st["theme"] = theme; st["model"] = model
                 json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)
                 hist["rules"].append(st.get("rule", "")); made += 1
+                hist.setdefault("names", []).extend([str(x)[:20] for x in (st.get("names") or [])][:8])
+                USED_NAMES[:] = hist["names"]
                 print(f"[story] {st['id']} ({model}): {st['youtube_title']}")
                 break
             except Exception as e:
@@ -196,7 +209,7 @@ def main():
         req["queue"] = req["queue"][len(take):]
         req["done"] = (req.get("done", []) + [dict(r, used=today) for r in take])[-100:]
         json.dump(req, open(reqf, "w"), indent=1, ensure_ascii=False)
-    hist["rules"] = hist["rules"][-300:]
+    hist["rules"] = hist["rules"][-300:]; hist["names"] = hist.get("names", [])[-200:]
     os.makedirs(os.path.dirname(HISTORY), exist_ok=True); json.dump(hist, open(HISTORY, "w"), indent=1)
     if made == 0: raise SystemExit("no stories generated")
 

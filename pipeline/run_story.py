@@ -24,7 +24,8 @@ def prepare(story_path, wd, tts="espeak"):
     story = json.load(open(story_path)); os.makedirs(wd, exist_ok=True)
     json.dump(story, open(os.path.join(wd, "story.json"), "w"), indent=1)
     nar, timeline, total = narrate(story, os.path.join(wd, "audio"), backend=tts)
-    shots = plan_shots(story, timeline, seed=abs(hash(story.get("id", "x"))) % 10_000)
+    import zlib
+    shots = plan_shots(story, timeline, seed=zlib.crc32(story.get("id", "x").encode()) % 10_000)
     json.dump(shots, open(os.path.join(wd, "shots.json"), "w"), indent=1)
     build_ass(timeline, story, os.path.join(wd, "captions.ass"))
     print(f"[prepare] {len(story['lines'])} lines, {len(shots)} shots, {total:.1f}s, {sum(s['frames'] for s in shots)} frames")

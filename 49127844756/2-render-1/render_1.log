@@ -1,0 +1,15 @@
+[render] s000 street/wide 52f in 233s
+[render] s002 street/closeup 43f in 230s
+[render] s005 park/full 45f in 161s
+[render] s023 bedroom/medium 30f in 221s
+[render] s026 street/closeup 31f in 178s
+[render] s029 street/closeup 32f in 159s
+[render] s030 street/top 37f in 227s
+[render] s034 street/closeup 57f in 316s
+[render] s035 street/low 34f in 160s
+[render] s040 street/medium 34f in 176s
+[render] s042 street/crowd 52f in 291s
+
+real	39m12.447s
+user	148m43.517s
+sys	1m18.607s

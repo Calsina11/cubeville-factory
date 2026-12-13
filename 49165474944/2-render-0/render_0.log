@@ -1,0 +1,17 @@
+[render] s004 supermarket/closeup 52f in 425s
+[render] s007 bus/medium 42f in 416s
+[render] s010 office/crowd 45f in 401s
+[render] s011 kitchen/medium 44f in 368s
+[render] s015 bedroom/medium 47f in 380s
+[render] s017 park/low 72f in 460s
+[render] s019 park/wide 38f in 239s
+[render] s020 park/medium 37f in 244s
+[render] s023 gym/low 39f in 336s
+[render] s026 bedroom/closeup 54f in 443s
+[render] s030 bleachers/medium 38f in 281s
+[render] s036 snow/closeup 48f in 379s
+[render] s044 stage/medium 37f in 343s
+
+real	78m35.357s
+user	306m19.429s
+sys	0m54.403s

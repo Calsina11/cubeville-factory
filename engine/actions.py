@@ -236,7 +236,7 @@ def a_fall(c, t):
     w = smooth(t / 0.3); wind = math.sin(t * 17) * (1 - smooth((t - 0.3) / 0.2))
     e = ease_in((t - 0.22) / 0.42)
     bounce = 0.11 * math.exp(-(t - 0.64) * 7) * abs(math.sin((t - 0.64) * 11)) if t > 0.64 else 0.0
-    return dict(pitch=-(1.5 * e - bounce), flat=1 - e, fwd=0.5 * e, dz=0.42 * e + bounce * 1.2,
+    return dict(pitch=-(1.5 * e - bounce), flat=1 - e, fwd=0.5 * e, dz=0.76 * e + bounce * 1.2,
                 aL=(0.6 * w + 0.7 * wind + 2.0 * e, 0.9 * w - 0.3 * e, 0), aR=(0.6 * w - 0.7 * wind + 2.0 * e, 0.9 * w - 0.3 * e, 0),
                 lL=(0.45 * e + 0.3 * bounce * 9, 0.06), lR=(0.2 * e, 0.06), neck=(-0.2 * w + 0.3 * e, 0, 0), look=1 - e, loose=0.0)
 

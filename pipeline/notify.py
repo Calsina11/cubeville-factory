@@ -31,7 +31,8 @@ def main():
                                                   {"text": "❌ Descartar", "callback_data": f"no|{key}"}]])
     item = {"status": "pending", "run_id": run_id, "idx": idx, "story_id": story.get("id"),
                        "title": story["youtube_title"], "description": story.get("description", ""),
-                       "tags": story.get("tags", []), "message_id": msg["message_id"], "caption": cap,
+                       "tags": story.get("tags", []), "hashtags": story.get("hashtags", []),
+                       "first_comment": story.get("first_comment", ""), "message_id": msg["message_id"], "caption": cap,
                        "created": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z"}
     os.makedirs(QDIR, exist_ok=True)
     json.dump(item, open(os.path.join(QDIR, f"{run_id}-{idx}.json"), "w"), indent=1)

@@ -60,7 +60,9 @@ Return ONLY JSON:
 {{"rule": "<the absurd rule, short>",
   "names": ["every character name used in the story"],
   "youtube_title": "<max 70 chars, starts with 'In this town', may end with one emoji>",
-  "description": "<1-2 sentences + 4-6 hashtags incl. #shorts>",
+  "description": "<hook sentence + 1 line that makes people comment, no hashtags here>",
+  "hashtags": ["6-8 specific hashtags for THIS story's topic, lowercase, e.g. #larping #nonchalant #gymtok"],
+  "first_comment": "<short question to the viewers that invites replies, e.g. 'Would you survive in this town? 👇'>",
   "tags": ["5-8 tags"],
   "festive": false,
   "lines": [{{"text": "...", "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
@@ -167,10 +169,18 @@ def sanitize(st):
     for t in ("shorts", "in this town", "animation", "storytime", "funny", "cartoon"):
         if t not in [x.lower() for x in tags]: tags.append(t)
     st["tags"] = tags[:12]
-    desc = str(st.get("description") or "").strip()
-    have = {h.lower() for h in re.findall(r"#\w+", desc)}
-    extra = [h for h in ("#shorts", "#inthistown", "#animation", "#storytime", "#funny", "#cartoon") if h not in have]
-    st["description"] = (desc + "\n\n" + " ".join(extra)).strip()[:4800]
+    desc = re.sub(r"\s*#\w+", "", str(st.get("description") or "")).strip()
+    topic = []
+    for h in (st.get("hashtags") or []) + re.findall(r"#\w+", str(st.get("description") or "")):
+        h = "#" + re.sub(r"[^a-z0-9_]", "", str(h).lower().lstrip("#"))
+        if len(h) > 2 and h not in topic: topic.append(h)
+    base = ["#shorts", "#inthistown", "#animation", "#storytime", "#funny", "#cartoon", "#viral", "#fyp"]
+    tags_all = []
+    for h in base[:2] + topic[:7] + base[2:]:
+        if h not in tags_all: tags_all.append(h)
+    st["hashtags"] = tags_all[:14]
+    st["description"] = (desc + "\n\n" + " ".join(st["hashtags"])).strip()[:4800]
+    st["first_comment"] = str(st.get("first_comment") or "Would you survive in this town? 👇")[:300]
     st["festive"] = bool(st.get("festive"))
     return st
 

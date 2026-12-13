@@ -76,12 +76,18 @@ def profile():
 
 def upload(item, video, when):
     plats = platforms()
+    # hashtags in the title are visible on the Short itself; keep the title <= 100 chars
+    title = item["title"].strip()
+    for h in ["#shorts"] + [h for h in item.get("hashtags", []) if h != "#shorts"][1:3]:
+        if h.lower() not in title.lower() and len(title) + len(h) + 1 <= 100: title += " " + h
     data = [("user", profile())] + [("platform[]", p) for p in plats] + [
-            ("title", item["title"][:100]), ("description", item["description"][:4900]),
+            ("title", title[:100]), ("description", item["description"][:4900]),
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"),
             ("categoryId", "24"), ("defaultLanguage", "en"), ("defaultAudioLanguage", "en"),
             ("scheduled_date", when.strftime("%Y-%m-%dT%H:%M:%S")), ("timezone", CONFIG["post_timezone"]),
             ("async_upload", "true"), ("request_id", f"cubeville-{item['run_id']}-{item['idx']}")]
+    if item.get("first_comment"):
+        data.append(("first_comment", item["first_comment"][:300]))
     if "instagram" in plats:
         data += [("instagram_description", (item["title"] + "\n\n" + item["description"])[:2150]),
                  ("media_type", "REELS"), ("share_to_feed", "true"), ("is_ai_generated", "true")]

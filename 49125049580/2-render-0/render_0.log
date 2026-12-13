@@ -1,0 +1,12 @@
+[render] s001 park/crowd 35f in 91s
+[render] s004 shop/closeup 35f in 150s
+[render] s006 classroom/crowd 43f in 179s
+[render] s013 bedroom/medium 31f in 114s
+[render] s019 stage/wide 42f in 107s
+[render] s020 bleachers/crowd 57f in 134s
+[render] s022 stage/crowd 30f in 83s
+[render] s024 stage/full 27f in 90s
+
+real	15m47.690s
+user	60m30.529s
+sys	0m32.390s

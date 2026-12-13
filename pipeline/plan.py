@@ -1,7 +1,11 @@
 """Turn story + narration timeline into a list of renderable shots (with frame counts)."""
 import copy, random
 
-FPS = 24
+import json as _json, os as _os
+try:
+    FPS = int(_json.load(open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "config.json"))).get("fps", 24))
+except Exception:
+    FPS = 24
 MAX_SHOT = 2.4   # seconds; longer segments get split into extra angles (fast cutting like the trend)
 
 ALT_CAM = {"closeup": "medium", "medium": "closeup", "full": "closeup", "wide": "medium", "low": "closeup",

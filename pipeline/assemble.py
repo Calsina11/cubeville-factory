@@ -37,7 +37,8 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     for seg in timeline:
         if seg.get("silence"):
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))
-    inputs = ["-framerate", "24", "-i", os.path.join(seq, "%06d.jpg"), "-i", narration, "-i", mus]
+    fps = str(int((shots[0].get("fps") if shots else 0) or 24))
+    inputs = ["-framerate", fps, "-i", os.path.join(seq, "%06d.jpg"), "-i", narration, "-i", mus]
     for t, p, g in events: inputs += ["-i", p]
     af = ["[1:a]volume=1.0,asplit=2[nar][key]", "[2:a]volume=0.32[mus0]",
           "[mus0][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=250[mus]"]

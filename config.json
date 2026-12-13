@@ -20,5 +20,6 @@
   "platforms": [
     "youtube",
     "instagram"
-  ]
+  ],
+  "fps": 30
 }

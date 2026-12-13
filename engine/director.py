@@ -1,7 +1,7 @@
 """Director: turns one shot description (JSON) into rendered frames.
 
 Usage:  python director.py shot.json OUT_DIR [--preview] [--still] [--frames A-B] [--audit] [--strip N]
-shot.json = {"set", "time", "frames", "fps", "seed", "hero": {...}, "crowd": {...}, "camera", "move", "fx": [...],
+shot.json = {"set", "time", "frames", "fps" (default 24), "seed", "hero": {...}, "crowd": {...}, "camera", "move", "fx": [...],
              optional: "start" (story time, keeps cyclic motion continuous across cuts), "hook" (first shot punch-in),
                        "speech" [[t0, t1], ...] word timings for the narrator's mouth, "hero_look", "festive"}
 
@@ -117,15 +117,15 @@ def render_settings(sc, preview=False):
     sc.render.film_transparent = False
     sc.view_settings.view_transform = env("CV_VIEW", 'Standard'); sc.view_settings.look = env("CV_LOOK", 'None'); sc.view_settings.exposure = float(env("CV_EXPOSURE", 0))
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 94
-    sc.render.fps = FPS
 
 
 # ---------------------------------------------------------------- main
 def build_shot(spec):
     seed = spec.get("seed", 0); rnd = random.Random(seed)
-    frames = int(spec["frames"]); fps = FPS; dur = frames / fps
+    frames = int(spec["frames"]); fps = int(spec.get("fps") or FPS); dur = frames / fps
+    sc_fps = fps
     t0 = float(spec.get("start", 0.0))
-    sc = setup_scene()
+    sc = setup_scene(); sc.render.fps = sc_fps
     try: bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
     except Exception: pass
     sc.frame_start, sc.frame_end = 1, frames

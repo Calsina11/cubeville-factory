@@ -21,7 +21,7 @@ def _back(x, s=1.6): x = max(0.0, min(1.0, x)) - 1; return 1 + (s + 1) * x ** 3 
 
 #        distance, lens, head position in frame (0 = top), f-stop, base height above root, azimuth spread
 KINDS = {
-    "closeup": (6.4, 32, 0.42, 2.0, 3.9, 0.42),
+    "closeup": (7.0, 32, 0.44, 2.0, 3.9, 0.42),
     "medium":  (9.2, 28, 0.44, 2.8, 3.3, 0.5),
     "full":    (13.5, 26, 0.46, 4.0, 3.0, 0.5),
     "low":     (5.8, 22, 0.38, 2.8, 0.9, 0.5),
@@ -169,7 +169,7 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
             if travel:
                 hp = Vector(hero_track[min(f, f_end)][:3]); off = hp - H1
                 l += off * 0.85; tg += off
-            if move == "push": l += vdir * dist * 0.16 * e
+            if move == "push": l += vdir * dist * (0.09 if kind in ("closeup", "low") else 0.16) * e
             elif move == "pull": l -= vdir * dist * 0.14 * e
             elif move == "left": l += sidev * 1.5 * amt * (e - 0.5); tg += sidev * 0.5 * amt * (e - 0.5)
             elif move == "right": l -= sidev * 1.5 * amt * (e - 0.5); tg -= sidev * 0.5 * amt * (e - 0.5)
@@ -183,7 +183,7 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
             if hook:      # punch-in: start far and low, land with a small overshoot in ~0.4 s, then keep creeping in
                 k = 1 - _back(min(1.0, t / 0.42), 1.9)
                 l -= vdir * dist * 0.55 * k; l.z -= 0.9 * k; roll = 0.09 * k * side_pref
-                l += vdir * dist * 0.05 * e
+                l += vdir * dist * 0.03 * e
             amp = (0.05 if move == "shake" else 0.014) + 0.02 * shake
             dec = math.exp(-t * 1.6) if move == "shake" else 1.0
             nz = Vector((math.sin(t * 8.9 + 1) + math.sin(t * 21.8), math.sin(t * 12.7 + 2) + math.sin(t * 27.1), (math.sin(t * 7.0) + math.sin(t * 17.3 + 1)) * 0.7))

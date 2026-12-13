@@ -17,7 +17,7 @@ def random_spec(rnd, i):
     MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
     PROPS = [None, None, "phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones", "balloon", "icecream",
              "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom"]
-    s = dict(set=SETS[i % len(SETS)], time=rnd.choice(["day", "sunset", "night", "indoor"]), frames=rnd.choice([30, 44, 58]), fps=24, seed=rnd.randint(0, 9999),
+    s = dict(set=SETS[i % len(SETS)], time=rnd.choice(["day", "sunset", "night", "indoor"]), frames=rnd.choice([30, 44, 58]), fps=rnd.choice([24, 30]), seed=rnd.randint(0, 9999),
              set_seed=rnd.randint(0, 996), id=f"t{i:03d}", start=rnd.uniform(0, 60), hook=rnd.random() < 0.1,
              hero=dict(action=rnd.choice(ACTS), expr="happy", prop=rnd.choice(PROPS)),
              crowd=dict(count=rnd.choice([0, 0, 2, 4, 6, 10, 14]), action=rnd.choice(CROWD), expr="happy", prop=rnd.choice(PROPS + [None] * 20), hats=rnd.choice(["random", "party"])),

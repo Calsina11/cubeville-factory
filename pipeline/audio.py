@@ -170,14 +170,16 @@ def _seq_align(script_words, heard):
 def gemini_story_segments(story, workdir):
     """One TTS call for the whole script; split back into per-line wavs + word stamps (relative to each piece)."""
     lines = story["lines"]
-    script = "\n".join(f"{i + 1}. [{l.get('delivery') or 'natural'}] {speakable(l['text'])}" for i, l in enumerate(lines))
-    prompt = (DIRECTION + "Read this script from start to finish as one continuous performance. Each numbered line has a "
-              "delivery cue in square brackets: ACT it (emotion, pace, emphasis) but NEVER read the cue or the number aloud. "
-              "Leave a short beat between lines. React like a storyteller: build suspense, land punchlines, sound amazed, "
-              "shocked or sarcastic where it fits.\n\n" + script)
+    notes = "\n".join(f"- Line {i + 1}: {l.get('delivery') or 'natural, punchy'}" for i, l in enumerate(lines))
+    transcript = "\n".join(speakable(l["text"]) for l in lines)
+    prompt = (DIRECTION + "\n### DIRECTOR'S NOTES (never read these aloud)\n"
+              "Perform it like a storyteller hooking a viewer: build suspense, land punchlines, sound amazed, shocked "
+              "or sarcastic where it fits, with a short beat between lines. Per-line acting cues:\n" + notes +
+              "\n\n### TRANSCRIPT (read ONLY this text, exactly once, nothing else)\n" + transcript)
     full = os.path.join(workdir, "gemini_full.wav")
     _gem_request(prompt, full)
     heard = _whisper_words(full)
+    print("[tts] heard:", " ".join(h[0] for h in heard)[:1500])
     words, owner = [], []
     for i, l in enumerate(lines):
         for w in l["text"].split(): words.append(w); owner.append(i)

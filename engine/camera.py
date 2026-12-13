@@ -132,9 +132,9 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
                     cands.append((subj + Vector((sx, d, 5.6)), tgt, 24, 4.0))
         else:           # the hero has turned to face the crowd: look past his back at their faces
             tgt = crowd_c + Vector((0, 1.5, 1.4))
-            for sx in (side_pref * 2.4, -side_pref * 2.4):
-                for d in (5.2, 6.6):
-                    cands.append((subj + Vector((sx, -d, 5.6)), tgt, 28, 4.0))
+            for sx in (side_pref * 2.8, -side_pref * 2.8):
+                for d in (7.5, 9.0, 6.0):
+                    cands.append((subj + Vector((sx, -d, 6.3)), tgt, 30, 4.0))
         for az in (0.3 * side_pref, -0.3 * side_pref):   # fallback: plain medium
             out, _ = _basis(az); cands.append((subj + out * 9.2 + Vector((0, 0, 4.1)), head - Vector((0, 0, 1.6)), 28, 2.8))
 

@@ -134,38 +134,40 @@ def set_bleachers(sc, B, time="sunset", seed=0, opts=None):
     for k in range(4): B.box((60, 0.12, 0.02), (0, -5.6 + k * 1.4, 0.03), "#FFFFFF", 0, solid=False)
     B.box((60, 0.2, 0.02), (0, 2.2, 0.03), "#FFFFFF", 0, solid=False); B.cyl(3.0, 0.02, (0, -12, 0.02), "#FFFFFF", n=24, solid=False); B.cyl(2.8, 0.03, (0, -12, 0.02), "#7EC66F", n=24, solid=False)
     spots = []
+    SD = 3.5                                              # step depth: a cheering person needs ~3.2 front-to-back
     for st in range(5):
-        y = 6.2 + st * 2.6; top = 1.1 * (st + 1)
-        B.box((38, 2.6, top), (0, y, top / 2), tex_mat("planks", "#B3AAA0", "#A79E93", scale=1.0), 0.03, tag="bleacher")
-        B.box((38, 0.18, 0.16), (0, y - 1.3, top + 0.02), PAL[(st + seed) % 6], 0.03, solid=False)
+        y = 6.65 + st * SD; top = 1.1 * (st + 1)
+        B.box((38, SD, top), (0, y, top / 2), tex_mat("planks", "#B3AAA0", "#A79E93", scale=1.0), 0.03, tag="bleacher")
+        B.box((38, 0.18, 0.16), (0, y - SD / 2, top + 0.02), PAL[(st + seed) % 6], 0.03, solid=False)
         for k in range(9):
-            x = -14.4 + k * 3.6 + (1.8 if st % 2 else 0)
-            if abs(x) < 17: spots.append((x + rnd.uniform(-0.15, 0.15), y + 0.1, top))
+            x = -15.2 + k * 4.4 + (2.2 if st % 2 else 0)
+            if abs(x) < 17: spots.append((x + rnd.uniform(-0.15, 0.15), y - 0.05, top))
     spots.sort(key=lambda p: abs(p[0]) * 0.8 + p[1] * 0.9)
+    yb = 4.9 + 5 * SD
     for sx in (-19.2, 19.2):
-        B.box((0.3, 13.5, 0.3), (sx, 12, 6.9), METAL, 0.03, rot=(0.4, 0, 0), solid=False)
-        for k in range(5): B.box((0.2, 0.2, 1.6 + k * 1.1), (sx, 5.4 + k * 2.6, (1.6 + k * 1.1) / 2 + 1.1 * k), METAL, 0, solid=False)
-    B.box((38, 0.3, 3.4), (0, 19.3, 7.2), "#8E95A3", 0.03, tag="bleacher")
+        B.box((0.3, 18.5, 0.3), (sx, 4.9 + 2.5 * SD, 6.9), METAL, 0.03, rot=(0.3, 0, 0), solid=False)
+        for k in range(5): B.box((0.2, 0.2, 1.6 + k * 1.1), (sx, 5.4 + k * SD, (1.6 + k * 1.1) / 2 + 1.1 * k), METAL, 0, solid=False)
+    B.box((38, 0.3, 3.4), (0, yb + 0.15, 7.2), "#8E95A3", 0.03, tag="bleacher")
     # scoreboard
-    for sx in (-4.5, 4.5): B.box((0.5, 0.5, 15), (sx, 21, 7.5), DARK, 0.03, solid=False)
-    B.box((12, 0.8, 5), (0, 21, 14.5), "#1E2233", 0.07, solid=False)
+    for sx in (-4.5, 4.5): B.box((0.5, 0.5, 15), (sx, 24.5, 7.5), DARK, 0.03, solid=False)
+    B.box((12, 0.8, 5), (0, 24.5, 14.5), "#1E2233", 0.07, solid=False)
     for k, (dx, col) in enumerate(((-3.6, "#FFD43B"), (3.6, "#FF6B6B"))):
-        B.box((2.4, 0.2, 2.6), (dx, 20.55, 14.3), mat(col, emit=3.0), 0.03, solid=False)
-    B.box((1.0, 0.2, 0.3), (0, 20.55, 14.3), mat("#FFFFFF", emit=3), 0, solid=False); B.box((9, 0.2, 0.5), (0, 20.55, 16.3), mat("#6BC7FF", emit=2.5), 0, solid=False)
+        B.box((2.4, 0.2, 2.6), (dx, 24.05, 14.3), mat(col, emit=3.0), 0.03, solid=False)
+    B.box((1.0, 0.2, 0.3), (0, 24.05, 14.3), mat("#FFFFFF", emit=3), 0, solid=False); B.box((9, 0.2, 0.5), (0, 24.05, 16.3), mat("#6BC7FF", emit=2.5), 0, solid=False)
     # floodlight towers
     for sx in (-17.5, 17.5):
-        B.box((0.6, 0.6, 20), (sx, 23, 10), METAL, 0.03, solid=False); B.box((5, 0.6, 2.6), (sx, 22.8, 20.5), DARK, 0.07, solid=False)
+        B.box((0.6, 0.6, 20), (sx, 26.5, 10), METAL, 0.03, solid=False); B.box((5, 0.6, 2.6), (sx, 26.3, 20.5), DARK, 0.07, solid=False)
         for i in range(4):
-            for j in range(2): B.box((0.9, 0.2, 0.9), (sx - 1.65 + i * 1.1, 22.4, 20.0 + j * 1.1), mat("#FFF5D6", emit=14 if time != "day" else 2), 0.03, solid=False)
-        if time != "day": K.spot((sx, 21, 20), (sx * 0.2, 4, 0), "#FFF3DC", 60000, 1.1)
-    K.bunting(B, -18, 0, 20, 12.2); K.bunting(B, 0, 18, 20, 12.2)
+            for j in range(2): B.box((0.9, 0.2, 0.9), (sx - 1.65 + i * 1.1, 25.9, 20.0 + j * 1.1), mat("#FFF5D6", emit=14 if time != "day" else 2), 0.03, solid=False)
+        if time != "day": K.spot((sx, 24.5, 20), (sx * 0.2, 4, 0), "#FFF3DC", 75000, 1.1)
+    K.bunting(B, -18, 0, 23.5, 12.2); K.bunting(B, 0, 18, 23.5, 12.2)
     for i, x in enumerate((-18.6, -17.4, 17.4, 18.6)): K.balloon(B, (x, 4.6, 5.6 + (i % 2) * 0.9), PAL[i], string=3.5)
     for sx in (-1, 1):
         B.box((0.25, 0.25, 4.4), (sx * 9, -11, 2.2), "#FFFFFF", 0.03, tag="goal")
     B.box((18, 0.25, 0.25), (0, -11, 4.4), "#FFFFFF", 0.03, solid=False)
-    for k in range(6): K.tree(B, (-32 + k * 13 + rnd.uniform(-2, 2), 30 + rnd.uniform(0, 4), 0), rnd.uniform(1.3, 1.8), rnd=rnd)
+    for k in range(6): K.tree(B, (-32 + k * 13 + rnd.uniform(-2, 2), 34 + rnd.uniform(0, 4), 0), rnd.uniform(1.3, 1.8), rnd=rnd)
     _sky_dressing(B, rnd, time)
-    return dict(hero=(0, 0, 0.03), spots=spots, lanes=[(0, 3.6, 0, -8.0)], wide=(0, 9, 4.5), ambient=_amb(time, day=()), tiered=True)
+    return dict(hero=(0, 0, 0.03), spots=spots, lanes=[(0, 3.0, 0, -9.0)], wide=(0, 9, 4.0), ambient=_amb(time, day=()), tiered=True)
 
 
 def set_stage(sc, B, time="night", seed=0, opts=None):

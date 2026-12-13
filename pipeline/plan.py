@@ -18,9 +18,14 @@ def plan_shots(story, timeline, seed=0):
         dur = seg["end"] - seg["start"]
         specs = [copy.deepcopy(s) for s in line.get("shots", [])] or [{"set": "street", "camera": "medium"}]
         # split long segments into more angles
+        extra = 0
         while dur / len(specs) > MAX_SHOT:
             base = copy.deepcopy(specs[-1] if len(specs) % 2 else specs[0])
-            base["camera"] = ALT_CAM.get(base.get("camera", "medium"), "medium")
+            crowd_n = int((base.get("crowd") or {}).get("count", 0) or 0)
+            alt = ALT_CAM.get(base.get("camera", "medium"), "medium")
+            # 1st extra angle: the classic alternate; later ones: a reaction shot of the crowd (if there is one), a low hero angle, a full shot
+            seq = [alt, "crowd" if crowd_n >= 3 else "low", "full" if alt != "full" else "medium"]
+            base["camera"] = seq[extra % len(seq)]; extra += 1
             base["move"] = rnd.choice(MOVES)
             specs.append(base)
         # order: keep the writer's shots first, extra angles interleaved

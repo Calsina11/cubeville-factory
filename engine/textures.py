@@ -268,9 +268,11 @@ def chest_logo(text, color="#FFD43B", size=512):
 
 
 def save(surface, name):
+    """Write the PNG atomically (several render processes may share the texture folder)."""
     os.makedirs(OUT, exist_ok=True)
     p = os.path.abspath(os.path.join(OUT, name + ".png"))
-    surface.write_to_png(p)
+    tmp = f"{p}.{os.getpid()}.tmp"
+    surface.write_to_png(tmp); os.replace(tmp, p)
     return p
 
 

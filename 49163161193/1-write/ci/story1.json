@@ -1,0 +1,1046 @@
+{
+ "rule": "Everybody goes out partying every single night except me",
+ "names": [
+  "Mateo",
+  "Priya",
+  "Zola",
+  "Kofi"
+ ],
+ "headline": "EVERYBODY PARTIES EXCEPT ME",
+ "youtube_title": "In this town, everybody parties except me \ud83d\ude24",
+ "description": "In this town, sleeping before sunrise makes you the weird one. Would you keep grinding alone while everyone laughs, or join the party?\n\n#shorts #inthistown #huss #lockedin #gymlife #basketball #glowup #grindset #storytime #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#huss",
+  "#lockedin",
+  "#gymlife",
+  "#basketball",
+  "#glowup",
+  "#grindset",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Would you stay locked in alone in this town? \ud83d\udc47",
+ "tags": [
+  "in this town",
+  "huss huss huss",
+  "locked in",
+  "glow up story",
+  "youtube shorts story",
+  "basketball motivation",
+  "deadpan comedy",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "lines": [
+  {
+   "text": "In this town, everybody goes out partying every single night.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODY",
+    "NIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "music",
+      "confetti"
+     ]
+    },
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "dance",
+      "expr": "laugh",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "deadpan, flat pause",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sit",
+      "expr": "calm",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My neighbor Mateo wears glow sticks just to buy cereal.",
+   "delivery": "deadpan, slightly annoyed",
+   "emph": [
+    "GLOW",
+    "CEREAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "grin",
+      "prop": "bag",
+      "look": {
+       "shirt": "#ff2a85",
+       "pants": "#1e293b",
+       "hat_style": "party",
+       "hat": "#00f5d4",
+       "hair": "#2b1d0e",
+       "pattern": [
+        "stars",
+        "#ff2a85",
+        "#ffe600"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "sparkles",
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Our bus driver Priya turns the school bus into a disco. Wild.",
+   "delivery": "flat, dry punchline",
+   "emph": [
+    "DISCO",
+    "WILD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "laugh",
+      "prop": "headphones",
+      "look": {
+       "shirt": "#7b2cbf",
+       "pants": "#0f172a",
+       "hat_style": "cap",
+       "hat": "#f72585",
+       "hair": "#1a1a1a",
+       "pattern": [
+        "stripes",
+        "#7b2cbf",
+        "#4cc9f0"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [
+      "music",
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My grandma Zola DJs from her kitchen window until four in the morning. Unstoppable.",
+   "delivery": "deadpan, impressed",
+   "emph": [
+    "FOUR",
+    "UNSTOPPABLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "smug",
+      "prop": "headphones",
+      "look": {
+       "shirt": "#ffb703",
+       "pants": "#4a3f55",
+       "hat_style": "hair",
+       "hat": "#d9d9d9",
+       "hair": "#e5e7eb",
+       "pattern": [
+        "dots",
+        "#ffb703",
+        "#fb8500"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [
+      "music",
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My friend Kofi sleeps in sunglasses so he never misses a vibe. Delulu.",
+   "delivery": "deadpan, judgmental",
+   "emph": [
+    "SUNGLASSES",
+    "DELULU"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#06d6a0",
+       "pants": "#111827",
+       "hat_style": "beanie",
+       "hat": "#ef476f",
+       "hair": "#111111",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "zzz",
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Fourteen years in this town. Zero party invites.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "FOURTEEN",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sit",
+      "expr": "sad",
+      "expr2": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My weekends were empty, and everybody laughed at me.",
+   "delivery": "quiet, serious",
+   "emph": [
+    "EMPTY",
+    "LAUGHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "laugh",
+      "expr": "smug",
+      "hats": "party"
+     },
+     "camera": "ots",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So last winter, I locked in and made a plan.",
+   "delivery": "determined, focused",
+   "emph": [
+    "LOCKED",
+    "PLAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "prop": "book",
+      "action2": "nod",
+      "expr2": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "While they danced under streetlamps, I hit the gym alone.",
+   "delivery": "steady, rhythmic",
+   "emph": [
+    "GYM",
+    "ALONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "music"
+     ]
+    },
+    {
+     "set": "gym",
+     "time": "night",
+     "hero": {
+      "action": "lift",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Pushups in the snow. Sprints across the empty park.",
+   "delivery": "intense, punchy",
+   "emph": [
+    "SNOW",
+    "SPRINTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "pushup",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": [
+      "snow",
+      "sweat"
+     ]
+    },
+    {
+     "set": "park",
+     "time": "night",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Basketball drills until midnight, then studying at my bedroom desk.",
+   "delivery": "focused, building momentum",
+   "emph": [
+    "MIDNIGHT",
+    "STUDYING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "night",
+     "hero": {
+      "action": "jump",
+      "expr": "calm",
+      "prop": "ball"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "calm",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every time my lungs burned, I just breathed out.",
+   "delivery": "low, gritty",
+   "emph": [
+    "BURNED",
+    "BREATHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "delivery": "sharp, heavy breaths",
+   "emph": [
+    "HUSS"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat",
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mateo filmed me from a party bus, howling with laughter.",
+   "delivery": "deadpan, unbothered",
+   "emph": [
+    "FILMED",
+    "LAUGHTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "night",
+     "hero": {
+      "action": "phone",
+      "expr": "laugh",
+      "prop": "phone",
+      "look": {
+       "shirt": "#ff2a85",
+       "pants": "#1e293b",
+       "hat_style": "party",
+       "hat": "#00f5d4",
+       "hair": "#2b1d0e",
+       "pattern": [
+        "stars",
+        "#ff2a85",
+        "#ffe600"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 6,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I stayed nonchalant and ran another mile through the rain.",
+   "delivery": "calm, cold",
+   "emph": [
+    "NONCHALANT",
+    "RAIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "run",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "rain",
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Six months later, the town hosted the big championship.",
+   "delivery": "excited, building up",
+   "emph": [
+    "SIX",
+    "CHAMPIONSHIP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "ball"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "crane",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every exhausted partier showed up yawning on the bleachers.",
+   "delivery": "dry, observant",
+   "emph": [
+    "EXHAUSTED",
+    "YAWNING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#06d6a0",
+       "pants": "#111827",
+       "hat_style": "beanie",
+       "hat": "#ef476f",
+       "hair": "#111111",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "right",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I stepped onto the court with quiet aura.",
+   "delivery": "smug and calm",
+   "emph": [
+    "COURT",
+    "AURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "ball"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three buzzer beaters. Forty points. One giant trophy.",
+   "delivery": "punchy, victorious",
+   "emph": [
+    "FORTY",
+    "TROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "grin",
+      "prop": "ball"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "exclaim"
+     ]
+    },
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [
+      "confetti",
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody in the crowd had enough breath left to cheer.",
+   "delivery": "deadpan, smug",
+   "emph": [
+    "NOBODY",
+    "BREATH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even Mateo dropped his cereal and glow sticks in shock.",
+   "delivery": "shocked, amused",
+   "emph": [
+    "MATEO",
+    "SHOCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "bag",
+      "look": {
+       "shirt": "#ff2a85",
+       "pants": "#1e293b",
+       "hat_style": "party",
+       "hat": "#00f5d4",
+       "hair": "#2b1d0e",
+       "pattern": [
+        "stars",
+        "#ff2a85",
+        "#ffe600"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now nobody goes out partying in this town anymore.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "NOBODY",
+    "ANYMORE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every night at midnight, the whole town jogs behind me.",
+   "delivery": "smug and proud",
+   "emph": [
+    "MIDNIGHT",
+    "JOGS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "run",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "idle",
+      "expr": "squeeze",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Five hundred neighbors going huss.",
+   "delivery": "completely deadpan",
+   "emph": [
+    "FIVEHUNDRED",
+    "HUSS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "huss",
+      "expr": "squeeze",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat",
+      "exclaim"
+     ]
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-13-1",
+ "theme": "huss huss huss (everybody goes out except me)",
+ "model": "gemini-4-hydrogen"
+}

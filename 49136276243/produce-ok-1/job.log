@@ -1,0 +1,4 @@
+[assemble] -> out/cubeville_1.mp4
+/home/runner/work/cubeville-factory/cubeville-factory/pipeline/notify.py:35: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "created": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z"}
+[notify] sent 49136276243:1

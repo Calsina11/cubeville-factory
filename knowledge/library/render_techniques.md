@@ -1,3 +1,91 @@
 # render_techniques
 
-- 2026-12-13 · https://irendering.net/blender-cycles-denoising-animation-oidn-optix/ (16-nov-2026, act. 2-dic) + https://studio.blender.org/blog/denoising-sprite-fright · Parpadeo (flicker) del denoiser en animación = pocas muestras: el denoiser "adivina" distinto cada fotograma. Recomendado: OIDN con pases Albedo+Normal, Prefilter Accurate; "Use Animated Seed" activado; Noise Threshold típico 0,1-0,001; "fix the noise first, then denoise". Blender Studio: con cámara en movimiento el patrón de ruido se desliza; triplicar muestras apenas ayudó; doblar resolución y bajar muestras mejoró el detalle pequeño; OIDN no hace denoise temporal. · APLICAR en director.py: comprobar que usamos denoising_input_passes='RGB_ALBEDO_NORMAL', prefilter ACCURATE y seed animada; si hay flicker en paredes lisas, bajar adaptive_threshold antes que subir samples. Coste: casi nulo (los pases auxiliares son baratos).
+Técnicas de Blender/Cycles, animación, cámara, iluminación y montaje que usa el motor, con su coste medido.
+Formato de ficha: **fecha · fuente · qué dice · cómo lo aplicamos · coste**.
+
+Cómo se mide el coste: `python engine/director.py plano.json out --frames 10-13` frente a `--frames 10-10` → segundos por
+fotograma sin el arranque. En esta máquina de pruebas (2 núcleos) los tiempos salen casi iguales a los del runner de GitHub
+(4 vCPU): motor v1 ≈ 5,5 s/fotograma a 540×960 (40 min por trozo en CI).
+
+## Render
+
+### Fast GI "REPLACE" (oclusión ambiental en vez de rebotes) — 2026-12-13
+- Fuente: manual de Cycles (Render ▸ Light Paths ▸ Fast GI Approximation) + mediciones propias.
+- Qué dice: tras el primer rebote, Cycles sustituye la iluminación global por AO contra el color del mundo.
+- Aplicación: `render_settings()` → `use_fast_gi`, `fast_gi_method='REPLACE'`, `ao_bounces_render=1`, distancia AO 8.
+  En interiores el mundo es un color cálido plano (`kit.indoor_light`) porque solo alimenta ese término ambiental.
+- Coste: aula 8,2 → 4,0 s/fotograma (−51 %). Es lo que paga el salto a 720p. Aspecto: sombras de contacto limpias, look de juguete.
+
+### 720×1280 en vez de 540×960 — 2026-12-13
+- Aplicación: resolución por defecto en `render_settings()`; el montaje escala a 1080×1920 (lanczos + unsharp 0,45).
+- Coste: ×1,78 píxeles. Con Fast GI el total queda en ≈ 6,4 s/fotograma de media (v1: 5,5) → +17 % por fotograma, pero el
+  arranque de cada plano baja de 8–26 s a 5–9 s. Variables de entorno para probar: `CV_RES`, `CV_SAMPLES`, `CV_FASTGI=0`, `CV_BOUNCES`.
+
+### Emisivos sin muestreo de luz — 2026-12-13
+- Qué dice: cada material emisivo entra en el árbol de luces; con 6 muestras eso es ruido y tiempo.
+- Aplicación: `build.mat(emit=…)` pone `emission_sampling='NONE'`: bombillas, pantallas y ventanas se ven brillar, pero
+  iluminan las luces reales (área/sol/foco) colocadas al lado. Coste: −7 % en interiores, menos parpadeo tras el denoise.
+
+### Geometría estática por lotes — 2026-12-13
+- Aplicación: `build.Batch` acumula miles de cajas/cilindros/esferas en 3–5 mallas (una por tamaño de bisel) con un único
+  modificador Bevel por malla. Los personajes comparten datos de malla y solo cambian materiales por objeto.
+- Coste: construir un set pasa de 2–15 s a 0,1–0,2 s y la sincronización por fotograma apenas crece aunque el set tenga 10× más piezas.
+
+### Motion blur — 2026-12-13
+- Medido: no cuesta nada apreciable (8,55 vs 8,69 s). Shutter 0,32 (antes 0,35).
+
+## Materiales
+
+### Texturas procedurales de dos tonos — 2026-12-13
+- Aplicación: `build.tex_mat(kind, c1, c2)` con nodos Noise/Brick/Checker en coordenadas de objeto: césped con manchas,
+  tablones, baldosas, ladrillo, arena, agua. Sin imágenes ni rayos extra → coste ≈ 0. Rompe los planos lisos grandes.
+- Metal/espejo: `mat(metal=1, rough=0.04)` (espejo del gimnasio, trofeo) funciona con 1 rebote glossy.
+
+## Iluminación
+
+### Tres luces por plano — 2026-12-13
+- Exterior (`kit.outdoor_light`): sol principal desde detrás de la cámara, **contraluz** (sol en dirección contraria, 40 % de
+  energía) que recorta a los personajes, y relleno suave casi sin sombra. Atardecer = sol bajo naranja por detrás + relleno frío.
+- Interior (`kit.indoor_light`): área en el techo (clave), área frontal fría (relleno), área detrás-arriba del héroe (contraluz),
+  más una luz de ventana por set. Energías proporcionales al área de la sala. Noche = mismas luces más bajas y tintadas.
+- Cielo: degradado de 4 paradas + nubes de esferas (emisión 0,25 para que no se ensucien), estrellas y luna de noche, disco solar al atardecer, colinas.
+
+## Animación
+
+### Poses como funciones + capas — 2026-12-13
+- Aplicación: cada acción es `f(c, t) -> pose` (`engine/actions.py`); `animate()` la muestrea en **cada fotograma** y añade
+  respiración, arrastre de cabeza y brazos con la velocidad vertical, seguimiento de mirada con retardo (22 %/fotograma),
+  squash & stretch (escala de la raíz) y variación por personaje (velocidad, amplitud, fase, retardo de reacción 0–0,4 s, espejo, variante).
+- Easing: `gesture()` = anticipación (−12 %) + `back()` con sobrepaso; `spring()` para sustos; nunca movimientos lineales.
+- Caminar sin patinar: zancada = velocidad / cadencia, la cadera baja `ANK·(1−cos a)` y el zapato gira en el tobillo para quedar plano.
+- Agacharse sin rodillas: si la cadera baja, las piernas se abren lo justo para que los zapatos sigan en el suelo (antes se hundían).
+- Parpadeo y habla: se intercambia el plano de la cara (`face_track`): `_blink` 3 fotogramas cada 1,3–3,2 s; `_talk` sobre los
+  tiempos reales de las palabras que da `plan.py` en `speech`.
+- Continuidad: `start` (tiempo del guion) mantiene la fase de los ciclos entre cortes; `act_t` evita repetir un gesto al cambiar de ángulo;
+  `part` reparte un mismo paseo entre varios planos.
+
+## Cámara
+
+### Solver con candidatos — 2026-12-13
+- Aplicación: `camera.plan` prueba cada tipo de plano en varios acimuts/alturas/distancias y se queda con el primero que
+  (a) cabe en la sala, (b) no está dentro ni pegado a nada, (c) ve la cara del sujeto sin obstáculos. Si un travelling lateral
+  rozaría una estantería se cambia por un push.
+- Encuadre vertical: titular ocupa el 21 % superior y los subtítulos el 66–73 %, así que la cara va al 40–46 % de la altura.
+- Movimientos: todos con ease in/out; travelling que sigue al personaje al andar/correr; grúa en los planos generales;
+  plano de reacción del público desde el lado del héroe; **gancho** del primer plano = punch-in de 0,42 s con sobrepaso + personaje que "salta" a cuadro.
+
+## Colisiones
+
+### Huellas medidas + auditoría — 2026-12-13
+- `engine/measure_footprints.py` hornea cada acción (8 variantes, espejo, sentado) y guarda en `footprints.json` el rectángulo
+  real que ocupa (ancho, alcance delante, alcance detrás). El director coloca a todo el mundo con esas huellas (SAT 2D).
+- El público usa brazos "tight" (suben por delante en vez de por los lados): la mitad de espacio por persona.
+- `engine/stress_test.py N` construye N planos aleatorios (15 sets × 35 acciones × 8 cámaras) y compara las cajas orientadas 3D de
+  cada pieza de cada personaje contra el decorado y contra los demás. Resultado actual: 0 intersecciones en 400+ planos.
+  **Ejecutarlo después de tocar sets, acciones o cámara** (tarda ~3 min con 100 planos, no renderiza).
+
+## Montaje
+
+### Bloom barato en ffmpeg — 2026-12-13
+- Aplicación: `assemble.py` separa una copia a 1/4, se queda con las luces altas (`curves`), la desenfoca (`gblur`) y la
+  mezcla en modo screen al 35 % **en RGB** (`format=gbrp`; en YUV tiñe de morado). Coste despreciable frente al compositor de Blender.

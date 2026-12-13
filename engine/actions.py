@@ -345,7 +345,7 @@ def a_run(c, t):
     pos, yaw, v = _path(c, t)
     cad = max(2.9, v / 2.9); ph = math.pi * cad * (c.t0 + t) + c.phase
     a = 0.95 * math.sin(ph); air = abs(math.cos(ph))
-    return dict(pos=pos, yaw_abs=yaw, flat=0.35, hz=-0.2 + 0.3 * air, dz=0.12 * air + 0.22, lean=0.3, roll=0.06 * math.cos(ph), twist=0.22 * math.sin(ph),
+    return dict(pos=pos, yaw_abs=yaw, flat=0.35, hz=-0.22 + 0.22 * air, dz=0.12 * (1 - air), lean=0.3, roll=0.06 * math.cos(ph), twist=0.22 * math.sin(ph),
                 lL=(a, 0.0), lR=(-a, 0.0), aL=(0.35 - 1.05 * math.sin(ph - 0.3), 0.12, 0), aR=(0.35 + 1.05 * math.sin(ph - 0.3), 0.12, 0),
                 neck=(-0.22, 0, -0.12 * math.sin(ph)), sq=1 + 0.03 * air, look=0.3, loose=0.0)
 
@@ -449,6 +449,7 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
     sw = switch if switch is not None else c.dur * 0.5
     dt = 0.06
     seat_over = kw.get("seated"); pop = kw.get("pop"); tight = kw.get("tight")
+    beats = [w[0] for w in (kw.get("speech") or [])]      # narrator: tiny head nods on the words he is saying
 
     def pose_at(t):
         if delay > 0 and action not in TRAVEL:
@@ -490,6 +491,7 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
         lean = p["lean"] + 0.006 * br * alive
         nx, ny, nz = p["neck"]
         nx += clamp(0.03 * vz, -0.18, 0.18) * p["loose"]                     # head drags behind vertical moves
+        if beats and p["look"] > 0.5: nx += 0.055 * sum(bell(t, b + 0.08, 0.09) for b in beats if abs(t - b) < 0.4)
         aL = list(p["aL"]); aR = list(p["aR"])
         drag = clamp(-0.06 * vz, -0.3, 0.3) * p["loose"]
         aL[1] = max(0.02, aL[1] + drag + 0.01 * br * alive); aR[1] = max(0.02, aR[1] + drag + 0.01 * br * alive)
@@ -526,7 +528,7 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
         # --- write
         if mirror: aL, aR = aR, aL; lL, lR = lR, lL
         root.location = (x, y, z); root.rotation_euler = (p["pitch"], 0.0, yaw)
-        k = 1.0 / math.sqrt(max(0.5, p["sq"])); root.scale = (k, k, p["sq"])
+        sz = rig.get("size", 1.0); k = sz / math.sqrt(max(0.5, p["sq"])); root.scale = (k, k, p["sq"] * sz)
         hips.location = (0, 0, (p["seat"] + 0.25 + (p["hz"] if seat_over is not None else 0.0)) if "seat" in p else HIPS_Z + hz)
         torso.rotation_euler = (lean, p["roll"] * m, p["twist"] * m)
         rig["armL"].rotation_euler = (-aL[0], aL[1], aL[2]); rig["armR"].rotation_euler = (-aR[0], -aR[1], -aR[2])

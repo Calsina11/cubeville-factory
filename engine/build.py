@@ -358,7 +358,8 @@ FACE_Y = -HEAD[1] / 2 - 0.008
 
 
 def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants="#2F4A7A", hat="#E8553A", hat_style="cap",
-              hair="#5A3A1E", pattern=None, logo=None, expr="happy", shoes=None, sleeves="long", hair_style=None, variant=0):
+              hair="#5A3A1E", pattern=None, logo=None, expr="happy", shoes=None, sleeves="long", hair_style=None, variant=0,
+              size=1.0, extras=()):
     """Cubeville townsperson, ~4.7 units tall: chunky rounded head with a drawn 2D face, block body, mitten hands, shoes.
     Returns the rig dict: empties to animate + 'faces' {name: plane} (created lazily by face_plane)."""
     root = empty(name, loc)
@@ -429,7 +430,21 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         ank = empty(f"{name}_ankle{side}", (0, 0, -1.28), hp)           # lets the shoe stay flat on the floor while the leg swings
         box(f"{name}_shoe{side}", (0.84, 1.02, 0.32), (0, -0.09, -0.16), None, ank, 0.1, mat(shoes, rough=0.5))
         legs[side] = hp; legs["foot" + side] = ank
-    rig = dict(root=root, hips=hips, torso=torso, neck=neck, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"], footL=legs["footL"], footR=legs["footR"],
+    if "glasses" in extras:
+        for sx in (-0.33, 0.33):
+            box(name + "_gl", (0.5, 0.05, 0.42), (sx, FACE_Y - 0.035, 0.74), None, neck, 0.05, mat("#23232C", rough=0.3))
+            box(name + "_gll", (0.38, 0.06, 0.3), (sx, FACE_Y - 0.04, 0.74), None, neck, 0.04, mat("#CFEBFF", rough=0.1, emit=0.25))
+        box(name + "_glb", (0.2, 0.05, 0.07), (0, FACE_Y - 0.035, 0.78), "#23232C", neck)
+    if "scarf" in extras:
+        sc_m = mat(hat, rough=0.9)
+        box(name + "_scarf", (W + 0.02, D + 0.02, 0.34), (0, 0, 0.02), None, neck, 0.14, sc_m)
+        box(name + "_scarfe", (0.42, 0.16, 0.9), (0.38, -0.5, 1.2), None, torso, 0.06, sc_m)
+    if "backpack" in extras:
+        box(name + "_pack", (1.25, 0.46, 1.25), (0, 0.66, 0.9), None, torso, 0.14, mat(hat, rough=0.8))
+        box(name + "_packp", (0.8, 0.14, 0.5), (0, 0.92, 0.65), None, torso, 0.06, mat(shade(hat, 0.75), rough=0.8))
+        for sx in (-0.5, 0.5): box(name + f"_strap{sx}", (0.2, 0.9, 0.12), (sx, 0.0, 1.7), None, torso, 0.04, mat(shade(hat, 0.75), rough=0.8))
+    root.scale = (size, size, size)
+    rig = dict(root=root, hips=hips, torso=torso, neck=neck, size=size, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"], footL=legs["footL"], footR=legs["footR"],
                faces={}, handL=arms["handL"], handR=arms["handR"], name=name, expr=expr)
     face_plane(rig, expr).hide_render = False
     return rig

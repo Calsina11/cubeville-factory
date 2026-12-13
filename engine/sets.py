@@ -39,7 +39,7 @@ def _sky_dressing(B, rnd, time, hills=True, n_clouds=9):
 
 
 def _amb(time, day=(), night=("fireflies",)):
-    return list(night if time == "night" else day)
+    return list(night if time == "night" else tuple(day) + ("birds",))
 
 
 # ================================================================ outdoor
@@ -425,7 +425,7 @@ def set_bedroom(sc, B, time="indoor", seed=0, opts=None):
     K.desk(B, (-5.2, 5.6, 0)); K.chair(B, (-5.2, 7.1, 0), color=acc, tag="hero_seat"); K.laptop(B, (-5.2, 5.5, 2.0), rz=math.pi, night=night)
     B.cyl(0.3, 0.12, (-6.0, 5.9, 2.05), DARK, solid=False); B.box((0.08, 0.08, 1.0), (-6.0, 5.9, 2.5), DARK, 0, solid=False)
     B.cyl(0.2, 0.4, (-6.0, 5.75, 3.0), acc, r2=0.42, rot=(0.6, 0, 0), solid=False)
-    if night: K.point((-5.6, 5.3, 2.9), "#FFE2B0", 260, 0.3); K.point((-5.2, 6.2, 2.9), "#9FE3FF", 180, 0.3)
+    if night: K.point((-5.9, 5.2, 3.3), "#FFE2B0", 110, 0.3); K.point((-5.2, 6.0, 2.7), "#9FE3FF", 45, 0.3)
     K.bookshelf(B, (-1.9, D - 0.5, 0), w=3.0, h=5.6, rnd=rnd, toys=True)
     B.box((3.0, 1.6, 6.2), (-6.7, D - 0.85, 3.1), "#F4F4F4", 0.07, tag="wardrobe")
     for sx in (-0.75, 0.75): B.box((1.36, 0.08, 5.6), (-6.7 + sx, D - 1.68, 3.1), shade(wall, 0.9), 0.03, solid=False); B.box((0.1, 0.12, 0.7), (-6.7 + sx * 0.12, D - 1.74, 3.0), METAL, 0.03, solid=False)

@@ -32,6 +32,12 @@ Franjas de publicación (hora de Nueva York, público en inglés): 10 al día, d
 Pestaña **Actions → produce → Run workflow** (puedes elegir cuántas historias).
 
 ## Estructura
-- `engine/` motor 3D: personajes, caras, ropa, escenarios, animaciones, cámaras (Blender/Cycles).
+- `engine/` motor 3D (Blender 5.3 + Cycles en CPU, 720×1280):
+  - `director.py` plano JSON → fotogramas (coloca héroe y público, resuelve cámara, anima, efectos, render).
+  - `build.py` materiales, geometría por lotes (`Batch`), personajes y props · `textures.py` caras y estampados (cairo).
+  - `kit.py` luces, cielos y piezas de decorado · `sets.py` 15 escenarios (street, bleachers, classroom, bedroom, park, gym, stage, shop, kitchen, supermarket, beach, snow, bus, pool, office).
+  - `actions.py` 35 acciones como funciones de pose + animación secundaria · `camera.py` solver de cámara · `collide.py` colisiones · `fx.py` partículas.
+  - Herramientas: `python engine/director.py plano.json out --still --preview [--audit] [--strip 8]`,
+    `python engine/stress_test.py 120` (auditoría de intersecciones, debe dar 0), `python engine/measure_footprints.py` (tras cambiar poses).
 - `pipeline/` guiones (Gemini), voz, plan de planos, subtítulos, montaje, Telegram, Upload-Post.
 - `state/` memoria: reglas ya usadas, cola de vídeos, chat de Telegram.

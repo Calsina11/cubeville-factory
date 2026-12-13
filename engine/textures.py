@@ -172,7 +172,7 @@ def face_variant(name, size=512):
     if expr not in EXPRESSIONS: expr = "happy"
     eyes, brow, mouth = EXPRESSIONS[expr]
     if var == "blink" and expr not in NO_BLINK: eyes = _eye_blink
-    if var == "talk": mouth = _mouth_talk_small if expr in OPEN_MOUTH else _mouth_talk
+    if var == "talk": mouth = _mouth_talk_small if expr in OPEN_MOUTH else (_mouth_o if expr in ("sad", "cry", "angry", "scared", "neutral") else _mouth_talk)
     return face(expr, size, parts=(eyes, brow, mouth))
 
 

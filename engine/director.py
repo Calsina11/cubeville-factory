@@ -42,7 +42,7 @@ def npc_look(rnd, hats="random", festive=False):
                 pattern=(pk, shirt, accent) if pk else None, sleeves=rnd.choice(("long", "long", "short")))
 
 
-def make_char(name, look, loc, expr, seed=0):
+def make_char(name, look, loc, expr, seed=0, size=1.0, extras=()):
     pat = None
     if look.get("pattern"):
         k, base, acc = look["pattern"]
@@ -50,7 +50,7 @@ def make_char(name, look, loc, expr, seed=0):
     logo = T.save(T.chest_logo("cubeville"), "logo_cubeville") if look.get("logo") else None
     return character(name, loc=loc, skin=look["skin"], shirt=look["shirt"], pants=look["pants"], hat=look.get("hat", "#E8553A"),
                      hat_style=look.get("hat_style", "hair"), hair=look.get("hair", "#2B1B12"), pattern=pat, logo=logo, expr=expr,
-                     sleeves=look.get("sleeves", "long"), variant=seed)
+                     sleeves=look.get("sleeves", "long"), variant=seed, size=size, extras=extras)
 
 
 def barbell(rig):
@@ -187,6 +187,9 @@ def build_shot(spec):
         f = AC.footprint(act, tight=tight, seated=False, prop=hprop)
         if act2: f = tuple(max(a, b) for a, b in zip(f, AC.footprint(act2, tight=tight, prop=hprop)))
         return f
+    ots_turn = (spec.get("camera") == "ots" and int(cs.get("count", 0) or 0) > 0 and not A.get("audience_front") and not seated
+                and not travel and act not in ("sleep", "swim", "fall", "pushup"))
+    if ots_turn: hero_yaw = math.pi      # over-the-shoulder: the hero turns to face the crowd behind him, the camera looks past his back
     foot = hero_foot(False); hero_tight = False
     if not travel and act not in ("sleep", "swim"):
         if seated: foot = (foot[0], 1.0, 0.9)
@@ -255,6 +258,7 @@ def build_shot(spec):
     kind = spec.get("camera", "medium"); move = spec.get("move", "push")
     if act == "swim" and kind != "wide": kind = "top"
     if act == "pushup" and kind in ("top", "ots", "crowd", "full"): kind = "medium"
+    if kind == "ots" and not (ots_turn or A.get("audience_front")): kind = "medium"
     cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))
     cam_pos = CAM.positions(cp)
@@ -262,11 +266,15 @@ def build_shot(spec):
     info["camera"] = (cp["kind"], cp["move"], round(cp["cost"], 1))
 
     # ---------------- hero animation
-    hero_look_w = 0.0 if act in ("sleep", "swim", "pushup", "study") else (0.9 if cp["kind"] not in ("ots", "crowd") else 0.4)
-    track = AC.animate(hero, act, 1, frames, fps, seed=seed, vary=0.0, t0=t0, action2=act2, look=cam_at, look_w=hero_look_w,
+    hero_look_w = 0.0 if act in ("sleep", "swim", "pushup", "study") else (0.9 if cp["kind"] not in ("ots", "crowd") else 0.5)
+    hero_look = cam_at
+    if cp["kind"] == "ots" and crowd_pts:      # he looks at the people he is facing
+        cc = (sum(p[0] for p in crowd_pts) / len(crowd_pts), sum(p[1] for p in crowd_pts) / len(crowd_pts), crowd_pts[0][2] + CAM.HEAD)
+        hero_look = lambda f: cc
+    speech = spec.get("speech") if (not custom_look and act in TALKY) else None
+    track = AC.animate(hero, act, 1, frames, fps, seed=seed, vary=0.0, t0=t0, action2=act2, look=hero_look, look_w=hero_look_w, speech=speech,
                        base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight,
                        t_off=float(spec.get("act_t", 0.0)) if act in AC.ONE_SHOT else 0.0, **kw)
-    speech = spec.get("speech") if (not custom_look and act in TALKY) else None
     key_faces(hero, AC.face_track(hs.get("expr", "happy"), 1, frames, fps, seed=seed, expr2=hs.get("expr2"), speech=speech,
                                   talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk")), 1, frames)
     pr = hs.get("prop")
@@ -282,7 +290,10 @@ def build_shot(spec):
             near = {"happy": ("happy", "grin", "laugh"), "laugh": ("laugh", "grin", "happy"), "shock": ("shock", "scared", "shock"), "sad": ("sad", "cry", "neutral"),
                     "angry": ("angry", "neutral", "angry"), "neutral": ("neutral", "calm", "smug"), "calm": ("calm", "happy", "neutral"), "grin": ("grin", "smug", "happy")}
             expr = rnd.choice(near.get(expr, (expr,)))
-        r = make_char(f"npc{i}", lk, c["pos"], expr, seed=rnd.randint(0, 9999))
+        ex = [e for e, pr_ in (("glasses", 0.16), ("backpack", 0.3 if set_name in ("classroom", "street", "bus", "park") else 0.0),
+                               ("scarf", 0.6 if set_name == "snow" else (0.25 if festive else 0.0))) if rnd.random() < pr_]
+        if c["seat"]: ex = [e for e in ex if e != "backpack"]
+        r = make_char(f"npc{i}", lk, c["pos"], expr, seed=rnd.randint(0, 9999), size=1.0 if c["seat"] else rnd.uniform(0.88, 1.03), extras=ex)
         r["root"].rotation_euler.z = c["yaw"]
         glance = rnd.random() < 0.3; g0 = rnd.randint(4, max(5, frames - 8)); g1 = g0 + rnd.randint(8, 16)
         offs = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.2, 0.3))
@@ -296,7 +307,8 @@ def build_shot(spec):
                    look=look, look_w=0.85 if c["action"] not in ("phone", "cry", "facepalm") else 0.2, base=c["pos"], base_yaw=c["yaw"],
                    var=rnd.randint(0, 11), seated=c["seat"], seat_h=c["seat"] or 1.35, tight=True)
         key_faces(r, AC.face_track(expr, 1, frames, fps, seed=seed * 7 + i, talk=c["action"] == "talk"), 1, frames)
-        if cs.get("prop") in PROP_KINDS and c["action"] not in ("clap", "phone", "facepalm", "cry", "think", "lift"): prop(cs["prop"], r)
+        if cs.get("prop") in PROP_KINDS and c["action"] not in ("clap", "phone", "facepalm", "cry", "think", "lift") \
+                and not (c["seat"] and cs["prop"] in AC.PROP_PAD): prop(cs["prop"], r)     # no umbrellas / signs for people sitting in rows
         elif c["action"] == "phone": prop("phone", r)
         chars[f"npc{i}"] = r["root"]; allow_map[f"npc{i}"] = {"seat", "desk"} if c["seat"] else set()
 
@@ -339,7 +351,17 @@ def main():
         a, b = sys.argv[sys.argv.index("--frames") + 1].split("-"); only = (int(a), int(b))
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    sc, ctx = build_shot(spec)
+    try:
+        sc, ctx = build_shot(spec)
+    except Exception:
+        # Safety net for production: never lose a shot to an unexpected combination. Log it and shoot a plain version
+        # (same set, time, length and look; hero idle, no crowd, no effects) so the video still has its frames.
+        import traceback
+        print(f"[director] ERROR building {spec.get('id', '?')}, falling back to a plain shot:\n{traceback.format_exc()}", flush=True)
+        if "--audit" in sys.argv: raise
+        plain = {k: spec[k] for k in ("set", "time", "frames", "fps", "seed", "set_seed", "hero_look", "hero_seed", "id", "start", "festive") if k in spec}
+        plain.update(hero={"action": "idle", "expr": (spec.get("hero") or {}).get("expr", "happy")}, crowd={"count": 0}, camera="medium", move="push")
+        sc, ctx = build_shot(plain)
     render_settings(sc, preview)
     print(f"[director] built {spec.get('id', '?')} in {time.time() - t0:.1f}s {ctx['info']}")
     if "--audit" in sys.argv:

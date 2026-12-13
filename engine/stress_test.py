@@ -23,6 +23,12 @@ def random_spec(rnd, i):
              crowd=dict(count=rnd.choice([0, 0, 2, 4, 6, 10, 14]), action=rnd.choice(CROWD), expr="happy", prop=rnd.choice(PROPS + [None] * 20), hats=rnd.choice(["random", "party"])),
              camera=rnd.choice(CAMS), move=rnd.choice(MOVES), fx=rnd.sample(["confetti", "snow", "hearts", "sweat", "exclaim", "sparkles", "music", "rain"], rnd.choice([0, 0, 1])))
     if rnd.random() < 0.2: s["hero"]["action2"] = rnd.choice(["cheer", "shock", "laugh", "point", "talk"])
+    if rnd.random() < 0.3: s["hero"]["expr2"] = rnd.choice(["laugh", "shock", "smug", "cry"])
+    if rnd.random() < 0.5: s["speech"] = [[round(k * 0.35, 2), round(k * 0.35 + 0.28, 2)] for k in range(rnd.randint(1, 6))]
+    if rnd.random() < 0.25: n = rnd.choice([2, 3]); s["part"] = [rnd.randrange(n), n]; s["act_t"] = rnd.uniform(0, 3)
+    if rnd.random() < 0.3: s["hero"]["look"] = {"shirt": "#F4A7C0", "pants": "#3A3A48", "hat_style": rnd.choice(["hair", "cap", "beanie", "party", "none"]), "pattern": None, "logo": False}
+    if rnd.random() < 0.2: s["festive"] = True
+    if rnd.random() < 0.15: s["crowd"]["look_at"] = "camera"
     return s
 
 

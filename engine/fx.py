@@ -5,7 +5,7 @@ from build import box, sphere, cyl, mat, empty
 
 FALLING = ("confetti", "money_rain", "snow", "rain")
 FLOATING = ("zzz", "hearts", "sweat", "exclaim", "question", "sparkles", "music", "anger")
-AMBIENT = ("dust", "pollen", "leaves", "fireflies", "snow")
+AMBIENT = ("dust", "pollen", "leaves", "fireflies", "snow", "birds")
 
 
 def _key(o, f, loc=None, rot=None, scale=None):
@@ -98,7 +98,19 @@ def ambient(kind, frames, center, rnd, fps=24, t0=0.0, bounds=None):
     cx, cy, cz = center
     if kind == "snow":
         return fall("snow", frames, center, rnd, fps, count=90, t0=t0, area=(11, 12))
-    n = {"dust": 22, "pollen": 26, "leaves": 14, "fireflies": 22}[kind]
+    if kind == "birds":     # a small flock crossing the far sky, wings flapping
+        dur = frames / fps; d = rnd.choice((-1, 1)); x0 = ((rnd.uniform(0, 120) + t0 * 5.0) % 120 - 60) * d
+        y0 = cy + rnd.uniform(45, 70); z0 = cz + rnd.uniform(16, 26); m = mat("#2E2E3A", rough=1.0)
+        for i in range(rnd.randint(4, 7)):
+            b = empty("bird", (0, 0, 0)); ox, oz = -abs(i - 3) * 1.6 * d + rnd.uniform(-0.4, 0.4), (i - 3) * 0.9 + rnd.uniform(-0.3, 0.3)
+            wings = [box("fx", (1.1, 0.5, 0.1), (sx * 0.5, 0, 0), None, b, material=m) for sx in (-1, 1)]
+            _key(b, 1, (x0 + ox, y0 + i, z0 + oz)); _key(b, frames, (x0 + ox + d * 5.0 * dur, y0 + i, z0 + oz + 0.3 * dur))
+            ph = rnd.uniform(0, 6)
+            for f in range(1, frames + 1, 3):
+                a = 0.55 * math.sin(ph + (t0 + f / fps) * 9.0)
+                for sx, w in zip((-1, 1), wings): _key(w, f, rot=(0, -sx * a, 0))
+        return
+    n = {"dust": 22, "pollen": 26, "leaves": 14, "fireflies": 14}[kind]
     for i in range(n):
         x = cx + rnd.uniform(-7, 7); y = cy + rnd.uniform(-7, 9); z = cz + rnd.uniform(0.6, 7.0)
         if bounds:
@@ -110,7 +122,7 @@ def ambient(kind, frames, center, rnd, fps=24, t0=0.0, bounds=None):
             z = cz + 1.0 + ph
             _key(o, 1, (x, y, z), (rnd.uniform(0, 6), rnd.uniform(0, 6), 0)); _key(o, frames, (x + dx * dur * 0.5, y, max(cz + 0.05, z + dz * dur * 0.5)), (rnd.uniform(6, 12), rnd.uniform(4, 9), 2))
         else:
-            col, em, r = {"dust": ("#FFF6DC", 2.5, 0.035), "pollen": ("#FFFDE8", 1.8, 0.04), "fireflies": ("#E8FF8A", 22.0, 0.055)}[kind]
+            col, em, r = {"dust": ("#FFF6DC", 2.5, 0.035), "pollen": ("#FFFDE8", 1.8, 0.04), "fireflies": ("#E8FF8A", 7.0, 0.04)}[kind]
             o = sphere("fx", r, (0, 0, 0), mat(col, emit=em), n=8)
             dr = Vector((rnd.uniform(-0.5, 0.5), rnd.uniform(-0.4, 0.4), rnd.uniform(-0.15, 0.4))) * (frames / fps) * (2.2 if kind == "fireflies" else 1.0)
             _key(o, 1, (x, y, z)); _key(o, max(2, frames // 2), (x + dr.x * 0.6, y + dr.y * 0.3, z + dr.z * 0.7)); _key(o, frames, (x + dr.x, y + dr.y, z + dr.z))

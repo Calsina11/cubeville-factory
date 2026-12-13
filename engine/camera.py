@@ -43,7 +43,7 @@ class Solver:
         x0, x1, y0, y1, z1 = self.bounds
         return Vector((min(max(p.x, x0), x1), min(max(p.y, y0), y1), min(max(p.z, 0.7), z1)))
 
-    def cost(self, p, targets, skip=("hero",)):
+    def cost(self, p, targets, skip=("hero",), near=2.3):
         """0 = perfect. Penalises being outside the room, inside/near things, and blocked sight lines."""
         c = 0.0
         q = self.clamp(p)
@@ -52,7 +52,7 @@ class Solver:
         if p.z < self.A.get("cam_floor", 0.0) * 0 + 0.5: c += 10
         for (cx, cy, cz) in self.crowd:
             d = math.hypot(p.x - cx, p.y - cy)
-            if d < 2.3 and cz - 0.5 < p.z < cz + 5.6: c += 8 * (2.3 - d)
+            if d < near and cz - 0.5 < p.z < cz + 5.6: c += 8 * (near - d) / near * 2.3
         hx, hy, hz = self.hero
         dh_ = math.hypot(p.x - hx, p.y - hy)
         if dh_ < 2.5 and hz - 0.5 < p.z < hz + 6.0: c += 8 * (2.6 - dh_)
@@ -105,21 +105,23 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
         tgt = (wt + Vector((subj.x, subj.y, subj.z + 2.6))) / 2
         if indoor:
             x0, x1, y0, y1, z1 = S.bounds
+            tgt = tgt + Vector((0, 0, 0.9))
             for dy in (0.0, 3.0, 6.0):
                 for sx in (side_pref, -side_pref, 0):
-                    pos = Vector((subj.x + sx * min(3.5, (x1 - x0) * 0.2), min(subj.y - 9.0, y0 + 2 + dy) if y0 + 2 + dy < subj.y - 6 else subj.y - 8.0, min(5.6, z1 - 0.6)))
-                    cands.append((pos, tgt, 17 if not narrow else 15, 8.0))
+                    pos = Vector((subj.x + sx * min(3.5, (x1 - x0) * 0.2), min(subj.y - 9.0, y0 + 2 + dy) if y0 + 2 + dy < subj.y - 6 else subj.y - 8.0, min(3.6, z1 - 0.6)))
+                    cands.append((pos, tgt, 20 if not narrow else 16, 8.0))
         else:
-            for d in (17.0, 14.0, 11.0):
-                for sx in (side_pref, -side_pref, 0):
-                    cands.append((Vector((tgt.x + sx * 3.5, subj.y - d, subj.z + 4.6 + d * 0.1)), tgt, 22, 8.0))
+            for up in (0.0, 2.6, 5.0):      # rise above anybody standing between the lens and the subject
+                for d in (17.0, 14.0, 11.0):
+                    for sx in (side_pref, -side_pref, 0):
+                        cands.append((Vector((tgt.x + sx * 3.5, subj.y - d, subj.z + 4.6 + d * 0.1 + up)), tgt, 22, 8.0))
     elif kind == "crowd":
         # reaction shot: the camera stands beside the hero (who stays out of frame) and looks at the crowd's faces
         tgt = crowd_c + Vector((0, 0, 3.1))
         to_c = Vector((crowd_c.x - subj.x, crowd_c.y - subj.y, 0)); L = to_c.length or 1.0
         fwd = to_c / L; sidev = Vector((-fwd.y, fwd.x, 0))
         for sx in (side_pref * 3.1, -side_pref * 3.1, side_pref * 4.2, -side_pref * 4.2):
-            for back in (0.6, 2.2, -0.8, 3.6):
+            for back in (1.0, 2.6, 4.2, -0.6, 6.0):
                 for hh in (4.0, 5.0, 3.2):
                     cands.append((Vector((subj.x, subj.y, crowd_c.z)) - fwd * back + sidev * sx + Vector((0, 0, hh + (subj.z - crowd_c.z if front_aud else 0))), tgt, 26, 3.4))
     elif kind == "ots":
@@ -128,20 +130,22 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
             for sx in (side_pref * 2.6, -side_pref * 2.6):
                 for d in (3.6, 4.8):
                     cands.append((subj + Vector((sx, d, 5.6)), tgt, 24, 4.0))
-        else:           # from behind the crowd, over their heads, at the hero
-            for sx in (side_pref * 2.0, -side_pref * 2.0, 0):
-                for d in (5.0, 3.6, 6.5):
-                    cands.append((crowd_c + Vector((sx, d, 5.6)), head - Vector((0, 0, 0.6)), 30, 4.0))
+        else:           # the hero has turned to face the crowd: look past his back at their faces
+            tgt = crowd_c + Vector((0, 1.5, 1.4))
+            for sx in (side_pref * 2.4, -side_pref * 2.4):
+                for d in (5.2, 6.6):
+                    cands.append((subj + Vector((sx, -d, 5.6)), tgt, 28, 4.0))
         for az in (0.3 * side_pref, -0.3 * side_pref):   # fallback: plain medium
             out, _ = _basis(az); cands.append((subj + out * 9.2 + Vector((0, 0, 4.1)), head - Vector((0, 0, 1.6)), 28, 2.8))
 
     # ---- choose the first clean candidate
     chest = tuple(subj + Vector((0, 0, 2.5)))
     sight = [tuple(head), chest] if kind not in ("crowd", "wide") else ([tuple(crowd_c + Vector((0, 0, 3.6)))] if kind == "crowd" else [tuple(head)])
+    if kind == "wide" and front_aud: sight.append(tuple(subj + Vector((0, 0, 0.4))))     # see the whole performer over the audience
     skip = ("hero", "npc") if kind == "crowd" else ("hero",)
     best = None; best_c = 1e9
     for (pos, tgt, lens, fs) in cands:
-        c = S.cost(pos, sight, skip=skip)
+        c = S.cost(pos, sight, skip=skip, near=4.4 if kind == "crowd" else (5.0 if kind == "wide" else 2.3))
         if travel: c += S.cost(pos + (H0 - H1) * 0.85, [tuple(H0 + Vector((0, 0, HEAD)))]) * 0.5
         if c < best_c: best, best_c = (pos, tgt, lens, fs), c
         if c == 0: break

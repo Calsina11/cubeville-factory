@@ -45,6 +45,13 @@ def next_slot(q):
 
 
 _profile = None
+_connected = []
+
+
+def platforms():
+    """Platforms from config that are actually connected in the Upload-Post profile."""
+    profile()
+    return [p for p in CONFIG.get("platforms", ["youtube"]) if p in _connected] or ["youtube"]
 
 
 def profile():
@@ -62,16 +69,22 @@ def profile():
         yt = [p.get("username") for p in profs if (p.get("social_accounts") or {}).get("youtube")]
         if not yt: raise RuntimeError("No Upload-Post profile has YouTube connected")
         _profile = yt[0]
+    prof = next(p for p in profs if p.get("username") == _profile)
+    _connected[:] = [k for k, v in (prof.get("social_accounts") or {}).items() if v]
     return _profile
 
 
 def upload(item, video, when):
-    data = [("user", profile()), ("platform[]", "youtube"),
+    plats = platforms()
+    data = [("user", profile())] + [("platform[]", p) for p in plats] + [
             ("title", item["title"][:100]), ("description", item["description"][:4900]),
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"),
             ("categoryId", "24"), ("defaultLanguage", "en"), ("defaultAudioLanguage", "en"),
             ("scheduled_date", when.strftime("%Y-%m-%dT%H:%M:%S")), ("timezone", CONFIG["post_timezone"]),
             ("async_upload", "true"), ("request_id", f"cubeville-{item['run_id']}-{item['idx']}")]
+    if "instagram" in plats:
+        data += [("instagram_description", (item["title"] + "\n\n" + item["description"])[:2150]),
+                 ("media_type", "REELS"), ("share_to_feed", "true"), ("is_ai_generated", "true")]
     for t in item.get("tags", [])[:10]:
         data.append(("tags[]", t))
     with open(video, "rb") as f:
@@ -125,10 +138,11 @@ def main():
             video = fetch_video(item["run_id"], item["idx"])
             when = next_slot(q)
             res = upload(item, video, when)
-            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"),
+            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=platforms(),
                         upload_response={k: res.get(k) for k in ("request_id", "job_id", "post_id", "success")})
             local = when.astimezone(ZoneInfo("Europe/Madrid"))
-            tg.edit_caption(chat, mid, item["caption"] + f"\n\n✅ <b>Programado</b> para el {local:%d/%m a las %H:%M} (hora España)")
+            where = " + ".join({"youtube": "YouTube", "instagram": "Instagram", "tiktok": "TikTok"}.get(p, p) for p in platforms())
+            tg.edit_caption(chat, mid, item["caption"] + f"\n\n✅ <b>Programado</b> en {where} para el {local:%d/%m a las %H:%M} (hora España)")
         except Exception as e:
             item["status"] = "error"; item["error"] = str(e)[:500]
             tg.edit_caption(chat, mid, item["caption"] + f"\n\n⚠️ Error al subir: {str(e)[:200]}\nPulsa ✅ otra vez más tarde.")

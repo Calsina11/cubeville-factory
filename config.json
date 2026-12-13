@@ -16,5 +16,9 @@
     "21:00",
     "22:30"
   ],
-  "stories_per_run": 5
+  "stories_per_run": 5,
+  "platforms": [
+    "youtube",
+    "instagram"
+  ]
 }

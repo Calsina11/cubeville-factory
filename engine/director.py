@@ -204,9 +204,11 @@ def build_shot(spec):
         W.add("hero", H[0], H[1], hz, hero_yaw, foot)
 
     look_d = dict(HERO); look_d.update(spec.get("hero_look") or {}); look_d.update(hs.get("look", {}) or {})
-    hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=int(spec.get("hero_seed", 1)))
-    hero["root"].rotation_euler.z = hero_yaw
     custom_look = bool(hs.get("look"))
+    import zlib
+    hseed = int(spec.get("hero_seed", 1)) if not custom_look else zlib.crc32(json.dumps(hs.get("look"), sort_keys=True).encode()) % 97   # other townspeople get their own hair / shoes
+    hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed)
+    hero["root"].rotation_euler.z = hero_yaw
 
     # predicted hero track (for camera + crowd look-at) before anything is baked
     def hero_at(f):

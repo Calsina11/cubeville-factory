@@ -19,14 +19,57 @@ def mat(h):
         _mats[h] = m
     return _mats[h]
 
-def box(name, size, loc, color, parent=None, bevel=0.0):
+_imgs = {}
+def _img(path):
+    if path not in _imgs:
+        _imgs[path] = bpy.data.images.load(path, check_existing=True)
+    return _imgs[path]
+
+def decal_mat(path):
+    """Transparent image (face / logo) material."""
+    key = "decal:" + path
+    if key in _mats: return _mats[key]
+    m = bpy.data.materials.new(key); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = _img(path); t.interpolation = 'Cubic'
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
+    b.inputs["Roughness"].default_value = 0.6
+    _mats[key] = m; return m
+
+def pattern_mat(path, scale=0.9):
+    """Tiling fabric pattern projected on all faces (box projection, object space)."""
+    key = f"pat:{path}:{scale}"
+    if key in _mats: return _mats[key]
+    m = bpy.data.materials.new(key); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale, scale)
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = _img(path); t.projection = 'BOX'; t.projection_blend = 0.2
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.75
+    _mats[key] = m; return m
+
+def plane(name, w, h, loc, material, parent=None, rot=(math.pi / 2, 0, 0)):
+    bpy.ops.mesh.primitive_plane_add(size=1)
+    o = bpy.context.active_object; o.name = name
+    o.scale = (w, h, 1); bpy.ops.object.transform_apply(scale=True)
+    o.rotation_euler = rot; o.location = loc
+    o.data.materials.append(material)
+    if parent: o.parent = parent
+    return o
+
+def box(name, size, loc, color, parent=None, bevel=0.0, material=None):
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
     o = bpy.context.active_object; o.name = name
     o.scale = size; bpy.ops.object.transform_apply(scale=True)
     o.location = loc
-    o.data.materials.append(mat(color))
+    o.data.materials.append(material or mat(color))
     if bevel:
-        m = o.modifiers.new("bev", "BEVEL"); m.width = bevel; m.segments = 2
+        m = o.modifiers.new("bev", "BEVEL"); m.width = bevel; m.segments = 4 if bevel > 0.1 else 2
+        m.limit_method = 'NONE'
+        try: bpy.ops.object.shade_auto_smooth(angle=0.6)
+        except Exception: pass
     if parent: o.parent = parent
     return o
 
@@ -37,44 +80,57 @@ def empty(name, loc, parent=None):
     return e
 
 def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants="#2F4A7A",
-              hat="#E8553A", hat_style="cap", hair="#5A3A1E"):
-    """Blocky character ~4.2 units tall. Returns dict of rig parts (empties to animate)."""
+              hat="#E8553A", hat_style="cap", hair="#5A3A1E", pattern=None, logo=None, expr="happy"):
+    """Blocky character ~4.4 units tall. pattern=(png_path) for printed shirts, logo=png decal on chest.
+    Returns rig dict (empties to animate) + 'faces' {expr: plane}."""
+    import textures as T, os
     root = empty(name, loc)
     hips = empty(name + "_hips", (0, 0, 1.6), root)
-    torso = box(name + "_torso", (1.6, 0.8, 1.6), (0, 0, 0.8), shirt, hips, 0.06)
-    # head pivot at neck
-    neck = empty(name + "_neck", (0, 0, 1.6), hips)
-    head = box(name + "_head", (1.3, 1.2, 1.2), (0, 0, 0.62), skin, neck, 0.1)
-    # face (front is -Y)
-    fz = 0.62; fy = -0.61
-    for sx in (-0.28, 0.28):
-        box(name + "_eye", (0.2, 0.05, 0.32), (sx, fy, fz + 0.08), "#1E1E2A", neck)
-        box(name + "_shine", (0.07, 0.03, 0.09), (sx - 0.04, fy - 0.03, fz + 0.16), "#FFFFFF", neck)
-        box(name + "_brow", (0.3, 0.05, 0.07), (sx, fy, fz + 0.36), hair, neck)
-    box(name + "_mouth", (0.46, 0.05, 0.1), (0, fy, fz - 0.27), "#7A2E1E", neck)
-    box(name + "_mouthL", (0.1, 0.05, 0.1), (-0.27, fy, fz - 0.2), "#7A2E1E", neck)
-    box(name + "_mouthR", (0.1, 0.05, 0.1), (0.27, fy, fz - 0.2), "#7A2E1E", neck)
+    shirt_m = pattern_mat(pattern) if pattern else None
+    box(name + "_torso", (1.7, 0.85, 1.65), (0, 0, 0.82), shirt, hips, 0.09, shirt_m)
+    if logo:
+        plane(name + "_logo", 1.2, 1.2, (0, -0.432, 0.85), decal_mat(logo), hips)
+    neck = empty(name + "_neck", (0, 0, 1.65), hips)
+    box(name + "_head", (1.35, 1.25, 1.3), (0, 0, 0.68), skin, neck, 0.24)
+    faces = {}
+    for e in T.EXPRESSIONS:
+        p = os.path.join(T.OUT, f"face_{e}.png")
+        if not os.path.exists(p): T.save(T.face(e), f"face_{e}")
+        f = plane(f"{name}_face_{e}", 1.15, 1.15, (0, -0.632, 0.62), decal_mat(os.path.abspath(p)), neck)
+        f.hide_render = (e != expr); faces[e] = f
     if hat_style == "cap":
-        box(name + "_cap", (1.38, 1.28, 0.38), (0, 0, 1.36), hat, neck, 0.08)
-        box(name + "_brim", (1.3, 0.6, 0.08), (0, -0.85, 1.2), hat, neck, 0.03)
+        box(name + "_cap", (1.42, 1.32, 0.42), (0, 0, 1.38), hat, neck, 0.16)
+        box(name + "_brim", (1.3, 0.62, 0.09), (0, -0.86, 1.22), hat, neck, 0.04)
     elif hat_style == "beanie":
-        box(name + "_beanie", (1.4, 1.3, 0.5), (0, 0, 1.38), hat, neck, 0.12)
+        box(name + "_beanie", (1.46, 1.36, 0.62), (0, 0, 1.36), hat, neck, 0.25)
+        box(name + "_cuff", (1.5, 1.4, 0.2), (0, 0, 1.12), hat, neck, 0.08)
     elif hat_style == "hair":
-        box(name + "_hair", (1.4, 1.3, 0.3), (0, 0.05, 1.3), hair, neck, 0.08)
-        box(name + "_hairback", (1.4, 0.3, 0.9), (0, 0.55, 0.85), hair, neck, 0.05)
-    # arms (pivot at shoulder)
+        box(name + "_hair", (1.42, 1.32, 0.34), (0, 0.04, 1.34), hair, neck, 0.15)
+        box(name + "_hairback", (1.42, 0.32, 0.95), (0, 0.5, 0.88), hair, neck, 0.1)
+    elif hat_style == "party":
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.45, depth=0.95, location=(0, 0, 1.75))
+        cone = bpy.context.active_object; cone.data.materials.append(pattern_mat(pattern) if pattern else mat(hat)); cone.parent = neck
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(0, 0, 2.25)); pom = bpy.context.active_object
+        pom.data.materials.append(mat("#FFFFFF")); pom.parent = neck
     arms = {}
-    for side, sx in (("L", -1.12), ("R", 1.12)):
-        sh = empty(f"{name}_shoulder{side}", (sx, 0, 1.45), hips)
-        box(f"{name}_arm{side}", (0.6, 0.65, 1.5), (0, 0, -0.65), shirt, sh, 0.05)
-        box(f"{name}_hand{side}", (0.55, 0.6, 0.35), (0, 0, -1.5), skin, sh, 0.05)
+    for side, sx in (("L", -1.2), ("R", 1.2)):
+        sh = empty(f"{name}_shoulder{side}", (sx, 0, 1.5), hips)
+        box(f"{name}_arm{side}", (0.68, 0.72, 1.25), (0, 0, -0.55), shirt, sh, 0.12, shirt_m)
+        box(f"{name}_hand{side}", (0.64, 0.68, 0.45), (0, 0, -1.38), skin, sh, 0.14)
         arms[side] = sh
     legs = {}
-    for side, sx in (("L", -0.42), ("R", 0.42)):
+    for side, sx in (("L", -0.44), ("R", 0.44)):
         hp = empty(f"{name}_hip{side}", (sx, 0, 0.0), hips)
-        box(f"{name}_leg{side}", (0.74, 0.76, 1.6), (0, 0, -0.8), pants, hp, 0.04)
+        box(f"{name}_leg{side}", (0.8, 0.8, 1.6), (0, 0, -0.8), pants, hp, 0.1)
         legs[side] = hp
-    return dict(root=root, hips=hips, neck=neck, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"])
+    return dict(root=root, hips=hips, neck=neck, armL=arms["L"], armR=arms["R"],
+                legL=legs["L"], legR=legs["R"], faces=faces)
+
+def set_expr(rig, expr, frame):
+    """Switch facial expression at a given frame."""
+    for e, f in rig["faces"].items():
+        f.hide_render = (e != expr)
+        f.keyframe_insert("hide_render", frame=frame)
 
 def house(loc, w=4, d=4, h=3.5, wall="#F4E3C1", roof="#C8553D", rot=0):
     root = empty("house", loc); root.rotation_euler.z = rot

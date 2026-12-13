@@ -1,0 +1,15 @@
+[render] s007 office/medium 58f in 265s
+[render] s014 gym/low 67f in 288s
+[render] s016 park/closeup 44f in 147s
+[render] s018 bleachers/wide 45f in 148s
+[render] s023 bedroom/closeup 43f in 191s
+[render] s028 stage/medium 57f in 282s
+[render] s030 stage/medium 47f in 235s
+[render] s036 stage/medium 51f in 248s
+[render] s038 stage/crowd 43f in 152s
+[render] s042 street/medium 45f in 160s
+[render] s046 park/medium 47f in 171s
+
+real	38m7.098s
+user	148m55.721s
+sys	0m39.153s

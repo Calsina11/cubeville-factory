@@ -1,0 +1,15 @@
+[render] s003 shop/medium 52f in 324s
+[render] s007 street/low 50f in 129s
+[render] s008 street/closeup 49f in 172s
+[render] s011 bedroom/closeup 58f in 324s
+[render] s016 bedroom/wide 35f in 219s
+[render] s020 park/closeup 30f in 100s
+[render] s021 street/wide 31f in 88s
+[render] s025 street/closeup 37f in 169s
+[render] s028 street/medium 32f in 112s
+[render] s038 street/closeup 39f in 155s
+[render] s039 street/closeup 34f in 134s
+
+real	32m6.691s
+user	123m44.261s
+sys	0m52.112s

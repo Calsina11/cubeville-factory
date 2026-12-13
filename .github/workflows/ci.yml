@@ -21,6 +21,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           tts: "true"
+          python: "3.12"
       - name: Checks + story + narration
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -35,7 +36,7 @@ jobs:
           cp out/work1/audio/narration.wav out/ci/ || true
       - name: Report
         if: always()
-        run: .github/scripts/report.sh 1-write out/ci
+        run: .github/scripts/report.sh 1-write out/ci /tmp/setup.log
       - uses: actions/upload-artifact@v4
         with:
           name: prep
@@ -65,7 +66,7 @@ jobs:
           { time python pipeline/run_story.py render out/work1 --shard ${{ matrix.shard }}/4 ; } > out/ci/render_${{ matrix.shard }}.log 2>&1
       - name: Report
         if: always()
-        run: .github/scripts/report.sh 2-render-${{ matrix.shard }} out/ci/render_${{ matrix.shard }}.log out/ci/nproc_${{ matrix.shard }}.log
+        run: .github/scripts/report.sh 2-render-${{ matrix.shard }} out/ci/render_${{ matrix.shard }}.log out/ci/nproc_${{ matrix.shard }}.log /tmp/setup.log
       - uses: actions/upload-artifact@v4
         with:
           name: renders-${{ matrix.shard }}

@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-        with: {tts: "true"}
+        with: {tts: "true", python: "3.12"}
       - name: Write stories
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

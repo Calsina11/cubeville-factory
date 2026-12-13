@@ -3,11 +3,12 @@ description: Python 3.13 + ffmpeg + espeak + (optionally) Blender/bpy and Kokoro
 inputs:
   blender: {default: "false"}
   tts: {default: "false"}
+  python: {default: "3.13"}
 runs:
   using: composite
   steps:
     - uses: actions/setup-python@v5
-      with: {python-version: "3.13"}
+      with: {python-version: "${{ inputs.python }}"}
     - name: System packages
       shell: bash
       run: |
@@ -21,9 +22,11 @@ runs:
     - name: Python packages
       shell: bash
       run: |
-        pip install -q numpy requests cairocffi pillow
-        if [ "${{ inputs.blender }}" = "true" ]; then pip install -q bpy==5.3.1; fi
-        if [ "${{ inputs.tts }}" = "true" ]; then pip install -q "kokoro>=0.9" soundfile; fi
+        set -o pipefail
+        pip install -q numpy requests cairocffi pillow 2>&1 | tee -a /tmp/setup.log
+        if [ "${{ inputs.blender }}" = "true" ]; then pip install -q bpy==5.3.1 2>&1 | tee -a /tmp/setup.log; fi
+        if [ "${{ inputs.tts }}" = "true" ]; then pip install -q "kokoro>=0.9" soundfile 2>&1 | tee -a /tmp/setup.log; fi
+        python --version >> /tmp/setup.log
     - name: Cache Kokoro model
       if: inputs.tts == 'true'
       uses: actions/cache@v4

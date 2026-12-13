@@ -111,7 +111,7 @@ def render_settings(sc, preview=False):
     sc.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; sc.cycles.denoising_prefilter = 'FAST'
     sc.render.use_persistent_data = True
     sc.render.use_motion_blur = env("CV_MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.32
-    w, h = (360, 640) if preview else (720, 1280)
+    w, h = (360, 640) if preview else (864, 1536)
     if env("CV_RES"): w = int(env("CV_RES")); h = w * 16 // 9
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.film_transparent = False

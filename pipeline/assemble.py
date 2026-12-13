@@ -10,14 +10,21 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     rnd = random.Random(seed)
     seq = os.path.join(workdir, "seq"); os.makedirs(seq, exist_ok=True)
     for f in glob.glob(os.path.join(seq, "*.jpg")): os.remove(f)
-    k = 0
+    k = 0; last = None
+    missing = [s["id"] for s in shots if not glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg"))]
+    if len(missing) > max(2, len(shots) // 5):
+        raise RuntimeError(f"too many missing shots: {missing}")
     for s in shots:
         frames = sorted(glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg")))
-        if not frames:
-            raise RuntimeError(f"missing frames for shot {s['id']}")
+        if not frames:  # a shot failed to render: hold a neighbouring frame instead of losing the video
+            nxt = next((sorted(glob.glob(os.path.join(renders_dir, o["id"], "f_*.jpg"))) for o in shots
+                        if glob.glob(os.path.join(renders_dir, o["id"], "f_*.jpg"))), None)
+            frames = [last] if last else nxt[:1]
+            print(f"[assemble] WARNING shot {s['id']} missing, holding a frame")
         frames = (frames + [frames[-1]] * s["frames"])[: s["frames"]]
         for fr in frames:
             k += 1; os.symlink(os.path.abspath(fr), os.path.join(seq, f"{k:06d}.jpg"))
+        last = frames[-1]
     total = _dur(narration)
     # music with drop-outs on 'silence' lines
     sil = [(seg["speech_end"], seg["speech_end"] + seg["pause"]) for seg in timeline if seg.get("silence")]

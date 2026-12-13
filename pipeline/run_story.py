@@ -40,10 +40,19 @@ def render(wd, k=0, n=1, preview=False):
             continue
         p = os.path.join(wd, "renders", s["id"] + ".json"); json.dump(s, open(p, "w"))
         t = time.time()
-        cmd = [sys.executable, DIRECTOR, p, out] + (["--preview"] if preview else [])
-        r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        if r.returncode != 0:
-            print(r.stdout[-3000:]); raise SystemExit(f"render failed for {s['id']}")
+        ok = False
+        for attempt, prev in enumerate((preview, True)):  # 2nd attempt: lighter preview settings
+            cmd = [sys.executable, DIRECTOR, p, out] + (["--preview"] if prev else [])
+            try:
+                r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                   timeout=max(600, s["frames"] * 12))
+                if r.returncode == 0: ok = True; break
+                print(r.stdout[-2500:])
+            except subprocess.TimeoutExpired:
+                print(f"[render] {s['id']} timed out (attempt {attempt + 1})")
+        if not ok:
+            print(f"[render] {s['id']} FAILED - assemble will hold the neighbouring frames")
+            continue
         print(f"[render] {s['id']} {s['set']}/{s.get('camera')} {s['frames']}f in {time.time() - t:.0f}s", flush=True)
 
 

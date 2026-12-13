@@ -134,7 +134,7 @@ def set_street(sc, time="day", seed=0):
         house((x, 19, 0), w=rnd.uniform(5, 6.5), d=5, h=rnd.uniform(3.8, 5.2), wall=walls[(i + seed) % 6], roof=roofs[(i * 2 + seed) % 6])
     for x in range(-30, 31, 10):
         tree((x + 4, 15.5, 0), rnd.uniform(0.9, 1.25))
-        lamp_post((x, 2.2, 0), night=(time == "night"))
+        lamp_post((x + 5, 14.2, 0), night=(time == "night"))
     for x in (-14, 14):
         house((x, -14, 0), w=6, d=5, h=4.5, wall=walls[seed % 6], roof=roofs[seed % 6], rot=math.pi)
     return dict(hero=(0, 3.0, 0.15), crowd=crowd_grid(0, 6.5, 5, 2, seed=seed), wide_target=(0, 8, 2))
@@ -264,6 +264,8 @@ def set_stage(sc, time="night", seed=0):
         s = bpy.data.objects.new("spot", bpy.data.lights.new("spot", "SPOT")); sc.collection.objects.link(s)
         s.location = (x, -2, 10); s.data.energy = 3500; s.data.spot_size = 0.6; s.data.color = hexcol(c)[:3]
         s.rotation_euler = (0.55, 0, -x * 0.04)
+    area_light((0, 1.0, 7), size=16, energy=1800, color="#FFE2C4", rot=(-1.0, 0, 0))   # warm fill on the crowd faces
+    area_light((0, -2, 9), size=8, energy=900, color="#FFFFFF", rot=(0.4, 0, 0))       # key on the stage
     pts = crowd_grid(0, -5.5, 7, 2, dx=2.4, dy=-2.4, seed=seed)
     return dict(hero=(0, 5, 1.2), crowd=pts, crowd_faces_away=True, wide_target=(0, 4, 3))
 

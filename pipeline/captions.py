@@ -36,7 +36,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for seg in timeline:
         ws = seg["words"]
         for k, w in enumerate(ws):
-            txt = _clean(w["w"]).upper()
+            txt = re.sub(r"[.,;:…]+$", "", _clean(w["w"]).upper()).strip("…") or _clean(w["w"]).upper()
             key = re.sub(r"[^A-Z0-9]", "", txt)
             is_emph = key and (key in emph.get(seg["i"], set()) or any(key.startswith(e) or e.startswith(key) for e in emph.get(seg["i"], set()) if len(e) > 2 and len(key) > 2))
             start = w["start"]

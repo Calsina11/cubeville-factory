@@ -1,5 +1,5 @@
 name: ci
-# Test run used while building the factory: push to branch ci-test -> results land on branch ci-results.
+# Test run used while building the factory: push to branch ci-test -> results land on branch ci-results/<run_id>/.
 on:
   push:
     branches: [ci-test]
@@ -7,16 +7,20 @@ on:
 permissions:
   contents: write
 
+env:
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   write:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    outputs:
-      shards: ${{ steps.m.outputs.shards }}
     steps:
       - uses: actions/checkout@v4
+      - name: Early ping
+        run: echo "started" > /tmp/started.txt && .github/scripts/report.sh 0-start /tmp/started.txt
       - uses: ./.github/actions/setup
-        with: {tts: "true"}
+        with:
+          tts: "true"
       - name: Checks + story + narration
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -24,17 +28,19 @@ jobs:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
         run: |
           mkdir -p out/ci out/stories
-          set -o pipefail
-          python pipeline/checks.py 2>&1 | tee out/ci/checks.log || true
-          (python pipeline/story.py 1 out/stories 2>&1 | tee out/ci/story.log) || cp samples/story_trophy.json out/stories/story1.json
+          python pipeline/checks.py > out/ci/checks.log 2>&1 || true
+          python pipeline/story.py 1 out/stories > out/ci/story.log 2>&1 || cp samples/story_trophy.json out/stories/story1.json
           cp out/stories/story1.json out/ci/story1.json
-          (time python pipeline/run_story.py prepare out/stories/story1.json out/work1 --tts kokoro) 2>&1 | tee out/ci/prepare.log
+          { time python pipeline/run_story.py prepare out/stories/story1.json out/work1 --tts kokoro ; } > out/ci/prepare.log 2>&1
           cp out/work1/audio/narration.wav out/ci/ || true
-      - id: m
-        run: echo "shards=[0,1,2,3]" >> $GITHUB_OUTPUT
-      - uses: actions/upload-artifact@v4
+      - name: Report
         if: always()
-        with: {name: prep, path: out, retention-days: 2}
+        run: .github/scripts/report.sh 1-write out/ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: out
+          retention-days: 2
 
   render:
     needs: write
@@ -42,23 +48,29 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3]}
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-        with: {blender: "true"}
+        with:
+          blender: "true"
       - uses: actions/download-artifact@v4
-        with: {name: prep, path: out}
+        with:
+          name: prep
+          path: out
       - name: Render
         run: |
-          set -o pipefail; nproc | tee out/ci/nproc_${{ matrix.shard }}.log
-          (time python pipeline/run_story.py render out/work1 --shard ${{ matrix.shard }}/4) 2>&1 | tee out/ci/render_${{ matrix.shard }}.log
-      - uses: actions/upload-artifact@v4
+          mkdir -p out/ci; nproc > out/ci/nproc_${{ matrix.shard }}.log
+          { time python pipeline/run_story.py render out/work1 --shard ${{ matrix.shard }}/4 ; } > out/ci/render_${{ matrix.shard }}.log 2>&1
+      - name: Report
         if: always()
-        with: {name: "renders-${{ matrix.shard }}", path: out/work1/renders, retention-days: 2}
+        run: .github/scripts/report.sh 2-render-${{ matrix.shard }} out/ci/render_${{ matrix.shard }}.log out/ci/nproc_${{ matrix.shard }}.log
       - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: "log-render-${{ matrix.shard }}", path: "out/ci/*_${{ matrix.shard }}.log", retention-days: 2}
+        with:
+          name: renders-${{ matrix.shard }}
+          path: out/work1/renders
+          retention-days: 2
 
   assemble:
     needs: [write, render]
@@ -69,21 +81,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - uses: actions/download-artifact@v4
-        with: {name: prep, path: out}
+        continue-on-error: true
+        with:
+          name: prep
+          path: out
       - uses: actions/download-artifact@v4
-        with: {pattern: "renders-*", path: out/work1/renders, merge-multiple: true}
-      - uses: actions/download-artifact@v4
-        with: {pattern: "log-render-*", path: out/ci, merge-multiple: true}
+        continue-on-error: true
+        with:
+          pattern: renders-*
+          path: out/work1/renders
+          merge-multiple: true
       - name: Assemble
+        continue-on-error: true
         run: |
-          set -o pipefail
-          (python pipeline/run_story.py assemble out/work1 out/ci/cubeville_test.mp4) 2>&1 | tee out/ci/assemble.log || true
-          ls -la out/work1/renders | head -50 > out/ci/renders_ls.log
-          for s in out/work1/renders/s00{0,3,6}; do f=$(ls $s/*.jpg 2>/dev/null | sed -n 10p); [ -n "$f" ] && cp $f out/ci/frame_$(basename $s).jpg; done
-      - name: Publish results to branch ci-results
-        run: |
-          cd out/ci && git init -q && git checkout -q -b ci-results
-          git config user.name "cubeville-bot"; git config user.email "bot@users.noreply.github.com"
-          echo "${{ github.sha }} $(date -u)" > RUN.txt
-          git add -A && git commit -qm "ci results ${{ github.run_id }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-results
+          mkdir -p out/ci
+          python pipeline/run_story.py assemble out/work1 out/ci/cubeville_test.mp4 > out/ci/assemble.log 2>&1
+      - name: Report
+        if: always()
+        run: .github/scripts/report.sh 3-assemble out/ci/assemble.log out/ci/cubeville_test.mp4

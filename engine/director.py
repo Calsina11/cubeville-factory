@@ -64,7 +64,7 @@ def camera_shot(sc, kind, move, H, anchors, crowd_c, frames, rnd):
         "full":    ((1.0, -11.5, 2.7), (0, 0, 2.3), 30, 4.0),
         "low":     ((0.9, -5.2, 0.9), (0, 0, 3.4), 22, 2.8),
         "top":     ((0.0, -3.5, 13.5), (0, 0, 1.0), 24, 5.0),
-        "ots":     ((1.6, 3.4, 4.3), None, 28, 3.5),
+        "ots":     ((2.6, 6.0, 5.2), None, 28, 4.0),
     }
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
     if kind == "wide":
@@ -82,8 +82,8 @@ def camera_shot(sc, kind, move, H, anchors, crowd_c, frames, rnd):
         loc = (hx + off[0], hy + off[1], hz + off[2])
         if kind == "ots":
             tgt = (crowd_c[0], crowd_c[1], crowd_c[2] + 2.6) if crowd_c else (hx, hy - 10, 2.5)
-            if crowd_c and crowd_c[1] < hy:  # crowd in front of hero (stage) -> shoot over shoulder from behind
-                loc = (hx + 1.6, hy + 3.4, hz + 4.3)
+            if crowd_c and crowd_c[1] < hy:  # crowd in front of hero (stage): camera between hero and backdrop
+                loc = (hx + 2.2, hy + 3.0, hz + 4.6)
         else:
             tgt = (hx + toff[0], hy + toff[1], hz + toff[2])
     cam.data.lens = lens
@@ -189,7 +189,10 @@ def build_shot(spec):
     look = dict(HERO); look.update(hs.get("look", {}))
     hero = make_char("hero", look, H, hs.get("expr", "happy"), seed=1)
     face_towards(hero, (H[0], H[1] - 10))
-    if hs.get("prop"): prop(hs["prop"], hero)
+    if hs.get("prop"):
+        pr = prop(hs["prop"], hero)
+        if pr is not None and hs.get("action") in ("cheer", "jump", "dance", "spin", "wave") and pr.parent == hero["handR"]:
+            pr.rotation_euler.x += math.pi  # arm is raised: keep the prop upright
     act = ACTIONS.get(hs.get("action", "idle"), ACTIONS["idle"])
     kw = {}
     if hs.get("action") in ("sit", "study"):
@@ -225,7 +228,10 @@ def build_shot(spec):
             if anchors.get("seated") and ca in ("sit", "study"):
                 r["root"].rotation_euler.z = math.pi * 0 + math.atan2(0, 1)  # face the board (+Y is board) -> back to camera
                 r["root"].rotation_euler.z = math.pi
-            if cs.get("prop"): prop(cs["prop"], r)
+            if cs.get("prop"):
+                pr = prop(cs["prop"], r)
+                if pr is not None and ca in ("cheer", "jump", "dance", "spin", "wave") and pr.parent == r["handR"]:
+                    pr.rotation_euler.x += math.pi
             ACTIONS.get(ca, ACTIONS["idle"])(r, 1, frames, FPS, phase=rnd.uniform(0, 3))
 
     # camera

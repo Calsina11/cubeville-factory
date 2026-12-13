@@ -26,7 +26,8 @@ jobs:
       - uses: ./.github/actions/setup
         with: {tts: "true"}
       - name: Write stories
-        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           mkdir -p out/stories
           if [ -n "${{ inputs.story_file }}" ]; then cp "${{ inputs.story_file }}" out/stories/story1.json
@@ -95,13 +96,20 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: prep, path: out}
       - uses: actions/download-artifact@v4
-        with: {pattern: "renders-${{ matrix.story }}-*", path: out/work${{ matrix.story }}/renders, merge-multiple: true}
+        with:
+          pattern: renders-${{ matrix.story }}-*
+          path: out/work${{ matrix.story }}/renders
+          merge-multiple: true
       - name: Assemble
         run: python pipeline/run_story.py assemble out/work${{ matrix.story }} out/cubeville_${{ matrix.story }}.mp4
       - uses: actions/upload-artifact@v4
-        with: {name: "video-${{ matrix.story }}", path: "out/cubeville_${{ matrix.story }}.mp4", retention-days: 30}
+        with:
+          name: video-${{ matrix.story }}
+          path: out/cubeville_${{ matrix.story }}.mp4
+          retention-days: 30
       - name: Send to Telegram
-        env: {TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}"}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           python pipeline/notify.py out/cubeville_${{ matrix.story }}.mp4 out/stories/story${{ matrix.story }}.json ${{ github.run_id }} ${{ matrix.story }}
           git config user.name "cubeville-bot"; git config user.email "bot@users.noreply.github.com"

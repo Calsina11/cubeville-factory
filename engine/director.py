@@ -258,7 +258,7 @@ def build_shot(spec):
     # ---------------- camera
     kind = spec.get("camera", "medium"); move = spec.get("move", "push")
     if act == "swim" and kind != "wide": kind = "top"
-    if act == "pushup" and kind in ("top", "ots", "crowd", "full"): kind = "medium"
+    if act == "pushup" and kind in ("top", "ots", "crowd", "full", "low"): kind = "medium"
     if kind == "ots" and not (ots_turn or A.get("audience_front")): kind = "medium"
     cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))

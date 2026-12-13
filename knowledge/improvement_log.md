@@ -17,3 +17,46 @@
 
 ## 2026-12-13 · Voz
 - Producción pasa de Kokoro a Gemini TTS (voz Fenrir, elegida por Bernat), 1 llamada por historia, velocidad 1.10, acotaciones por frase en notas de dirección separadas. Subtítulos alineados con faster-whisper (difflib). Si Gemini falla → Kokoro automáticamente.
+
+## 2026-12-13 (sesión intensiva: motor 3D v2)
+Reescritura del motor (`engine/`) para que los vídeos se vean más profesionales y fluidos. Todo probado con renders locales, con la auditoría de colisiones y con un vídeo completo en `ci-test` antes de pasar a `main`.
+
+**Animación**
+- Sistema nuevo: cada acción es una función de pose y `actions.animate()` la hornea en cada fotograma añadiendo respiración, balanceo, arrastre de cabeza/brazos, squash & stretch y mirada que sigue a la cámara (héroe) o al héroe (público) con retardo.
+- Easing con anticipación y rebote en gestos y sustos; caminar con peso (zancada ajustada a la velocidad, pies planos gracias a un tobillo, cadera que baja en el apoyo); saltos con agachada y aterrizaje; al agacharse las piernas se abren en vez de hundirse en el suelo.
+- Parpadeos y boca: caras `_blink` y `_talk` que se intercambian; la boca del narrador se mueve con los tiempos reales de las palabras (`speech` desde `plan.py`) y la cabeza asiente levemente en cada palabra.
+- Público vivo: variantes por acción (animar = saltar / aplaudir / puño arriba…), velocidad, amplitud, fase y retardo de reacción distintos, espejo, miradas de reojo a cámara, alturas distintas, gafas, bufandas y mochilas.
+- 12 acciones nuevas (nod, no, think, cry, scared, bow, eat, drink, stomp, pushup, sneak, swim), `action2` para cambiar de acción a mitad de plano, 4 expresiones nuevas (smug, cry, scared, wink), 10 props nuevos, 6 efectos nuevos (rain, exclaim, question, sparkles, music, anger). El "!" aparece solo cuando el héroe se asusta.
+
+**Escenarios**
+- Los 8 sets rehechos con mucho más detalle y 7 sets nuevos: kitchen, supermarket, beach, snow (pueblo navideño), bus, pool, office. Todos con variantes día / atardecer / noche, y colores que cambian con `set_seed`.
+- Cielos con degradado, nubes, sol, luna y estrellas; colinas y montañas; hojas, luciérnagas, pájaros, nieve; coches que cruzan la calle al fondo.
+- Aula, autobús y oficina miran a cámara: se ven las caras del público sentado.
+
+**Iluminación y look**
+- Luz clave + relleno + contraluz en cada set, luces de ventana, materiales procedurales (tablones, baldosas, ladrillo, césped, arena, agua), metal real para trofeos y espejo.
+- Render a 720×1280 (antes 540×960) y bloom + etalonaje en el montaje.
+
+**Cámara**
+- Solver que prueba varios ángulos y elige uno con línea de visión limpia, dentro de la sala y lejos de cualquier objeto o personaje. Encuadre pensado para el titular (arriba) y los subtítulos (66–73 %).
+- Travelling que sigue al personaje, grúa en los generales, plano de reacción del público, over-the-shoulder real, y gancho en el primer plano (punch-in rápido + rebote del personaje + whoosh).
+
+**Cero intersecciones**
+- Huellas reales medidas por acción (`footprints.json`), público con brazos que suben por delante, zonas de público que se rellenan solas, rutas de caminar/correr comprobadas en todo su barrido.
+- `engine/stress_test.py`: auditoría geométrica (cajas orientadas 3D de cada pieza) sobre planos aleatorios. Últimas pasadas: 0 intersecciones.
+
+**Coste de render (medido, s/fotograma en 2 núcleos ≈ runner de GitHub)**
+| Plano | v1 540p | v2 720p |
+|---|---|---|
+| classroom medium + 8 | 6,6 | 7,2 |
+| stage low + 14 + confeti | 5,0 | 6,8 |
+| street medium + 6 + confeti | 5,1 | 5,7 |
+| bedroom noche | 6,3 | 6,5 |
+| gym closeup | 6,9 | 7,5 |
+| park wide | 3,0 | 4,6 |
+- Media ≈ 6,4 vs 5,5 (+17 %) con un 78 % más de píxeles; el arranque de cada plano baja de 8–26 s a 5–9 s. La clave es Fast GI (ver `library/render_techniques.md`).
+
+**Pipeline**
+- `story.py`: vocabulario nuevo (15 sets, 35 acciones, `action2`, `expr2`, fx y props nuevos), horas del día libres en interiores.
+- `plan.py`: `start` (continuidad), `hook`, `speech`, `act_t`, `part`, ángulos extra más variados (plano de reacción del público).
+- `director.py`: si un plano falla por una combinación imprevista se rueda una versión sencilla en vez de perderlo.

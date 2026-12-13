@@ -1,0 +1,17 @@
+[render] s004 supermarket/closeup 37f in 176s
+[render] s012 bedroom/full 36f in 135s
+[render] s020 snow/low 35f in 125s
+[render] s023 bedroom/medium 46f in 179s
+[render] s026 gym/closeup 41f in 172s
+[render] s029 street/wide 36f in 118s
+[render] s033 bleachers/crowd 37f in 114s
+[render] s034 bleachers/closeup 38f in 152s
+[render] s035 gym/low 56f in 242s
+[render] s039 bleachers/ots 33f in 103s
+[render] s044 street/medium 33f in 110s
+[render] s047 street/low 29f in 102s
+[render] s048 street/closeup 28f in 104s
+
+real	30m32.445s
+user	119m37.546s
+sys	0m29.278s

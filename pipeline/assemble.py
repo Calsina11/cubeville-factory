@@ -33,6 +33,7 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     di = sfx_ding(os.path.join(workdir, "ding.wav"))
     cuts = [s["start"] for s in shots[1:]]
     events = [(t, wh, 0.35) for t in cuts if rnd.random() < 0.35]
+    events.append((0.0, wh, 0.5))      # sound hook: whoosh under the camera punch-in of the very first shot
     for seg in timeline:
         if seg.get("silence"):
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))

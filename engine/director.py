@@ -136,7 +136,7 @@ def build_shot(spec):
     act2 = hs.get("action2") if hs.get("action2") in AC.POSES and hs.get("action2") not in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall") else None
 
     B = Batch()
-    A = SETS[set_name](sc, B, time=tm, seed=spec.get("set_seed", seed), opts=dict(hero_sits=act in ("sit", "study")))
+    A = SETS[set_name](sc, B, time=tm, seed=spec.get("set_seed", seed), opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL))
     B.flush(set_name)
     festive = spec.get("festive", False) or A.get("festive", False)
     W = CO.World(B.obs, A.get("bounds"))
@@ -190,6 +190,7 @@ def build_shot(spec):
     ots_turn = (spec.get("camera") == "ots" and int(cs.get("count", 0) or 0) > 0 and not A.get("audience_front") and not seated
                 and not travel and act not in ("sleep", "swim", "fall", "pushup"))
     if ots_turn: hero_yaw = math.pi      # over-the-shoulder: the hero turns to face the crowd behind him, the camera looks past his back
+    if act in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall"): act2 = None
     foot = hero_foot(False); hero_tight = False
     if not travel and act not in ("sleep", "swim"):
         if seated: foot = (foot[0], 1.0, 0.9)
@@ -324,6 +325,7 @@ def build_shot(spec):
     for amb in A.get("ambient", []):
         if amb == "snow" and "snow" in fxs: continue
         FX.ambient(amb, frames, (H[0], H[1], hz), random.Random(spec.get("set_seed", seed)), fps, t0=t0, bounds=A.get("bounds"))
+    if A.get("traffic"): FX.traffic(A["traffic"], frames, fps, t0)
     sc["cv_info"] = json.dumps(info)
     return sc, dict(chars=chars, obs=B.obs, allow=allow_map, info=info, cam=cam, world=W, track=track)
 

@@ -128,3 +128,24 @@ def ambient(kind, frames, center, rnd, fps=24, t0=0.0, bounds=None):
             _key(o, 1, (x, y, z)); _key(o, max(2, frames // 2), (x + dr.x * 0.6, y + dr.y * 0.3, z + dr.z * 0.7)); _key(o, frames, (x + dr.x, y + dr.y, z + dr.z))
             if kind == "fireflies":
                 f = rnd.randint(1, max(2, frames - 6)); _key(o, max(1, f - 1), scale=1.0); _key(o, f + 2, scale=0.05); _key(o, min(frames, f + 5), scale=1.0)
+
+
+def traffic(tr, frames, fps=24, t0=0.0):
+    """Cars driving through the background (street). Position depends on story time, so they stay continuous across cuts."""
+    from build import Batch
+    import kit as K
+    span = tr["x1"] - tr["x0"]; d = tr["dir"]
+    for i, col in enumerate(tr["colors"]):
+        B = Batch(); K.car(B, (0, 0, 0), col, rz=0.0 if d > 0 else math.pi, night=tr.get("night", False))
+        root = empty("traffic", (0, 0, 0))
+        for o in B.flush(f"car{i}"): o.parent = root
+        def x_at(f):
+            u = ((t0 + (f - 1) / fps) * tr["speed"] + i * span / len(tr["colors"])) % span
+            return tr["x0"] + u if d > 0 else tr["x1"] - u
+        prev = None
+        for f in range(1, frames + 1):
+            x = x_at(f)
+            if prev is not None and abs(x - prev) > 5:      # wrapped around: jump while off screen
+                _key(root, f - 1, (prev + d * tr["speed"] / fps, tr["y"], tr["z"]))
+            if f in (1, frames) or (prev is not None and abs(x - prev) > 5): _key(root, f, (x, tr["y"], tr["z"]))
+            prev = x

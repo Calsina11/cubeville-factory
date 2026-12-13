@@ -67,14 +67,19 @@ def set_street(sc, B, time="day", seed=0, opts=None):
     for tx in (-13.5, -4.6, 4.6, 13.5): K.lamp_post(B, (tx, 14.2, 0), night=night, light=abs(tx) < 6)
     K.traffic_light(B, (3.9, 13.9, 0), night)
     K.hydrant(B, (-5.4, 1.3, 0)); K.mailbox(B, (5.6, 4.7, 0), PAL[seed % 6]); K.trash_can(B, (8.6, 1.4, 0)); K.bench(B, (-9.5, 4.6, 0))
-    K.car(B, (-10.5 - rnd.uniform(0, 4), 11.7, 0), PAL[(seed + 1) % 6], night=night); K.car(B, (11 + rnd.uniform(0, 5), 7.4, 0), PAL[(seed + 4) % 6], rz=math.pi, night=night)
+    K.car(B, (-10.5 - rnd.uniform(0, 4), 12.3, 0), PAL[(seed + 1) % 6], night=night); K.car(B, (11 + rnd.uniform(0, 5), 6.7, 0), PAL[(seed + 4) % 6], rz=math.pi, night=night)
+    traffic = None
+    if (opts or {}).get("traffic", True):      # cars drive along the middle of the road (the lane is reserved in the collision world)
+        traffic = dict(y=9.5, x0=-48.0, x1=48.0, z=0.0, speed=9.0, dir=1 if seed % 2 else -1, colors=[PAL[(seed + 2) % 6], PAL[(seed + 5) % 6]], night=night)
+        B.block(-60, 60, 8.3, 10.7, 0.0, 2.7, "traffic")
     K.fence(B, -40, -6.5, -1.2); K.fence(B, 6.5, 40, -1.2)
     for bx in (-12.5, -8.5, 8.5, 12.5, 16.5): K.bush(B, (bx, -2.6, 0), rnd.uniform(0.9, 1.3), flowers=PAL[int(bx) % 6])
     K.flowers(B, rnd, -14, -6, -6, -3.4, 14); K.flowers(B, rnd, 6, 14, -6, -3.4, 14); K.grass_tufts(B, rnd, -16, 16, -12, -2, 40)
+    K.flowers(B, rnd, -4.5, 4.5, -9, 0.0, 26)
     for hx_, hw in ((-15, PAL[2]), (15, PAL[0])): K.house(B, (hx_, -17, 0), w=7, d=6, h=4.6, wall=walls[(seed + 3) % 7], roof=roofs[seed % 6], rz=math.pi, night=night, rnd=rnd)
     _sky_dressing(B, rnd, time)
     z = 0.06
-    return dict(hero=(0, 2.8, z), zone=[(-11, 11, 3.2, 16.5, z)], lanes=[(0, 14.8, 0, 0.8)], wide=(0, 9, 2.5), ambient=_amb(time))
+    return dict(hero=(0, 2.8, z), zone=[(-11, 11, 3.2, 16.5, z)], lanes=[(0, 14.8, 0, 0.8)], wide=(0, 9, 2.5), ambient=_amb(time), traffic=traffic)
 
 
 def set_park(sc, B, time="day", seed=0, opts=None):

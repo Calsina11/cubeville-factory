@@ -523,10 +523,10 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
         # --- feet: a crouch cannot bend knees, so the legs spread until the (flat) shoes are back on the floor
         lL, lR = list(p["lL"]), list(p["lR"]); fl = p["flat"]
         if fl > 0.5 and "seat" not in p and p["dz"] < 0.03 and abs(p["pitch"]) < 0.2:
-            Hh = HIPS_Z + hz - 0.32
+            Hh = HIPS_Z + hz - 0.32 + 0.07           # 7 cm of tolerance: breathing and small bobs must not make the legs twitch
             for lg in (lL, lR):
                 cf = max(0.3, math.cos(lg[0]))
-                if ANK * cf * math.cos(lg[1]) > Hh + 0.005: lg[1] = max(lg[1], math.acos(clamp(Hh / (ANK * cf), 0.25, 1.0)))
+                if ANK * cf * math.cos(lg[1]) > Hh + 0.002: lg[1] = max(lg[1], math.acos(clamp(Hh / (ANK * cf), 0.25, 1.0)))
         # --- write
         if mirror: aL, aR = aR, aL; lL, lR = lR, lL
         root.location = (x, y, z); root.rotation_euler = (p["pitch"], 0.0, yaw)

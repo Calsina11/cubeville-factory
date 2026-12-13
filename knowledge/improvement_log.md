@@ -14,3 +14,6 @@
 - Viralidad: hashtags en título y descripción, hashtags específicos por historia, primer comentario automático.
 - Instagram Reels conectado (YouTube + Instagram en cada ✅); repost.py para publicar en Instagram vídeos ya aprobados.
 - 10 vídeos/día en 2 tandas (06:17 y 14:17 Madrid). Upload-Post Basic contratado por Bernat.
+
+## 2026-12-13 · Voz
+- Producción pasa de Kokoro a Gemini TTS (voz Fenrir, elegida por Bernat), 1 llamada por historia, velocidad 1.10, acotaciones por frase en notas de dirección separadas. Subtítulos alineados con faster-whisper (difflib). Si Gemini falla → Kokoro automáticamente.

@@ -104,6 +104,48 @@ def _mouth_grin(c, x, y, s):  # teeth grin
     c.move_to(x - 0.15 * s, y + 0.06 * s); c.line_to(x + 0.15 * s, y + 0.06 * s); c.set_line_width(0.015 * s); c.stroke()
 
 
+def _eye_blink(c, x, y, s):  # eyelid down (blink frame)
+    c.set_line_width(0.045 * s); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.arc(x, y - 0.07 * s, 0.09 * s, 0.2 * math.pi, 0.8 * math.pi); c.set_source_rgb(*INK); c.stroke()
+
+
+def _eye_smug(c, x, y, s):  # half-lidded
+    _eye_dot(c, x, y + 0.02 * s, s)
+    c.rectangle(x - 0.12 * s, y - 0.14 * s, 0.24 * s, 0.1 * s); c.set_operator(cairo.OPERATOR_CLEAR); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
+    c.set_line_width(0.04 * s); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(x - 0.1 * s, y - 0.04 * s); c.line_to(x + 0.1 * s, y - 0.04 * s); c.set_source_rgb(*INK); c.stroke()
+
+
+def _eye_cry(c, x, y, s):  # closed + tear stream
+    _eye_blink(c, x, y + 0.03 * s, s)
+    _rrect(c, x - 0.035 * s, y + 0.04 * s, 0.07 * s, 0.3 * s, 0.035 * s); c.set_source_rgb(*_hex("#6FC8F5")); c.fill()
+
+
+def _eye_wink_pair(c, x, y, s):
+    (_eye_dot if x < 0.5 * s else _eye_happy)(c, x, y, s)
+
+
+def _mouth_smirk(c, x, y, s):
+    c.set_line_width(0.04 * s); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(x - 0.1 * s, y + 0.05 * s); c.curve_to(x, y + 0.07 * s, x + 0.08 * s, y + 0.05 * s, x + 0.13 * s, y - 0.03 * s)
+    c.set_source_rgb(*INK); c.stroke()
+
+
+def _mouth_wavy(c, x, y, s):
+    c.set_line_width(0.04 * s); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.move_to(x - 0.14 * s, y + 0.05 * s)
+    for k in range(1, 8): c.line_to(x - 0.14 * s + k * 0.04 * s, y + (0.02 if k % 2 else 0.08) * s)
+    c.set_source_rgb(*INK); c.stroke()
+
+
+def _mouth_talk(c, x, y, s):  # small open mouth for speech frames
+    _mouth_open(c, x, y + 0.02 * s, s, w=0.2, h=0.17)
+
+
+def _mouth_talk_small(c, x, y, s):  # open-mouth expressions close a bit while talking
+    _mouth_open(c, x, y + 0.02 * s, s, w=0.26, h=0.12)
+
+
 EXPRESSIONS = {
     #            eyes          brows tilt   mouth
     "laugh":    (_eye_happy,   None,        _mouth_open),
@@ -115,13 +157,29 @@ EXPRESSIONS = {
     "squeeze":  (_eye_x,       None,        _mouth_open),
     "calm":     (_eye_closed,  None,        _mouth_smile),
     "neutral":  (_eye_dot,     0.0,         _mouth_flat),
+    "smug":     (_eye_smug,    -0.015,      _mouth_smirk),
+    "cry":      (_eye_cry,     0.04,        _mouth_sad),
+    "scared":   (_eye_round,   0.045,       _mouth_wavy),
+    "wink":     (_eye_wink_pair, None,      _mouth_grin),
 }
+NO_BLINK = ("laugh", "squeeze", "calm", "cry", "wink")          # eyes already closed
+OPEN_MOUTH = ("laugh", "squeeze", "shock")
 
 
-def face(expr, size=512, blush=True):
+def face_variant(name, size=512):
+    """'happy' | 'happy_blink' | 'happy_talk' -> face surface."""
+    expr, _, var = name.partition("_")
+    if expr not in EXPRESSIONS: expr = "happy"
+    eyes, brow, mouth = EXPRESSIONS[expr]
+    if var == "blink" and expr not in NO_BLINK: eyes = _eye_blink
+    if var == "talk": mouth = _mouth_talk_small if expr in OPEN_MOUTH else _mouth_talk
+    return face(expr, size, parts=(eyes, brow, mouth))
+
+
+def face(expr, size=512, blush=True, parts=None):
     """Transparent PNG with the face drawn on it (applied as a decal on the head's front)."""
     s, c = _surface(size, size)
-    eyes, brow, mouth = EXPRESSIONS[expr]
+    eyes, brow, mouth = parts or EXPRESSIONS[expr]
     ey = 0.42 * size
     for ex in (0.33 * size, 0.67 * size):
         eyes(c, ex, ey, size)

@@ -1,16 +1,24 @@
 """Director: turns one shot description (JSON) into rendered frames.
 
-Usage:  python director.py shot.json OUT_DIR [--preview]
-shot.json = {"set", "time", "frames", "fps", "seed", "hero": {...}, "crowd": {...}, "camera", "move", "fx": [...]}
+Usage:  python director.py shot.json OUT_DIR [--preview] [--still] [--frames A-B] [--audit] [--strip N]
+shot.json = {"set", "time", "frames", "fps", "seed", "hero": {...}, "crowd": {...}, "camera", "move", "fx": [...],
+             optional: "start" (story time, keeps cyclic motion continuous across cuts), "hook" (first shot punch-in),
+                       "speech" [[t0, t1], ...] word timings for the narrator's mouth, "hero_look", "festive"}
+
+Order of work: set -> collision world -> hero (seat / lane / free spot) -> crowd spots -> camera (solved against the
+world) -> animation with head tracking towards camera / hero -> props and effects -> render settings.
 """
 import sys, os, json, math, random, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
-from mathutils import Vector, Euler
+from mathutils import Vector
 import textures as T
-from build import setup_scene, character, set_expr, prop, box, empty, mat, hexcol, plane
-from sets import SETS, emissive
-from actions import ACTIONS
+from build import setup_scene, character, prop, box, cyl, mat, Batch, key_faces, HAIR_STYLES, PROP_KINDS
+from sets import SETS, INDOOR
+import actions as AC
+import camera as CAM
+import collide as CO
+import fx as FX
 
 FPS = 24
 
@@ -20,29 +28,18 @@ SHIRTS = ["#E8553A", "#3A6FE8", "#3BB273", "#FFD43B", "#8E5AC8", "#F4A7C0", "#3F
 PANTS = ["#2F4A7A", "#3A3A48", "#5A3A1E", "#2E2E3A", "#4A6FA5", "#6B6B6B"]
 HAIRS = ["#2B1B12", "#5A3A1E", "#E0B43A", "#1E1E22", "#B5541E", "#D9D9D9"]
 PATTERNS = [None, None, "stripes", "dots", "stars", "checker"]
-
-HERO = dict(skin="#F6C27E", shirt="#2F5BD3", pants="#2F5BD3", hat="#2F5BD3", hat_style="beanie",
-            pattern=("stars", "#2F5BD3", "#FFD43B"), logo=False)
-
-
-def hero_look_for(seed):
-    """A different narrator outfit for every story (same within the story)."""
-    rnd = random.Random(seed)
-    shirt = rnd.choice(SHIRTS); accent = rnd.choice([c for c in SHIRTS if c != shirt])
-    pk = rnd.choice([None, "stripes", "dots", "stars", "checker"])
-    return dict(skin=rnd.choice(SKINS), shirt=shirt, pants=rnd.choice(PANTS), hat=rnd.choice(SHIRTS),
-                hat_style=rnd.choice(["beanie", "cap", "hair", "hair", "none"]), hair=rnd.choice(HAIRS),
-                pattern=[pk, shirt, accent] if pk else None, logo=False)
+HERO = dict(skin="#F6C27E", shirt="#2F5BD3", pants="#2F4A7A", hat="#2F5BD3", hat_style="beanie", pattern=("stars", "#2F5BD3", "#FFD43B"), logo=False)
+TALKY = ("talk", "idle", "point", "shrug", "wave", "think", "nod", "no", "stare", "walk")
+NARROW_OK = ("idle", "sit", "clap", "phone", "nod", "think", "eat", "drink", "cry", "facepalm", "wave", "stare")
 
 
 def npc_look(rnd, hats="random", festive=False):
-    shirt = rnd.choice(SHIRTS)
-    accent = rnd.choice([c for c in SHIRTS if c != shirt])
+    shirt = rnd.choice(SHIRTS); accent = rnd.choice([c for c in SHIRTS if c != shirt])
     pk = rnd.choice(PATTERNS + (["knit", "knit"] if festive else []))
-    hat_style = {"party": "party", "none": rnd.choice(["hair", "none"]), "random": rnd.choice(["hair", "hair", "cap", "beanie", "none"])}.get(hats, "hair")
+    hat_style = {"party": "party", "none": rnd.choice(["hair", "none"]), "random": rnd.choice(["hair", "hair", "hair", "cap", "beanie", "none"])}.get(hats, "hair")
     if festive and rnd.random() < 0.4: hat_style = "party"
-    return dict(skin=rnd.choice(SKINS), shirt=shirt, pants=rnd.choice(PANTS), hat=rnd.choice(SHIRTS),
-                hat_style=hat_style, hair=rnd.choice(HAIRS), pattern=(pk, shirt, accent) if pk else None)
+    return dict(skin=rnd.choice(SKINS), shirt=shirt, pants=rnd.choice(PANTS), hat=rnd.choice(SHIRTS), hat_style=hat_style, hair=rnd.choice(HAIRS),
+                pattern=(pk, shirt, accent) if pk else None, sleeves=rnd.choice(("long", "long", "short")))
 
 
 def make_char(name, look, loc, expr, seed=0):
@@ -52,175 +49,69 @@ def make_char(name, look, loc, expr, seed=0):
         pat = T.save(T.pattern(k, base, acc, seed=seed), f"pat_{k}_{base[1:]}_{acc[1:]}_{seed % 5}")
     logo = T.save(T.chest_logo("cubeville"), "logo_cubeville") if look.get("logo") else None
     return character(name, loc=loc, skin=look["skin"], shirt=look["shirt"], pants=look["pants"], hat=look.get("hat", "#E8553A"),
-                     hat_style=look.get("hat_style", "hair"), hair=look.get("hair", "#2B1B12"), pattern=pat, logo=logo, expr=expr)
+                     hat_style=look.get("hat_style", "hair"), hair=look.get("hair", "#2B1B12"), pattern=pat, logo=logo, expr=expr,
+                     sleeves=look.get("sleeves", "long"), variant=seed)
 
 
-WALKABLE = ("ground", "road", "stripe", "walk_", "floor", "rug", "mat", "path", "stage", "bleach", "step", "skirting",
-            "back", "left", "right", "ceiling", "backdrop", "banner", "board", "window", "poster", "sign", "mirror", "fx", "flower", "chalk", "screenglow")
+def barbell(rig):
+    """Barbell held in both hands for the 'lift' action (rides on the right hand, centred on the body)."""
+    from build import empty
+    r = empty("barbell", (-1.2, -0.2, -0.05), rig["handR"])
+    c = r.constraints.new("COPY_ROTATION"); c.target = rig["root"]
+    cyl("bar", 0.07, 4.6, (0, 0, 0), mat("#B8BCC6", rough=0.3, metal=0.9), r, rot=(0, math.pi / 2, 0), n=10)
+    for sx in (-2.0, -1.72, 1.72, 2.0):
+        cyl("plate", 0.62 if abs(sx) < 1.9 else 0.5, 0.2, (sx, 0, 0), "#23232C" if abs(sx) < 1.9 else "#E8553A", r, rot=(0, math.pi / 2, 0), n=16)
+    return r
 
 
-def obstacles():
-    """XY boxes (with height range) of everything a character must not stand inside."""
-    from mathutils import Vector
-    obs = []
-    for o in bpy.data.objects:
-        if o.type != 'MESH' or any(o.name.startswith(w) for w in WALKABLE): continue
-        if o.parent and o.parent.name.startswith(("hero", "npc")): continue
-        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
-        xs = [v.x for v in bb]; ys = [v.y for v in bb]; zs = [v.z for v in bb]
-        if max(zs) - min(zs) < 0.12: continue
-        obs.append((min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)))
-    return obs
+def crowd_candidates(A, H, rnd):
+    """Where bystanders may stand, best first: explicit `spots`, then a fine staggered grid over the set's `zone` rectangles.
+    People right behind the hero are hidden by him, so the sides are filled first; nobody stands between hero and camera."""
+    pts = list(A.get("spots", []))
+    cand = []
+    for (x0, x1, y0, y1, z) in A.get("zone", []):
+        j = 0; y = y0
+        while y <= y1 + 1e-6:
+            x = x0 + (0.55 if j % 2 else 0.0)
+            while x <= x1 + 1e-6:
+                dx = abs(x - H[0]); dy = abs(y - H[1])
+                score = dx * 0.75 + dy * 0.6 + (5.0 if dx < 2.6 else 0.0) + (1.5 if dx > 7.5 else 0.0) + rnd.uniform(0, 0.8)
+                cand.append((score, (x, y, z))); x += 1.1
+            y += 1.1; j += 1
+    cand.sort(key=lambda c: c[0])
+    return pts + [c[1] for c in cand]
 
 
-def blocked(p, obs, others=(), pad=0.75, other_gap=1.9):
-    x, y, z = p
-    for (x0, x1, y0, y1, z0, z1) in obs:
-        if z1 < z + 0.3 or z0 > z + 4.0: continue
-        if x0 - pad < x < x1 + pad and y0 - pad < y < y1 + pad: return True
-    return any((x - o[0]) ** 2 + (y - o[1]) ** 2 < other_gap ** 2 for o in others)
+def face_yaw(frm, to):
+    return math.atan2(to[0] - frm[0], -(to[1] - frm[1]))
 
 
-def free_spot(p, obs, others, rnd, tries=40):
-    if not blocked(p, obs, others): return p
-    for k in range(tries):
-        r = 0.8 + k * 0.25; a = rnd.uniform(0, 6.283)
-        q = (p[0] + r * math.cos(a), p[1] + abs(r * math.sin(a)) * 0.8, p[2])
-        if not blocked(q, obs, others): return q
-    return None
-
-
-def face_towards(rig, target):
-    x, y = rig["root"].location.x, rig["root"].location.y
-    rig["root"].rotation_euler.z = math.atan2(target[0] - x, -(target[1] - y))
-
-
-# ---------------------------------------------------------------- camera
-def _look(cam, loc, target):
-    cam.location = loc
-    cam.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-
-
-def camera_shot(sc, kind, move, H, anchors, crowd_c, frames, rnd):
-    hx, hy, hz = H
-    presets = {
-        "closeup": ((0.4, -5.0, 3.9), (0, 0, 3.6), 30, 2.2),
-        "medium":  ((0.9, -9.5, 3.9), (0, 0, 2.7), 28, 3.2),
-        "full":    ((1.2, -14.0, 3.6), (0, 0, 2.4), 26, 4.5),
-        "low":     ((0.9, -5.2, 0.9), (0, 0, 3.4), 22, 2.8),
-        "top":     ((0.0, -3.5, 13.5), (0, 0, 1.0), 24, 5.0),
-        "ots":     ((2.6, 6.0, 5.2), None, 28, 4.0),
-    }
-    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
-    if kind == "wide":
-        wt = anchors.get("wide_target", (0, 6, 2))
-        if anchors.get("indoor"):
-            loc = (wt[0] + 2.5, -4.2, 6.2); tgt = (wt[0], wt[1], 2.0); lens, fs = 16, 8.0
-        else:
-            loc = (wt[0] + 3, wt[1] - 22, wt[2] + 6.5); tgt = wt; lens, fs = 24, 8.0
-    elif kind == "crowd" and crowd_c:
-        cx, cy, cz = crowd_c
-        if anchors.get("crowd_faces_away"):
-            loc = (cx + 1, cy + 9, cz + 4.0); tgt = (cx, cy, cz + 2.8)
-        else:
-            loc = (cx + 1, cy - 9.5, cz + 3.6); tgt = (cx, cy, cz + 2.9)
-        lens, fs = 28, 4.0
-    else:
-        kind = kind if kind in presets else "medium"
-        off, toff, lens, fs = presets[kind]
-        if kind == "top" and anchors.get("indoor"):
-            off, lens = (0.0, -2.5, 7.2), 14
-        loc = (hx + off[0], hy + off[1], hz + off[2])
-        if kind == "ots":
-            tgt = (crowd_c[0], crowd_c[1], crowd_c[2] + 2.6) if crowd_c else (hx, hy - 10, 2.5)
-            if crowd_c and crowd_c[1] < hy:  # crowd in front of hero (stage): camera between hero and backdrop
-                loc = (hx + 2.2, hy + 3.0, hz + 4.6)
-        else:
-            tgt = (hx + toff[0], hy + toff[1], hz + toff[2])
-    cam.data.lens = lens
-    cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = fs
-    loc, tgt = Vector(loc), Vector(tgt)
-    cam.data.dof.focus_distance = (tgt - loc).length
-    d = (tgt - loc); side = d.cross(Vector((0, 0, 1))).normalized()
-    for f in range(1, frames + 1, 2):
-        p = (f - 1) / max(1, frames - 1); e = p * p * (3 - 2 * p)
-        l = loc.copy(); t = tgt.copy()
-        if move == "push": l = loc + d * 0.18 * e
-        elif move == "pull": l = loc - d * 0.18 * e
-        elif move == "left": l = loc + side * 1.4 * e; t = tgt + side * 0.6 * e
-        elif move == "right": l = loc - side * 1.4 * e; t = tgt - side * 0.6 * e
-        elif move == "orbit":
-            a = (e - 0.5) * 0.35; r = l - tgt
-            l = tgt + Vector((r.x * math.cos(a) - r.y * math.sin(a), r.x * math.sin(a) + r.y * math.cos(a), r.z))
-        amp = 0.05 if move == "shake" else 0.012
-        n = Vector((math.sin(f * 0.37 + 1) + math.sin(f * 0.91), math.sin(f * 0.53 + 2) + math.sin(f * 1.13), math.sin(f * 0.29) * 0.5)) * amp
-        _look(cam, l + n, t)
-        cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
-    return cam
-
-
-# ---------------------------------------------------------------- effects
-def fx_fall(kind, frames, center, rnd, count=120):
-    cols = {"confetti": ["#E8553A", "#FFD43B", "#3A6FE8", "#3BB273", "#8E5AC8", "#F4A7C0"], "money_rain": ["#3BB273", "#56C98A"],
-            "snow": ["#FFFFFF"]}[kind]
-    cx, cy, cz = center
-    for i in range(count):
-        size = (0.18, 0.02, 0.28) if kind == "confetti" else ((0.9, 0.02, 0.45) if kind == "money_rain" else (0.14, 0.14, 0.14))
-        o = box("fx", size, (0, 0, 0), rnd.choice(cols))
-        x, y = cx + rnd.uniform(-9, 9), cy + rnd.uniform(-5, 7)
-        z0 = cz + rnd.uniform(5, 13); speed = rnd.uniform(1.8, 3.2) if kind != "snow" else rnd.uniform(0.8, 1.4)
-        o.location = (x, y, z0); o.rotation_euler = (rnd.uniform(0, 6), rnd.uniform(0, 6), rnd.uniform(0, 6))
-        o.keyframe_insert("location", frame=1); o.keyframe_insert("rotation_euler", frame=1)
-        dur = frames / FPS
-        o.location = (x + rnd.uniform(-1, 1), y, z0 - speed * dur * 2.2)
-        o.rotation_euler = (o.rotation_euler.x + rnd.uniform(4, 10), o.rotation_euler.y + rnd.uniform(3, 8), o.rotation_euler.z)
-        o.keyframe_insert("location", frame=frames); o.keyframe_insert("rotation_euler", frame=frames)
-        for fc in o.animation_data.action.fcurves if hasattr(o.animation_data.action, "fcurves") else []:
-            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
-
-
-def fx_float(kind, frames, rig, rnd):
-    """Rising zzz / hearts / sweat drops around the hero's head."""
-    n = rig["neck"]
-    for i in range(3 if kind != "sweat" else 4):
-        if kind == "zzz":
-            bpy.ops.object.text_add(location=(0, 0, 0)); o = bpy.context.active_object
-            o.data.body = "Z"; o.data.extrude = 0.05; o.data.size = 0.6 + 0.2 * i
-            o.data.materials.append(mat("#FFFFFF")); o.rotation_euler.x = math.pi / 2
-            start = Vector((0.9 + 0.3 * i, -0.4, 1.2 + 0.5 * i)); end = start + Vector((0.6, 0, 1.6))
-        elif kind == "hearts":
-            o = box("heart", (0.35, 0.1, 0.35), (0, 0, 0), "#FF4D6D", bevel=0.12)
-            o.rotation_euler.y = math.pi / 4
-            start = Vector((rnd.uniform(-0.8, 0.8), -0.5, 1.2)); end = start + Vector((rnd.uniform(-0.5, 0.5), 0, 2.0))
-        else:  # sweat
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.1); o = bpy.context.active_object
-            o.scale.z = 1.5; o.data.materials.append(mat("#7FD3F5"))
-            s = 1 if i % 2 else -1
-            start = Vector((0.6 * s, -0.4, 1.0)); end = start + Vector((0.9 * s, -0.2, -0.4))
-        o.parent = n
-        delay = i * 8
-        o.location = start; o.scale = (0.01, 0.01, 0.01) if kind != "sweat" else o.scale
-        o.keyframe_insert("location", frame=1 + delay); o.keyframe_insert("scale", frame=1 + delay)
-        o.scale = (1, 1, 1) if kind != "sweat" else (1, 1, 1.5)
-        o.keyframe_insert("scale", frame=6 + delay)
-        o.location = end; o.keyframe_insert("location", frame=min(frames, 30 + delay))
+def set_time(set_name, t):
+    if set_name in INDOOR: return {"day": "indoor", "indoor": "indoor", "sunset": "sunset", "night": "night"}.get(t, "indoor")
+    if set_name == "stage": return "day" if t == "day" else "night"
+    return {"indoor": "day"}.get(t, t if t in ("day", "sunset", "night") else "day")
 
 
 # ---------------------------------------------------------------- render settings
 def render_settings(sc, preview=False):
+    env = os.environ.get
     sc.render.engine = 'CYCLES'
     sc.cycles.device = 'CPU'
-    sc.cycles.samples = 3 if preview else 6
+    sc.cycles.samples = int(env("CV_SAMPLES", 3 if preview else 6))
     sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.05
     sc.cycles.max_bounces = 2; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 1
     sc.cycles.transparent_max_bounces = 6; sc.cycles.transmission_bounces = 0; sc.cycles.volume_bounces = 0
+    sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+    sc.cycles.sample_clamp_indirect = 3.0; sc.cycles.sample_clamp_direct = 12.0
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
     sc.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; sc.cycles.denoising_prefilter = 'FAST'
     sc.render.use_persistent_data = True
-    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35
-    sc.render.resolution_x, sc.render.resolution_y = (360, 640) if preview else (540, 960)
+    sc.render.use_motion_blur = env("CV_MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.4
+    w, h = (360, 640) if preview else (540, 960)
+    if env("CV_RES"): w = int(env("CV_RES")); h = w * 16 // 9
+    sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.film_transparent = False
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0
+    sc.view_settings.view_transform = env("CV_VIEW", 'Standard'); sc.view_settings.look = env("CV_LOOK", 'None'); sc.view_settings.exposure = float(env("CV_EXPOSURE", 0))
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 94
     sc.render.fps = FPS
 
@@ -228,90 +119,207 @@ def render_settings(sc, preview=False):
 # ---------------------------------------------------------------- main
 def build_shot(spec):
     seed = spec.get("seed", 0); rnd = random.Random(seed)
-    frames = int(spec["frames"])
+    frames = int(spec["frames"]); fps = FPS; dur = frames / fps
+    t0 = float(spec.get("start", 0.0))
     sc = setup_scene()
-    set_name = spec.get("set", "street") if spec.get("set") in SETS else "street"
-    anchors = SETS[set_name](sc, time=spec.get("time", "day"), seed=spec.get("set_seed", seed))
+    try: bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
+    except Exception: pass
     sc.frame_start, sc.frame_end = 1, frames
-    festive = spec.get("festive", False)
+    set_name = spec.get("set", "street") if spec.get("set") in SETS else "street"
+    tm = set_time(set_name, spec.get("time", "day"))
+    hs = dict(spec.get("hero", {}) or {}); cs = dict(spec.get("crowd", {}) or {})
+    act = hs.get("action", "idle") if hs.get("action") in AC.POSES else "idle"
+    act2 = hs.get("action2") if hs.get("action2") in AC.POSES and hs.get("action2") not in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall") else None
 
-    # the hero's own desk only exists when he is sitting at it
-    if anchors.get("hero_desk") and (spec.get("hero") or {}).get("action") not in ("sit", "study"):
-        for root in anchors["hero_desk"]:
-            for o in [root] + list(root.children_recursive):
-                bpy.data.objects.remove(o, do_unlink=True)
-    # hero
-    H = tuple(anchors["hero"])
-    hs = spec.get("hero", {}) or {}
-    look = dict(HERO); look.update(spec.get("hero_look") or {}); look.update(hs.get("look", {}))
-    hero = make_char("hero", look, H, hs.get("expr", "happy"), seed=1)
-    face_towards(hero, (H[0], H[1] - 10))
-    if hs.get("prop"):
-        pr = prop(hs["prop"], hero)
-        if pr is not None and hs.get("action") in ("cheer", "jump", "dance", "spin", "wave") and pr.parent == hero["handR"]:
-            pr.rotation_euler.x += math.pi  # arm is raised: keep the prop upright
-    act = ACTIONS.get(hs.get("action", "idle"), ACTIONS["idle"])
-    kw = {}
-    if hs.get("action") in ("sit", "study"):
-        if "desk_chair" in anchors:
-            dc = anchors["desk_chair"]; hero["root"].location = (dc[0], dc[1], 0); hero["root"].rotation_euler.z = 0
-            H = (dc[0], dc[1], 0)
-    if hs.get("action") == "sleep" and "bed" in anchors: kw["bed"] = anchors["bed"]
-    if hs.get("action") in ("walk", "run"):
-        L = 4 if hs["action"] == "walk" else 8
-        obs0 = obstacles()
-        path_ok = all(not blocked((H[0], H[1] + L * t / 10, H[2]), obs0, pad=0.6) for t in range(11))
-        if path_ok:
-            kw["start"] = (H[0], H[1] + L); kw["end"] = (H[0], H[1] - 1)
-        else:
-            kw["start"] = (H[0] - L, H[1]); kw["end"] = (H[0] + 0.5, H[1])
-    act(hero, 1, frames, FPS, phase=0.0, **kw)
-    if hs.get("expr2"):
-        set_expr(hero, hs.get("expr", "happy"), 1); set_expr(hero, hs["expr2"], max(2, frames // 2))
+    B = Batch()
+    A = SETS[set_name](sc, B, time=tm, seed=spec.get("set_seed", seed), opts=dict(hero_sits=act in ("sit", "study")))
+    B.flush(set_name)
+    festive = spec.get("festive", False) or A.get("festive", False)
+    W = CO.World(B.obs, A.get("bounds"))
+    H = tuple(A["hero"]); hz = H[2]
+    info = dict(set=set_name, time=tm, notes=[])
 
-    # crowd
-    cs = spec.get("crowd", {}) or {}
-    n = max(0, min(int(cs.get("count", 0)), len(anchors["crowd"])))
-    pts = list(anchors["crowd"]); rnd.shuffle(pts)
-    if anchors.get("seated"):
-        pts.sort(key=lambda p: p[1])
-    crowd_c = None
-    if n:
-        obs = obstacles(); placed = [H]; ok = []
-        for p in pts:
-            q = free_spot(p, obs, placed, rnd) if not anchors.get("seated") else p
+    # ---------------- hero placement
+    kw = {}; hero_yaw = 0.0; allow = set(); travel = False; seated = False
+    if act in ("sit", "study"):
+        if A.get("hero_seat"):
+            sx, sy, sz, syaw, sh = A["hero_seat"]; H = (sx, sy, sz); hero_yaw = syaw; kw["seat_h"] = sh; seated = True; allow |= {"hero_seat", "desk", "seat"}
+        else: act = "think" if act == "study" else "idle"
+    if act == "sleep":
+        if A.get("bed"): kw["bed"] = A["bed"]; allow |= set(A["bed"].get("tags", ()))
+        else: act = "idle"
+    if act == "swim":
+        if A.get("swim"): kw["water_z"] = A.get("water_z", 0.0); allow.add("water")
+        else: act = "wave"
+    if act in AC.TRAVEL:
+        lanes = A.get("swim") if act == "swim" else A.get("lanes")
+        lane = lanes[0] if lanes else None
+        speed = {"walk": 3.1, "run": 7.6, "sneak": 1.7, "swim": 2.4}[act]
+        if lane:
+            x0, y0, x1, y1 = lane; LL = math.hypot(x1 - x0, y1 - y0); ux, uy = (x0 - x1) / LL, (y0 - y1) / LL
+            L = min(LL, speed * dur)
+            start = (x1 + ux * L, y1 + uy * L); end = (x1, y1)
+            foot = AC.footprint(act, prop=hs.get("prop") if hs.get("prop") in PROP_KINDS else None)
+            while act != "swim" and L > 2.5 and not W.path_free(start, end, hz, foot, ignore=allow):
+                L -= 0.8; start = (x1 + ux * L, y1 + uy * L)                 # shorten the run until its whole sweep is clear
+            if act != "swim" and not W.path_free(start, end, hz, foot, ignore=allow):
+                info["notes"].append("lane blocked -> idle"); act = "idle"
+            else:
+                kw["start"] = start; kw["end"] = end; travel = True
+                if act != "swim": W.add_path("hero", start, end, hz, foot)
+                H = (end[0], end[1], hz)
+        else: act = "idle"
+    if act in ("fall", "pushup") and not seated:
+        ok = None
+        for dyaw in (0.0, 0.5, -0.5, 1.0, -1.0, math.pi):
+            if W.free(H[0], H[1], hz, dyaw, AC.footprint(act)): ok = dyaw; break
+        if ok is None:
+            info["notes"].append(f"{act}: no room -> {'shock' if act == 'fall' else 'huss'}"); act = "shock" if act == "fall" else "huss"
+        else: hero_yaw = ok
+    hprop = hs.get("prop") if hs.get("prop") in PROP_KINDS else None
+    def hero_foot(tight):
+        f = AC.footprint(act, tight=tight, seated=False, prop=hprop)
+        if act2: f = tuple(max(a, b) for a, b in zip(f, AC.footprint(act2, tight=tight, prop=hprop)))
+        return f
+    foot = hero_foot(False); hero_tight = False
+    if not travel and act not in ("sleep", "swim"):
+        if seated: foot = (foot[0], 1.0, 0.9)
+        elif not W.free(H[0], H[1], hz, hero_yaw, foot):
+            if W.free(H[0], H[1], hz, hero_yaw, hero_foot(True)): foot = hero_foot(True); hero_tight = True
+            else:
+                q = W.find_spot(H[0], H[1], hz, hero_yaw, foot, rnd) or W.find_spot(H[0], H[1], hz, hero_yaw, hero_foot(True), rnd)
+                if q: H = q
+                else: info["notes"].append("hero spot crowded")
+                if not W.free(H[0], H[1], hz, hero_yaw, foot): foot = hero_foot(True); hero_tight = True
+        W.add("hero", H[0], H[1], hz, hero_yaw, foot)
+
+    look_d = dict(HERO); look_d.update(spec.get("hero_look") or {}); look_d.update(hs.get("look", {}) or {})
+    hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=int(spec.get("hero_seed", 1)))
+    hero["root"].rotation_euler.z = hero_yaw
+    custom_look = bool(hs.get("look"))
+
+    # predicted hero track (for camera + crowd look-at) before anything is baked
+    def hero_at(f):
+        if travel:
+            s = min(1.0, (f - 1) / max(1, frames - 1)); a, b = kw["start"], kw["end"]
+            return (a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, hz if act != "swim" else kw["water_z"] + 0.3 - CAM.HEAD)
+        if act == "sleep": return (A["bed"]["pos"][0] + 3.9, A["bed"]["pos"][1], A["bed"]["pos"][2] + 0.5 - CAM.HEAD)
+        return H
+    pred = {f: hero_at(f) + (0.0,) for f in range(1, frames + 1)}
+    hero_head = lambda f: (pred[f][0], pred[f][1], pred[f][2] + CAM.HEAD)
+
+    # ---------------- crowd placement (positions only)
+    n_req = max(0, min(int(cs.get("count", 0) or 0), 16))
+    ca = cs.get("action", "idle") if cs.get("action") in AC.POSES else "idle"
+    if ca in AC.TRAVEL + ("sleep", "fall", "spin", "pushup", "swim", "study"): ca = "cheer" if ca == "spin" else "idle"
+    crowd = []      # dicts: pos, yaw, action, seat
+    if n_req:
+        seats = list(A.get("seats", []))
+        if seats and ca in AC.SEATED_OK:
+            for (x, y, z, yaw, sh) in seats:
+                if len(crowd) >= n_req: break
+                if seated and abs(x - H[0]) < 1.0 and abs(y - H[1]) < 1.0: continue
+                a = AC.crowd_variant(ca, rnd) if ca not in ("sit",) else "sit"
+                if a not in AC.SEATED_OK: a = ca
+                if A.get("narrow") and a not in NARROW_OK: a = "sit"
+                sf = (AC.footprint(a, tight=True)[0] if a != "sit" else 1.7, 1.0, 0.9)
+                if not W.free(x, y, z, yaw, sf, pad=0.05, ignore=("seat", "desk", "hero_seat")): continue
+                crowd.append(dict(pos=(x, y, z), yaw=yaw, action=a, seat=sh)); W.add(f"npc{len(crowd) - 1}", x, y, z, yaw, sf)
+        front = bool(A.get("audience_front"))
+        for (x, y, z) in crowd_candidates(A, H, rnd):
+            if len(crowd) >= n_req: break
+            a = AC.crowd_variant(ca, rnd)
+            if A.get("narrow") and a not in NARROW_OK: a = "idle"
+            cprop = cs.get("prop") if cs.get("prop") in PROP_KINDS else None
+            ft = AC.footprint(a, tight=True, prop=cprop)
+            yaw = face_yaw((x, y), (H[0], H[1]))
+            if not front: yaw = max(-0.95, min(0.95, yaw)) if abs(yaw) < 2.2 else max(-0.5, min(0.5, AC._wrap(yaw - math.pi) * -0.4))
+            if cs.get("look_at") == "camera" and not front: yaw *= 0.3
+            q = (x, y, z) if W.free(x, y, z, yaw, ft, pad=0.15) else None
+            if q is None:
+                a = "idle"; ft = AC.footprint(a, tight=True, prop=cprop)     # try a calmer reaction that needs less room
+                q = (x, y, z) if W.free(x, y, z, yaw, ft, pad=0.15) else None
             if q is None: continue
-            ok.append(q); placed.append(q)
-            if len(ok) >= n: break
-        pts = ok; n = len(pts)
-    if n:
-        crowd_c = (sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n, sum(p[2] for p in pts) / n)
-        for i, p in enumerate(pts):
-            lk = npc_look(rnd, cs.get("hats", "random"), festive)
-            expr = cs.get("expr", "happy")
-            if cs.get("mixed_expr"): expr = rnd.choice(["happy", "laugh", "grin", "shock", "calm"])
-            r = make_char(f"npc{i}", lk, p, expr, seed=i)
-            if anchors.get("crowd_faces_away"): face_towards(r, (H[0], H[1]))
-            else: face_towards(r, (H[0], H[1] - 6) if cs.get("look_at") != "camera" else (p[0], p[1] - 10))
-            ca = cs.get("action", "idle")
-            if anchors.get("seated") and ca in ("idle", "stare", "talk", "laugh", "phone"): ca = "sit" if ca != "phone" else "phone"
-            if anchors.get("seated") and ca in ("sit", "study"):
-                r["root"].rotation_euler.z = math.pi * 0 + math.atan2(0, 1)  # face the board (+Y is board) -> back to camera
-                r["root"].rotation_euler.z = math.pi
-            if cs.get("prop"):
-                pr = prop(cs["prop"], r)
-                if pr is not None and ca in ("cheer", "jump", "dance", "spin", "wave") and pr.parent == r["handR"]:
-                    pr.rotation_euler.x += math.pi
-            ACTIONS.get(ca, ACTIONS["idle"])(r, 1, frames, FPS, phase=rnd.uniform(0, 3))
+            crowd.append(dict(pos=q, yaw=yaw, action=a, seat=None)); W.add(f"npc{len(crowd) - 1}", q[0], q[1], q[2], yaw, ft)
+    crowd_pts = [c["pos"] for c in crowd]
+    info["crowd"] = len(crowd)
 
-    # camera
-    camera_shot(sc, spec.get("camera", "medium"), spec.get("move", "push"), H, anchors, crowd_c, frames, rnd)
+    # ---------------- camera
+    kind = spec.get("camera", "medium"); move = spec.get("move", "push")
+    if act == "swim" and kind != "wide": kind = "top"
+    cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")),
+                  head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))
+    cam_pos = CAM.positions(cp)
+    cam_at = lambda f: cam_pos[min(len(cam_pos), max(1, f)) - 1]
+    info["camera"] = (cp["kind"], cp["move"], round(cp["cost"], 1))
 
-    # fx
-    for fx in spec.get("fx", []) or []:
-        if fx in ("confetti", "money_rain", "snow"): fx_fall(fx, frames, H, rnd)
-        elif fx in ("zzz", "hearts", "sweat"): fx_float(fx, frames, hero, rnd)
-    return sc
+    # ---------------- hero animation
+    hero_look_w = 0.0 if act in ("sleep", "swim", "pushup", "study") else (0.9 if cp["kind"] not in ("ots", "crowd") else 0.4)
+    track = AC.animate(hero, act, 1, frames, fps, seed=seed, vary=0.0, t0=t0, action2=act2, look=cam_at, look_w=hero_look_w,
+                       base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight, **kw)
+    speech = spec.get("speech") if (not custom_look and act in TALKY) else None
+    key_faces(hero, AC.face_track(hs.get("expr", "happy"), 1, frames, fps, seed=seed, expr2=hs.get("expr2"), speech=speech,
+                                  talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk")), 1, frames)
+    pr = hs.get("prop")
+    if act == "lift" and not pr: barbell(hero)
+    elif pr in PROP_KINDS: prop(pr, hero)
+
+    # ---------------- crowd animation
+    chars = {"hero": hero["root"]}; allow_map = {"hero": allow}
+    for i, c in enumerate(crowd):
+        lk = npc_look(rnd, cs.get("hats", "random"), festive)
+        expr = cs.get("expr", "happy")
+        if cs.get("mixed_expr") or rnd.random() < 0.25:
+            near = {"happy": ("happy", "grin", "laugh"), "laugh": ("laugh", "grin", "happy"), "shock": ("shock", "scared", "shock"), "sad": ("sad", "cry", "neutral"),
+                    "angry": ("angry", "neutral", "angry"), "neutral": ("neutral", "calm", "smug"), "calm": ("calm", "happy", "neutral"), "grin": ("grin", "smug", "happy")}
+            expr = rnd.choice(near.get(expr, (expr,)))
+        r = make_char(f"npc{i}", lk, c["pos"], expr, seed=rnd.randint(0, 9999))
+        r["root"].rotation_euler.z = c["yaw"]
+        glance = rnd.random() < 0.3; g0 = rnd.randint(4, max(5, frames - 8)); g1 = g0 + rnd.randint(8, 16)
+        offs = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.2, 0.3))
+        def look(f, glance=glance, g0=g0, g1=g1, offs=offs):
+            if glance and g0 <= f <= g1: return cam_at(f)
+            hx, hy, hzz = track[min(frames, max(1, f - 3))][:3]
+            return (hx + offs[0], hy, hzz + CAM.HEAD + offs[1])
+        if cs.get("look_at") == "camera": look = cam_at
+        delay = rnd.uniform(0.0, 0.42) if c["action"] in AC.CROWD_MIX or c["action"] in AC.ONE_SHOT else 0.0
+        AC.animate(r, c["action"], 1, frames, fps, seed=seed * 31 + i, vary=1.0, t0=t0, delay=delay if dur > 1.0 else delay * 0.4, mirror=rnd.random() < 0.5,
+                   look=look, look_w=0.85 if c["action"] not in ("phone", "cry", "facepalm") else 0.2, base=c["pos"], base_yaw=c["yaw"],
+                   var=rnd.randint(0, 11), seated=c["seat"], seat_h=c["seat"] or 1.35, tight=True)
+        key_faces(r, AC.face_track(expr, 1, frames, fps, seed=seed * 7 + i, talk=c["action"] == "talk"), 1, frames)
+        if cs.get("prop") in PROP_KINDS and c["action"] not in ("clap", "phone", "facepalm", "cry", "think", "lift"): prop(cs["prop"], r)
+        elif c["action"] == "phone": prop("phone", r)
+        chars[f"npc{i}"] = r["root"]; allow_map[f"npc{i}"] = {"seat", "desk"} if c["seat"] else set()
+
+    cam = CAM.build(sc, cp, focus_fn=hero_head if cp["kind"] not in ("crowd", "wide") else None)
+
+    # ---------------- effects
+    fxs = list(spec.get("fx", []) or [])
+    if act in ("shock", "scared") and "exclaim" not in fxs and not custom_look and frames >= 16: fxs.append("exclaim")
+    ceil = A["bounds"][4] + 0.6 if A.get("bounds") else None
+    for fx in fxs:
+        if fx in FX.FALLING: FX.fall(fx, frames, (H[0], H[1], hz), rnd, fps, t0=t0, ceiling=ceil, area=(9, 7) if not A.get("narrow") else (3.5, 8))
+        elif fx in FX.FLOATING: FX.floaters(fx, frames, hero, rnd, fps)
+    for amb in A.get("ambient", []):
+        if amb == "snow" and "snow" in fxs: continue
+        FX.ambient(amb, frames, (H[0], H[1], hz), random.Random(spec.get("set_seed", seed)), fps, t0=t0, bounds=A.get("bounds"))
+    sc["cv_info"] = json.dumps(info)
+    return sc, dict(chars=chars, obs=B.obs, allow=allow_map, info=info, cam=cam, world=W, track=track)
+
+
+def run_audit(sc, ctx, frames):
+    fs = sorted(set([1, frames] + [1 + int(k * (frames - 1) / 5) for k in range(1, 5)]))
+    found = CO.audit(sc, ctx["chars"], ctx["obs"], fs, allow=ctx["allow"])
+    cam = ctx["cam"]; W = ctx["world"]
+    for f in fs:
+        sc.frame_set(f)
+        p = tuple(cam.matrix_world.translation)
+        ins = W.point_inside(p, 0.3)
+        if ins: found.append((f, "camera", ins, 0.3))
+        for n, r in ctx["chars"].items():
+            c = r.matrix_world.translation
+            if math.hypot(p[0] - c.x, p[1] - c.y) < 1.4 and c.z - 0.3 < p[2] < c.z + 5.0: found.append((f, "camera", n, 1.4))
+    return found
 
 
 def main():
@@ -322,11 +330,24 @@ def main():
         a, b = sys.argv[sys.argv.index("--frames") + 1].split("-"); only = (int(a), int(b))
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    sc = build_shot(spec)
+    sc, ctx = build_shot(spec)
     render_settings(sc, preview)
+    print(f"[director] built {spec.get('id', '?')} in {time.time() - t0:.1f}s {ctx['info']}")
+    if "--audit" in sys.argv:
+        found = run_audit(sc, ctx, int(spec["frames"]))
+        print(f"[audit] {spec.get('id', '?')} {len(found)} intersections {found[:12]}")
+        json.dump(dict(id=spec.get("id"), info=ctx["info"], found=found), open(os.path.join(out, "audit.json"), "w"))
+        if "--still" not in sys.argv and "--strip" not in sys.argv: return
     if only: sc.frame_start, sc.frame_end = only
-    if "--still" in sys.argv:
-        sc.frame_set(max(1, int(spec["frames"]) // 2))
+    if "--strip" in sys.argv:       # N evenly spaced stills (to eyeball the motion)
+        n = int(sys.argv[sys.argv.index("--strip") + 1]); F = int(spec["frames"])
+        for k in range(n):
+            f = 1 + round(k * (F - 1) / max(1, n - 1)); sc.frame_set(f)
+            sc.render.filepath = os.path.join(out, f"strip_{k:02d}.jpg"); bpy.ops.render.render(write_still=True)
+    elif "--still" in sys.argv:
+        f = max(1, int(spec["frames"]) // 2)
+        if "--at" in sys.argv: f = int(sys.argv[sys.argv.index("--at") + 1])
+        sc.frame_set(f)
         sc.render.filepath = os.path.join(out, "still.jpg"); bpy.ops.render.render(write_still=True)
     else:
         sc.render.filepath = os.path.join(out, "f_")

@@ -1,234 +1,499 @@
-"""Cubeville 3D engine: blocky characters + town props, rendered with Blender Workbench (no GPU)."""
-import bpy, math
-from mathutils import Vector
+"""Cubeville 3D engine core: materials, batched static geometry, block characters and hand props (Blender + Cycles).
+
+Static scenery is accumulated in a Batch (thousands of boxes -> a handful of mesh objects), which keeps scene build and
+per-frame sync fast and records every solid piece as an obstacle box for the collision system.
+Characters are separate objects (they animate) but share mesh data.
+"""
+import bpy, bmesh, math, os
+from contextlib import contextmanager
+from mathutils import Vector, Matrix, Euler
+
 
 def hexcol(h, a=1.0):
-    h = h.lstrip('#'); r, g, b = (int(h[i:i+2], 16) / 255 for i in (0, 2, 4))
-    # sRGB -> linear
-    f = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    h = h.lstrip('#'); r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    f = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4   # sRGB -> linear
     return (f(r), f(g), f(b), a)
 
-_mats = {}
-def mat(h):
-    if h not in _mats:
-        m = bpy.data.materials.new(h); m.diffuse_color = hexcol(h)
-        m.roughness = 0.6; m.use_nodes = True
-        bsdf = m.node_tree.nodes.get("Principled BSDF")
-        bsdf.inputs["Base Color"].default_value = hexcol(h)
-        bsdf.inputs["Roughness"].default_value = 0.55
-        _mats[h] = m
-    return _mats[h]
 
+def shade(h, k):
+    """Lighter (k>1) / darker (k<1) version of a hex colour."""
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    c = [max(0, min(255, int(v * k + (255 * (k - 1) * 0.35 if k > 1 else 0)))) for v in c]
+    return "#%02X%02X%02X" % tuple(c)
+
+
+# ---------------------------------------------------------------- materials
+_mats = {}
 _imgs = {}
+_meshes = {}
+
+
+def _new_mat(key):
+    m = bpy.data.materials.new(key); m.use_nodes = True
+    return m, m.node_tree, m.node_tree.nodes["Principled BSDF"]
+
+
+def _set(b, name, v):
+    if name in b.inputs: b.inputs[name].default_value = v
+
+
+def mat(h, rough=0.5, metal=0.0, emit=0.0, coat=0.0):
+    """Plain coloured material. emit>0 makes it glow (lamps, screens, windows)."""
+    key = f"{h}:{rough}:{metal}:{emit}:{coat}"
+    if key not in _mats:
+        m, nt, b = _new_mat(key)
+        m.diffuse_color = hexcol(h)
+        _set(b, "Base Color", hexcol(h)); _set(b, "Roughness", rough); _set(b, "Metallic", metal)
+        if coat: _set(b, "Coat Weight", coat); _set(b, "Coat Roughness", 0.15)
+        if emit: _set(b, "Emission Color", hexcol(h)); _set(b, "Emission Strength", emit)
+        _mats[key] = m
+    return _mats[key]
+
+
+def emissive(h, strength=4.0):
+    return mat(h, emit=strength)
+
+
+def tex_mat(kind, c1, c2=None, scale=1.0, rough=0.65, axis="z", c3=None, emit=0.0):
+    """Procedural two-tone surface (no image, no extra rays): noise | planks | tiles | bricks | checker | water | sand.
+    axis = normal of the surface it is meant for ('z' floors, 'y' back walls, 'x' side walls)."""
+    c2 = c2 or shade(c1, 0.86)
+    key = f"tex:{kind}:{c1}:{c2}:{c3}:{scale}:{rough}:{axis}:{emit}"
+    if key in _mats: return _mats[key]
+    m, nt, b = _new_mat(key)
+    m.diffuse_color = hexcol(c1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    if axis == "y": mp.inputs["Rotation"].default_value = (math.pi / 2, 0, 0)
+    elif axis == "x": mp.inputs["Rotation"].default_value = (math.pi / 2, 0, math.pi / 2)
+    col = None
+    if kind in ("planks", "tiles", "bricks"):
+        t = nt.nodes.new("ShaderNodeTexBrick")
+        t.inputs["Color1"].default_value = hexcol(c1); t.inputs["Color2"].default_value = hexcol(c2)
+        t.inputs["Mortar"].default_value = hexcol(c3 or shade(c1, 0.7))
+        w, hgt, mortar = {"planks": (4.0, 0.55, 0.012), "tiles": (1.0, 1.0, 0.02), "bricks": (1.0, 0.42, 0.025)}[kind]
+        t.inputs["Scale"].default_value = 1.0 / scale
+        t.inputs["Brick Width"].default_value = w; t.inputs["Row Height"].default_value = hgt
+        t.inputs["Mortar Size"].default_value = mortar; t.inputs["Bias"].default_value = 0.0
+        if kind == "tiles": t.offset = 0.0
+        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"]); col = t.outputs["Color"]
+    elif kind == "checker":
+        t = nt.nodes.new("ShaderNodeTexChecker")
+        t.inputs["Color1"].default_value = hexcol(c1); t.inputs["Color2"].default_value = hexcol(c2)
+        t.inputs["Scale"].default_value = 1.0 / scale
+        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"]); col = t.outputs["Color"]
+    else:  # noise based
+        t = nt.nodes.new("ShaderNodeTexNoise")
+        t.inputs["Scale"].default_value = {"noise": 0.35, "water": 0.5, "sand": 1.6}.get(kind, 0.35) / scale
+        t.inputs["Detail"].default_value = 2.0 if kind != "sand" else 4.0
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.38; ramp.color_ramp.elements[0].color = hexcol(c1)
+        ramp.color_ramp.elements[1].position = 0.62; ramp.color_ramp.elements[1].color = hexcol(c2)
+        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"]); nt.links.new(t.outputs["Fac"] if "Fac" in t.outputs else t.outputs[0], ramp.inputs[0])
+        col = ramp.outputs["Color"]
+    nt.links.new(col, b.inputs["Base Color"])
+    _set(b, "Roughness", 0.12 if kind == "water" else rough)
+    if emit:
+        nt.links.new(col, b.inputs["Emission Color"]); _set(b, "Emission Strength", emit)
+    _mats[key] = m; return m
+
+
 def _img(path):
     if path not in _imgs:
         _imgs[path] = bpy.data.images.load(path, check_existing=True)
     return _imgs[path]
 
-def decal_mat(path):
-    """Transparent image (face / logo) material."""
-    key = "decal:" + path
+
+def decal_mat(path, emit=0.0):
+    """Transparent image (face / logo / poster) material."""
+    key = f"decal:{path}:{emit}"
     if key in _mats: return _mats[key]
-    m = bpy.data.materials.new(key); m.use_nodes = True
-    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    m, nt, b = _new_mat(key)
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = _img(path); t.interpolation = 'Cubic'
     nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
-    b.inputs["Roughness"].default_value = 0.6
+    _set(b, "Roughness", 0.6)
+    if emit:
+        nt.links.new(t.outputs["Color"], b.inputs["Emission Color"]); _set(b, "Emission Strength", emit)
     _mats[key] = m; return m
+
 
 def pattern_mat(path, scale=0.5):
     """Tiling fabric pattern projected on all faces (box projection, object space)."""
     key = f"pat:{path}:{scale}"
     if key in _mats: return _mats[key]
-    m = bpy.data.materials.new(key); m.use_nodes = True
-    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    m, nt, b = _new_mat(key)
     tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (scale, scale, scale)
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = _img(path); t.projection = 'BOX'; t.projection_blend = 0.2
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
     nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
-    b.inputs["Roughness"].default_value = 0.75
+    _set(b, "Roughness", 0.75)
     _mats[key] = m; return m
 
-def plane(name, w, h, loc, material, parent=None, rot=(math.pi / 2, 0, 0)):
-    bpy.ops.mesh.primitive_plane_add(size=1)
-    o = bpy.context.active_object; o.name = name
-    o.scale = (w, h, 1); bpy.ops.object.transform_apply(scale=True)
-    o.rotation_euler = rot; o.location = loc
-    o.data.materials.append(material)
-    if parent: o.parent = parent
-    return o
 
-def box(name, size, loc, color, parent=None, bevel=0.0, material=None):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
-    o = bpy.context.active_object; o.name = name
-    o.scale = size; bpy.ops.object.transform_apply(scale=True)
-    o.location = loc
-    o.data.materials.append(material or mat(color))
-    if bevel:
-        m = o.modifiers.new("bev", "BEVEL"); m.width = bevel; m.segments = 4 if bevel > 0.1 else 2
-        m.limit_method = 'NONE'
-        try: bpy.ops.object.shade_auto_smooth(angle=0.6)
-        except Exception: pass
-    if parent: o.parent = parent
-    return o
+def _as_mat(c):
+    return c if isinstance(c, bpy.types.Material) else mat(c)
 
-def empty(name, loc, parent=None):
+
+# ---------------------------------------------------------------- primitive mesh data (unit shapes)
+_BOX_V = [(-.5, -.5, -.5), (.5, -.5, -.5), (.5, .5, -.5), (-.5, .5, -.5), (-.5, -.5, .5), (.5, -.5, .5), (.5, .5, .5), (-.5, .5, .5)]
+_BOX_F = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+
+
+def _cyl_data(n, r1, r2, h):
+    """Cylinder / cone / frustum along Z centred at the origin. r2=0 -> cone."""
+    vs = []; fs = []
+    for k in range(n):
+        a = 2 * math.pi * k / n; vs.append((r1 * math.cos(a), r1 * math.sin(a), -h / 2))
+    if r2 > 1e-6:
+        for k in range(n):
+            a = 2 * math.pi * k / n; vs.append((r2 * math.cos(a), r2 * math.sin(a), h / 2))
+        for k in range(n):
+            j = (k + 1) % n; fs.append((k, j, n + j, n + k))
+        fs.append(tuple(range(n - 1, -1, -1))); fs.append(tuple(range(n, 2 * n)))
+    else:
+        vs.append((0, 0, h / 2))
+        for k in range(n):
+            fs.append((k, (k + 1) % n, n))
+        fs.append(tuple(range(n - 1, -1, -1)))
+    return vs, fs
+
+
+def _sphere_data(n, r):
+    rings = max(4, n // 2); vs = [(0, 0, r)]; fs = []
+    for i in range(1, rings):
+        ph = math.pi * i / rings
+        for k in range(n):
+            a = 2 * math.pi * k / n; vs.append((r * math.sin(ph) * math.cos(a), r * math.sin(ph) * math.sin(a), r * math.cos(ph)))
+    vs.append((0, 0, -r)); last = len(vs) - 1
+    for k in range(n):
+        fs.append((0, 1 + k, 1 + (k + 1) % n))
+    for i in range(rings - 2):
+        for k in range(n):
+            a = 1 + i * n + k; b2 = 1 + i * n + (k + 1) % n
+            fs.append((a, a + n, b2 + n, b2))
+    base = 1 + (rings - 2) * n
+    for k in range(n):
+        fs.append((base + k, last, base + (k + 1) % n))
+    return vs, fs
+
+
+def _mesh_from(name, vs, fs, smooth=False, sharp_angle=None):
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
+    if smooth:
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+        if sharp_angle is not None and hasattr(me, "set_sharp_from_angle"):
+            me.set_sharp_from_angle(angle=sharp_angle)
+    return me
+
+
+# ---------------------------------------------------------------- batched static geometry
+BEVELS = (0.0, 0.03, 0.07, 0.14, 0.26)
+
+
+class Batch:
+    """Accumulates static scenery. box()/cyl()/sphere() take world coordinates, or local ones inside `with B.at(...)`.
+    Every solid piece is remembered in .obs as (x0, x1, y0, y1, z0, z1, tag) for collision tests."""
+
+    def __init__(self):
+        self.groups = {}; self.mats = []; self.mat_i = {}
+        self.obs = []; self.stack = [Matrix.Identity(4)]
+        self.objects = []
+
+    @contextmanager
+    def at(self, loc=(0, 0, 0), rz=0.0, rot=None, scale=1.0):
+        M = Matrix.Translation(loc) @ (Euler(rot).to_matrix().to_4x4() if rot else Matrix.Rotation(rz, 4, 'Z'))
+        if scale != 1.0: M = M @ Matrix.Scale(scale, 4)
+        self.stack.append(self.stack[-1] @ M)
+        try: yield self
+        finally: self.stack.pop()
+
+    def world(self, p):
+        return tuple(self.stack[-1] @ Vector(p))
+
+    def _mi(self, m):
+        k = m.name
+        if k not in self.mat_i: self.mat_i[k] = len(self.mats); self.mats.append(m)
+        return self.mat_i[k]
+
+    def _add(self, vs, fs, material, bevel, smooth, solid, tag, M):
+        W = self.stack[-1] @ M
+        wv = [W @ Vector(v) for v in vs]
+        key = (bevel, smooth)
+        g = self.groups.setdefault(key, ([], [], []))
+        off = len(g[0]); g[0].extend(v[:] for v in wv)
+        g[1].extend(tuple(i + off for i in f) for f in fs); g[2].extend([self._mi(material)] * len(fs))
+        xs = [v.x for v in wv]; ys = [v.y for v in wv]; zs = [v.z for v in wv]
+        box = (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs), tag)
+        if solid and box[5] - box[4] > 0.12: self.obs.append(box)
+        return box
+
+    def box(self, size, loc, color, bevel=0.03, rot=None, rz=0.0, solid=True, tag=""):
+        bevel = min(bevel, 0.3 * min(size))
+        bevel = 0.0 if bevel < 0.012 else min(BEVELS, key=lambda b: abs(b - bevel))
+        M = Matrix.Translation(loc) @ (Euler(rot).to_matrix().to_4x4() if rot else Matrix.Rotation(rz, 4, 'Z')) @ Matrix.Diagonal((*size, 1.0))
+        return self._add(_BOX_V, _BOX_F, _as_mat(color), bevel, bevel > 0, solid, tag, M)
+
+    def cyl(self, r, h, loc, color, r2=None, n=16, rot=None, solid=True, tag=""):
+        vs, fs = _cyl_data(n, r, r if r2 is None else r2, h)
+        M = Matrix.Translation(loc) @ (Euler(rot).to_matrix().to_4x4() if rot else Matrix.Identity(4))
+        return self._add(vs, fs, _as_mat(color), -1.0, True, solid, tag, M)
+
+    def sphere(self, r, loc, color, scale=(1, 1, 1), n=12, solid=True, tag=""):
+        vs, fs = _sphere_data(n, r)
+        M = Matrix.Translation(loc) @ Matrix.Diagonal((*scale, 1.0))
+        return self._add(vs, fs, _as_mat(color), -2.0, True, solid, tag, M)
+
+    def block(self, x0, x1, y0, y1, z0, z1, tag="block"):
+        """Invisible obstacle (keep characters out of an area). Local coordinates inside `with B.at(...)`."""
+        M = self.stack[-1]
+        ws = [M @ Vector((x, y, z)) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+        self.obs.append((min(v.x for v in ws), max(v.x for v in ws), min(v.y for v in ws), max(v.y for v in ws), min(v.z for v in ws), max(v.z for v in ws), tag))
+
+    def flush(self, name="set"):
+        """Create the mesh objects. Call once, after everything has been added."""
+        sc = bpy.context.scene
+        for (bevel, smooth), (vs, fs, mi) in self.groups.items():
+            me = _mesh_from(f"{name}_{bevel}", vs, fs)
+            for m in self.mats: me.materials.append(m)
+            me.polygons.foreach_set("material_index", mi)
+            o = bpy.data.objects.new(f"{name}_{bevel}", me); sc.collection.objects.link(o)
+            if bevel > 0:
+                md = o.modifiers.new("bev", "BEVEL"); md.width = bevel; md.segments = 2
+                md.limit_method = 'ANGLE'; md.angle_limit = 0.6
+                me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+                try: md.harden_normals = True
+                except Exception: pass
+            elif bevel < 0:
+                me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+                if hasattr(me, "set_sharp_from_angle"): me.set_sharp_from_angle(angle=0.9)
+            self.objects.append(o)
+        self.groups = {}
+        return self.objects
+
+
+# ---------------------------------------------------------------- dynamic parts (characters, props, fx)
+def empty(name, loc=(0, 0, 0), parent=None):
     e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e)
     e.location = loc
     if parent: e.parent = parent
     return e
 
-def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants="#2F4A7A",
-              hat="#E8553A", hat_style="cap", hair="#5A3A1E", pattern=None, logo=None, expr="happy"):
-    """Blocky character ~4.4 units tall. pattern=(png_path) for printed shirts, logo=png decal on chest.
-    Returns rig dict (empties to animate) + 'faces' {expr: plane}."""
-    import textures as T, os
+
+def _bevel_box_mesh(size, bevel, mats=1, split_z=None):
+    """Shared, pre-bevelled box mesh. split_z: faces whose centre is below it use material slot 1."""
+    key = ("box", tuple(round(s, 4) for s in size), round(bevel, 3), split_z)
+    if key in _meshes: return _meshes[key]
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))
+    if split_z is not None:
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, split_z), plane_no=(0, 0, 1))
+    if bevel > 0:
+        bw = min(bevel, 0.45 * min(size))
+        sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0) > 0.5]
+        bmesh.ops.bevel(bm, geom=sharp, offset=bw, segments=3, profile=0.5, affect='EDGES', clamp_overlap=True)
+    me = bpy.data.meshes.new("part"); bm.to_mesh(me); bm.free()
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    if split_z is not None:
+        for p in me.polygons: p.material_index = 1 if p.center.z < split_z else 0
+    _meshes[key] = me; return me
+
+
+def _prim_mesh(kind, *a):
+    key = (kind,) + tuple(round(x, 4) if isinstance(x, float) else x for x in a)
+    if key not in _meshes:
+        if kind == "cyl": vs, fs = _cyl_data(a[0], a[1], a[2], a[3])
+        else: vs, fs = _sphere_data(a[0], a[1])
+        _meshes[key] = _mesh_from(kind, vs, fs, smooth=True, sharp_angle=0.9)
+    return _meshes[key]
+
+
+def _obj(name, me, loc, materials, parent=None, rot=None):
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    while len(me.materials) < len(materials): me.materials.append(None)
+    for i, m in enumerate(materials):
+        o.material_slots[i].link = 'OBJECT'; o.material_slots[i].material = _as_mat(m)
+    o.location = loc
+    if rot: o.rotation_euler = rot
+    if parent: o.parent = parent
+    return o
+
+
+def box(name, size, loc, color, parent=None, bevel=0.0, material=None, rot=None, color2=None, split_z=None):
+    """A single (animatable) box object. color2 + split_z -> two-tone box (sleeve/skin, trouser/shoe)."""
+    me = _bevel_box_mesh(size, bevel, split_z=split_z if color2 else None)
+    return _obj(name, me, loc, [material or color] + ([color2] if color2 else []), parent, rot)
+
+
+def cyl(name, r, h, loc, color, parent=None, r2=None, n=20, rot=None):
+    return _obj(name, _prim_mesh("cyl", n, float(r), float(r if r2 is None else r2), float(h)), loc, [color], parent, rot)
+
+
+def sphere(name, r, loc, color, parent=None, scale=None, n=16):
+    o = _obj(name, _prim_mesh("sph", n, float(r)), loc, [color], parent)
+    if scale: o.scale = scale
+    return o
+
+
+def plane(name, w, h, loc, material, parent=None, rot=(math.pi / 2, 0, 0)):
+    key = ("plane", round(w, 4), round(h, 4))
+    if key not in _meshes:
+        me = bpy.data.meshes.new("plane")
+        me.from_pydata([(-w / 2, -h / 2, 0), (w / 2, -h / 2, 0), (w / 2, h / 2, 0), (-w / 2, h / 2, 0)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new(name="UVMap")
+        for i, co in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[i].uv = co
+        me.update(); _meshes[key] = me
+    return _obj(name, _meshes[key], loc, [material], parent, rot)
+
+
+# ---------------------------------------------------------------- characters
+HAIR_STYLES = ("short", "long", "bun", "spiky", "ponytail", "flat", "curly")
+HEAD = (1.46, 1.34, 1.34)      # width, depth, height of the head block
+FACE_Y = -HEAD[1] / 2 - 0.008
+
+
+def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants="#2F4A7A", hat="#E8553A", hat_style="cap",
+              hair="#5A3A1E", pattern=None, logo=None, expr="happy", shoes=None, sleeves="long", hair_style=None, variant=0):
+    """Cubeville townsperson, ~4.7 units tall: chunky rounded head with a drawn 2D face, block body, mitten hands, shoes.
+    Returns the rig dict: empties to animate + 'faces' {name: plane} (created lazily by face_plane)."""
     root = empty(name, loc)
     hips = empty(name + "_hips", (0, 0, 1.6), root)
-    shirt_m = pattern_mat(pattern) if pattern else None
-    box(name + "_torso", (1.7, 0.85, 1.65), (0, 0, 0.82), shirt, hips, 0.09, shirt_m)
+    torso = empty(name + "_torso", (0, 0, 0), hips)          # leans / twists without dragging the legs
+    shirt_m = pattern_mat(pattern) if pattern else mat(shirt, rough=0.7)
+    skin_m = mat(skin, rough=0.55); pants_m = mat(pants, rough=0.75)
+    shoes = shoes or ("#F4F4F4", "#2E2E3A", "#E8553A", "#3A6FE8", "#5A3A1E")[variant % 5]
+    box(name + "_body", (1.7, 0.86, 1.68), (0, 0, 0.83), None, torso, 0.1, shirt_m)
+    box(name + "_belt", (1.72, 0.88, 0.2), (0, 0, 0.06), None, torso, 0.05, pants_m)
     if logo:
-        plane(name + "_logo", 1.2, 1.2, (0, -0.432, 0.85), decal_mat(logo), hips)
-    neck = empty(name + "_neck", (0, 0, 1.65), hips)
-    box(name + "_head", (1.35, 1.25, 1.3), (0, 0, 0.68), skin, neck, 0.24)
-    faces = {}
-    for e in T.EXPRESSIONS:
-        p = os.path.join(T.OUT, f"face_{e}.png")
-        if not os.path.exists(p): T.save(T.face(e), f"face_{e}")
-        f = plane(f"{name}_face_{e}", 1.15, 1.15, (0, -0.632, 0.62), decal_mat(os.path.abspath(p)), neck)
-        f.hide_render = (e != expr); faces[e] = f
+        plane(name + "_logo", 1.2, 1.2, (0, -0.44, 0.9), decal_mat(logo), torso)
+    neck = empty(name + "_neck", (0, 0, 1.67), torso)
+    box(name + "_head", HEAD, (0, 0, 0.69), None, neck, 0.3, skin_m)
+    hs = hair_style or HAIR_STYLES[variant % len(HAIR_STYLES)]
+    hair_m = mat(hair, rough=0.8); hat_m = mat(hat, rough=0.7)
+    W, D, Hh = HEAD
     if hat_style == "cap":
-        box(name + "_cap", (1.42, 1.32, 0.42), (0, 0, 1.38), hat, neck, 0.16)
-        box(name + "_brim", (1.3, 0.62, 0.09), (0, -0.86, 1.22), hat, neck, 0.04)
+        box(name + "_cap", (W + 0.08, D + 0.08, 0.46), (0, 0, 1.36), None, neck, 0.18, hat_m)
+        box(name + "_brim", (W - 0.1, 0.66, 0.1), (0, -0.9, 1.2), None, neck, 0.04, hat_m)
+        box(name + "_hairb", (W + 0.04, 0.3, 0.5), (0, D / 2 - 0.1, 0.95), None, neck, 0.1, hair_m)
     elif hat_style == "beanie":
-        box(name + "_beanie", (1.46, 1.36, 0.62), (0, 0, 1.36), hat, neck, 0.25)
-        box(name + "_cuff", (1.5, 1.4, 0.2), (0, 0, 1.12), hat, neck, 0.08)
-    elif hat_style == "hair":
-        box(name + "_hair", (1.42, 1.32, 0.34), (0, 0.04, 1.34), hair, neck, 0.15)
-        box(name + "_hairback", (1.42, 0.32, 0.95), (0, 0.5, 0.88), hair, neck, 0.1)
+        box(name + "_beanie", (W + 0.1, D + 0.1, 0.64), (0, 0, 1.36), None, neck, 0.26, hat_m)
+        box(name + "_cuff", (W + 0.16, D + 0.16, 0.22), (0, 0, 1.12), None, neck, 0.08, mat(shade(hat, 0.8), rough=0.8))
+        sphere(name + "_pom", 0.2, (0, 0, 1.78), mat(shade(hat, 1.3), rough=0.9), neck)
     elif hat_style == "party":
-        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.45, depth=0.95, location=(0, 0, 1.75))
-        cone = bpy.context.active_object; cone.data.materials.append(pattern_mat(pattern) if pattern else mat(hat)); cone.parent = neck
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(0, 0, 2.25)); pom = bpy.context.active_object
-        pom.data.materials.append(mat("#FFFFFF")); pom.parent = neck
+        box(name + "_hair", (W + 0.06, D + 0.06, 0.3), (0, 0.03, 1.3), None, neck, 0.13, hair_m)
+        cyl(name + "_cone", 0.46, 1.0, (0, 0, 1.9), pattern_mat(pattern) if pattern else hat_m, neck, r2=0.0)
+        sphere(name + "_pom", 0.13, (0, 0, 2.42), "#FFFFFF", neck)
+    elif hat_style == "hair":
+        top = box(name + "_hair", (W + 0.07, D + 0.07, 0.36), (0, 0.03, 1.3), None, neck, 0.15, hair_m)
+        if hs in ("short", "flat"):
+            box(name + "_hairb", (W + 0.06, 0.34, 0.7 if hs == "short" else 0.45), (0, D / 2 - 0.1, 1.0), None, neck, 0.1, hair_m)
+            if hs == "flat": top.scale.z = 1.5; top.location.z = 1.36
+        elif hs == "long":
+            box(name + "_hairb", (W + 0.1, 0.34, 1.45), (0, D / 2 - 0.1, 0.66), None, neck, 0.12, hair_m)
+            for sx in (-1, 1): box(name + f"_hairs{sx}", (0.2, 0.7, 1.1), (sx * (W / 2 + 0.02), 0.2, 0.8), None, neck, 0.08, hair_m)
+        elif hs == "bun":
+            box(name + "_hairb", (W + 0.06, 0.34, 0.8), (0, D / 2 - 0.1, 0.95), None, neck, 0.1, hair_m)
+            sphere(name + "_bun", 0.36, (0, 0.25, 1.72), hair_m, neck)
+        elif hs == "spiky":
+            box(name + "_hairb", (W + 0.06, 0.34, 0.6), (0, D / 2 - 0.1, 1.05), None, neck, 0.1, hair_m)
+            for k, (sx, sy) in enumerate(((-0.42, -0.2), (0.0, -0.28), (0.42, -0.2), (-0.22, 0.25), (0.22, 0.25))):
+                o = box(name + f"_spk{k}", (0.34, 0.34, 0.5), (sx, sy, 1.56), None, neck, 0.1, hair_m)
+                o.rotation_euler = (0.25 * sy / 0.25, -0.3 * sx / 0.42, 0.6)
+        elif hs == "ponytail":
+            box(name + "_hairb", (W + 0.06, 0.34, 0.75), (0, D / 2 - 0.1, 0.98), None, neck, 0.1, hair_m)
+            o = box(name + "_tail", (0.42, 0.4, 1.0), (0, D / 2 + 0.2, 0.8), None, neck, 0.16, hair_m); o.rotation_euler.x = -0.18
+        elif hs == "curly":
+            box(name + "_hairb", (W + 0.08, 0.36, 0.8), (0, D / 2 - 0.08, 0.98), None, neck, 0.14, hair_m)
+            for k, (sx, sy) in enumerate(((-0.5, -0.35), (0.5, -0.35), (-0.5, 0.35), (0.5, 0.35), (0, 0))):
+                sphere(name + f"_curl{k}", 0.36, (sx, sy, 1.48), hair_m, neck)
+    # hat_style "none": bald block head
     arms = {}
     for side, sx in (("L", -1.2), ("R", 1.2)):
-        sh = empty(f"{name}_shoulder{side}", (sx, 0, 1.5), hips)
-        box(f"{name}_arm{side}", (0.68, 0.72, 1.25), (0, 0, -0.55), shirt, sh, 0.12, shirt_m)
-        box(f"{name}_hand{side}", (0.64, 0.68, 0.45), (0, 0, -1.38), skin, sh, 0.14)
+        sh = empty(f"{name}_shoulder{side}", (sx, 0, 1.5), torso)
+        if sleeves == "short":
+            box(f"{name}_arm{side}", (0.68, 0.72, 1.3), (0, 0, -0.52), None, sh, 0.12, shirt_m, color2=skin_m, split_z=0.05)
+        else:
+            box(f"{name}_arm{side}", (0.68, 0.72, 1.3), (0, 0, -0.52), None, sh, 0.12, shirt_m)
+        box(f"{name}_hand{side}", (0.64, 0.7, 0.46), (0, 0, -1.38), None, sh, 0.16, skin_m)
         arms[side] = sh
         arms["hand" + side] = empty(f"{name}_grip{side}", (0, -0.15, -1.45), sh)
     legs = {}
     for side, sx in (("L", -0.44), ("R", 0.44)):
         hp = empty(f"{name}_hip{side}", (sx, 0, 0.0), hips)
-        box(f"{name}_leg{side}", (0.8, 0.8, 1.6), (0, 0, -0.8), pants, hp, 0.1)
-        legs[side] = hp
-    return dict(root=root, hips=hips, neck=neck, armL=arms["L"], armR=arms["R"],
-                legL=legs["L"], legR=legs["R"], faces=faces, handL=arms["handL"], handR=arms["handR"])
+        box(f"{name}_leg{side}", (0.8, 0.8, 1.36), (0, 0, -0.68), None, hp, 0.08, pants_m)
+        ank = empty(f"{name}_ankle{side}", (0, 0, -1.28), hp)           # lets the shoe stay flat on the floor while the leg swings
+        box(f"{name}_shoe{side}", (0.84, 1.02, 0.32), (0, -0.09, -0.16), None, ank, 0.1, mat(shoes, rough=0.5))
+        legs[side] = hp; legs["foot" + side] = ank
+    rig = dict(root=root, hips=hips, torso=torso, neck=neck, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"], footL=legs["footL"], footR=legs["footR"],
+               faces={}, handL=arms["handL"], handR=arms["handR"], name=name, expr=expr)
+    face_plane(rig, expr).hide_render = False
+    return rig
 
-def set_expr(rig, expr, frame):
-    """Switch facial expression at a given frame."""
-    for e, f in rig["faces"].items():
-        f.hide_render = (e != expr)
-        f.keyframe_insert("hide_render", frame=frame)
 
-def house(loc, w=4, d=4, h=3.5, wall="#F4E3C1", roof="#C8553D", rot=0):
-    root = empty("house", loc); root.rotation_euler.z = rot
-    box("wall", (w, d, h), (0, 0, h / 2), wall, root, 0.05)
-    # stepped blocky roof
-    for i, s in enumerate((1.12, 0.8, 0.48)):
-        box("roof", (w * s, d * 1.1, 0.6), (0, 0, h + 0.3 + i * 0.6), roof, root, 0.04)
-    box("door", (0.9, 0.1, 1.6), (0, -d / 2 - 0.02, 0.8), "#7A4B2A", root)
-    for sx in (-w * 0.3, w * 0.3):
-        box("win", (0.8, 0.1, 0.8), (sx, -d / 2 - 0.02, h * 0.6), "#9FDDF5", root)
-    return root
+def face_plane(rig, face_name):
+    """Get (or lazily create, hidden) the face decal `face_name` (e.g. 'happy', 'happy_blink', 'happy_talk')."""
+    import textures as T
+    if face_name not in rig["faces"]:
+        p = os.path.join(T.OUT, f"face_{face_name}.png")
+        if not os.path.exists(p): T.save(T.face_variant(face_name), f"face_{face_name}")
+        f = plane(f"{rig['name']}_face_{face_name}", 1.2, 1.2, (0, FACE_Y, 0.64), decal_mat(os.path.abspath(p)), rig["neck"])
+        f.hide_render = True; f.hide_viewport = True
+        rig["faces"][face_name] = f
+    return rig["faces"][face_name]
 
-def tree(loc, s=1.0):
-    root = empty("tree", loc)
-    box("trunk", (0.5 * s, 0.5 * s, 1.6 * s), (0, 0, 0.8 * s), "#8A5A33", root)
-    box("leaves", (1.9 * s, 1.9 * s, 1.7 * s), (0, 0, 2.3 * s), "#4CB050", root, 0.1)
-    box("leaves2", (1.2 * s, 1.2 * s, 0.8 * s), (0, 0, 3.4 * s), "#5CC760", root, 0.08)
-    return root
 
-def setup_scene(sky="#8FD3F5", ground=None):
+def key_faces(rig, track, f0, f1):
+    """track: {frame: face_name}. Keys visibility so exactly one face shows at any frame."""
+    names = sorted(set(track.values()))
+    planes = {n: face_plane(rig, n) for n in names}
+    cur = None
+    for f in sorted(track):
+        if track[f] == cur: continue
+        cur = track[f]
+        for n, p in planes.items():
+            p.hide_render = (n != cur); p.hide_viewport = p.hide_render
+            p.keyframe_insert("hide_render", frame=f); p.keyframe_insert("hide_viewport", frame=f)
+    for n, p in rig["faces"].items():
+        if n not in planes: p.hide_render = True; p.hide_viewport = True
+
+
+def setup_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    _mats.clear()
-    sc = bpy.context.scene
-    sc.render.engine = 'BLENDER_WORKBENCH'
-    sh = sc.display.shading
-    sh.light = 'STUDIO'; sh.studio_light = 'paint.sl'; sh.color_type = 'MATERIAL'
-    sh.show_shadows = True; sh.shadow_intensity = 0.45
-    sh.show_cavity = True; sh.cavity_type = 'BOTH'
-    sh.cavity_ridge_factor = 1.0; sh.cavity_valley_factor = 1.0
-    sh.show_object_outline = True; sh.object_outline_color = (0.08, 0.08, 0.12)
-    sh.background_type = 'VIEWPORT'; sh.background_color = hexcol(sky)[:3]
-    sc.display.light_direction = (0.4, -0.5, 0.75)
-    sc.display.shadow_shift = 0.1
-    sc.render.resolution_x = 1080; sc.render.resolution_y = 1920
-    sc.display.render_aa = '8'
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = 0.9
-    sc.render.film_transparent = True
-    if ground:
-        bpy.ops.mesh.primitive_plane_add(size=200)
-        g = bpy.context.active_object; g.data.materials.append(mat(ground))
-    return sc
-
-def camera(sc, loc, target, lens=35):
-    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam)
-    cam.data.lens = lens; cam.location = loc
-    d = Vector(target) - Vector(loc)
-    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-    sc.camera = cam
-    return cam
-
-def key_walk(rig, f0, f1, start, end, steps_per_sec=2.2, fps=24):
-    """Walk from start to end between frames f0..f1 with swinging limbs."""
-    import math
-    root = rig['root']
-    sx, sy = start; ex, ey = end
-    yaw = math.atan2(ex - sx, -(ey - sy)) if (ex, ey) != (sx, sy) else root.rotation_euler.z
-    for f in range(f0, f1 + 1, 2):
-        t = (f - f0) / max(1, f1 - f0)
-        root.location = (sx + (ex - sx) * t, sy + (ey - sy) * t, 0)
-        root.rotation_euler.z = yaw
-        root.keyframe_insert("location", frame=f); root.keyframe_insert("rotation_euler", frame=f)
-        ph = (f - f0) / fps * steps_per_sec * math.pi
-        a = math.sin(ph) * 0.6
-        rig['legL'].rotation_euler.x = a; rig['legR'].rotation_euler.x = -a
-        rig['armL'].rotation_euler.x = -a * 0.9; rig['armR'].rotation_euler.x = a * 0.9
-        rig['hips'].location.z = 1.6 + abs(math.cos(ph)) * 0.12
-        for k in ('legL', 'legR', 'armL', 'armR'):
-            rig[k].keyframe_insert("rotation_euler", frame=f)
-        rig['hips'].keyframe_insert("location", frame=f)
+    _mats.clear(); _imgs.clear(); _meshes.clear()
+    return bpy.context.scene
 
 
 # ---------------------------------------------------------------- hand / head props
+PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
+              "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom")
+HEAD_PROPS = ("crown", "sunglasses", "headphones")
+
+
 def prop(kind, rig):
-    """Attach a prop to the character's right hand (or head). Returns root empty."""
+    """Attach a prop to the character's right hand (or head). Returns root empty (None if unknown)."""
     h = rig["handR"]; n = rig["neck"]
+    gold = mat("#FFC93B", rough=0.25, metal=0.9)
     if kind == "phone":
         r = empty("phone", (0, -0.1, -0.1), h); r.rotation_euler.x = 0.6
         box("ph", (0.5, 0.08, 0.95), (0, 0, 0), "#1E1E2A", r, 0.04)
-        box("scr", (0.42, 0.02, 0.82), (0, -0.05, 0), "#7FD3F5", r)
+        box("scr", (0.42, 0.02, 0.82), (0, -0.05, 0), None, r, material=mat("#9FE3FF", emit=1.6))
     elif kind == "book":
         r = empty("book", (0, -0.2, 0), h)
         box("cover", (0.9, 0.25, 1.2), (0, 0, 0), "#E8553A", r, 0.03); box("pages", (0.8, 0.2, 1.1), (0.06, 0, 0), "#FFFFFF", r)
     elif kind == "trophy":
         r = empty("trophy", (0, -0.25, 0.1), h)
-        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.25, radius2=0.6, depth=0.8, location=(0, 0, 0.75))
-        c = bpy.context.active_object; c.parent = r; c.data.materials.append(mat("#FFC93B")); bpy.ops.object.shade_smooth()
-        box("stem", (0.15, 0.15, 0.4), (0, 0, 0.2), "#FFC93B", r); box("base", (0.6, 0.6, 0.2), (0, 0, 0), "#8A5A33", r)
+        cyl("cup", 0.25, 0.8, (0, 0, 0.75), gold, r, r2=0.6)
+        for sx in (-1, 1): box("ear", (0.14, 0.1, 0.4), (sx * 0.62, 0, 0.82), None, r, 0.04, gold)
+        box("stem", (0.15, 0.15, 0.4), (0, 0, 0.2), None, r, 0, gold); box("base", (0.6, 0.6, 0.2), (0, 0, 0), "#8A5A33", r, 0.03)
     elif kind == "pizza":
         r = empty("pizza", (0, -0.3, 0.1), h); r.rotation_euler.x = -0.4
-        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.6, depth=0.1, location=(0, 0, 0))
-        c = bpy.context.active_object; c.parent = r; c.data.materials.append(mat("#F5C04A")); c.rotation_euler.x = math.pi / 2
+        cyl("slice", 0.6, 0.1, (0, 0, 0), "#F5C04A", r, n=3, rot=(math.pi / 2, 0, 0))
         for k in range(3): box("pep", (0.14, 0.05, 0.14), (-0.15 + k * 0.15, -0.06, 0.1 - k * 0.12), "#C8323C", r)
     elif kind == "coffee":
         r = empty("coffee", (0, -0.2, 0.05), h)
-        bpy.ops.mesh.primitive_cylinder_add(radius=0.25, depth=0.6, location=(0, 0, 0.2))
-        c = bpy.context.active_object; c.parent = r; c.data.materials.append(mat("#FFFFFF")); bpy.ops.object.shade_smooth()
-        box("lid", (0.55, 0.55, 0.1), (0, 0, 0.52), "#8A5A33", r, 0.04)
+        cyl("cup", 0.22, 0.6, (0, 0, 0.2), "#FFFFFF", r, r2=0.27)
+        cyl("lid", 0.29, 0.1, (0, 0, 0.53), "#8A5A33", r); box("sleeve", (0.5, 0.5, 0.22), (0, 0, 0.2), "#C8935A", r, 0.1)
     elif kind == "money":
         r = empty("money", (0, -0.2, 0.05), h)
         for k in range(4): box("bill", (0.9, 0.45, 0.05), (0, 0, k * 0.06), "#3BB273", r)
@@ -237,26 +502,71 @@ def prop(kind, rig):
         r = empty("gift", (0, -0.35, 0.1), h)
         box("box", (0.8, 0.8, 0.8), (0, 0, 0.2), "#E8553A", r, 0.04); box("rib", (0.82, 0.18, 0.82), (0, 0, 0.2), "#FFD43B", r)
         box("rib2", (0.18, 0.82, 0.82), (0, 0, 0.2), "#FFD43B", r)
+        for sx in (-1, 1): box("bow", (0.3, 0.16, 0.22), (sx * 0.17, 0, 0.7), "#FFD43B", r, 0.06)
     elif kind == "ball":
         r = empty("ball", (0, -0.35, 0.1), h)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.45, location=(0, 0, 0.1))
-        c = bpy.context.active_object; c.parent = r; c.data.materials.append(mat("#E0912F")); bpy.ops.object.shade_smooth()
+        sphere("ball", 0.45, (0, 0, 0.1), "#E0912F", r)
+        box("stripe", (0.92, 0.92, 0.05), (0, 0, 0.1), "#1E1E2A", r)
     elif kind == "burger":
         r = empty("burger", (0, -0.3, 0.1), h)
-        for z, hh, col in ((0, 0.15, "#E0A85A"), (0.14, 0.12, "#6B3A1E"), (0.24, 0.05, "#3BB273"), (0.33, 0.2, "#E0A85A")):
+        for z, hh, col in ((0, 0.15, "#E0A85A"), (0.14, 0.12, "#6B3A1E"), (0.22, 0.05, "#FFD43B"), (0.27, 0.05, "#3BB273"), (0.37, 0.2, "#E0A85A")):
             box("l", (0.75, 0.75, hh), (0, 0, z), col, r, 0.05)
     elif kind == "crown":
-        r = empty("crown", (0, 0, 1.4), n)
-        box("band", (1.2, 1.1, 0.35), (0, 0, 0), "#FFC93B", r, 0.04)
-        for sx in (-0.45, 0, 0.45): box("tip", (0.22, 0.22, 0.35), (sx, -0.5, 0.3), "#FFC93B", r)
+        r = empty("crown", (0, 0, 1.52), n)
+        box("band", (1.3, 1.2, 0.32), (0, 0, 0), None, r, 0.04, gold)
+        for sx in (-0.48, 0, 0.48):
+            box("tip", (0.24, 0.24, 0.36), (sx, -0.48, 0.3), None, r, 0.03, gold); box("tipb", (0.24, 0.24, 0.36), (sx, 0.48, 0.3), None, r, 0.03, gold)
+        box("gem", (0.2, 0.06, 0.2), (0, -0.62, 0.0), None, r, 0.03, mat("#E8553A", rough=0.2, emit=0.4))
     elif kind == "sunglasses":
-        r = empty("shades", (0, -0.65, 0.72), n)
-        for sx in (-0.3, 0.3): box("lens", (0.42, 0.06, 0.26), (sx, 0, 0), "#111111", r, 0.04)
-        box("bridge", (0.2, 0.05, 0.06), (0, 0, 0.05), "#111111", r)
+        r = empty("shades", (0, FACE_Y - 0.03, 0.74), n)
+        for sx in (-0.33, 0.33): box("lens", (0.48, 0.06, 0.3), (sx, 0, 0), None, r, 0.05, mat("#111118", rough=0.15))
+        box("bridge", (0.22, 0.05, 0.07), (0, 0, 0.06), "#111118", r)
+        for sx in (-1, 1): box("temple", (0.05, 0.6, 0.06), (sx * 0.58, 0.3, 0.06), "#111118", r)
     elif kind == "headphones":
         r = empty("phones", (0, 0, 0.7), n)
-        box("band", (1.55, 0.25, 0.2), (0, 0, 0.75), "#1E1E2A", r, 0.06)
-        for sx in (-0.75, 0.75): box("cup", (0.3, 0.6, 0.6), (sx, 0, 0.05), "#E8553A", r, 0.1)
+        box("band", (1.66, 0.25, 0.2), (0, 0, 0.78), "#1E1E2A", r, 0.06)
+        for sx in (-0.8, 0.8): box("cup", (0.3, 0.62, 0.62), (sx, 0, 0.05), "#E8553A", r, 0.1)
+    elif kind == "balloon":
+        r = empty("balloon", (0.25, -0.3, 0.0), h)
+        box("string", (0.03, 0.03, 3.6), (0, 0, 1.8), "#FFFFFF", r)
+        sphere("b", 0.6, (0, 0, 4.2), mat("#E8553A", rough=0.25), r, scale=(1, 1, 1.2))
+    elif kind == "icecream":
+        r = empty("icecream", (0, -0.25, 0.1), h)
+        cyl("cone", 0.24, 0.6, (0, 0, 0.15), "#E0A85A", r, r2=0.0, rot=(math.pi, 0, 0))
+        sphere("s1", 0.3, (0, 0, 0.6), "#F4A7C0", r); sphere("s2", 0.24, (0, 0, 0.95), "#FFF1C1", r)
+    elif kind == "microphone":
+        r = empty("mic", (0, -0.2, 0.1), h)
+        cyl("handle", 0.1, 0.7, (0, 0, 0.3), "#2E2E3A", r); sphere("head", 0.22, (0, 0, 0.75), mat("#B8BCC6", rough=0.3, metal=0.8), r)
+    elif kind == "sign":
+        r = empty("sign", (0, -0.2, 0.1), h)
+        box("stick", (0.1, 0.1, 1.8), (0, 0, 0.9), "#8A5A33", r)
+        box("board", (1.6, 0.08, 1.1), (0, 0, 2.1), "#FFFFFF", r, 0.03); box("mark", (1.0, 0.1, 0.16), (0, 0, 2.25), "#E8553A", r)
+        box("mark2", (0.7, 0.1, 0.16), (-0.15, 0, 1.95), "#2E2E3A", r)
+    elif kind == "bag":
+        r = empty("bag", (0, -0.1, 0.0), h)
+        box("bag", (0.9, 0.5, 1.0), (0, 0, -0.75), "#F4A7C0", r, 0.05); box("handle", (0.5, 0.06, 0.3), (0, 0, -0.15), "#FFFFFF", r)
+    elif kind == "controller":
+        r = empty("pad", (-0.5, -0.35, 0.15), h)
+        box("pad", (1.0, 0.3, 0.5), (0, 0, 0), "#2E2E3A", r, 0.12)
+        for sx, c in ((-0.28, "#E8553A"), (0.28, "#3A6FE8")): box("btn", (0.16, 0.08, 0.16), (sx, -0.16, 0.05), c, r, 0.04)
+    elif kind == "flower":
+        r = empty("flower", (0, -0.2, 0.1), h)
+        box("stem", (0.07, 0.07, 0.9), (0, 0, 0.45), "#3BB273", r); sphere("c", 0.16, (0, 0, 1.0), "#FFD43B", r)
+        for k in range(5):
+            a = k * 1.2566; sphere("p", 0.17, (0.26 * math.cos(a), 0, 1.0 + 0.26 * math.sin(a)), "#FF6B8A", r)
+    elif kind == "umbrella":
+        r = empty("umbrella", (0, -0.2, 0.1), h)
+        box("stick", (0.08, 0.08, 2.6), (0, 0, 1.3), "#2E2E3A", r)
+        cyl("top", 1.7, 0.7, (0, 0, 2.7), "#3A6FE8", r, r2=0.0, n=8)
+    elif kind == "flashlight":
+        r = empty("torch", (0, -0.35, 0.05), h); r.rotation_euler.x = math.pi / 2
+        cyl("body", 0.14, 0.7, (0, 0, 0.2), "#2E2E3A", r); cyl("head", 0.14, 0.25, (0, 0, 0.65), "#B8BCC6", r, r2=0.24)
+        cyl("glow", 0.2, 0.03, (0, 0, 0.79), mat("#FFF5C8", emit=6.0), r)
+    elif kind == "broom":
+        r = empty("broom", (0, -0.3, 0.1), h)
+        box("stick", (0.1, 0.1, 2.9), (0, 0, -0.1), "#C8935A", r); box("head", (0.9, 0.3, 0.5), (0, 0, -1.45), "#E0B43A", r, 0.05)
     else:
         return None
+    if kind not in HEAD_PROPS:   # hand props stay upright whatever the arm does (raised trophy, swinging bag...)
+        c = r.constraints.new("COPY_ROTATION"); c.target = rig["root"]
     return r

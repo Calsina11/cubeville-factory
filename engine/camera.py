@@ -1,0 +1,218 @@
+"""Camera work for Cubeville shots.
+
+The 9:16 frame carries a headline on the top ~21% and captions around 66-73% of the height, so the subject's face is
+framed at ~38-42% from the top. Every shot type is tried at several angles / heights / distances and the first candidate
+that (a) stays inside the room, (b) is not inside or right next to anything and (c) has a clear line of sight to the
+subject wins - the camera never looks through furniture, walls or bystanders.
+
+Moves are eased (no linear starts/stops), travelling characters get a tracking camera, wide shots get a crane move and
+the first shot of a video opens with a fast punch-in (the scroll-stopping hook).
+"""
+import bpy, math
+from mathutils import Vector, Matrix
+
+HEAD = 3.95        # head centre above the character root
+ASPECT = 9 / 16
+
+
+def _ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+def _back(x, s=1.6): x = max(0.0, min(1.0, x)) - 1; return 1 + (s + 1) * x ** 3 + s * x ** 2
+
+
+#        distance, lens, head position in frame (0 = top), f-stop, base height above root, azimuth spread
+KINDS = {
+    "closeup": (6.4, 32, 0.42, 2.0, 3.9, 0.42),
+    "medium":  (9.2, 28, 0.44, 2.8, 3.3, 0.5),
+    "full":    (13.5, 26, 0.46, 4.0, 3.0, 0.5),
+    "low":     (5.8, 22, 0.38, 2.8, 0.9, 0.5),
+    "top":     (7.5, 24, 0.50, 4.0, 11.0, 0.6),
+}
+
+
+def frame_h(dist, lens):
+    return 2 * dist * 18.0 / lens
+
+
+class Solver:
+    def __init__(self, world, anchors, hero_xyz, crowd_pts):
+        self.w = world; self.A = anchors; self.hero = hero_xyz; self.crowd = crowd_pts
+        self.bounds = anchors.get("bounds")
+
+    def clamp(self, p):
+        if not self.bounds: return p
+        x0, x1, y0, y1, z1 = self.bounds
+        return Vector((min(max(p.x, x0), x1), min(max(p.y, y0), y1), min(max(p.z, 0.7), z1)))
+
+    def cost(self, p, targets, skip=("hero",)):
+        """0 = perfect. Penalises being outside the room, inside/near things, and blocked sight lines."""
+        c = 0.0
+        q = self.clamp(p)
+        c += (q - p).length * 3.0
+        if self.w.point_inside(p, 0.55): c += 10
+        if p.z < self.A.get("cam_floor", 0.0) * 0 + 0.5: c += 10
+        for (cx, cy, cz) in self.crowd:
+            d = math.hypot(p.x - cx, p.y - cy)
+            if d < 2.3 and cz - 0.5 < p.z < cz + 5.6: c += 8 * (2.3 - d)
+        hx, hy, hz = self.hero
+        dh_ = math.hypot(p.x - hx, p.y - hy)
+        if dh_ < 2.5 and hz - 0.5 < p.z < hz + 6.0: c += 8 * (2.6 - dh_)
+        for t in targets:
+            if self.w.segment_blocked(tuple(p), t, skip=skip + ("seat", "hero_seat", "desk"), radius=0.12): c += 6
+        return c
+
+
+def _basis(az):
+    """Unit vectors for a camera standing at azimuth az around the subject (0 = straight in front, i.e. on the -Y side)."""
+    return Vector((math.sin(az), -math.cos(az), 0.0)), Vector((math.cos(az), math.sin(az), 0.0))
+
+
+def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False):
+    """Returns per-frame camera states [(pos, target, roll, lens)], f-stop and the focus point."""
+    f_end = max(hero_track); f_mid = (1 + f_end) // 2
+    H0 = Vector(hero_track[1][:3]); H1 = Vector(hero_track[f_end][:3]); Hm = Vector(hero_track[f_mid][:3])
+    S = Solver(world, anchors, tuple(H1), crowd_pts)
+    indoor = bool(anchors.get("indoor")); front_aud = bool(anchors.get("audience_front"))
+    crowd_c = None
+    if crowd_pts:
+        n = min(len(crowd_pts), 6)
+        crowd_c = Vector((sum(p[0] for p in crowd_pts[:n]) / n, sum(p[1] for p in crowd_pts[:n]) / n, sum(p[2] for p in crowd_pts[:n]) / n))
+    if kind in ("crowd", "ots") and crowd_c is None: kind = "medium"
+    if kind not in KINDS and kind not in ("wide", "crowd", "ots"): kind = "medium"
+    if travel and kind in ("closeup", "ots", "crowd"): kind = "medium"
+    subj = H1 if travel else Hm
+    head = subj + Vector((0, 0, HEAD))
+    side_pref = rnd.choice((-1, 1))
+    cands = []      # (pos, target, lens, fstop)
+
+    if kind in KINDS:
+        dist, lens, v, fs, h, spread = KINDS[kind]
+        if narrow: spread *= 0.35
+        if indoor and kind == "top": h, dist = min(h, (S.bounds[4] if S.bounds else 7.5) - 3.95 + 3.4), 5.5
+        if head_down and kind in ("closeup", "medium", "full"): h = 2.3       # face is tilted down (studying, phone): look up at it
+        a0 = rnd.uniform(0.12, spread) * side_pref
+        for ds in (1.0, 0.82, 0.66, 0.5):
+            for az in (a0, -a0, a0 * 0.4, 0.0, -a0 * 0.4):
+                for dh in ((0.0, 1.2, 2.4) if kind != "low" else (0.0, 0.5, 1.8)):
+                    d = dist * ds; out, _ = _basis(az)
+                    horiz = math.sqrt(max(d * d - max(0.0, h + dh - HEAD) ** 2, (d * 0.45) ** 2)) if kind == "top" else d
+                    pos = Vector((subj.x, subj.y, subj.z)) + out * horiz + Vector((0, 0, h + dh))
+                    tgt = head - Vector((0, 0, (0.5 - v) * frame_h(d, lens)))
+                    if kind == "low": tgt = head - Vector((0, 0, 0.9))
+                    cands.append((pos, tgt, lens, fs))
+    elif kind == "wide":
+        wt = Vector(anchors.get("wide", (subj.x, subj.y + 5, 2.5)))
+        tgt = (wt + Vector((subj.x, subj.y, subj.z + 2.6))) / 2
+        if indoor:
+            x0, x1, y0, y1, z1 = S.bounds
+            for dy in (0.0, 3.0, 6.0):
+                for sx in (side_pref, -side_pref, 0):
+                    pos = Vector((subj.x + sx * min(3.5, (x1 - x0) * 0.2), min(subj.y - 9.0, y0 + 2 + dy) if y0 + 2 + dy < subj.y - 6 else subj.y - 8.0, min(5.6, z1 - 0.6)))
+                    cands.append((pos, tgt, 17 if not narrow else 15, 8.0))
+        else:
+            for d in (17.0, 14.0, 11.0):
+                for sx in (side_pref, -side_pref, 0):
+                    cands.append((Vector((tgt.x + sx * 3.5, subj.y - d, subj.z + 4.6 + d * 0.1)), tgt, 22, 8.0))
+    elif kind == "crowd":
+        # reaction shot: the camera stands beside the hero (who stays out of frame) and looks at the crowd's faces
+        tgt = crowd_c + Vector((0, 0, 3.1))
+        to_c = Vector((crowd_c.x - subj.x, crowd_c.y - subj.y, 0)); L = to_c.length or 1.0
+        fwd = to_c / L; sidev = Vector((-fwd.y, fwd.x, 0))
+        for sx in (side_pref * 3.1, -side_pref * 3.1, side_pref * 4.2, -side_pref * 4.2):
+            for back in (0.6, 2.2, -0.8, 3.6):
+                for hh in (4.0, 5.0, 3.2):
+                    cands.append((Vector((subj.x, subj.y, crowd_c.z)) - fwd * back + sidev * sx + Vector((0, 0, hh + (subj.z - crowd_c.z if front_aud else 0))), tgt, 26, 3.4))
+    elif kind == "ots":
+        if front_aud:   # performer's view: over the hero's shoulder at the audience
+            tgt = crowd_c + Vector((0, -2.0, 0.6))
+            for sx in (side_pref * 2.6, -side_pref * 2.6):
+                for d in (3.6, 4.8):
+                    cands.append((subj + Vector((sx, d, 5.6)), tgt, 24, 4.0))
+        else:           # from behind the crowd, over their heads, at the hero
+            for sx in (side_pref * 2.0, -side_pref * 2.0, 0):
+                for d in (5.0, 3.6, 6.5):
+                    cands.append((crowd_c + Vector((sx, d, 5.6)), head - Vector((0, 0, 0.6)), 30, 4.0))
+        for az in (0.3 * side_pref, -0.3 * side_pref):   # fallback: plain medium
+            out, _ = _basis(az); cands.append((subj + out * 9.2 + Vector((0, 0, 4.1)), head - Vector((0, 0, 1.6)), 28, 2.8))
+
+    # ---- choose the first clean candidate
+    chest = tuple(subj + Vector((0, 0, 2.5)))
+    sight = [tuple(head), chest] if kind not in ("crowd", "wide") else ([tuple(crowd_c + Vector((0, 0, 3.6)))] if kind == "crowd" else [tuple(head)])
+    skip = ("hero", "npc") if kind == "crowd" else ("hero",)
+    best = None; best_c = 1e9
+    for (pos, tgt, lens, fs) in cands:
+        c = S.cost(pos, sight, skip=skip)
+        if travel: c += S.cost(pos + (H0 - H1) * 0.85, [tuple(H0 + Vector((0, 0, HEAD)))]) * 0.5
+        if c < best_c: best, best_c = (pos, tgt, lens, fs), c
+        if c == 0: break
+    pos, tgt, lens, fs = best
+    pos = S.clamp(pos)
+
+    # ---- animate
+    view = (tgt - pos); dist = view.length; vdir = view / dist
+    sidev = vdir.cross(Vector((0, 0, 1))); sidev = sidev.normalized() if sidev.length > 1e-4 else Vector((1, 0, 0))
+    if move in (None, "", "auto"): move = "crane" if kind == "wide" else "push"
+    if kind == "wide" and move in ("push", "static"): move = "crane"
+    amt = 0.55 if (indoor and kind == "wide") else 1.0
+    n = max(1, frames - 1)
+    shake = anchors.get("shake", 0.0)
+
+    def make_states(move):
+        states = []
+        for f in range(1, frames + 1):
+            p = (f - 1) / n; e = _ease(p); t = (f - 1) / fps
+            l = pos.copy(); tg = tgt.copy(); roll = 0.0; ln = lens
+            if travel:
+                hp = Vector(hero_track[min(f, f_end)][:3]); off = hp - H1
+                l += off * 0.85; tg += off
+            if move == "push": l += vdir * dist * 0.16 * e
+            elif move == "pull": l -= vdir * dist * 0.14 * e
+            elif move == "left": l += sidev * 1.5 * amt * (e - 0.5); tg += sidev * 0.5 * amt * (e - 0.5)
+            elif move == "right": l -= sidev * 1.5 * amt * (e - 0.5); tg -= sidev * 0.5 * amt * (e - 0.5)
+            elif move == "orbit":
+                a = (e - 0.5) * 0.4 * amt * side_pref; r = l - tg
+                l = tg + Vector((r.x * math.cos(a) - r.y * math.sin(a), r.x * math.sin(a) + r.y * math.cos(a), r.z))
+            elif move == "crane":
+                l += Vector((0, 0, 1.0)) * (1.6 * amt * (0.5 - e)) + sidev * 1.0 * amt * (e - 0.5) * side_pref + vdir * dist * 0.08 * e
+            elif move == "shake":
+                l += vdir * dist * 0.1 * _back(min(1.0, t / 0.25))
+            if hook:      # punch-in: start far and low, land with a small overshoot in ~0.4 s, then keep creeping in
+                k = 1 - _back(min(1.0, t / 0.42), 1.9)
+                l -= vdir * dist * 0.55 * k; l.z -= 0.9 * k; roll = 0.09 * k * side_pref
+                l += vdir * dist * 0.05 * e
+            amp = (0.05 if move == "shake" else 0.014) + 0.02 * shake
+            dec = math.exp(-t * 1.6) if move == "shake" else 1.0
+            nz = Vector((math.sin(t * 8.9 + 1) + math.sin(t * 21.8), math.sin(t * 12.7 + 2) + math.sin(t * 27.1), (math.sin(t * 7.0) + math.sin(t * 17.3 + 1)) * 0.7))
+            l += nz * amp * (0.35 + 0.65 * dec) * (2.2 if move == "shake" else 1.0)
+            if move == "shake": roll += 0.012 * math.sin(t * 31) * dec
+            l = S.clamp(l)
+            states.append((l, tg, roll, ln))
+        return states
+
+    for mv in (move, "push", "static"):          # a sideways move that would brush a wall / shelf falls back to a safer one
+        states = make_states(mv)
+        if not any(world.point_inside(tuple(st[0]), 0.4, min_h=4.0) for st in states): move = mv; break
+    lift = max(world.lift_needed(tuple(st[0]), 0.45) for st in states)      # never let a move dip into a platform / piece of furniture
+    if lift > 0: states = [(S.clamp(l + Vector((0, 0, lift))), tg, roll, ln) for (l, tg, roll, ln) in states]
+    return dict(states=states, fstop=fs, kind=kind, move=move, cost=best_c)
+
+
+def build(sc, cam_plan, focus_fn=None):
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
+    cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = cam_plan["fstop"]
+    cam.data.clip_start = 0.3; cam.data.clip_end = 600
+    for i, (l, tg, roll, lens) in enumerate(cam_plan["states"]):
+        f = i + 1
+        cam.location = l
+        q = (tg - l).to_track_quat('-Z', 'Y')
+        if roll: q = q @ Matrix.Rotation(roll, 4, 'Z').to_quaternion()
+        e = q.to_euler('XYZ', cam.rotation_euler) if i else q.to_euler()
+        cam.rotation_euler = e; cam.data.lens = lens
+        fp = focus_fn(f) if focus_fn else tg
+        cam.data.dof.focus_distance = max(1.0, (Vector(fp) - l).length)
+        cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
+        cam.data.keyframe_insert("lens", frame=f); cam.data.dof.keyframe_insert("focus_distance", frame=f)
+    return cam
+
+
+def positions(cam_plan):
+    return [tuple(s[0]) for s in cam_plan["states"]]

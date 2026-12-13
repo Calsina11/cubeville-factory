@@ -1,305 +1,720 @@
-"""Cubeville set library. Each set builds geometry + lighting and returns anchor points.
+"""Cubeville set library (15 sets). Each builder fills a Batch with scenery, sets up lighting and returns anchors.
 
-Coordinate convention: the camera usually looks toward +Y. The hero stands near (0, 0, 0)
-facing -Y (towards camera). Crowd positions are behind/around the hero.
+Conventions: the camera looks towards +Y, the hero stands near the origin facing -Y, the crowd is behind/around him.
+Vertical 9:16 framing means only ~7 units of width are visible at the hero's depth, so sets are dressed in depth and
+height (tall backdrops, hanging decoration, sky) rather than sideways.
+
+Anchors:
+  hero        (x, y, z) hero mark                     spots   candidate crowd positions, best first
+  seats       [(x, y, z, yaw, seat_h)] seated crowd   hero_seat  same tuple for the hero's own chair
+  lanes       [(x0, y0, x1, y1)] obstacle-free travel corridors ending at the hero mark (walk / run)
+  bounds      (x0, x1, y0, y1, z1) volume the camera must stay in (rooms)     indoor   bool
+  wide        point a wide shot looks at              ambient   particles that fit the place
+  audience_front  True when the crowd stands between camera and hero (stage)
 """
-import bpy, math, random
-from build import box, empty, house, tree, mat, hexcol, plane
-
-# ---------------------------------------------------------------- lighting / sky
-
-LIGHTING = {
-    #          sky bottom   sky top     sun color          sun energy  sun rot (x, z)   world strength
-    "day":    ("#DCEFFC", "#6FB2EE", (1.0, 0.96, 0.9), 3.4, (0.85, -0.6), 1.0),
-    "sunset": ("#F9C99B", "#7C9FD6", (1.0, 0.8, 0.6), 3.0, (1.2, -0.9), 0.9),
-    "night":  ("#2B3F78", "#0B1633", (0.7, 0.8, 1.0), 0.7, (0.9, 0.5), 0.35),
-    "indoor": ("#F4E9DA", "#F4E9DA", (1.0, 0.93, 0.82), 2.2, (0.7, -0.4), 0.7),
-}
+import math, random
+from build import mat, tex_mat, shade, emissive
+import kit as K
+from kit import PAL, WOOD, WOOD_D, METAL, DARK
 
 
-def lighting(sc, kind="day"):
-    bottom, top, scol, energy, (rx, rz), strength = LIGHTING[kind]
-    w = bpy.data.worlds.new("world"); sc.world = w; w.use_nodes = True
-    nt = w.node_tree; bg = nt.nodes["Background"]
-    tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    nt.links.new(tc.outputs["Generated"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], ramp.inputs[0])
-    ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = hexcol(bottom)
-    ramp.color_ramp.elements[1].position = 0.4; ramp.color_ramp.elements[1].color = hexcol(top)
-    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"]); bg.inputs[1].default_value = strength
-    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sc.collection.objects.link(sun)
-    sun.rotation_euler = (rx, 0.1, rz); sun.data.energy = energy; sun.data.angle = 0.35; sun.data.color = scol
-    return sun
-
-
-def point_light(loc, color="#FFD8A0", energy=300, radius=0.6):
-    l = bpy.data.objects.new("pl", bpy.data.lights.new("pl", "POINT")); bpy.context.scene.collection.objects.link(l)
-    l.location = loc; l.data.energy = energy; l.data.color = hexcol(color)[:3]; l.data.shadow_soft_size = radius
-    return l
-
-
-def area_light(loc, size=6, energy=600, color="#FFF1DD", rot=(0, 0, 0)):
-    l = bpy.data.objects.new("al", bpy.data.lights.new("al", "AREA")); bpy.context.scene.collection.objects.link(l)
-    l.location = loc; l.rotation_euler = rot; l.data.size = size; l.data.energy = energy
-    l.data.color = hexcol(color)[:3]
-    return l
-
-
-def emissive(h, strength=4.0):
-    key = f"emit:{h}:{strength}"
-    m = bpy.data.materials.get(key)
-    if m: return m
-    m = bpy.data.materials.new(key); m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = hexcol(h)
-    b.inputs["Emission Color"].default_value = hexcol(h); b.inputs["Emission Strength"].default_value = strength
-    return m
-
-
-# ---------------------------------------------------------------- shared props
-
-def lamp_post(loc, night=False):
-    r = empty("lamp", loc)
-    box("pole", (0.25, 0.25, 5), (0, 0, 2.5), "#3A3F4A", r)
-    box("arm", (0.9, 0.2, 0.2), (0.35, 0, 5), "#3A3F4A", r)
-    box("bulb", (0.6, 0.6, 0.35), (0.7, 0, 4.8), "#FFE9A8", r, material=emissive("#FFE9A8", 6 if night else 1.5))
-    if night: point_light((loc[0] + 0.7, loc[1], 4.4), energy=500)
-    return r
-
-
-def fence(x0, x1, y, color="#FFFFFF"):
-    for i, x in enumerate(range(int(x0), int(x1), 1)):
-        box("picket", (0.25, 0.15, 1.2), (x, y, 0.6), color)
-    box("rail", (x1 - x0, 0.12, 0.18), ((x0 + x1) / 2, y, 0.85), color)
-
-
-def balloon(loc, color):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.55, location=loc)
-    b = bpy.context.active_object; b.scale.z = 1.2; b.data.materials.append(mat(color))
-    bpy.ops.object.shade_smooth()
-    box("string", (0.03, 0.03, 1.6), (loc[0], loc[1], loc[2] - 1.4), "#FFFFFF")
-    return b
-
-
-def bunting(x0, x1, y, z, sag=0.6, n=16):
-    cols = ["#E8553A", "#FFD43B", "#3A6FE8", "#3BB273", "#8E5AC8", "#FF8C3A"]
-    for k in range(n):
-        t = k / (n - 1); x = x0 + (x1 - x0) * t
-        box("flag", (0.75, 0.05, 0.85), (x, y, z - sag * math.sin(t * math.pi)), cols[k % 6])
-    box("rope", (x1 - x0, 0.03, 0.03), ((x0 + x1) / 2, y, z + 0.4 - sag * 0.6), "#FFFFFF")
-
-
-def desk(loc, rot=0):
-    r = empty("desk", loc); r.rotation_euler.z = rot
-    box("top", (2.2, 1.3, 0.2), (0, 0, 1.9), "#C8935A", r, 0.04)
-    for sx in (-0.95, 0.95):
-        for sy in (-0.5, 0.5):
-            box("leg", (0.15, 0.15, 1.8), (sx, sy, 0.9), "#8A5A33", r)
-    return r
-
-
-def laptop(loc, rot=0):
-    r = empty("laptop", loc); r.rotation_euler.z = rot
-    box("base", (1.3, 0.9, 0.06), (0, 0, 0), "#B8BCC6", r, 0.02)
-    scr = empty("scr", (0, 0.42, 0.03), r); scr.rotation_euler.x = -0.35
-    box("lid", (1.3, 0.05, 0.85), (0, 0, 0.42), "#B8BCC6", scr, 0.02)
-    return r
-
-
-def chair(loc, rot=0, color="#3A6FE8"):
-    r = empty("chair", loc); r.rotation_euler.z = rot
-    box("seat", (1.3, 1.2, 0.2), (0, 0, 1.35), color, r, 0.05)
-    box("back", (1.3, 0.2, 1.3), (0, 0.55, 2.0), color, r, 0.05)
-    for sx in (-0.5, 0.5):
-        for sy in (-0.45, 0.45):
-            box("leg", (0.12, 0.12, 1.3), (sx, sy, 0.65), "#555555", r)
-    return r
-
-
-def crowd_grid(cx, cy, cols, rows, dx=2.6, dy=2.6, jitter=0.4, seed=0, z_step=0.0):
-    rnd = random.Random(seed); pts = []
+def _spots(hx, hy, z, rows=3, cols=4, dx=4.3, dy=3.2, first=3.2, rnd=None, jitter=0.25, xmax=99):
+    pts = []
     for r in range(rows):
         for c in range(cols):
-            x = cx + (c - (cols - 1) / 2) * dx + rnd.uniform(-jitter, jitter) + (dx / 2 if r % 2 else 0)
-            pts.append((x, cy + r * dy + rnd.uniform(-jitter, jitter), r * z_step))
+            x = hx + (c - cols // 2) * dx + (dx / 2 if r % 2 == 0 else 0.0)
+            if abs(x - hx) > xmax: continue
+            y = hy + first + r * dy
+            j = (rnd.uniform(-jitter, jitter), rnd.uniform(-jitter, jitter)) if rnd else (0, 0)
+            pts.append((x + j[0], y + j[1], z))
+    pts.sort(key=lambda p: abs(p[0] - hx) * 0.9 + (p[1] - hy) * 0.7)
     return pts
 
 
-# ---------------------------------------------------------------- sets
+def _sky_dressing(B, rnd, time, hills=True, n_clouds=9):
+    K.clouds(B, rnd, time, n=n_clouds)
+    if time == "night": K.stars(B, rnd)
+    K.sun_disc(B, time)
+    if hills: K.hills(B, rnd)
 
-def set_street(sc, time="day", seed=0):
-    rnd = random.Random(seed)
-    lighting(sc, "night" if time == "night" else time)
-    box("ground", (300, 300, 0.1), (0, 0, -0.05), "#86CC74")
-    box("road", (300, 7, 0.06), (0, 8, 0.0), "#5D6168")
+
+def _amb(time, day=(), night=("fireflies",)):
+    return list(night if time == "night" else day)
+
+
+# ================================================================ outdoor
+def set_street(sc, B, time="day", seed=0, opts=None):
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    B.box((400, 400, 0.4), (0, 60, -0.2), tex_mat("noise", "#86CC74", "#79C168", scale=3), 0, solid=False)
+    B.box((400, 8, 0.1), (0, 9.5, 0.0), tex_mat("noise", "#5D6168", "#565A61", scale=0.4, rough=0.8), 0, solid=False)          # road
     for x in range(-60, 61, 6):
-        box("stripe", (2.5, 0.35, 0.02), (x, 8, 0.04), "#F2F2F2")
-    box("walk_near", (300, 3, 0.2), (0, 3.2, 0.05), "#CFCAC2")
-    box("walk_far", (300, 3, 0.2), (0, 13, 0.05), "#CFCAC2")
-    walls = ["#F4E3C1", "#CFE8F7", "#F7D6E0", "#D9F2D0", "#FFE7A8", "#E5D9F7"]
+        if abs(x) > 4: B.box((2.6, 0.3, 0.02), (x, 9.5, 0.055), "#F2F2F2", 0, solid=False)
+    for k in range(7): B.box((0.6, 7.0, 0.02), (-2.7 + k * 0.9, 9.5, 0.056), "#FFFFFF", 0, solid=False)                          # zebra crossing
+    pav = tex_mat("tiles", "#D6D1C8", "#CBC5BB", scale=1.5, c3="#B9B3A8")
+    B.box((400, 5, 0.12), (0, 3.0, 0.0), pav, 0, solid=False); B.box((400, 4, 0.12), (0, 15.5, 0.0), pav, 0, solid=False)
+    for y in (5.5, 13.5): B.box((400, 0.25, 0.14), (0, y, 0.02), "#A9A398", 0, solid=False)
+    walls = ["#F4E3C1", "#CFE8F7", "#F7D6E0", "#D9F2D0", "#FFE7A8", "#E5D9F7", "#FFD9B8"]
     roofs = ["#C8553D", "#3A6FE8", "#8E5AC8", "#3BB273", "#E0912F", "#4A4E69"]
-    for i, x in enumerate(range(-28, 29, 8)):
-        house((x, 19, 0), w=rnd.uniform(5, 6.5), d=5, h=rnd.uniform(3.8, 5.2), wall=walls[(i + seed) % 6], roof=roofs[(i * 2 + seed) % 6])
-    for x in range(-30, 31, 10):
-        tree((x + 4, 15.5, 0), rnd.uniform(0.9, 1.25))
-        lamp_post((x + 5, 14.2, 0), night=(time == "night"))
-    for x in (-14, 14):
-        house((x, -14, 0), w=6, d=5, h=4.5, wall=walls[seed % 6], roof=roofs[seed % 6], rot=math.pi)
-    return dict(hero=(0, 3.0, 0.15), crowd=crowd_grid(0, 6.5, 5, 2, seed=seed), wide_target=(0, 8, 2))
+    x = -31.0; i = seed
+    while x < 31:
+        w = rnd.uniform(5.2, 7.0); h = rnd.choice((4.2, 4.8, 6.4, 7.4))
+        K.house(B, (x + w / 2, 21.2, 0), w=w, d=5.5, h=h, wall=walls[i % 7], roof=roofs[(i * 2 + 1) % 6], night=night and i % 2 == 0, rnd=rnd,
+                shop=PAL[i % 6] if rnd.random() < 0.4 else None)
+        x += w + rnd.uniform(0.6, 1.6); i += 1
+    for k, tx in enumerate((-26, -17, -9, 9, 18, 27)):
+        K.tree(B, (tx + rnd.uniform(-1, 1), 16.4, 0), rnd.uniform(0.9, 1.2), rnd=rnd)
+    for tx in (-13.5, -4.6, 4.6, 13.5): K.lamp_post(B, (tx, 14.2, 0), night=night, light=abs(tx) < 6)
+    K.traffic_light(B, (3.9, 13.9, 0), night)
+    K.hydrant(B, (-5.4, 1.3, 0)); K.mailbox(B, (5.6, 4.7, 0), PAL[seed % 6]); K.trash_can(B, (8.6, 1.4, 0)); K.bench(B, (-9.5, 4.6, 0))
+    K.car(B, (-10.5 - rnd.uniform(0, 4), 11.7, 0), PAL[(seed + 1) % 6], night=night); K.car(B, (11 + rnd.uniform(0, 5), 7.4, 0), PAL[(seed + 4) % 6], rz=math.pi, night=night)
+    K.fence(B, -40, -6.5, -1.2); K.fence(B, 6.5, 40, -1.2)
+    for bx in (-12.5, -8.5, 8.5, 12.5, 16.5): K.bush(B, (bx, -2.6, 0), rnd.uniform(0.9, 1.3), flowers=PAL[int(bx) % 6])
+    K.flowers(B, rnd, -14, -6, -6, -3.4, 14); K.flowers(B, rnd, 6, 14, -6, -3.4, 14); K.grass_tufts(B, rnd, -16, 16, -12, -2, 40)
+    for hx_, hw in ((-15, PAL[2]), (15, PAL[0])): K.house(B, (hx_, -17, 0), w=7, d=6, h=4.6, wall=walls[(seed + 3) % 7], roof=roofs[seed % 6], rz=math.pi, night=night, rnd=rnd)
+    _sky_dressing(B, rnd, time)
+    z = 0.06
+    return dict(hero=(0, 2.8, z), zone=[(-11, 11, 3.2, 16.5, z)], lanes=[(0, 14.8, 0, 0.8)], wide=(0, 9, 2.5), ambient=_amb(time))
 
 
-def set_bleachers(sc, time="sunset", seed=0):
-    lighting(sc, time)
-    box("ground", (300, 300, 0.1), (0, 0, -0.05), "#7EC66F")
-    for st in range(4):
-        box("bleach", (34, 2.4, 1.2 * (st + 1)), (0, 5 + st * 2.4, 0.6 * (st + 1)), "#A39A90", None, 0.05)
-        box("bleach_edge", (34, 0.15, 0.12), (0, 3.85 + st * 2.4, 1.2 * (st + 1) + 0.02), "#D8D2CA")
-    house((-8, 22, 0), w=8, d=6, h=5, wall="#2E4C9A", roof="#1E2E5A"); house((8, 24, 0), w=7, d=6, h=4.6)
-    bunting(-14, 14, 15, 10.5)
-    for i, x in enumerate((-15, -13.5, 13.5, 15.2)):
-        balloon((x, 4.5, 6 + (i % 2)), ["#E8553A", "#FFD43B", "#3A6FE8", "#3BB273"][i])
-    pts = []
-    rnd = random.Random(seed)
-    for st in range(4):
-        for k in range(7):
-            pts.append((-12 + k * 4 + rnd.uniform(-0.6, 0.6) + (2 if st % 2 else 0), 5 + st * 2.4, 1.2 * (st + 1)))
-    return dict(hero=(0, 0, 0), crowd=pts, wide_target=(0, 7, 4))
-
-
-def _room(w=18, d=14, h=8, wall="#F3E3CF", floor="#C9A27A", accent="#E8D3B8"):
-    box("floor", (w, d + 10, 0.2), (0, d / 2 - 5, -0.1), floor)
-    box("back", (w, 0.3, h), (0, d, h / 2), wall)
-    box("left", (0.3, d + 10, h), (-w / 2, d / 2 - 5, h / 2), accent)
-    box("right", (0.3, d + 10, h), (w / 2, d / 2 - 5, h / 2), accent)
-    box("ceiling", (w, d + 10, 0.3), (0, d / 2 - 5, h + 0.15), "#FFFFFF")
-    box("skirting", (w, 0.35, 0.4), (0, d - 0.2, 0.2), "#FFFFFF")
-
-
-def set_classroom(sc, time="indoor", seed=0):
-    lighting(sc, "indoor")
-    _room(wall="#DCEFE4", accent="#CFE6DA", floor="#B98B5E")
-    box("board", (9, 0.2, 3.6), (0, 13.7, 4.6), "#2F5D46", None, 0.05)
-    box("board_frame", (9.4, 0.15, 3.9), (0, 13.8, 4.6), "#8A5A33")
-    for k in range(5):
-        box("chalk", (1.2 + k * 0.3, 0.05, 0.12), (-3 + k * 1.4, 13.55, 5.5 - k * 0.5), "#F2F2F2")
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.7, depth=0.15, location=(6.5, 13.7, 6.6), rotation=(math.pi / 2, 0, 0))
-    bpy.context.active_object.data.materials.append(mat("#FFFFFF"))
-    for sx in (-8.8, 8.8):
-        box("window", (0.1, 4, 3), (sx, 6, 4.5), "#BFE6F7", material=emissive("#DFF3FF", 1.2))
-    crowd = []
-    for r in range(3):
-        for c in range(4):
-            x, y = -5.4 + c * 3.6, 3 + r * 3.2
-            desk((x, y - 0.9, 0)); chair((x, y + 0.2, 0), color=["#3A6FE8", "#E8553A", "#3BB273"][r])
-            crowd.append((x, y + 0.2, 0))
-    hd = [desk((0, -2.9, 0)), chair((0, -1.5, 0), color="#FFD43B")]
-    if seed % 2: hd.append(laptop((0, -3.0, 2.0), rot=math.pi))
-    area_light((0, 4, 7.6), size=10, energy=900)
-    return dict(hero=(0, -1.5, 0), crowd=crowd, seated=True, desk_chair=(0, -1.5, 0), wide_target=(0, 6, 2.5), indoor=True,
-                hero_desk=hd)
-
-
-def set_bedroom(sc, time="indoor", seed=0):
-    night = time == "night"
-    lighting(sc, "night" if night else "indoor")
-    _room(w=16, d=12, wall="#E5D9F7", accent="#D8CBEF", floor="#B07F55")
-    box("bed", (4.5, 7, 1.2), (4.5, 7.5, 0.6), "#FFFFFF", None, 0.1)
-    box("blanket", (4.6, 4.8, 0.4), (4.5, 6.6, 1.35), "#3A6FE8", None, 0.12)
-    box("pillow", (3, 1.3, 0.6), (4.5, 10.2, 1.5), "#FFFFFF", None, 0.2)
-    box("headboard", (4.8, 0.4, 3), (4.5, 11.3, 1.5), "#8A5A33", None, 0.05)
-    desk((-4.0, 6.6, 0)); chair((-4.0, 8.0, 0), color="#E8553A")
-    laptop((-4.0, 6.5, 2.0), rot=math.pi)
-    box("screenglow", (1.1, 0.02, 0.7), (-4.0, 6.08, 2.45), "#9FE3FF", material=emissive("#9FE3FF", 2.0))
-    box("poster", (2.2, 0.08, 3), (0, 11.8, 4.8), "#FFD43B")
-    box("poster2", (1.6, 0.08, 2.0), (-2.4, 11.8, 5.2), "#E8553A")
-    box("window", (3.5, 0.1, 3), (2.5, 11.85, 5.2), "#BFE6F7", material=emissive("#1B2B55" if night else "#DFF3FF", 1.0))
-    box("rug", (5, 4, 0.05), (0, 3.5, 0.03), "#F4A7C0")
-    if night:
-        point_light((-4.5, 9, 4), color="#9FE3FF", energy=250); point_light((0, 3, 6), color="#FFB86B", energy=350)
-    else:
-        area_light((0, 5, 7.6), size=8, energy=700)
-    return dict(hero=(0, 0.5, 0), crowd=crowd_grid(-1, 3.5, 3, 1, seed=seed), bed=(4.5, 7.5, 1.4), desk_chair=(-4.0, 8.0, 0), wide_target=(0, 6, 2.5), indoor=True)
-
-
-def set_park(sc, time="day", seed=0):
-    rnd = random.Random(seed)
-    lighting(sc, time)
-    box("ground", (300, 300, 0.1), (0, 0, -0.05), "#86CC74")
-    box("path", (5, 120, 0.05), (0, 20, 0.0), "#E8D7B0")
-    bpy.ops.mesh.primitive_cylinder_add(radius=3.2, depth=1.0, location=(0, 14, 0.5))
-    bpy.context.active_object.data.materials.append(mat("#B8B2A8"))
-    bpy.ops.mesh.primitive_cylinder_add(radius=2.8, depth=0.2, location=(0, 14, 1.0))
-    bpy.context.active_object.data.materials.append(mat("#6FC3EA"))
-    box("fountain_top", (0.8, 0.8, 2.4), (0, 14, 2.0), "#B8B2A8", None, 0.1)
-    for k in range(18):
-        a = k / 18 * 2 * math.pi; r = rnd.uniform(9, 22)
-        tree((math.cos(a) * r, 14 + math.sin(a) * r * 0.7 + 6, 0), rnd.uniform(0.9, 1.4))
-    for x in (-6, 6):
-        r = empty("bench", (x, 6, 0))
-        box("seat", (3.2, 1.0, 0.2), (0, 0, 1.0), "#B5713A", r); box("back", (3.2, 0.2, 0.9), (0, 0.45, 1.5), "#B5713A", r)
-        for sx in (-1.3, 1.3): box("leg", (0.2, 0.8, 1.0), (sx, 0, 0.5), "#3A3F4A", r)
-    for k in range(30):
-        box("flower", (0.25, 0.25, 0.25), (rnd.uniform(-14, 14), rnd.uniform(2, 10), 0.15),
-            ["#FF6B6B", "#FFD43B", "#F4A7C0", "#FFFFFF", "#8E5AC8"][k % 5])
-    return dict(hero=(0, 0, 0), crowd=crowd_grid(0, 4.5, 5, 2, seed=seed), wide_target=(0, 10, 2.5))
-
-
-def set_gym(sc, time="indoor", seed=0):
-    lighting(sc, "indoor")
-    _room(w=22, d=14, wall="#D6DCE6", accent="#C8D0DC", floor="#4A4E59")
-    box("mat", (8, 6, 0.1), (0, 3, 0.05), "#2F5BD3")
-    box("mirror", (16, 0.1, 4), (0, 13.75, 3.5), "#CFE8F7", material=emissive("#E7F4FF", 0.6))
-    for x in (-7, 7):
-        box("rack", (3, 1.2, 3.5), (x, 10, 1.75), "#2E2E3A")
-        for k in range(4):
-            bpy.ops.mesh.primitive_cylinder_add(radius=0.45 + k * 0.05, depth=0.3, location=(x - 1 + k * 0.7, 9.3, 2.6), rotation=(math.pi / 2, 0, 0))
-            bpy.context.active_object.data.materials.append(mat("#1E1E2A"))
-    for x in (-4, 4):
-        box("treadmill", (2, 4.5, 0.6), (x, 9, 0.3), "#2E2E3A"); box("handle", (2, 0.3, 2.6), (x, 11, 1.6), "#555555")
-    box("banner", (8, 0.1, 1.5), (0, 13.7, 6.3), "#E8553A")
-    area_light((0, 5, 7.6), size=12, energy=1100, color="#F2F6FF")
-    return dict(hero=(0, 0.5, 0), crowd=crowd_grid(0, 5.5, 4, 2, seed=seed), wide_target=(0, 6, 2.5), indoor=True)
-
-
-def set_stage(sc, time="night", seed=0):
-    """Big-day arena: stage, spotlights, crowd in front, banner, confetti spots."""
-    lighting(sc, "night")
-    box("ground", (300, 300, 0.1), (0, 0, -0.05), "#2B2F45")
-    box("stage", (18, 9, 1.2), (0, 6, 0.6), "#3A2E5C", None, 0.05)
-    box("stage_edge", (18.2, 0.3, 0.3), (0, 1.5, 1.25), "#FFD43B", material=emissive("#FFD43B", 2.5))
-    box("backdrop", (20, 0.4, 9), (0, 10.8, 5.5), "#1B1E3A")
-    box("banner", (11, 0.15, 2.2), (0, 10.5, 7.2), "#E8553A", material=emissive("#E8553A", 1.2))
-    for x in (-7, -2.3, 2.3, 7):
-        box("bulb", (0.5, 0.5, 0.5), (x, 10.4, 9.5), "#FFF5D6", material=emissive("#FFF5D6", 8))
-    for x, c in ((-5, "#FF6BD6"), (0, "#FFF1C1"), (5, "#6BC7FF")):
-        s = bpy.data.objects.new("spot", bpy.data.lights.new("spot", "SPOT")); sc.collection.objects.link(s)
-        s.location = (x, -2, 10); s.data.energy = 3500; s.data.spot_size = 0.6; s.data.color = hexcol(c)[:3]
-        s.rotation_euler = (0.55, 0, -x * 0.04)
-    area_light((0, 1.0, 7), size=16, energy=1800, color="#FFE2C4", rot=(-1.0, 0, 0))   # warm fill on the crowd faces
-    area_light((0, -2, 9), size=8, energy=900, color="#FFFFFF", rot=(0.4, 0, 0))       # key on the stage
-    pts = crowd_grid(0, -5.5, 7, 2, dx=2.4, dy=-2.4, seed=seed)
-    return dict(hero=(0, 5, 1.2), crowd=pts, crowd_faces_away=True, wide_target=(0, 4, 3))
-
-
-def set_shop(sc, time="indoor", seed=0):
-    rnd = random.Random(seed)
-    lighting(sc, "indoor")
-    _room(w=18, d=12, wall="#FFF1D6", accent="#FFE2B0", floor="#D9D2C4")
-    box("counter", (8, 2, 2.2), (0, 7, 1.1), "#C8553D", None, 0.05)
-    box("counter_top", (8.3, 2.2, 0.2), (0, 7, 2.25), "#F4F4F4")
-    box("register", (1.2, 0.9, 0.8), (2.5, 7, 2.75), "#2E2E3A")
+def set_park(sc, B, time="day", seed=0, opts=None):
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    B.box((400, 400, 0.4), (0, 60, -0.2), tex_mat("noise", "#86CC74", "#74C063", scale=3), 0, solid=False)
+    path = tex_mat("noise", "#E8D7B0", "#DEC99C", scale=0.5)
+    B.box((5, 46, 0.06), (0, -14, 0.0), path, 0, solid=False); B.cyl(7.6, 0.06, (0, 16.5, 0.0), path, n=24, solid=False)
+    B.cyl(4.0, 1.0, (0, 16.5, 0.5), "#B8B2A8", n=20, tag="fountain"); B.cyl(4.25, 0.22, (0, 16.5, 1.0), "#CFCAC2", n=20, solid=False)
+    B.cyl(3.6, 0.1, (0, 16.5, 1.02), tex_mat("water", "#6FC3EA", "#9ADDF7", emit=0.25), n=20, solid=False)
+    B.cyl(0.6, 2.6, (0, 16.5, 2.0), "#B8B2A8", n=10, solid=False); B.cyl(1.6, 0.25, (0, 16.5, 3.2), "#CFCAC2", n=14, solid=False)
+    B.sphere(0.5, (0, 16.5, 3.8), tex_mat("water", "#9ADDF7", "#FFFFFF", emit=0.4), solid=False)
+    for k in range(8):
+        a = k * math.tau / 8; B.box((0.12, 0.12, 1.3), (1.2 * math.cos(a), 16.5 + 1.2 * math.sin(a), 2.5), mat("#BFEFFF", emit=0.6), 0.03, rot=(0.5 * math.sin(a), -0.5 * math.cos(a), 0), solid=False)
+    kinds = ["round", "round", "pine", "round"]
+    for k in range(22):
+        a = k / 22 * math.tau; r = rnd.uniform(13, 30); tx, ty = math.cos(a) * r, 18 + math.sin(a) * r * 0.75
+        if abs(tx) < 5.5 and ty < 12: continue
+        K.tree(B, (tx, ty, 0), rnd.uniform(0.95, 1.5), kinds[k % 4], rnd=rnd)
+    K.bench(B, (-4.6, 5.0, 0), rz=-math.pi / 2); K.bench(B, (4.6, 7.4, 0), rz=math.pi / 2)
+    for lx, ly in ((-3.5, 9.6), (3.5, 2.0)): K.lamp_post(B, (lx, ly, 0), night=night)
+    K.trash_can(B, (4.4, 4.2, 0), "#3A6FE8")
     for side in (-1, 1):
-        for shelf in range(3):
-            box("shelf", (0.8, 9, 0.15), (side * 8.3, 4, 1.5 + shelf * 1.7), "#8A5A33")
-            for k in range(9):
-                box("item", (0.6, 0.6, rnd.uniform(0.6, 1.1)), (side * 8.2, 0 + k * 1.0, 1.9 + shelf * 1.7),
-                    ["#E8553A", "#FFD43B", "#3A6FE8", "#3BB273", "#F4A7C0"][rnd.randint(0, 4)])
-    box("sign", (6, 0.1, 1.4), (0, 11.7, 6), "#3BB273", material=emissive("#3BB273", 1.2))
-    area_light((0, 4, 7.6), size=10, energy=800)
-    return dict(hero=(0, 2, 0), crowd=crowd_grid(-1, 4, 3, 1, seed=seed), clerk=(0, 8.5, 0), wide_target=(0, 6, 2.5), indoor=True)
+        K.flowers(B, rnd, side * 3.0 - 0.6, side * 3.0 + 0.6, -6, 1.0, 16); K.bush(B, (side * 7.5, 9.5, 0), 1.2, flowers="#F4A7C0"); K.bush(B, (side * 9.0, 2.0, 0), 1.0)
+    B.cyl(4.2, 0.08, (-13, 9, 0.02), tex_mat("water", "#6FC3EA", "#8AD3F2", emit=0.15), n=18, solid=False); B.block(-17, -9, 5, 13, 0, 1, "pond")   # pond
+    for k in range(4): K.rock(B, (-13 + 4.4 * math.cos(k * 1.7), 9 + 4.4 * math.sin(k * 1.7), 0), rnd.uniform(0.6, 1.0))
+    # playground
+    with B.at((12.5, 11.5, 0)):
+        for sx in (-2.2, 2.2):
+            B.box((0.2, 0.2, 4.6), (sx, 0, 2.3), "#E8553A", 0.03, rot=(0, 0, 0), tag="swing")
+        B.box((4.8, 0.22, 0.22), (0, 0, 4.6), "#E8553A", 0.03, solid=False)
+        for sx in (-1.0, 1.0):
+            for dxx in (-0.35, 0.35): B.box((0.05, 0.05, 3.2), (sx + dxx, 0, 3.0), "#555B66", 0, solid=False)
+            B.box((0.9, 0.5, 0.1), (sx, 0, 1.4), "#FFD43B", 0.03, solid=False)
+        B.block(-2.6, 2.6, -1.2, 1.2, 0, 4.8, "swing")
+    with B.at((13.5, 3.5, 0)):
+        B.box((1.8, 1.8, 3.0), (0, 1.5, 1.5), "#3A6FE8", 0.07, tag="slide"); B.box((1.5, 5.0, 0.2), (0, -1.6, 1.6), "#FFD43B", 0.07, rot=(-0.55, 0, 0), tag="slide")
+        B.block(-1.0, 1.0, -4.2, 2.5, 0, 3.2, "slide")
+    B.box((3.4, 2.6, 0.05), (-8.5, 0.5, 0.03), tex_mat("checker", "#E8553A", "#FFFFFF", scale=0.45), 0, solid=False)        # picnic blanket
+    K.crate(B, (-8.9, 0.8, 0.05), 0.7, fill="#E8553A", rnd=rnd)
+    K.grass_tufts(B, rnd, -18, 18, -12, 12, 70); K.flowers(B, rnd, -17, -6, 1, 5, 10); K.flowers(B, rnd, 6, 12, -6, 0, 10)
+    _sky_dressing(B, rnd, time)
+    return dict(hero=(0, 0, 0.03), zone=[(-12, 12, 0.6, 12.0, 0.03)], lanes=[(0, 8.6, 0, -3.0)], wide=(0, 9, 2.5),
+                ambient=_amb(time, day=("leaves",)))
+
+
+def set_bleachers(sc, B, time="sunset", seed=0, opts=None):
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    B.box((400, 400, 0.4), (0, 60, -0.2), tex_mat("checker", "#7EC66F", "#73BC64", scale=5.0), 0, solid=False)
+    B.box((60, 5.0, 0.05), (0, -3.5, 0.0), tex_mat("noise", "#C96A4A", "#BF6142", scale=0.4), 0, solid=False)             # running track
+    for k in range(4): B.box((60, 0.12, 0.02), (0, -5.6 + k * 1.4, 0.03), "#FFFFFF", 0, solid=False)
+    B.box((60, 0.2, 0.02), (0, 2.2, 0.03), "#FFFFFF", 0, solid=False); B.cyl(3.0, 0.02, (0, -12, 0.02), "#FFFFFF", n=24, solid=False); B.cyl(2.8, 0.03, (0, -12, 0.02), "#7EC66F", n=24, solid=False)
+    spots = []
+    for st in range(5):
+        y = 6.2 + st * 2.6; top = 1.1 * (st + 1)
+        B.box((38, 2.6, top), (0, y, top / 2), tex_mat("planks", "#B3AAA0", "#A79E93", scale=1.0), 0.03, tag="bleacher")
+        B.box((38, 0.18, 0.16), (0, y - 1.3, top + 0.02), PAL[(st + seed) % 6], 0.03, solid=False)
+        for k in range(9):
+            x = -14.4 + k * 3.6 + (1.8 if st % 2 else 0)
+            if abs(x) < 17: spots.append((x + rnd.uniform(-0.15, 0.15), y + 0.1, top))
+    spots.sort(key=lambda p: abs(p[0]) * 0.8 + p[1] * 0.9)
+    for sx in (-19.2, 19.2):
+        B.box((0.3, 13.5, 0.3), (sx, 12, 6.9), METAL, 0.03, rot=(0.4, 0, 0), solid=False)
+        for k in range(5): B.box((0.2, 0.2, 1.6 + k * 1.1), (sx, 5.4 + k * 2.6, (1.6 + k * 1.1) / 2 + 1.1 * k), METAL, 0, solid=False)
+    B.box((38, 0.3, 3.4), (0, 19.3, 7.2), "#8E95A3", 0.03, tag="bleacher")
+    # scoreboard
+    for sx in (-4.5, 4.5): B.box((0.5, 0.5, 15), (sx, 21, 7.5), DARK, 0.03, solid=False)
+    B.box((12, 0.8, 5), (0, 21, 14.5), "#1E2233", 0.07, solid=False)
+    for k, (dx, col) in enumerate(((-3.6, "#FFD43B"), (3.6, "#FF6B6B"))):
+        B.box((2.4, 0.2, 2.6), (dx, 20.55, 14.3), mat(col, emit=3.0), 0.03, solid=False)
+    B.box((1.0, 0.2, 0.3), (0, 20.55, 14.3), mat("#FFFFFF", emit=3), 0, solid=False); B.box((9, 0.2, 0.5), (0, 20.55, 16.3), mat("#6BC7FF", emit=2.5), 0, solid=False)
+    # floodlight towers
+    for sx in (-17.5, 17.5):
+        B.box((0.6, 0.6, 20), (sx, 23, 10), METAL, 0.03, solid=False); B.box((5, 0.6, 2.6), (sx, 22.8, 20.5), DARK, 0.07, solid=False)
+        for i in range(4):
+            for j in range(2): B.box((0.9, 0.2, 0.9), (sx - 1.65 + i * 1.1, 22.4, 20.0 + j * 1.1), mat("#FFF5D6", emit=14 if time != "day" else 2), 0.03, solid=False)
+        if time != "day": K.spot((sx, 21, 20), (sx * 0.2, 4, 0), "#FFF3DC", 60000, 1.1)
+    K.bunting(B, -18, 0, 20, 12.2); K.bunting(B, 0, 18, 20, 12.2)
+    for i, x in enumerate((-18.6, -17.4, 17.4, 18.6)): K.balloon(B, (x, 4.6, 5.6 + (i % 2) * 0.9), PAL[i], string=3.5)
+    for sx in (-1, 1):
+        B.box((0.25, 0.25, 4.4), (sx * 9, -11, 2.2), "#FFFFFF", 0.03, tag="goal")
+    B.box((18, 0.25, 0.25), (0, -11, 4.4), "#FFFFFF", 0.03, solid=False)
+    for k in range(6): K.tree(B, (-32 + k * 13 + rnd.uniform(-2, 2), 30 + rnd.uniform(0, 4), 0), rnd.uniform(1.3, 1.8), rnd=rnd)
+    _sky_dressing(B, rnd, time)
+    return dict(hero=(0, 0, 0.03), spots=spots, lanes=[(0, 3.6, 0, -8.0)], wide=(0, 9, 4.5), ambient=_amb(time, day=()), tiered=True)
+
+
+def set_stage(sc, B, time="night", seed=0, opts=None):
+    rnd = random.Random(seed); day = time == "day"
+    if day: K.outdoor_light(sc, "day")
+    else:
+        K.world_sky(sc, "night", strength=0.5)
+        K.sun_dir(K._light("SUN", "fill", energy=0.5, color=(0.6, 0.65, 1.0), angle=1.4), (0.3, 0.8, -0.5))
+    B.box((400, 400, 0.4), (0, 60, -0.2), tex_mat("noise", "#2B2F45", "#33384F", scale=1.5) if not day else tex_mat("noise", "#86CC74", "#79C168", scale=3), 0, solid=False)
+    B.box((22, 10, 1.2), (0, 6, 0.6), tex_mat("planks", "#5A4632", "#4D3B2A", scale=0.9), 0.03, tag="stage")
+    B.box((22.2, 0.3, 0.3), (0, 0.95, 1.25), mat("#FFD43B", emit=2.5), 0.07, solid=False)
+    B.box((22.4, 0.5, 1.2), (0, 0.8, 0.6), "#2A2140", 0.03, solid=False)
+    for k in range(11): B.box((0.5, 0.1, 0.5), (-10 + k * 2, 0.52, 0.6), mat(PAL[k % 6], emit=2.0), 0.07, solid=False)
+    # led wall + curtains + truss
+    B.box((24, 0.6, 12), (0, 11.6, 6), "#14162B", 0, tag="wall")
+    cols = ["#FF6BD6", "#6BC7FF", "#FFD43B", "#8E5AC8", "#3FB6A8"]
+    for i in range(9):
+        for j in range(4):
+            if (i + j + seed) % 3 == 0: continue
+            B.box((1.7, 0.12, 1.7), (-8 + i * 2, 11.25, 3.0 + j * 2.0), mat(cols[(i * 2 + j + seed) % 5], emit=1.4), 0.07, solid=False)
+    B.box((9, 0.2, 2.0), (0, 11.15, 9.6), mat("#FFFFFF", emit=1.6), 0.07, solid=False)
+    for k in range(5): B.cyl(0.55, 0.24, (-3 + k * 1.5, 11.0, 9.6), mat("#FFD43B", emit=3.0), r2=0.0, n=5, rot=(math.pi / 2, 0, 0), solid=False)
+    cur = mat("#B3262E", rough=0.9)
+    for sx in (-1, 1):
+        for k in range(5): B.box((0.75, 0.9, 11), (sx * (9.6 + k * 0.62), 10.4 - k * 0.12, 6.7), cur if k % 2 else mat("#C8323C", rough=0.9), 0.26, tag="curtain")
+    for k in range(16): B.box((1.6, 0.8, 1.6 + 0.4 * (k % 2)), (-12 + k * 1.6, 10.3, 11.4), cur if k % 2 else mat("#C8323C", rough=0.9), 0.26, solid=False)
+    B.box((24, 0.5, 0.5), (0, 2.0, 11.6), METAL, 0.03, solid=False)
+    for sx in (-11.5, 11.5): B.box((0.5, 0.5, 11.6), (sx, 2.0, 5.8), METAL, 0.03, tag="truss")
+    for k, x in enumerate((-8, -4.8, -1.6, 1.6, 4.8, 8)):
+        B.cyl(0.38, 0.9, (x, 2.0, 11.0), DARK, r2=0.5, rot=(0.5, 0, 0), solid=False)
+        B.cyl(0.42, 0.06, (x, 2.2, 10.62), mat(cols[k % 5], emit=12), rot=(0.5, 0, 0), solid=False)
+    for sx in (-1, 1):
+        B.box((2.0, 1.8, 2.6), (sx * 9.2, 2.6, 2.5), "#1B1B22", 0.07, tag="speaker"); B.box((1.8, 1.6, 1.8), (sx * 9.2, 2.6, 4.7), "#1B1B22", 0.07, tag="speaker")
+        for zz in (2.0, 3.0, 4.7): B.cyl(0.5, 0.1, (sx * 9.2, 1.68, zz), "#3A3A48", rot=(math.pi / 2, 0, 0), solid=False)
+    for sx in (-6.5, 6.5): B.box((1.4, 0.9, 0.6), (sx, 2.0, 1.5), "#23232C", 0.07, rot=(0.4, 0, 0), tag="monitor")
+    # barrier + side decoration on the floor
+    for k in range(12): B.box((1.9, 0.14, 1.5), (-11 + k * 2, -0.3, 0.75), METAL, 0.03, solid=False)
+    B.block(-12, 12, -0.45, -0.15, 0, 1.5, "barrier")
+    for sx in (-14, 14):
+        for k in range(3): K.balloon(B, (sx + k * 0.7, 0.5 - k, 6 + k * 0.8), PAL[(k + seed) % 6], string=5.5)
+    if not day:
+        for x, c in ((-5.5, "#FF6BD6"), (0, "#FFF1C1"), (5.5, "#6BC7FF")):
+            K.spot((x, 0.5, 11), (x * 0.3, 5, 1.2), c, 5000, 0.75)
+        l = K._light("AREA", "key", (1.5, -3.5, 8.5), energy=2600, color="#FFE8CC", size=7); K.aim(l, (0, 5, 3.5))
+        l = K._light("AREA", "rim", (-5, 10.2, 9.5), energy=4500, color="#BBA8FF", size=4); K.aim(l, (0, 5, 3.5))
+        l = K._light("AREA", "crowd", (0, 3.0, 9.0), energy=5000, color="#FFD9B8", size=14); K.aim(l, (0, -6, 2.5))
+        K.stars(B, rnd, 40)
+    else:
+        _sky_dressing(B, rnd, "day")
+    z = 0.0
+    return dict(hero=(0, 5, 1.2), zone=[(-10.5, 10.5, -13.0, -2.4, 0.0)], lanes=[(0, 9.0, 0, 3.4)], wide=(0, 5, 4.0), audience_front=True, ambient=[],
+                cam_floor=1.2)
+
+
+def set_beach(sc, B, time="day", seed=0, opts=None):
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    B.box((400, 120, 0.4), (0, -42, -0.2), tex_mat("sand", "#F3DFA7", "#EBD398", scale=1.0, rough=0.95), 0, solid=False)
+    B.box((400, 5, 0.1), (0, 19.5, -0.03), tex_mat("sand", "#DDC68C", "#D2BB80", scale=1.0), 0, solid=False)                 # wet sand
+    sea = tex_mat("water", "#3FB6D9", "#63CBE8", scale=2.5, emit=0.12 if not night else 0.03)
+    B.box((500, 300, 0.2), (0, 171, -0.05), sea, 0, solid=False); B.block(-200, 200, 21, 300, -1, 2, "sea")
+    for k in range(3): B.box((500, 0.5, 0.06), (0, 21.5 + k * 3.2 + rnd.uniform(-0.3, 0.3), 0.07), mat("#FFFFFF", rough=0.3, emit=0.3), 0.03, solid=False)
+    for (ux, uy, c) in ((-6.5, 7.5, "#E8553A"), (7.5, 10.5, "#3A6FE8"), (-12, 14, "#FFD43B")):
+        K.umbrella(B, (ux, uy, 0), c)
+        B.box((2.0, 4.0, 0.08), (ux + 2.0, uy - 0.4, 0.04), tex_mat("checker", PAL[int(ux) % 6], "#FFFFFF", scale=0.35), 0, solid=False)
+        B.box((0.9, 0.5, 0.7), (ux - 1.4, uy + 0.6, 0.35), PAL[(int(uy) + 2) % 6], 0.07, tag="bag")
+    for (px, py, s) in ((-11, 6, 1.2), (12, 4.5, 1.35), (-16, 12, 1.5), (17, 14, 1.25), (-19, 1, 1.1)): K.tree(B, (px, py, 0), s, "palm", rnd=rnd)
+    with B.at((4.8, 4.2, 0)):   # sandcastle
+        sand = mat("#E3C987", rough=0.95)
+        B.box((2.4, 2.4, 0.8), (0, 0, 0.4), sand, 0.07, tag="castle")
+        for sx in (-1, 1):
+            for sy in (-1, 1): B.cyl(0.42, 1.5, (sx * 1.0, sy * 1.0, 0.75), sand, n=10, solid=False); B.cyl(0.5, 0.5, (sx * 1.0, sy * 1.0, 1.7), sand, r2=0.0, n=10, solid=False)
+        B.box((0.9, 0.9, 1.0), (0, 0, 1.3), sand, 0.07, solid=False); B.box((0.05, 0.05, 0.9), (0, 0, 2.2), "#8A5A33", 0, solid=False); B.box((0.5, 0.04, 0.3), (0.27, 0, 2.5), "#E8553A", 0, solid=False)
+    B.sphere(0.6, (-3.9, 5.4, 0.6), tex_mat("checker", "#E8553A", "#FFFFFF", scale=0.25), tag="ball")
+    with B.at((13.5, 15.5, 0)):  # lifeguard tower
+        for sx in (-1.2, 1.2):
+            for sy in (-1.2, 1.2): B.box((0.25, 0.25, 4.0), (sx, sy, 2.0), "#FFFFFF", 0.03, solid=False)
+        B.box((3.2, 3.2, 0.25), (0, 0, 4.0), "#FFFFFF", 0.03, solid=False); B.box((2.8, 2.6, 2.2), (0, 0.2, 5.2), "#E8553A", 0.07, solid=False)
+        B.box((3.4, 3.4, 0.3), (0, 0, 6.5), "#FFFFFF", 0.07, solid=False); B.box((1.4, 0.1, 1.0), (0, -1.12, 5.3), mat("#BFE6F7", rough=0.1), 0, solid=False)
+        B.block(-1.6, 1.6, -1.6, 1.6, 0, 6.6, "tower")
+    for k, (sx, c) in enumerate(((-9.3, "#3FB6A8"), (-8.3, "#FF8C3A"))):
+        B.box((0.9, 0.18, 4.4), (sx, 2.6 + k * 0.3, 2.1), c, 0.14, rot=(0.12, 0, 0), tag="board"); B.box((0.14, 0.2, 4.0), (sx, 2.55 + k * 0.3, 2.1), "#FFFFFF", 0, rot=(0.12, 0, 0), solid=False)
+    B.box((1.4, 1.0, 0.9), (8.6, 2.2, 0.45), "#3A6FE8", 0.07, tag="cooler"); B.box((1.46, 1.06, 0.2), (8.6, 2.2, 0.95), "#FFFFFF", 0.07, solid=False)
+    for k in range(10):
+        x, y = rnd.uniform(-16, 16), rnd.uniform(-8, 14)
+        if abs(x) < 2.5: continue
+        (B.cyl(0.25, 0.08, (x, y, 0.05), rnd.choice(("#FF8C6B", "#F4A7C0", "#FFFFFF")), n=5, solid=False) if k % 2 else K.rock(B, (x, y, -0.1), 0.35, "#C9B88A"))
+    with B.at((-30, 85, 0)):    # sailing boat
+        B.box((9, 3, 1.6), (0, 0, 0.6), "#FFFFFF", 0.26, solid=False); B.box((0.3, 0.3, 11), (0, 0, 6), WOOD_D, 0, solid=False)
+        B.cyl(5.5, 0.2, (2.0, 0, 6.5), "#E8553A", r2=0.0, n=3, rot=(math.pi / 2, 0, 0.52), solid=False)
+    B.sphere(24, (70, 190, -8), mat("#6FBF67", rough=1.0), scale=(1.8, 1, 0.6), solid=False)
+    for k in range(5): B.sphere(0.5, (-20 + k * 10, 34 + (k % 2) * 6, 0.25), "#E8553A", solid=False)
+    K.clouds(B, rnd, time, n=10, y0=90, y1=200, z0=14, z1=55, spread=160)
+    if night: K.stars(B, rnd)
+    K.sun_disc(B, time)
+    return dict(hero=(0, 0, 0.0), zone=[(-12, 12, 0.6, 17.0, 0.0)], lanes=[(0, 16.0, 0, -3.0)], wide=(0, 10, 2.5), ambient=_amb(time, day=()))
+
+
+def set_snow(sc, B, time="day", seed=0, opts=None):
+    """Christmas village square."""
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    B.box((400, 400, 0.4), (0, 60, -0.2), tex_mat("noise", "#F4F8FF", "#E6EEF8", scale=2.0, rough=0.9), 0, solid=False)
+    B.box((5, 34, 0.05), (0, -6, 0.0), tex_mat("noise", "#D3E3F2", "#C6D8EA", scale=0.6), 0, solid=False); B.cyl(6.4, 0.05, (0, 16, 0.0), tex_mat("noise", "#D3E3F2", "#C6D8EA", scale=0.6), n=24, solid=False)
+    # the big tree
+    B.box((1.0, 1.0, 2.0), (0, 16, 1.0), WOOD_D, 0.07, tag="xmas")
+    for i, (r, zz) in enumerate(((4.2, 3.2), (3.4, 5.6), (2.6, 7.8), (1.8, 9.8), (1.0, 11.5))):
+        B.cyl(r, 3.0, (0, 16, zz), mat(("#2F8F5B", "#38A067")[i % 2], rough=0.9), r2=0.25, n=10, solid=False)
+        B.cyl(r * 0.6, 0.7, (0, 16, zz + 1.25), mat("#FFFFFF", rough=1.0), r2=0.3, n=10, solid=False)
+        for k in range(int(6 + r * 2)):
+            a = k * math.tau / int(6 + r * 2) + i
+            B.sphere(0.24, (math.cos(a) * r * 0.78, 16 + math.sin(a) * r * 0.78, zz - 0.9), mat(PAL[(k + i) % 6], rough=0.2, emit=4.0 if night else 0.8), solid=False, n=8)
+    B.cyl(0.9, 0.3, (0, 16, 13.4), mat("#FFD43B", emit=8 if night else 2), r2=0.0, n=5, rot=(math.pi / 2, 0, 0), solid=False)
+    B.block(-4.0, 4.0, 12.2, 19.8, 0, 12, "xmas")
+    if night: K.point((0, 11.5, 5), "#FFD9A0", 2500, 1.5)
+    for k in range(7): K.gift(B, (-3.4 + k * 1.15 + rnd.uniform(-0.2, 0.2), 11.4 + rnd.uniform(-0.5, 0.3), 0), rnd.uniform(0.7, 1.2), PAL[k % 6], ("#FFD43B", "#FFFFFF")[k % 2])
+    walls = ["#C8553D", "#F4E3C1", "#7FA7D9", "#E5D9F7", "#D9B38C"]
+    x = -30.0; i = seed
+    while x < 30:
+        w = rnd.uniform(5.5, 7.0)
+        K.house(B, (x + w / 2, 25, 0), w=w, d=5.5, h=rnd.choice((4.4, 5.2, 6.6)), wall=walls[i % 5], roof="#8A4B3A", night=True, rnd=rnd, snow=True)
+        K.string_lights(B, x + 0.4, x + w - 0.4, 22.1, 4.3, n=9, night=True)
+        x += w + rnd.uniform(0.8, 1.8); i += 1
+    for (tx, ty, s) in ((-8, 9, 1.3), (8.5, 11, 1.4), (-13, 15, 1.6), (13.5, 17, 1.5), (-17, 6, 1.2), (17, 5, 1.3), (-10.5, 20, 1.3), (10, 21, 1.3), (-22, 13, 1.7), (22, 12, 1.6)):
+        K.tree(B, (tx, ty, 0), s, "pine", rnd=rnd, snow=True)
+    K.snowman(B, (-5.6, 5.6, 0)); K.snowman(B, (6.4, 3.2, 0))
+    for lx, ly in ((-3.6, 8.6), (3.6, 1.0)):
+        K.lamp_post(B, (lx, ly, 0), night=night); B.cyl(0.5, 0.16, (lx, ly - 0.2, 3.2), "#2F8F5B", rot=(math.pi / 2, 0, 0), n=12, solid=False); B.box((0.4, 0.1, 0.3), (lx, ly - 0.3, 2.8), "#E8553A", 0.07, solid=False)
+    K.fence(B, -40, -6, -1.5, WOOD_D); K.fence(B, 6, 40, -1.5, WOOD_D)
+    for k in range(16):
+        px, py = rnd.uniform(-18, 18), rnd.uniform(-10, 12)
+        if abs(px) < 3.4: continue
+        B.sphere(rnd.uniform(0.7, 1.6), (px, py, -0.25), mat("#FFFFFF", rough=0.95), scale=(1.3, 1.1, 0.55), solid=False)
+    with B.at((9.5, -0.5, 0), rz=0.4):   # sled
+        B.box((1.2, 2.6, 0.14), (0, 0, 0.5), "#C8323C", 0.03, tag="sled")
+        for sx in (-0.5, 0.5): B.box((0.1, 2.9, 0.1), (sx, 0, 0.12), WOOD_D, 0.03, solid=False); B.box((0.1, 0.1, 0.4), (sx, 0.8, 0.3), WOOD_D, 0, solid=False); B.box((0.1, 0.1, 0.4), (sx, -0.8, 0.3), WOOD_D, 0, solid=False)
+    K.string_lights(B, -3.6, 3.6, 5.0, 6.4, n=14, sag=1.0, night=True)
+    K.mountains(B, rnd); K.hills(B, rnd, ("#F4F8FF", "#E4EDF7"))
+    K.clouds(B, rnd, time, n=8)
+    if night: K.stars(B, rnd)
+    K.sun_disc(B, time)
+    return dict(hero=(0, 0, 0.03), spots=_spots(0, 0, 0.03, rows=4, cols=4, rnd=rnd), lanes=[(0, 9.6, 0, -3.0)], wide=(0, 10, 4.0), ambient=["snow"], festive=True)
+
+
+def set_pool(sc, B, time="day", seed=0, opts=None):
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    B.box((400, 400, 0.4), (0, 60, -0.45), tex_mat("noise", "#86CC74", "#79C168", scale=3), 0, solid=False)
+    deck = tex_mat("tiles", "#EFE6D3", "#E6DCC6", scale=1.6, c3="#CFC4AB")
+    for (sx, sy, cx, cy) in ((60, 24.5, 0, -7.7), (60, 12, 0, 27.5), (21, 17, -19.5, 13), (21, 17, 19.5, 13)):
+        B.box((sx, sy, 0.5), (cx, cy, -0.25), deck, 0, solid=False)
+    water = tex_mat("water", "#2FA8E0", "#63CBF2", scale=1.2, emit=0.7 if night else 0.25)
+    B.box((18, 17, 0.1), (0, 13, -0.4), water, 0, solid=False); B.box((18, 17, 0.2), (0, 13, -2.4), tex_mat("tiles", "#7FD3F5", "#6FC8EE", scale=1.0), 0, solid=False)
+    wall = tex_mat("tiles", "#9ADDF7", "#8AD3F2", scale=0.8, axis="y")
+    B.box((18, 0.2, 2.2), (0, 4.6, -1.3), wall, 0, solid=False); B.box((18, 0.2, 2.2), (0, 21.4, -1.3), wall, 0, solid=False)
+    for sx in (-9.1, 9.1): B.box((0.2, 17, 2.2), (sx, 13, -1.3), wall, 0, solid=False)
+    for (sx, sy, cx, cy) in ((19, 0.5, 0, 4.4), (19, 0.5, 0, 21.6), (0.5, 17.5, -9.25, 13), (0.5, 17.5, 9.25, 13)):
+        B.box((sx, sy, 0.12), (cx, cy, 0.05), "#FFFFFF", 0.03, solid=False)
+    B.block(-9.3, 9.3, 4.3, 21.7, -3, 0.8, "water")
+    for lx in (-3.0, 3.0):
+        for k in range(22): B.cyl(0.14, 0.7, (lx, 5 + k * 0.76, -0.3), ("#E8553A", "#FFFFFF")[k % 2], rot=(math.pi / 2, 0, 0), n=8, solid=False)
+    for k, (fx_, fy_, c) in enumerate(((-6, 9, "#F4A7C0"), (6.2, 16, "#FFD43B"), (5.5, 7.5, "#3BB273"))):
+        B.sphere(0.9, (fx_, fy_, -0.25), mat(c, rough=0.3), scale=(1, 1, 0.38), solid=False); B.sphere(0.45, (fx_, fy_, -0.2), water, scale=(1, 1, 0.5), solid=False)
+    with B.at((-6, 22.6, 0)):   # diving board
+        B.box((1.6, 2.0, 1.2), (0, 0.6, 0.6), "#D9DCE3", 0.07, tag="dive"); B.box((1.2, 5.2, 0.16), (0, -1.6, 1.3), "#3A6FE8", 0.03, solid=False)
+    with B.at((9.3, 8.5, 0)):
+        for sy in (-0.4, 0.4): B.box((0.1, 0.1, 1.6), (0.3, sy, 0.5), METAL, 0, solid=False); B.box((0.8, 0.1, 0.1), (0, sy, 1.3), METAL, 0, solid=False)
+    with B.at((12.5, 12.0, 0)):  # lifeguard chair
+        for sx in (-0.9, 0.9):
+            for sy in (-0.9, 0.9): B.box((0.2, 0.2, 4.2), (sx, sy, 2.1), "#FFFFFF", 0.03, solid=False)
+        B.box((2.2, 2.2, 0.2), (0, 0, 4.2), "#FFFFFF", 0.03, solid=False); B.box((2.0, 0.2, 1.6), (0, 0.9, 5.0), "#E8553A", 0.07, solid=False)
+        B.box((2.6, 2.6, 0.16), (0, 0, 6.4), "#E8553A", 0.07, solid=False); B.block(-1.2, 1.2, -1.2, 1.2, 0, 6.5, "chair")
+    for k, sx in enumerate((-13.5, -10.9, 13.2, 15.8)):
+        with B.at((sx, 1.5 + (k % 2) * 0.4, 0)):
+            B.box((1.5, 4.0, 0.2), (0, 0, 0.7), "#FFFFFF", 0.07, tag="lounger"); B.box((1.5, 1.6, 0.2), (0, 2.2, 1.2), "#FFFFFF", 0.07, rot=(0.8, 0, 0), solid=False)
+            B.box((1.3, 3.6, 0.1), (0, -0.1, 0.84), PAL[k % 6], 0.03, solid=False)
+            for sy in (-1.6, 1.4): B.box((1.3, 0.15, 0.6), (0, sy, 0.3), METAL, 0, solid=False)
+            B.block(-0.8, 0.8, -2.1, 3.0, 0, 1.6, "lounger")
+    K.umbrella(B, (-12.2, 4.4, 0), "#3FB6A8"); K.umbrella(B, (14.5, 4.6, 0), "#FF8C3A")
+    for k in range(30):  # hedge + fence
+        B.box((2.1, 1.4, 2.6 + 0.3 * (k % 2)), (-30 + k * 2.05, 31, 1.3), mat(("#3F9E48", "#4CB050")[k % 2], rough=0.9), 0.26, solid=False)
+    for (px, py, s) in ((-15, 24, 1.3), (15.5, 25, 1.4), (-22, 9, 1.2), (22.5, 10, 1.25), (-5, 28, 1.2), (6, 28.5, 1.3)): K.tree(B, (px, py, 0), s, "palm", rnd=rnd)
+    for k in range(5):
+        B.box((3.0, 2.6, 4.2), (-13 + k * 3.3, 27.5, 2.1), PAL[k % 6], 0.07, solid=False); B.box((3.2, 2.9, 0.4), (-13 + k * 3.3, 27.4, 4.4), "#FFFFFF", 0.07, solid=False)
+        B.box((1.2, 0.1, 2.6), (-13 + k * 3.3, 26.18, 1.3), "#FFFFFF", 0.03, solid=False)
+    B.sphere(0.6, (4.4, 1.6, 0.6), tex_mat("checker", "#FFD43B", "#3A6FE8", scale=0.25), tag="ball")
+    if night:
+        for sx in (-10.5, 10.5): K.lamp_post(B, (sx, 23, 0), night=True)
+        K.point((0, 13, 1.5), "#7FD3F5", 3000, 3.0)
+    _sky_dressing(B, rnd, time, n_clouds=8)
+    return dict(hero=(0, -2.6, 0.0), zone=[(-14, 14, -2.2, 3.0, 0.0)],
+                lanes=[(0, 3.2, 0, -10.0)], swim=[(0, 15.5, 0, 6.0)], water_z=-0.35, wide=(0, 11, 1.5), ambient=_amb(time, day=()))
+
+
+# ================================================================ indoor
+def _hero_desk(B, x, y, opts, laptop=True, color=WOOD, chair_col="#FFD43B", night=False):
+    """The hero's own desk + chair exist only in shots where he sits."""
+    if (opts or {}).get("hero_sits"):
+        K.desk(B, (x, y - 1.5, 0), color=color); K.chair(B, (x, y, 0), color=chair_col, tag="hero_seat")
+        if laptop: K.laptop(B, (x, y - 1.6, 2.0), rz=math.pi, night=night)
+        else:
+            B.box((0.9, 1.2, 0.08), (x - 0.3, y - 1.5, 2.03), "#FFFFFF", 0.03, solid=False); B.box((0.1, 0.7, 0.1), (x + 0.5, y - 1.4, 2.05), "#FFD43B", 0.03, rz=0.4, solid=False)
+    return (x, y, 0.0, 0.0, 1.35)
+
+
+def set_classroom(sc, B, time="indoor", seed=0, opts=None):
+    rnd = random.Random(seed); W, D, H = 24, 15, 8.5
+    hero = (0, 0, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero)
+    wall = ("#DCEFE4", "#E8E4F4", "#F6ECD6", "#DDEBF7")[seed % 4]
+    bounds = K.room(B, W, D, H, wall=wall, floor=tex_mat("planks", "#C9A27A", "#BC9469", scale=1.1), wain=shade(wall, 0.86))
+    seats = []
+    cols = ["#3A6FE8", "#E8553A", "#3BB273", "#8E5AC8"]
+    for r, y in enumerate((4.2, 7.6, 11.0)):
+        for c, x in enumerate((-9.3, -4.65, 4.65, 9.3)):
+            K.desk(B, (x, y - 1.5, 0)); K.chair(B, (x, y, 0), color=cols[(r + seed) % 4])
+            if rnd.random() < 0.6: B.box((0.8, 1.0, 0.07), (x + rnd.uniform(-0.5, 0.5), y - 1.5, 2.03), rnd.choice(("#FFFFFF", "#FFF3B0", "#CFE8F7")), 0.03, rz=rnd.uniform(-0.3, 0.3), solid=False)
+            if rnd.random() < 0.5: B.box((0.7, 0.45, 0.9), (x + 1.25, y + 0.3, 0.45), rnd.choice(PAL), 0.14, solid=False)          # backpack
+            seats.append((x, y, 0.0, 0.0, 1.35))
+    seats.sort(key=lambda s: abs(s[0]) * 0.5 + s[1])
+    # back wall: lockers, bulletin board, bookshelf, door, alphabet strip, clock
+    K.lockers(B, -11.6, -5.2, D - 0.5)
+    B.box((6.2, 0.14, 3.2), (-0.8, D - 0.07, 4.6), WOOD_D, 0.03, solid=False); B.box((5.8, 0.16, 2.8), (-0.8, D - 0.08, 4.6), "#C9A57A", 0, solid=False)
+    for k in range(9):
+        B.box((rnd.uniform(0.7, 1.1), 0.18, rnd.uniform(0.8, 1.1)), (-3.2 + (k % 5) * 1.2, D - 0.1, 5.3 - (k // 5) * 1.3), rnd.choice(("#FFFFFF", "#FFF3B0", "#F7D6E0", "#CFE8F7", "#D9F2D0")), 0, rot=(0, rnd.uniform(-0.12, 0.12), 0), solid=False)
+    K.bookshelf(B, (4.6, D - 0.5, 0), w=3.2, h=4.4, rnd=rnd, toys=True)
+    B.sphere(0.5, (4.2, D - 0.6, 5.15), "#3A8FE0", solid=False); B.cyl(0.3, 0.3, (4.2, D - 0.6, 4.55), WOOD_D, solid=False)              # globe
+    B.box((2.6, 0.2, 5.2), (9.3, D - 0.1, 2.6), WOOD_D, 0.03, solid=False); B.box((2.2, 0.22, 4.8), (9.3, D - 0.12, 2.5), "#B5713A", 0.03, solid=False)
+    B.box((1.2, 0.24, 1.4), (9.3, D - 0.13, 3.9), mat("#CFEBFF", emit=1.0), 0, solid=False); B.box((0.14, 0.2, 0.14), (8.5, D - 0.3, 2.4), "#FFD43B", 0.03, solid=False)
+    for k in range(13): B.box((1.3, 0.1, 1.1), (-9.6 + k * 1.6, D - 0.06, 7.3), PAL[k % 8], 0, solid=False)
+    for k in range(13): B.box((0.5, 0.12, 0.5), (-9.6 + k * 1.6, D - 0.08, 7.3), "#FFFFFF", 0, rot=(0, 0.78 if k % 2 else 0, 0), solid=False)
+    K.clock(B, (6.9, D - 0.08, 6.2))
+    # left wall: windows; right wall: chalkboard + posters
+    for wy in (2.5, 9.5): K.window(B, (-W / 2 + 0.05, wy, 4.8), w=4.2, h=3.4, axis="x", time=time, light=(wy == 2.5))
+    B.box((0.14, 8.4, 4.0), (W / 2 - 0.07, 4.5, 4.6), WOOD_D, 0.03, solid=False); B.box((0.18, 8.0, 3.6), (W / 2 - 0.09, 4.5, 4.6), "#2F5D46", 0, solid=False)
+    for k in range(5): B.box((0.2, 1.0 + k * 0.35, 0.1), (W / 2 - 0.1, 3.0 + k * 0.6, 5.6 - k * 0.5), "#F2F2F2", 0, solid=False)
+    B.box((0.3, 8.0, 0.12), (W / 2 - 0.2, 4.5, 2.7), WOOD_D, 0.03, solid=False)
+    K.poster(B, (W / 2 - 0.05, 11.5, 4.8), axis="x", kind=seed); K.poster(B, (W / 2 - 0.05, -4, 4.8), axis="x", kind=seed + 2)
+    K.plant(B, (10.6, 13.6, 0), 1.2); K.trash_can(B, (-10.8, -2.5, 0), "#8E95A3")
+    with B.at((-8.5, -6.0, 0), rz=0.25):   # teacher desk at the front
+        K.desk(B, (0, 0, 0), w=3.4, color=WOOD_D, legs=DARK, tag="tdesk"); B.box((0.9, 0.7, 0.5), (-0.9, 0, 2.25), "#E8553A", 0.07, solid=False); B.sphere(0.3, (0.9, 0.1, 2.3), "#E8553A", solid=False)
+    K.strip_lights(B, W, D, H, 2, 2, emit=6.0 if night else 4.0, y0=2.0)
+    for k, yy in enumerate((1.0, 6.0, 11.0)): K.bunting(B, -W / 2 + 0.3, W / 2 - 0.3, yy, H - 0.5, sag=1.6, n=20)
+    seat = _hero_desk(B, 0, 0, opts, laptop=bool(seed % 2))
+    zone = [(-5.5, 5.5, 0.6, 12.8, 0.0)]
+    return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, lanes=[(0, 12.6, 0, -0.5)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
+
+
+def set_bedroom(sc, B, time="indoor", seed=0, opts=None):
+    rnd = random.Random(seed); W, D, H = 17, 12, 8
+    hero = (0, 1.0, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero, key=0.8 if time == "night" else 1.0)
+    wall = ("#E5D9F7", "#CFE8F7", "#FBE3C8", "#D9F2D0")[seed % 4]
+    bounds = K.room(B, W, D, H, wall=wall, floor=tex_mat("planks", "#B98B5E", "#AC7F53", scale=1.2))
+    acc = PAL[seed % 6]
+    # bed (sideways against the back wall, pillow on the right)
+    bx, by = 4.3, 9.9
+    B.box((7.8, 4.0, 0.9), (bx, by, 0.55), WOOD_D, 0.07, tag="bed"); B.box((7.6, 3.8, 0.6), (bx, by, 1.15), "#FFFFFF", 0.14, tag="bed")
+    B.box((4.9, 3.9, 0.3), (bx - 1.3, by, 1.5), acc, 0.14, solid=False); B.box((1.7, 3.0, 0.5), (bx + 2.8, by, 1.62), "#FFFFFF", 0.26, solid=False)
+    B.box((0.4, 4.2, 3.0), (bx + 4.0, by, 1.5), WOOD_D, 0.07, tag="bed"); B.box((0.3, 4.2, 1.6), (bx - 3.95, by, 0.8), WOOD_D, 0.07, tag="bed")
+    # desk corner (hero studies facing the camera)
+    K.desk(B, (-5.2, 5.6, 0)); K.chair(B, (-5.2, 7.1, 0), color=acc, tag="hero_seat"); K.laptop(B, (-5.2, 5.5, 2.0), rz=math.pi, night=night)
+    B.cyl(0.3, 0.12, (-6.0, 5.9, 2.05), DARK, solid=False); B.box((0.08, 0.08, 1.0), (-6.0, 5.9, 2.5), DARK, 0, solid=False)
+    B.cyl(0.2, 0.4, (-6.0, 5.75, 3.0), acc, r2=0.42, rot=(0.6, 0, 0), solid=False)
+    if night: K.point((-5.6, 5.3, 2.9), "#FFE2B0", 260, 0.3); K.point((-5.2, 6.2, 2.9), "#9FE3FF", 180, 0.3)
+    K.bookshelf(B, (-1.9, D - 0.5, 0), w=3.0, h=5.6, rnd=rnd, toys=True)
+    B.box((3.0, 1.6, 6.2), (-6.7, D - 0.85, 3.1), "#F4F4F4", 0.07, tag="wardrobe")
+    for sx in (-0.75, 0.75): B.box((1.36, 0.08, 5.6), (-6.7 + sx, D - 1.68, 3.1), shade(wall, 0.9), 0.03, solid=False); B.box((0.1, 0.12, 0.7), (-6.7 + sx * 0.12, D - 1.74, 3.0), METAL, 0.03, solid=False)
+    K.window(B, (4.0, D - 0.05, 5.2), w=4.0, h=3.0, time=time, curtains=acc)
+    K.poster(B, (0.6, D - 0.04, 6.3), 1.6, 2.0, kind=seed + 1); K.poster(B, (W / 2 - 0.05, 4.5, 5.0), 2.2, 3.0, axis="x", kind=seed + 3); K.poster(B, (-W / 2 + 0.05, 1.0, 5.0), 2.0, 2.6, axis="x", kind=seed)
+    K.string_lights(B, -8, 8, D - 0.25, 7.4, n=18, sag=0.5, night=True)
+    K.rug(B, (0.3, 3.0), 6.2, 4.6, shade(acc, 1.15))
+    B.sphere(1.25, (7.0, 3.6, 0.55), mat(PAL[(seed + 2) % 6], rough=0.9), scale=(1, 1, 0.62), tag="beanbag")
+    B.box((1.4, 1.4, 1.7), (-0.2 + bx - 4.9 + 0.2, by + 0.9, 0.85), WOOD, 0.07, tag="nightstand")
+    for k in range(6):
+        tx, ty = rnd.choice(((-7.4, 2.6), (7.3, 0.6), (-7.2, 0.2), (6.2, 6.6), (-3.2, 9.6), (7.4, -2.5)))
+        B.box((0.5, 0.5, 0.5), (tx + rnd.uniform(-0.5, 0.5), ty + rnd.uniform(-0.5, 0.5), 0.25 + (0.5 if k % 3 == 0 else 0)), PAL[k % 6], 0.07, rz=rnd.uniform(0, 1), solid=False)
+    B.sphere(0.5, (6.6, -1.2, 0.5), "#E0912F", solid=False)
+    for k in range(3): B.box((0.5, 0.3, 0.9 + 0.3 * k), (-7.9, 9.0 - k * 0.6, 3.3 + 0.0), mat("#FFC93B", rough=0.3, metal=0.8), 0.07, solid=False)
+    B.box((0.5, 2.4, 0.12), (-8.2, 8.4, 2.8), WOOD_D, 0.03, solid=False)
+    K.ceiling_lamp(B, (0, 3.5, H), night=night, shade_col=acc)
+    zone = [(-6.5, 7.0, 1.6, 7.0, 0.0)]
+    return dict(hero=hero, zone=zone, hero_seat=(-5.2, 7.1, 0.0, 0.0, 1.35), bed=dict(pos=(bx - 3.0, by, 1.66), yaw=-math.pi / 2, turn=1.0, tags=("bed",)),
+                lanes=[(0, 6.6, 0, -1.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
+
+
+def set_gym(sc, B, time="indoor", seed=0, opts=None):
+    rnd = random.Random(seed); W, D, H = 24, 15, 8.5
+    hero = (0, 0.5, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero, warm="#F4F7FF")
+    acc = ("#E8553A", "#3A6FE8", "#FFD43B", "#3BB273")[seed % 4]
+    bounds = K.room(B, W, D, H, wall="#D6DCE6", floor=tex_mat("tiles", "#4A4E59", "#434752", scale=2.0, c3="#383C46"), wain=shade(acc, 0.9))
+    B.box((10, 8, 0.12), (0, 2.5, 0.06), tex_mat("tiles", "#2F5BD3", "#2A52C2", scale=2.0, c3="#2348AE"), 0.03, solid=False)
+    B.box((15, 0.12, 4.6), (0, D - 0.06, 4.6), mat("#DDE9F5", rough=0.04, metal=1.0), 0, solid=False)                    # mirror
+    B.box((15.4, 0.1, 0.2), (0, D - 0.07, 6.95), METAL, 0, solid=False); B.box((15.4, 0.1, 0.2), (0, D - 0.07, 2.25), METAL, 0, solid=False)
+    with B.at((0, D - 1.0, 0)):   # dumbbell rack
+        B.box((12, 1.2, 0.2), (0, 0, 1.0), DARK, 0.03, tag="rack"); B.box((12, 1.2, 0.2), (0, 0, 1.9), DARK, 0.03, tag="rack")
+        for sx in (-5.8, 5.8): B.box((0.3, 1.2, 2.0), (sx, 0, 1.0), DARK, 0.03, solid=False)
+        for k in range(10):
+            for zz in (1.3, 2.2):
+                x = -5.0 + k * 1.1; s = 0.24 + 0.02 * (k % 5)
+                B.box((0.7, 0.14, 0.14), (x, -0.1, zz), METAL, 0, solid=False)
+                for dxx in (-0.32, 0.32): B.cyl(s, 0.2, (x + dxx, -0.1, zz), (DARK, acc)[(k + int(zz)) % 2], rot=(0, math.pi / 2, 0), n=8, solid=False)
+        B.block(-6, 6, -0.7, 0.7, 0, 2.5, "rack")
+    for sx in (-1, 1):   # benches with barbells on stands
+        with B.at((sx * 7.4, 7.0, 0)):
+            B.box((1.3, 4.0, 0.35), (0, 0, 1.2), DARK, 0.07, tag="bench"); B.box((1.0, 0.3, 1.2), (0, -1.4, 0.6), METAL, 0, solid=False); B.box((1.0, 0.3, 1.2), (0, 1.4, 0.6), METAL, 0, solid=False)
+            for dxx in (-1.1, 1.1): B.box((0.16, 0.16, 3.2), (dxx, 1.5, 1.6), METAL, 0, solid=False)
+            B.cyl(0.07, 4.6, (0, 1.5, 3.2), METAL, rot=(0, math.pi / 2, 0), n=8, solid=False)
+            for dxx in (-2.0, -1.75, 1.75, 2.0): B.cyl(0.62, 0.2, (dxx, 1.5, 3.2), (DARK, acc)[int(abs(dxx) * 4) % 2], rot=(0, math.pi / 2, 0), n=14, solid=False)
+            B.block(-2.3, 2.3, -2.1, 2.1, 0, 3.4, "bench")
+    for k, ty in enumerate((2.5, 7.5)):   # treadmills on the left
+        with B.at((-10.0, ty, 0)):
+            B.box((2.0, 4.4, 0.5), (0, 0, 0.3), DARK, 0.07, tag="treadmill"); B.box((1.6, 4.0, 0.06), (0, 0, 0.58), "#55596A", 0, solid=False)
+            for sx in (-0.9, 0.9): B.box((0.14, 0.14, 3.0), (sx, -1.7, 1.9), METAL, 0, rot=(0.15, 0, 0), solid=False)
+            B.box((2.0, 0.5, 0.9), (0, -1.95, 3.5), DARK, 0.07, solid=False); B.box((1.2, 0.1, 0.5), (0, -1.68, 3.55), mat("#6BC7FF", emit=2.5), 0, solid=False)
+            B.block(-1.1, 1.1, -2.4, 2.3, 0, 4.0, "treadmill")
+    B.box((0.08, 0.08, 2.4), (8.8, 1.8, H - 1.2), METAL, 0, solid=False)                                        # punching bag
+    B.cyl(0.75, 3.0, (8.8, 1.8, 4.5), mat(acc, rough=0.5), n=14, tag="bag"); B.cyl(0.78, 0.3, (8.8, 1.8, 5.2), "#FFFFFF", n=14, solid=False)
+    for k, (kx, ky) in enumerate(((-5.6, 11.6), (-4.6, 12.3), (5.0, 12.0))):
+        B.sphere(0.42, (kx, ky, 0.42), DARK, tag="kettle"); B.box((0.5, 0.14, 0.4), (kx, ky, 0.95), DARK, 0.07, solid=False)
+    for k, (ex, ey, r) in enumerate(((10.4, 12.8, 1.0), (9.0, 13.4, 0.8), (10.6, 10.8, 0.7))): B.sphere(r, (ex, ey, r), mat(PAL[(k + seed) % 6], rough=0.35), tag="ball")
+    with B.at((-10.9, 13.3, 0)):   # water cooler
+        B.box((1.0, 1.0, 2.8), (0, 0, 1.4), "#F4F4F4", 0.07, tag="cooler"); B.cyl(0.42, 1.2, (0, 0, 3.4), mat("#9ADDF7", rough=0.1, emit=0.3), n=12, solid=False)
+    B.box((9, 0.12, 1.3), (0, D - 0.06, 7.75), acc, 0.03, solid=False)
+    for k in range(5): B.cyl(0.4, 0.16, (-3 + k * 1.5, D - 0.12, 7.75), "#FFFFFF", r2=0.0, n=(3, 4, 5, 4, 3)[k], rot=(math.pi / 2, 0, 0), solid=False)
+    K.clock(B, (10.2, D - 0.08, 6.6)); K.poster(B, (-W / 2 + 0.05, 9.5, 5.0), 2.6, 3.4, axis="x", kind=seed + 1)
+    for wy in (0.5, 8.5): K.window(B, (W / 2 - 0.05, wy, 6.0), w=5.0, h=2.2, axis="x", time=time, light=(wy == 0.5))
+    K.strip_lights(B, W, D, H, 3, 2, emit=6.0, y0=1.5)
+    for k, bx_ in enumerate((-7.0, 0.0, 7.0)):
+        B.box((3.2, 0.1, 2.6), (bx_, 6.0 + (k % 2) * 3, H - 1.6), PAL[(k + seed) % 6], 0.03, solid=False); B.box((2.0, 0.14, 0.4), (bx_, 5.96 + (k % 2) * 3, H - 1.3), "#FFFFFF", 0, solid=False)
+        B.cyl(0.5, 0.16, (bx_, 5.94 + (k % 2) * 3, H - 2.1), "#FFFFFF", r2=0.0, n=5, rot=(math.pi / 2, 0, 0), solid=False)
+    zone = [(-8.0, 8.5, 1.0, 12.0, 0.0)]
+    return dict(hero=hero, zone=zone, lanes=[(0, 11.0, 0, -1.5)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
+
+
+def set_shop(sc, B, time="indoor", seed=0, opts=None):
+    rnd = random.Random(seed); W, D, H = 19, 12.5, 7.8
+    hero = (0, 1.5, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero)
+    acc = ("#C8553D", "#3A6FE8", "#3BB273", "#8E5AC8")[seed % 4]
+    bounds = K.room(B, W, D, H, wall="#FFF1D6", floor=tex_mat("checker", "#E9E2D2", "#CFC6B2", scale=1.25), wain=shade(acc, 1.25))
+    with B.at((5.7, 8.6, 0)):   # counter + register
+        B.box((6.4, 1.9, 2.1), (0, 0, 1.05), acc, 0.07, tag="counter"); B.box((6.8, 2.2, 0.2), (0, 0, 2.2), "#F4F4F4", 0.07, solid=False)
+        B.box((6.4, 0.06, 0.5), (0, -0.97, 1.3), "#FFFFFF", 0, solid=False)
+        B.box((1.2, 1.0, 0.7), (1.6, 0, 2.65), DARK, 0.07, solid=False); B.box((0.9, 0.1, 0.6), (1.6, -0.35, 3.2), mat("#7CE38B", emit=2.0), 0.03, rot=(-0.3, 0, 0), solid=False)
+        for k in range(4): B.cyl(0.16, 0.5, (-2.4 + k * 0.45, -0.3, 2.55), PAL[k], n=8, solid=False)
+        B.cyl(0.5, 0.5, (-0.6, 0.1, 2.55), mat("#CFEBFF", rough=0.1), n=12, solid=False)
+        for k in range(6): B.sphere(0.14, (-0.6 + rnd.uniform(-0.25, 0.25), 0.1 + rnd.uniform(-0.25, 0.25), 2.7 + rnd.uniform(0, 0.3)), PAL[k % 6], solid=False, n=8)
+    K.shelf_unit(B, (-W / 2 + 0.75, 5.0, 0), rz=-math.pi / 2, w=11.0, h=5.6, levels=4, rnd=rnd)
+    K.shelf_unit(B, (-3.2, D - 0.7, 0), rz=math.pi, w=7.0, h=5.6, levels=4, rnd=rnd)
+    K.shelf_unit(B, (W / 2 - 0.75, 1.5, 0), rz=math.pi / 2, w=7.5, h=5.0, levels=4, rnd=rnd)
+    with B.at((6.6, D - 0.9, 0)):   # glowing drinks fridge
+        B.box((3.2, 1.5, 5.6), (0, 0, 2.8), "#E9EDF2", 0.07, tag="fridge"); B.box((2.8, 0.1, 4.6), (0, -0.74, 2.9), mat("#D8F3FF", emit=1.6), 0, solid=False)
+        for i in range(4):
+            for k in range(6): B.cyl(0.18, 0.7, (-1.1 + k * 0.44, -0.84, 1.1 + i * 1.1), PAL[(k + i) % 8], n=8, solid=False)
+            B.box((2.8, 0.3, 0.08), (0, -0.85, 0.7 + i * 1.1), METAL, 0, solid=False)
+    K.crate(B, (-4.4, 4.4, 0), 1.3, fill="#E8553A", rnd=rnd); K.crate(B, (-4.4, 5.9, 0), 1.3, fill="#FF8C3A", rnd=rnd); K.crate(B, (-4.2, 5.1, 0.98), 1.1, fill="#FFD43B", rnd=rnd)
+    B.box((3.4, 0.12, 1.3), (0, 2.5, H - 1.4), acc, 0.07, solid=False); B.box((2.4, 0.16, 0.3), (0, 2.44, H - 1.3), "#FFFFFF", 0.03, solid=False)
+    for sx in (-1.4, 1.4): B.box((0.05, 0.05, 0.9), (sx, 2.5, H - 0.45), "#333333", 0, solid=False)
+    B.box((5.0, 0.14, 1.5), (4.8, D - 0.07, 6.7), mat("#3BB273", emit=1.4), 0.07, solid=False); B.box((3.4, 0.18, 0.4), (4.8, D - 0.1, 6.7), mat("#FFFFFF", emit=1.5), 0.03, solid=False)
+    for k in range(3): K.ceiling_lamp(B, (-5 + k * 5, 4.0, H), night=night, drop=1.0, shade_col=acc)
+    for k in range(4): B.box((1.3, 0.9, 0.5), (8.4, -2.6, 0.25 + k * 0.5), ("#E8553A", "#3A6FE8")[k % 2], 0.07, tag="baskets")
+    K.plant(B, (-8.3, -3.2, 0), 1.1)
+    zone = [(-7.0, 7.5, 2.0, 10.0, 0.0)]
+    return dict(hero=hero, zone=zone, clerk=(5.7, 10.6, 0), lanes=[(0, 8.6, 0, -1.5)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
+
+
+def set_kitchen(sc, B, time="indoor", seed=0, opts=None):
+    rnd = random.Random(seed); W, D, H = 18, 11.5, 7.8
+    hero = (0.6, 1.5, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero)
+    cab = ("#7FB7A3", "#E8A87C", "#8FA9D9", "#F2D06B")[seed % 4]
+    bounds = K.room(B, W, D, H, wall="#FBF3E4", floor=tex_mat("checker", "#F3ECDD", "#D9C9A8", scale=1.2))
+    B.box((W, 0.1, 2.3), (0, D - 0.05, 3.5), tex_mat("tiles", "#FFFFFF", "#F1F6F8", scale=0.55, axis="y", c3="#C9D3D8"), 0, solid=False)   # backsplash
+    y = D - 1.0
+    for k in range(7):   # lower cabinets + counter
+        x = -7.7 + k * 2.2
+        B.box((2.14, 1.9, 2.1), (x, y, 1.05), cab, 0.03, solid=False); B.box((1.8, 0.08, 1.5), (x, y - 0.96, 1.05), shade(cab, 1.12), 0.03, solid=False); B.box((0.5, 0.1, 0.1), (x, y - 1.02, 1.75), METAL, 0.03, solid=False)
+    B.box((15.6, 2.1, 0.2), (-1.1, y - 0.05, 2.2), "#F4F1EA", 0.03, solid=False); B.block(-8.9, 6.7, y - 1.05, y + 1, 0, 2.3, "counter")
+    with B.at((-3.3, y, 0)):   # stove + hood
+        B.box((2.2, 2.0, 2.2), (0, 0, 1.1), "#D9DCE3", 0.03, solid=False); B.box((1.7, 0.08, 1.1), (0, -1.0, 1.0), mat("#23232C", rough=0.15), 0.03, solid=False); B.box((1.5, 0.1, 0.1), (0, -1.08, 1.75), METAL, 0, solid=False)
+        for sx in (-0.5, 0.5):
+            for sy in (-0.45, 0.45): B.cyl(0.32, 0.06, (sx, sy, 2.33), DARK, n=12, solid=False)
+        B.cyl(0.42, 0.5, (0.5, 0.45, 2.6), mat("#C8323C", rough=0.3), n=14, solid=False); B.box((0.7, 0.1, 0.1), (1.0, 0.45, 2.75), DARK, 0, solid=False)
+        B.cyl(0.9, 1.0, (0, 0.1, 6.0), mat("#C9CED6", rough=0.3, metal=0.8), r2=0.45, n=4, rot=(0, 0, 0.785), solid=False); B.box((0.7, 0.7, 1.4), (0, 0.2, 7.0), mat("#C9CED6", rough=0.3, metal=0.8), 0, solid=False)
+    with B.at((2.4, y, 0)):    # sink under the window
+        B.box((2.0, 1.2, 0.12), (0, -0.1, 2.27), mat("#C9CED6", rough=0.25, metal=0.9), 0.03, solid=False)
+        B.box((0.12, 0.12, 0.8), (0, 0.6, 2.7), METAL, 0, solid=False); B.box((0.12, 0.6, 0.12), (0, 0.3, 3.1), METAL, 0, solid=False)
+    K.window(B, (2.4, D - 0.05, 5.4), w=3.4, h=2.6, time=time, curtains=("#E8553A", "#FFD43B", "#3A6FE8")[seed % 3])
+    with B.at((7.5, y - 0.1, 0)):   # fridge
+        B.box((2.6, 2.2, 6.2), (0, 0, 3.1), "#E9EDF2", 0.14, tag="fridge"); B.box((2.5, 0.06, 0.06), (0, -1.11, 4.2), "#B8BCC6", 0, solid=False)
+        for zz in (5.0, 3.2): B.box((0.12, 0.14, 1.0), (-0.9, -1.16, zz), METAL, 0.03, solid=False)
+        for k in range(4): B.box((0.4, 0.05, 0.4), (-0.1 + (k % 2) * 0.6, -1.13, 5.5 - (k // 2) * 0.6), PAL[k], 0.03, solid=False)
+    for k in range(3):   # upper cabinets
+        x = -7.4 + k * 2.4
+        B.box((2.3, 1.1, 2.0), (x, D - 0.55, 6.0), cab, 0.03, solid=False); B.box((1.0, 0.06, 1.7), (x - 0.55, D - 1.12, 6.0), shade(cab, 1.12), 0.03, solid=False); B.box((1.0, 0.06, 1.7), (x + 0.55, D - 1.12, 6.0), shade(cab, 1.12), 0.03, solid=False)
+    B.box((3.4, 0.3, 0.12), (-0.2, D - 0.2, 5.4), WOOD_D, 0.03, solid=False)
+    for k in range(4): B.cyl(0.3, 0.5, (-1.3 + k * 0.75, D - 0.55, 4.9), mat(("#C8323C", "#3A3A48", "#B5713A", "#C9CED6")[k], rough=0.3), n=12, solid=False); B.box((0.05, 0.05, 0.35), (-1.3 + k * 0.75, D - 0.3, 5.2), DARK, 0, solid=False)
+    # things on the counter
+    B.box((0.9, 0.6, 0.6), (-6.6, y - 0.2, 2.6), mat("#C9CED6", rough=0.3, metal=0.7), 0.07, solid=False); B.box((0.25, 0.4, 0.3), (-6.75, y - 0.2, 2.95), "#E0A85A", 0.03, solid=False)
+    B.cyl(0.3, 0.7, (-5.2, y - 0.1, 2.65), "#F4F4F4", n=12, solid=False); B.sphere(0.3, (-5.2, y - 0.1, 3.05), "#F4F4F4", solid=False)
+    for k in range(3): B.cyl(0.2, 0.55 + 0.15 * k, (4.5 + k * 0.5, y + 0.3, 2.6 + 0.07 * k), PAL[k + 2], n=8, solid=False)
+    K.plant(B, (5.9, y + 0.2, 2.3), 0.5)
+    # dining table with stools on the left
+    with B.at((-5.0, 3.6, 0)):
+        B.box((4.2, 2.8, 0.22), (0, 0, 2.0), WOOD, 0.07, tag="table")
+        for sx in (-1.8, 1.8):
+            for sy in (-1.1, 1.1): B.box((0.2, 0.2, 1.9), (sx, sy, 0.95), WOOD_D, 0.03, solid=False)
+        B.block(-2.1, 2.1, -1.4, 1.4, 0, 2.1, "table")
+        B.cyl(0.55, 0.3, (0.2, 0, 2.25), "#FFFFFF", r2=0.75, n=14, solid=False)
+        for k in range(5): B.sphere(0.24, (0.2 + 0.3 * math.cos(k * 1.4), 0.3 * math.sin(k * 1.4), 2.5), ("#E8553A", "#FFD43B", "#FF8C3A", "#3BB273", "#E8553A")[k], solid=False, n=8)
+        B.box((0.7, 0.3, 1.0), (-1.3, 0.5, 2.6), PAL[(seed + 1) % 6], 0.03, rz=0.3, solid=False); B.cyl(0.4, 0.2, (1.3, -0.4, 2.2), "#FFFFFF", r2=0.5, n=12, solid=False)
+        for (sx, sy) in ((-1.2, -2.2), (1.2, -2.2), (-1.2, 2.2), (1.2, 2.2)):
+            B.cyl(0.55, 0.2, (sx, sy, 1.3), cab, n=12, tag="stool"); B.cyl(0.12, 1.2, (sx, sy, 0.6), METAL, n=8, solid=False)
+    K.rug(B, (0.6, 2.0), 5.0, 3.6, shade(cab, 1.1)); K.clock(B, (-W / 2 + 0.08, 2.0, 6.0), axis="x"); K.poster(B, (W / 2 - 0.05, 3.0, 5.2), 2.2, 2.8, axis="x", kind=seed)
+    for k in range(2): K.ceiling_lamp(B, (-3 + k * 6, 3.0, H), night=night, shade_col=cab)
+    B.box((0.8, 0.8, 1.4), (7.9, 1.0, 0.7), "#8E95A3", 0.14, tag="bin")
+    zone = [(-7.5, 7.5, 2.0, 8.6, 0.0)]
+    return dict(hero=hero, zone=zone, lanes=[(0.6, 7.4, 0.6, -1.5)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
+
+
+def set_supermarket(sc, B, time="indoor", seed=0, opts=None):
+    rnd = random.Random(seed); W, D, H = 28, 24, 9.5
+    hero = (0, 1.5, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero, warm="#F8FAFF", key=0.55)
+    acc = ("#E8553A", "#3BB273", "#3A6FE8", "#FF8C3A")[seed % 4]
+    bounds = K.room(B, W, D, H, wall="#F4F6F8", floor=tex_mat("tiles", "#F2F0EA", "#E7E4DC", scale=2.2, c3="#D4D0C6", rough=0.25), wain=shade(acc, 1.2))
+    for sx in (-1, 1):
+        for k in range(4):   # gondolas on both sides of the centre aisle, products face the aisle and the outside
+            yy = 5.0 + k * 4.4
+            K.shelf_unit(B, (sx * 4.3, yy, 0), rz=-sx * math.pi / 2, w=4.2, h=5.4, levels=4, rnd=rnd, depth=1.1, solid=False)
+            K.shelf_unit(B, (sx * 5.45, yy, 0), rz=sx * math.pi / 2, w=4.2, h=5.4, levels=4, rnd=rnd, depth=1.1, solid=False)
+            K.shelf_unit(B, (sx * 11.6, yy, 0), rz=-sx * math.pi / 2, w=4.2, h=5.4, levels=4, rnd=rnd, depth=1.1, solid=False)
+        B.block(sx * 4.875 - 1.15, sx * 4.875 + 1.15, 2.9, 20.3, 0, 5.5, "shelf"); B.block(sx * 11.6 - 0.6, sx * 11.6 + 0.6, 2.9, 20.3, 0, 5.5, "shelf")
+        with B.at((sx * 4.875, 1.6, 0)):   # end cap: pyramid of cans
+            B.box((2.2, 1.6, 0.5), (0, 0, 0.25), acc, 0.07, tag="display")
+            for lv in range(4):
+                for k in range(4 - lv): B.cyl(0.26, 0.6, (-0.26 * (3 - lv) + k * 0.52, 0, 0.8 + lv * 0.6), PAL[(lv + seed) % 8], n=10, solid=False)
+        for k, yy in enumerate((7.0, 15.0)):   # hanging aisle signs
+            B.box((2.6, 0.12, 1.1), (sx * 2.2 * 0 + sx * 8.2, yy, H - 1.9), acc, 0.07, solid=False); B.box((1.6, 0.16, 0.3), (sx * 8.2, yy - 0.02, H - 1.8), "#FFFFFF", 0.03, solid=False)
+            for dxx in (-1.0, 1.0): B.box((0.04, 0.04, 1.4), (sx * 8.2 + dxx, yy, H - 0.7), "#555555", 0, solid=False)
+    for k, yy in enumerate((6.0, 13.0)):
+        B.box((3.0, 0.12, 1.2), (0, yy, H - 1.8), ("#3A6FE8", "#3BB273")[k], 0.07, solid=False); B.box((1.9, 0.16, 0.34), (0, yy - 0.02, H - 1.7), "#FFFFFF", 0.03, solid=False)
+        for dxx in (-1.2, 1.2): B.box((0.04, 0.04, 1.3), (dxx, yy, H - 0.65), "#555555", 0, solid=False)
+    # back wall: fridges
+    for k in range(7):
+        x = -10.5 + k * 3.5
+        B.box((3.3, 1.4, 6.0), (x, D - 0.8, 3.0), "#E9EDF2", 0.07, solid=False); B.box((2.9, 0.1, 4.8), (x, D - 1.52, 3.2), mat("#D8F3FF", emit=1.5), 0, solid=False)
+        for i in range(4):
+            B.box((2.9, 0.4, 0.08), (x, D - 1.6, 1.0 + i * 1.2), METAL, 0, solid=False)
+            for j in range(6): B.box((0.36, 0.3, 0.75), (x - 1.15 + j * 0.46, D - 1.62, 1.45 + i * 1.2), PAL[(j + i + k) % 8], 0.03, solid=False)
+    B.block(-13, 13, D - 1.7, D, 0, 6.1, "fridge")
+    B.box((16, 0.16, 1.6), (0, D - 0.08, 7.6), acc, 0.07, solid=False); B.box((10, 0.2, 0.5), (0, D - 0.12, 7.6), mat("#FFFFFF", emit=1.4), 0.03, solid=False)
+    for sx, cy in ((7.6, -1.2), (-7.4, -3.0)):   # shopping carts
+        with B.at((sx, cy, 0), rz=0.3 * (1 if sx > 0 else -1)):
+            B.box((1.5, 2.3, 0.1), (0, 0, 0.9), METAL, 0, tag="cart")
+            for (a, b_, c_, d_) in ((1.5, 0.08, 0, -1.15), (1.5, 0.08, 0, 1.15), (0.08, 2.3, -0.75, 0), (0.08, 2.3, 0.75, 0)): B.box((a, b_, 1.2), (c_, d_, 1.5), METAL, 0, solid=False)
+            for wx in (-0.6, 0.6):
+                for wy in (-0.9, 0.9): B.cyl(0.18, 0.1, (wx, wy, 0.2), DARK, rot=(0, math.pi / 2, 0), n=8, solid=False)
+            B.box((1.7, 0.12, 0.12), (0, 1.4, 2.2), acc, 0.03, solid=False)
+            for k in range(5): B.box((0.5, 0.5, 0.6), (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.7, 0.7), 1.3 + 0.2 * k), PAL[k], 0.07, rz=rnd.uniform(0, 1), solid=False)
+            B.block(-0.9, 0.9, -1.3, 1.5, 0, 2.3, "cart")
+    for k in range(3):
+        K.crate(B, (-9.5 + k * 1.5, -5.5, 0), 1.2, fill=("#E8553A", "#FFD43B", "#3BB273")[k], rnd=rnd)
+    K.strip_lights(B, W, D, H, 3, 4, emit=7.0, y0=0.0)
+    zone = [(-3.0, 3.0, 2.2, 20.0, 0.0), (-13, 13, 0.0, 2.0, 0.0)]
+    return dict(hero=hero, zone=zone, lanes=[(0, 17.0, 0, -1.5)], bounds=bounds, indoor=True, wide=(0, 9, 3.0), ambient=[])
+
+
+def set_bus(sc, B, time="indoor", seed=0, opts=None):
+    """Inside a town bus, looking from the front towards the back: passengers face the camera."""
+    rnd = random.Random(seed); W, D, H = 11.4, 21, 7.2
+    hero = (0, 0.8, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero, key=1.5)
+    acc = ("#3A6FE8", "#E8553A", "#3BB273", "#8E5AC8")[seed % 4]
+    bounds = K.room(B, W, D, H, wall="#E4E8EE", side="#E9EDF2", floor=tex_mat("noise", "#4A4E59", "#434752", scale=0.3, rough=0.9), front=-12.0, ceiling="#F4F4F4", trim="#C9CED6")
+    B.box((4.0, D + 12, 0.04), (0, D / 2 - 6, 0.02), "#5A5F6B", 0, solid=False)
+    for sy in (-1, 1): B.box((0.14, D + 12, 0.05), (sy * 2.0, D / 2 - 6, 0.03), "#FFD43B", 0, solid=False)
+    seats = []
+    for r, y in enumerate((3.4, 6.7, 10.0, 13.3, 16.6)):
+        for sx in (-1, 1):
+            x = sx * 3.8
+            B.box((2.4, 1.5, 0.5), (x, y, 1.1), acc, 0.14, tag="seat"); B.box((2.4, 0.5, 2.2), (x, y + 0.75, 2.3), acc, 0.14, tag="seat")
+            B.box((1.9, 0.12, 0.9), (x, y + 0.48, 2.7), shade(acc, 1.25), 0.07, solid=False); B.box((2.0, 1.2, 0.9), (x, y, 0.45), DARK, 0.03, solid=False)
+            B.box((0.14, 0.14, 0.9), (x - sx * 1.25, y + 0.75, 3.6), "#FFD43B", 0.03, solid=False); B.box((0.9, 0.14, 0.14), (x - sx * 0.85, y + 0.75, 4.0), "#FFD43B", 0.03, solid=False)
+            B.block(x - 1.25, x + 1.25, y - 0.8, y + 1.05, 0, 3.4, "seat")
+            seats.append((x, y, 0.0, 0.0, 1.35))
+    seats.sort(key=lambda s: s[1] + (0.1 if s[0] > 0 else 0))
+    for sx in (-1, 1):
+        for k, y in enumerate((1.8, 8.4, 15.0)):
+            B.cyl(0.07, H, (sx * 2.25, y, H / 2), mat("#FFD43B", rough=0.3, metal=0.4), n=8, solid=False)
+        B.cyl(0.06, D + 4, (sx * 2.25, D / 2 - 2, H - 1.0), mat("#FFD43B", rough=0.3, metal=0.4), rot=(math.pi / 2, 0, 0), n=8, solid=False)
+        for k in range(8): B.box((0.05, 0.05, 0.6), (sx * 2.25, -1 + k * 2.6, H - 1.3), DARK, 0, solid=False); B.box((0.12, 0.4, 0.3), (sx * 2.25, -1 + k * 2.6, H - 1.7), acc, 0.07, solid=False)
+        for k in range(7):   # side windows + ads above
+            y = -2.5 + k * 3.3
+            K.window(B, (sx * (W / 2 - 0.02), y, 4.4), w=2.6, h=2.3, axis="x", time=time, light=(k == 1 and sx == -1))
+            B.box((0.06, 2.4, 0.7), (sx * (W / 2 - 0.04), y, 6.3), PAL[(k + seed + (0 if sx < 0 else 3)) % 8], 0, solid=False); B.box((0.08, 1.4, 0.2), (sx * (W / 2 - 0.05), y, 6.3), "#FFFFFF", 0, solid=False)
+        B.box((0.2, 0.2, 0.2), (sx * 2.25, 8.4, 3.6), "#E8553A", 0.07, solid=False)
+    K.window(B, (0, D - 0.05, 4.6), w=5.4, h=2.4, time=time, light=False)
+    B.box((W, 1.6, 1.4), (0, D - 0.8, 0.7), DARK, 0.07, tag="seat"); B.box((W - 0.4, 1.4, 0.5), (0, D - 0.9, 1.6), acc, 0.14, solid=False)
+    K.strip_lights(B, W, D, H, 1, 4, emit=6.0, y0=0.0)
+    seat = (3.8, 0.1, 0.0, 0.0, 1.35)
+    if (opts or {}).get("hero_sits"):
+        B.box((2.4, 1.5, 0.5), (3.8, 0.1, 1.1), acc, 0.14, tag="hero_seat"); B.box((2.4, 0.5, 2.2), (3.8, 0.85, 2.3), acc, 0.14, tag="hero_seat"); B.box((2.0, 1.2, 0.9), (3.8, 0.1, 0.45), DARK, 0.03, solid=False)
+    zone = [(-0.6, 0.6, 2.0, 18.0, 0.0)]
+    return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, lanes=[(0, 14.0, 0, -0.5)], bounds=bounds, indoor=True, wide=(0, 8, 3.0), ambient=[], narrow=True, shake=0.6)
+
+
+def set_office(sc, B, time="indoor", seed=0, opts=None):
+    rnd = random.Random(seed); W, D, H = 24, 15, 8
+    hero = (0, 0, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero, warm="#F8FAFF")
+    acc = ("#3A6FE8", "#3FB6A8", "#8E5AC8", "#FF8C3A")[seed % 4]
+    bounds = K.room(B, W, D, H, wall="#EEF1F5", floor=tex_mat("noise", "#7A8596", "#6F7A8B", scale=0.25, rough=0.95), wain=None)
+    seats = []
+    for r, y in enumerate((4.4, 9.0)):
+        for c, x in enumerate((-9.3, -4.65, 4.65, 9.3)):
+            K.desk(B, (x, y - 1.5, 0), color="#F4F1EA", legs=METAL, w=3.0)
+            K.monitor(B, (x + 0.7, y - 1.75, 2.0), rz=math.pi + rnd.uniform(-0.15, 0.15), color=rnd.choice(("#9FE3FF", "#B8F5C8", "#FFE2A8")))
+            K.chair(B, (x, y, 0), color=DARK)
+            if rnd.random() < 0.7: B.cyl(0.16, 0.36, (x - 1.0, y - 1.4, 2.17), rnd.choice(PAL), n=10, solid=False)
+            if rnd.random() < 0.6:
+                for k in range(3): B.box((0.9, 0.7, 0.06), (x - 0.5 + 0.03 * k, y - 1.75, 2.02 + k * 0.06), "#FFFFFF", 0, rz=0.1 * k, solid=False)
+            B.box((3.4, 0.14, 3.0), (x, y - 2.35, 1.5), shade(acc, 1.3), 0.03, tag="partition")
+            seats.append((x, y, 0.0, 0.0, 1.35))
+    seats.sort(key=lambda s: abs(s[0]) * 0.5 + s[1])
+    # back wall: skyline windows, whiteboard, cooler, plants, printer
+    for k, x in enumerate((-8.0, 8.0)):
+        K.window(B, (x, D - 0.05, 4.9), w=5.6, h=3.6, time=time, light=(k == 0))
+        for j in range(5):
+            hh = rnd.uniform(0.9, 2.6); B.box((0.9, 0.24, hh), (x - 2.2 + j * 1.1, D - 0.13, 3.15 + hh / 2), mat(("#6E86B8", "#8CA1CC", "#5A719F")[j % 3], emit=0.5 if time != "night" else 0.1), 0, solid=False)
+    B.box((6.4, 0.14, 3.6), (0, D - 0.07, 4.8), METAL, 0.03, solid=False); B.box((6.0, 0.16, 3.2), (0, D - 0.08, 4.8), "#FFFFFF", 0, solid=False)
+    for k in range(5): B.box((0.6, 0.18, 0.5 + k * 0.45), (-2.2 + k * 0.9, D - 0.09, 3.6 + (0.5 + k * 0.45) / 2), PAL[k], 0, solid=False)
+    B.box((2.0, 0.18, 0.1), (1.6, D - 0.09, 5.9), "#E8553A", 0, rot=(0, -0.4, 0), solid=False)
+    with B.at((-11.0, 13.6, 0)):
+        B.box((1.0, 1.0, 2.8), (0, 0, 1.4), "#F4F4F4", 0.07, tag="cooler"); B.cyl(0.42, 1.2, (0, 0, 3.4), mat("#9ADDF7", rough=0.1, emit=0.3), n=12, solid=False)
+    B.box((2.0, 1.6, 2.4), (11.0, 13.6, 1.2), "#D9DCE3", 0.07, tag="printer"); B.box((1.6, 1.2, 0.5), (11.0, 13.5, 2.65), DARK, 0.07, solid=False); B.box((1.0, 0.8, 0.06), (11.0, 13.0, 2.95), "#FFFFFF", 0, solid=False)
+    K.plant(B, (-4.4, 13.8, 0), 1.3, pot="#FFFFFF"); K.plant(B, (4.4, 13.8, 0), 1.3, pot="#FFFFFF"); K.clock(B, (0, D - 0.08, 7.2), r=0.6)
+    for k in range(3): B.box((1.4, 1.2, 2.6), (W / 2 - 0.9, -7.0 + k * 1.3, 1.3), ("#8E95A3", "#7B8391")[k % 2], 0.03, tag="cabinet")
+    K.poster(B, (-W / 2 + 0.05, 2.5, 5.0), 3.0, 2.2, axis="x", kind=seed + 1); K.poster(B, (W / 2 - 0.05, 8.5, 5.0), 2.4, 3.0, axis="x", kind=seed + 2)
+    K.strip_lights(B, W, D, H, 3, 2, emit=6.0, y0=1.5)
+    seat = (0, 0, 0.0, 0.0, 1.35)
+    if (opts or {}).get("hero_sits"):
+        K.desk(B, (0, -1.5, 0), color="#F4F1EA", legs=METAL, w=3.0); K.chair(B, (0, 0, 0), color=acc, tag="hero_seat"); K.laptop(B, (0, -1.6, 2.0), rz=math.pi, night=night)
+    zone = [(-5.5, 5.5, 0.6, 12.8, 0.0)]
+    return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, lanes=[(0, 12.4, 0, -0.5)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
 
 
 SETS = {
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
+    "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
+    "pool": set_pool, "office": set_office,
 }
+INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office")
+OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool")

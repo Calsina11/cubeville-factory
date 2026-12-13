@@ -142,5 +142,24 @@ def main():
     print(f"[approve] processed {len(ups)} updates")
 
 
+def loop(minutes):
+    """Poll Telegram for a while (right after videos are sent), saving state after every change."""
+    import time, subprocess
+    end = time.time() + minutes * 60
+    while time.time() < end:
+        # state was already pushed to main by save_state.sh: discard local copy and take the newest
+        subprocess.run(["git", "reset", "-q", "--hard"], cwd=ROOT)
+        subprocess.run(["git", "pull", "-q", "origin", "main"], cwd=ROOT)
+        main()
+        subprocess.run([os.path.join(ROOT, ".github", "scripts", "save_state.sh"), "approvals"], cwd=ROOT)
+        pending = [f for f in os.listdir(QDIR) if f.endswith(".json") and json.load(open(os.path.join(QDIR, f)))["status"] in ("pending", "error")]
+        if not pending:
+            print("[approve] nothing pending, stopping"); return
+        time.sleep(30)
+
+
 if __name__ == "__main__":
-    main()
+    if "--loop" in sys.argv:
+        loop(float(sys.argv[sys.argv.index("--loop") + 1]))
+    else:
+        main()

@@ -1,0 +1,15 @@
+[render] s001 street/medium 51f in 294s
+[render] s005 supermarket/closeup 39f in 262s
+[render] s014 classroom/crowd 55f in 369s
+[render] s015 bedroom/closeup 58f in 374s
+[render] s017 bedroom/closeup 50f in 313s
+[render] s019 bedroom/low 57f in 356s
+[render] s030 bleachers/crowd 47f in 247s
+[render] s032 park/wide 46f in 222s
+[render] s034 park/full 52f in 246s
+[render] s037 bleachers/crowd 65f in 345s
+[render] s040 street/wide 55f in 280s
+
+real	55m7.784s
+user	216m2.768s
+sys	0m45.547s

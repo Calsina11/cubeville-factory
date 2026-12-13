@@ -320,7 +320,7 @@ def a_pushup(c, t):
     hs = 1.66 - 0.72 * p                                # shoulder height above the floor
     ang = math.pi / 2 - math.asin(clamp((hs - 0.62) / 3.1, 0.0, 0.9))
     out = 0.196 + math.acos(clamp(hs / 1.641, 0.3, 1.0))   # hand box corner included: 1.61 cos + 0.32 sin = hs
-    return dict(pitch=ang, flat=0.0, dz=0.62, fwd=-2.2, aL=(ang, out, 0), aR=(ang, out, 0), neck=(-1.0 + 0.1 * p, 0, 0), look=0.0, loose=0.0)
+    return dict(pitch=ang, flat=0.0, dz=0.62, fwd=-2.2, aL=(ang, 0.0, -out), aR=(ang, 0.0, -out), neck=(-1.0 + 0.1 * p, 0, 0), look=0.0, loose=0.0)
 
 
 # ---------------------------------------------------------------- travelling

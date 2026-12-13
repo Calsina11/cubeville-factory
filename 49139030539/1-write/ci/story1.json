@@ -1,0 +1,1179 @@
+{
+ "rule": "everybody only speaks in sound effects",
+ "youtube_title": "In this town, nobody speaks with actual words \ud83d\udd0a",
+ "description": "In a town where everyone communicates in sound effects, one kid decides to out-noise them all. Watch what happens when he takes the stage! #shorts #storytime #comedy #funny #animation",
+ "tags": [
+  "shorts",
+  "storytime",
+  "in this town",
+  "funny",
+  "animation",
+  "comedy"
+ ],
+ "festive": false,
+ "lines": [
+  {
+   "text": "In this town, everybody only speaks in sound effects.",
+   "emph": [
+    "SOUND",
+    "EFFECTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "talk",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My dad wakes up the whole house like a microwave. Beep.",
+   "emph": [
+    "MICROWAVE",
+    "BEEP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "hair",
+       "hat": "#475569",
+       "hair": "#475569",
+       "pattern": [
+        "stripes",
+        "#3B82F6",
+        "#93C5FD"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "grin",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "hair",
+       "hat": "#475569",
+       "hair": "#475569",
+       "pattern": [
+        "stripes",
+        "#3B82F6",
+        "#93C5FD"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Miss Kim teaches history class with loud thunderstorms. Rumble. Boom.",
+   "emph": [
+    "THUNDERSTORMS",
+    "BOOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "angry",
+      "prop": "book",
+      "look": {
+       "shirt": "#EC4899",
+       "pants": "#334155",
+       "hat_style": "hair",
+       "hat": "#111827",
+       "hair": "#111827",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "sit",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "left",
+     "fx": []
+    },
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#EC4899",
+       "pants": "#334155",
+       "hat_style": "hair",
+       "hat": "#111827",
+       "hair": "#111827",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The baker greets every customer like a leaky faucet. Drip.",
+   "emph": [
+    "FAUCET",
+    "DRIP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "wave",
+      "expr": "calm",
+      "prop": "pizza",
+      "look": {
+       "shirt": "#F8FAFC",
+       "pants": "#475569",
+       "hat_style": "cap",
+       "hat": "#FFFFFF",
+       "hair": "#78350F",
+       "pattern": [
+        "dots",
+        "#F8FAFC",
+        "#CBD5E1"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even Coach Dave calls gym plays like a goose. Honk.",
+   "emph": [
+    "GOOSE",
+    "HONK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "prop": "ball",
+      "look": {
+       "shirt": "#DC2626",
+       "pants": "#111827",
+       "hat_style": "cap",
+       "hat": "#991B1B",
+       "hair": "#92400E",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 7,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": []
+    },
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#DC2626",
+       "pants": "#111827",
+       "hat_style": "cap",
+       "hat": "#991B1B",
+       "hair": "#92400E",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Meanwhile, I just speak plain human words.",
+   "emph": [
+    "PLAIN",
+    "WORDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Twelve years. Zero real conversations with anybody.",
+   "emph": [
+    "TWELVE",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I tried ordering pizza once. Just got blank stares.",
+   "emph": [
+    "PIZZA",
+    "STARES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "money"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I finally made a desperate plan.",
+   "emph": [
+    "DESPERATE",
+    "PLAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "grin",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "If you cannot beat the noise, become the noise.",
+   "emph": [
+    "BECOME",
+    "NOISE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "spin",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I started training my voice every single day.",
+   "emph": [
+    "TRAINING",
+    "VOICE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Rusty doors. Squeaky shoes. Dropping heavy metal spoons.",
+   "emph": [
+    "RUSTY",
+    "SPOONS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "talk",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Ten hours a night studying in my bedroom.",
+   "emph": [
+    "TEN",
+    "STUDYING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "squeeze",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "emph": [
+    "HUSS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My throat felt raw. My neighbors actually applauded.",
+   "emph": [
+    "RAW",
+    "APPLAUDED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then came the Annual Town Speech Championship.",
+   "emph": [
+    "TOWN",
+    "CHAMPIONSHIP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The entire town packed into the bleachers to watch.",
+   "emph": [
+    "ENTIRE",
+    "BLEACHERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "First guy went up sounding like a toaster. Ding.",
+   "emph": [
+    "TOASTER",
+    "DING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "look": {
+       "shirt": "#F59E0B",
+       "pants": "#1E3A8A",
+       "hat_style": "beanie",
+       "hat": "#D97706",
+       "hair": "#451A03",
+       "pattern": [
+        "checker",
+        "#F59E0B",
+        "#FEF3C7"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "happy",
+      "look": {
+       "shirt": "#F59E0B",
+       "pants": "#1E3A8A",
+       "hat_style": "beanie",
+       "hat": "#D97706",
+       "hair": "#451A03",
+       "pattern": [
+        "checker",
+        "#F59E0B",
+        "#FEF3C7"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Second girl nailed an angry lawnmower solo. Vroom.",
+   "emph": [
+    "LAWNMOWER",
+    "VROOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "angry",
+      "look": {
+       "shirt": "#10B981",
+       "pants": "#374151",
+       "hat_style": "hair",
+       "hat": "#7C2D12",
+       "hair": "#7C2D12",
+       "pattern": [
+        "stars",
+        "#10B981",
+        "#A7F3D0"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    },
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "spin",
+      "expr": "laugh",
+      "look": {
+       "shirt": "#10B981",
+       "pants": "#374151",
+       "hat_style": "hair",
+       "hat": "#7C2D12",
+       "hair": "#7C2D12",
+       "pattern": [
+        "stars",
+        "#10B981",
+        "#A7F3D0"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then the announcer pointed straight at me.",
+   "emph": [
+    "POINTED",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "point",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I grabbed the microphone and unleashed pure chaos.",
+   "emph": [
+    "UNLEASHED",
+    "CHAOS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Foghorns. Firetrucks. Seagulls. One old broken vending machine.",
+   "emph": [
+    "FOGHORNS",
+    "SEAGULLS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "dance",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": []
+    },
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "facepalm",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Four hundred ninety points. Brand new town record.",
+   "emph": [
+    "HUNDRED",
+    "RECORD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    },
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Not a single beep.",
+   "emph": [
+    "BEEP"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Even Coach Dave forgot how to honk.",
+   "emph": [
+    "COACH",
+    "HONK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "shock",
+      "look": {
+       "shirt": "#DC2626",
+       "pants": "#111827",
+       "hat_style": "cap",
+       "hat": "#991B1B",
+       "hair": "#92400E",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "By the next morning, everybody spoke plain English.",
+   "emph": [
+    "PLAIN",
+    "ENGLISH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me. Beep.",
+   "emph": [
+    "EXCEPT",
+    "BEEP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "facepalm",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-13-1",
+ "theme": "voices and sounds",
+ "model": "gemini-4-hydrogen"
+}

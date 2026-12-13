@@ -1,0 +1,150 @@
+render (2)	UNKNOWN STEP	2026-12-13T17:18:44.5852479Z   show-progress: true
+render (2)	UNKNOWN STEP	2026-12-13T17:18:44.5853209Z   lfs: false
+render (2)	UNKNOWN STEP	2026-12-13T17:18:44.5853886Z   submodules: false
+render (2)	UNKNOWN STEP	2026-12-13T17:18:44.5854631Z   set-safe-directory: true
+render (2)	UNKNOWN STEP	2026-12-13T17:18:44.5855579Z   allow-unsafe-pr-checkout: false
+render (2)	UNKNOWN STEP	2026-12-13T17:18:44.5856550Z env:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:44.5862349Z   GH_TOKEN: ***
+render (2)	UNKNOWN STEP	2026-12-13T17:18:44.5863042Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3928266Z Syncing repository: Calsina11/cubeville-factory
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3930394Z ##[group]Getting Git version info
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3930866Z Working directory is '/home/runner/work/cubeville-factory/cubeville-factory'
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3931556Z [command]/usr/bin/git version
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3931847Z git version 2.56.1
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3933656Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3942955Z Temporarily overriding HOME='/home/runner/work/_temp/0a19705e-6166-4cb3-9bb5-6aaf880f16aa' before making global git config changes
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3944177Z Adding repository directory to the temporary git global config as a safe directory
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.3946199Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cubeville-factory/cubeville-factory
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.4028515Z Deleting the contents of '/home/runner/work/cubeville-factory/cubeville-factory'
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.4031202Z ##[group]Initializing the repository
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.4034900Z [command]/usr/bin/git init /home/runner/work/cubeville-factory/cubeville-factory
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5042878Z hint: Using 'master' as the name for the initial branch. This default branch name
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5043794Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5044393Z hint: to use in all of your new repositories, which will suppress this warning,
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5045043Z hint: call:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5045322Z hint:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5045717Z hint: 	git config --global init.defaultBranch <name>
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5046043Z hint:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5046382Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5046850Z hint: 'development'. The just-created branch can be renamed via this command:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5047226Z hint:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5047502Z hint: 	git branch -m <name>
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5047848Z hint:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5048216Z hint: Disable this message with "git config set advice.defaultBranchName false"
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5061994Z Initialized empty Git repository in /home/runner/work/cubeville-factory/cubeville-factory/.git/
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5073157Z [command]/usr/bin/git remote add origin https://github.com/Calsina11/cubeville-factory
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5134554Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5135330Z ##[group]Disabling automatic garbage collection
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5137215Z [command]/usr/bin/git config --local gc.auto 0
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5161518Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5162037Z ##[group]Setting up auth
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5166125Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.5190063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.8601374Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.8629757Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.8814793Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.8840031Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.9028564Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.9057721Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.9058547Z ##[group]Fetching the repository
+render (2)	UNKNOWN STEP	2026-12-13T17:18:47.9064377Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5d75e21e7c7071ba517fab3b0612289dfcac9e67:refs/remotes/origin/ci-test
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2498720Z From https://github.com/Calsina11/cubeville-factory
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2499705Z  * [new ref]         5d75e21e7c7071ba517fab3b0612289dfcac9e67 -> origin/ci-test
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2502279Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2502890Z ##[group]Determining the checkout info
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2504816Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2509939Z [command]/usr/bin/git sparse-checkout disable
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2566048Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2584290Z ##[group]Checking out the ref
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2588477Z [command]/usr/bin/git checkout --progress --force -B ci-test refs/remotes/origin/ci-test
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2689456Z Switched to a new branch 'ci-test'
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2699459Z branch 'ci-test' set up to track 'origin/ci-test'.
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2705123Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2750897Z [command]/usr/bin/git log -1 --format=%H
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.2767889Z 5d75e21e7c7071ba517fab3b0612289dfcac9e67
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.3007879Z Prepare all required actions
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.3008495Z Getting action download info
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.4614492Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.6380489Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8136234Z ##[group]Run ./.github/actions/setup
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8136522Z with:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8136771Z   blender: true
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8136992Z   tts: false
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8137197Z   python: 3.13
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8137428Z env:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8139329Z   GH_TOKEN: ***
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8139569Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8190595Z ##[start-action display=Run actions/setup-python@v5;id=__self.__actions_setup-python]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8263430Z ##[group]Run actions/setup-python@v5
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8263746Z with:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8263982Z   python-version: 3.13
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8264345Z   check-latest: false
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8266280Z   token: ***
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8266566Z   update-environment: true
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8266837Z   allow-prereleases: false
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8267075Z   freethreaded: false
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8267303Z env:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8268941Z   GH_TOKEN: ***
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.8269285Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:48.9309700Z ##[group]Installed versions
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3864428Z (node:2357) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3865643Z (Use `node --trace-deprecation ...` to show where the warning was created)
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3866191Z Successfully set up CPython (3.13.18)
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3866887Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3954872Z ##[end-action id=__self.__actions_setup-python;outcome=success;conclusion=success;duration_ms=576]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3958254Z ##[start-action display=System packages;id=__self.__run]
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3993477Z ##[group]Run sudo apt-get update -qq
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3993956Z ^[[36;1msudo apt-get update -qq^[[0m
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.3995344Z ^[[36;1msudo apt-get install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null^[[0m
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4669725Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4670389Z env:
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4672472Z   GH_TOKEN: ***
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4672751Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4673171Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4673551Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4673960Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4674322Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4674810Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+render (2)	UNKNOWN STEP	2026-12-13T17:18:49.4675183Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3609632Z E: Failed to fetch https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease  403  Forbidden [IP: 13.107.213.40 443]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3610360Z E: The repository 'https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease' is no longer signed.
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3635559Z ##[error]Process completed with exit code 100.
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3642462Z ##[end-action id=__self.__run;outcome=failure;conclusion=failure;duration_ms=12968]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3646152Z ##[start-action display=Cache pip;id=__self.__actions_cache]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3649659Z ##[end-action id=__self.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3651355Z ##[start-action display=Python packages;id=__self.__run_2]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3652987Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3654896Z ##[start-action display=Cache Kokoro model;id=__self.__actions_cache_2]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3658569Z ##[end-action id=__self.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3723117Z ##[group]Run .github/scripts/report.sh 2-render-2 out/ci/render_2.log out/ci/nproc_2.log /tmp/setup.log
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3723721Z ^[[36;1m.github/scripts/report.sh 2-render-2 out/ci/render_2.log out/ci/nproc_2.log /tmp/setup.log^[[0m
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3742201Z shell: /usr/bin/bash -e {0}
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3742481Z env:
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3744479Z   GH_TOKEN: ***
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3744899Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3745265Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3745673Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3746012Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3746351Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3746724Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+render (2)	UNKNOWN STEP	2026-12-13T17:19:02.3747009Z ##[endgroup]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.3471513Z reported 2-render-2
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.3554417Z Post job cleanup.
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.3558940Z ##[start-action display=Run actions/setup-python@v5;id=__31757824-5973-4180-9e07-0b89b735f613.__actions_setup-python]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.3561023Z ##[end-action id=__31757824-5973-4180-9e07-0b89b735f613.__actions_setup-python;outcome=skipped;conclusion=skipped;duration_ms=0]
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.3618509Z Post job cleanup.
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4260697Z [command]/usr/bin/git version
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4291653Z git version 2.56.1
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4319234Z Temporarily overriding HOME='/home/runner/work/_temp/382a64b3-0646-49df-beec-be1835b28ac2' before making global git config changes
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4320280Z Adding repository directory to the temporary git global config as a safe directory
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4321689Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cubeville-factory/cubeville-factory
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4350938Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4375230Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4578922Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4592431Z http.https://github.com/.extraheader
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4605272Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4628318Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4864303Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.4895025Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.5208047Z Cleaning up orphan processes
+render (2)	UNKNOWN STEP	2026-12-13T17:19:05.5493058Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

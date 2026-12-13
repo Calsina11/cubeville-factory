@@ -1,0 +1,17 @@
+[render] s006 classroom/low 48f in 296s
+[render] s008 shop/closeup 41f in 250s
+[render] s009 gym/wide 39f in 222s
+[render] s010 gym/closeup 39f in 210s
+[render] s012 street/closeup 29f in 114s
+[render] s014 park/closeup 37f in 119s
+[render] s016 shop/closeup 37f in 220s
+[render] s021 park/medium 32f in 81s
+[render] s026 park/low 18f in 46s
+[render] s029 stage/wide 30f in 124s
+[render] s033 stage/medium 32f in 140s
+[render] s044 stage/wide 55f in 190s
+[render] s047 street/medium 35f in 127s
+
+real	35m38.231s
+user	137m13.100s
+sys	1m1.551s

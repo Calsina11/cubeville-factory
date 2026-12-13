@@ -5,10 +5,10 @@
   "upload_post_profile": "auto",
   "post_timezone": "America/New_York",
   "post_slots": [
-    "08:30",
-    "11:30",
-    "14:30",
+    "12:00",
+    "15:00",
     "17:30",
-    "20:30"
+    "19:30",
+    "21:30"
   ]
 }

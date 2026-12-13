@@ -21,7 +21,8 @@ FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat"]
 THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "weather", "holidays and Christmas", "pets",
           "music and dancing", "video games", "family", "first jobs", "gym and fitness", "manners and politeness", "birthdays",
           "shopping", "homework", "talent shows", "time and clocks", "gravity and physics", "colors", "voices and sounds",
-          "friendship", "winter and snow", "summer", "fame", "rules and laws", "breakfast", "transport"]
+          "friendship", "winter and snow", "summer", "fame", "rules and laws", "breakfast", "transport",
+          "a mysterious town secret (spooky but family friendly)", "a strange town tradition nobody explains"]
 
 PROMPT = """You write viral YouTube Shorts in the "In this town" format: a deadpan kid narrator describes a town with one absurd rule, and how HE is the exception.
 Write ONE new story, theme hint: "{theme}". Audience: English-speaking teens/young adults. Family-friendly: no violence, romance, real people, real brands, politics, religion, drugs or the word "Roblox".
@@ -35,6 +36,7 @@ STRUCTURE (follow it, about 24-30 short lines, 210-250 words total, ~65-80 secon
 6. The win: short line with a number, then a silent beat ("silence": true on that line).
 7. A callback line to an earlier joke.
 8. Final twist where the whole town flips (last line 2-9 words, deadpan).
+HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
 
 Already used rules (do NOT repeat or closely resemble): {used}

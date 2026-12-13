@@ -32,6 +32,10 @@ def plan_shots(story, timeline, seed=0):
             s["set_seed"] = hash((story.get("id", ""), s.get("set"))) % 997  # same set looks identical within a story
             s["start"] = round(t, 3); s["dur"] = round(d, 3)
             shots.append(s); t += d
+    # hook: never open on a wide establishing shot (retention cliff); start close and moving
+    if shots and shots[0].get("camera") in ("wide", "full", "top", "crowd"):
+        shots[0]["camera"] = "closeup" if shots[0].get("crowd", {}).get("count", 0) < 6 else "medium"
+        shots[0]["move"] = "push"
     # frames: accumulate rounding so total matches the audio exactly
     acc = 0.0; prev = 0
     for i, s in enumerate(shots):

@@ -1,0 +1,28 @@
+name: status
+# Push to branch status-now -> writes the list of recent workflow runs (+ logs of failed ones) to ci-results/status/.
+on:
+  push:
+    branches: [status-now]
+permissions:
+  contents: write
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: |
+          mkdir -p /tmp/st
+          gh run list -R ${{ github.repository }} -L 40 --json databaseId,workflowName,event,headBranch,status,conclusion,createdAt,updatedAt > /tmp/st/runs.json
+          for id in $(jq -r '.[] | select(.conclusion=="failure") | .databaseId' /tmp/st/runs.json | head -6); do
+            gh run view $id -R ${{ github.repository }} --log-failed 2>&1 | tail -150 > /tmp/st/failed_$id.log || true
+          done
+          for id in $(jq -r '.[] | select(.status!="completed") | .databaseId' /tmp/st/runs.json | head -6); do
+            gh run view $id -R ${{ github.repository }} --json jobs > /tmp/st/running_$id.json || true
+          done
+      - name: Report
+        run: .github/scripts/report.sh status /tmp/st

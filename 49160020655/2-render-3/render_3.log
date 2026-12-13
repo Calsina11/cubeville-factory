@@ -1,0 +1,15 @@
+[render] s005 classroom/full 45f in 293s
+[render] s009 street/crowd 34f in 222s
+[render] s014 park/wide 44f in 216s
+[render] s015 park/low 40f in 189s
+[render] s030 stage/wide 54f in 342s
+[render] s032 stage/closeup 39f in 284s
+[render] s034 bleachers/closeup 31f in 202s
+[render] s038 stage/low 54f in 338s
+[render] s040 bleachers/closeup 34f in 219s
+[render] s042 street/wide 31f in 159s
+[render] s045 park/closeup 38f in 216s
+
+real	44m40.301s
+user	174m51.795s
+sys	0m39.342s

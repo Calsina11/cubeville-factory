@@ -1,0 +1,942 @@
+{
+ "rule": "Everybody stays awake all night on their birthday to age",
+ "youtube_title": "In this town, sleeping on your birthday freezes your age \ud83c\udf82",
+ "description": "Everybody pulls an all-nighter on their birthday just to grow up\u2014except one kid who always knocks out at nine. Will he survive until midnight? #shorts #storytime #inthistown #comedy #birthdays",
+ "tags": [
+  "in this town",
+  "shorts",
+  "comedy",
+  "storytime",
+  "birthdays",
+  "funny story"
+ ],
+ "festive": false,
+ "lines": [
+  {
+   "text": "In this town, everybody stays awake all night on their birthday to age one year.",
+   "emph": [
+    "AWAKE",
+    "BIRTHDAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "emph": [
+    "EXCEPT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "point",
+      "expr": "laugh",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My neighbor Mia drank six coffees at ten and grew four inches. Wired.",
+   "emph": [
+    "SIX",
+    "WIRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "shock",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#ff6b9d",
+       "pants": "#1f2937",
+       "hat_style": "party",
+       "hat": "#ff4d8d",
+       "hair": "#3b2314",
+       "pattern": [
+        "dots",
+        "#ff6b9d",
+        "#ffffff"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Coach Dan danced until sunrise just to hit forty. Exhausted.",
+   "emph": [
+    "SUNRISE",
+    "EXHAUSTED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#2563eb",
+       "pants": "#4b5563",
+       "hat_style": "cap",
+       "hat": "#1e3a8a",
+       "hair": "#222222",
+       "pattern": [
+        "stripes",
+        "#2563eb",
+        "#ffffff"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even my little brother Leo wore headphones all night and passed me. Rude.",
+   "emph": [
+    "PASSED",
+    "RUDE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "grin",
+      "prop": "headphones",
+      "look": {
+       "shirt": "#16a34a",
+       "pants": "#a16207",
+       "hat_style": "hair",
+       "hat": "#5c3a21",
+       "hair": "#5c3a21",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Grandma Bev napped once in nineteen ninety and stayed thirty forever. Iconic.",
+   "emph": [
+    "THIRTY",
+    "ICONIC"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm",
+      "look": {
+       "shirt": "#a78bfa",
+       "pants": "#374151",
+       "hat_style": "hair",
+       "hat": "#d1d5db",
+       "hair": "#d1d5db",
+       "pattern": [
+        "knit",
+        "#a78bfa",
+        "#ede9fe"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    },
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "shirt": "#a78bfa",
+       "pants": "#374151",
+       "hat_style": "hair",
+       "hat": "#d1d5db",
+       "hair": "#d1d5db",
+       "pattern": [
+        "knit",
+        "#a78bfa",
+        "#ede9fe"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Me? I fall asleep at nine every birthday.",
+   "emph": [
+    "ASLEEP",
+    "NINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Twelve years. Zero birthdays counted.",
+   "emph": [
+    "TWELVE",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Leo towered over me at school.",
+   "emph": [
+    "TOWERED",
+    "SCHOOL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "sad",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Tonight was my thirteenth birthday. I made a plan.",
+   "emph": [
+    "THIRTEENTH",
+    "PLAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Survive till midnight. Zero beds. Zero pillows.",
+   "emph": [
+    "MIDNIGHT",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I trained for thirty days straight.",
+   "emph": [
+    "TRAINED",
+    "THIRTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "emph": [
+    "HUSS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Cold coffee at sunset. Sprints in the dark.",
+   "emph": [
+    "COFFEE",
+    "SPRINTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "left",
+     "fx": []
+    },
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I practiced staring at walls without blinking.",
+   "emph": [
+    "STARING",
+    "BLINKING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Birthday night arrived. The whole town crowded my street.",
+   "emph": [
+    "ARRIVED",
+    "CROWDED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nine o'clock hit. My eyelids felt like bricks.",
+   "emph": [
+    "NINE",
+    "BRICKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ten o'clock. Leo walked past wearing a crown.",
+   "emph": [
+    "TEN",
+    "CROWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "laugh",
+      "prop": "crown",
+      "look": {
+       "shirt": "#16a34a",
+       "pants": "#a16207",
+       "hat_style": "hair",
+       "hat": "#5c3a21",
+       "hair": "#5c3a21",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "point",
+      "expr": "grin",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Eleven fifty-nine. Everyone leaned in and counted down.",
+   "emph": [
+    "COUNTED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "point",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "top",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Twelve o'clock. Thirteen years hit all at once.",
+   "emph": [
+    "TWELVE",
+    "THIRTEEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "jump",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nobody even breathed.",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I towered over Leo and grabbed my birthday trophy.",
+   "emph": [
+    "TOWERED",
+    "TROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Grandma Bev clapped\u2014still thirty, still refusing to blink.",
+   "emph": [
+    "THIRTY",
+    "BLINK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "clap",
+      "expr": "happy",
+      "look": {
+       "shirt": "#a78bfa",
+       "pants": "#374151",
+       "hat_style": "hair",
+       "hat": "#d1d5db",
+       "hair": "#d1d5db",
+       "pattern": [
+        "knit",
+        "#a78bfa",
+        "#ede9fe"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then my knees cracked from growing twelve years at once.",
+   "emph": [
+    "CRACKED",
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I dropped onto the grass and fell asleep.",
+   "emph": [
+    "DROPPED",
+    "ASLEEP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "night",
+     "hero": {
+      "action": "fall",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Turns out, everyone hated staying up.",
+   "emph": [
+    "HATED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "shrug",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "facepalm",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town sleeps at eight.",
+   "emph": [
+    "SLEEPS",
+    "EIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "zzz"
+     ]
+    },
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-13-1",
+ "theme": "birthdays",
+ "model": "gemini-4-hydrogen"
+}

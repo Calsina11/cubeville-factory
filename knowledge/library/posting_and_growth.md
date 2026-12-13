@@ -1,1 +1,3 @@
 # posting_and_growth
+
+- 2026-12-13 · https://bloggingwizard.com/best-time-post-youtube-shorts/ (12-feb-2026) + https://timetopost.co/best-time-to-post/youtube/ (revisado 4-nov-2026) · Shorts: franja más citada 18-22 h entre semana y 12-18 h fines de semana (Statusbrew, zona no indicada); TimeToPost (modelo, no datos propios) pone el pico de YouTube a las 18:00 UTC (= 19:00 en España en invierno), 2º 19:00 UTC, 3º 12:00 UTC. Ninguna fuente tiene datos de Shorts en España y avisan que las metodologías no son claras. · APLICAR: nuestras subidas salen tras aprobación (horario variable); probar a programar la publicación aprobada hacia 18-21 h Madrid y comparar en metrics.json. La fuente fiable será YouTube Studio > Audiencia cuando haya datos.

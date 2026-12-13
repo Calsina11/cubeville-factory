@@ -12,3 +12,8 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 8. [ ] Animación secundaria (respiración, parpadeo de ojos con cambios de cara, rebote al aterrizar) para que se vea más vivo.
 9. [ ] Gancho sonoro en el segundo 0 (golpe/whoosh) y "punch-in" de cámara en el primer plano.
 10. [ ] Probar 30 fps si el tiempo de render lo permite.
+
+## Nota hemeroteca 2026-12-13 21:00 (ejecución en modo solo-hemeroteca)
+- [ ] CRON approve.yml (*/10) y produce.yml: status-now 19:37 UTC → 0 ejecuciones event "schedule" en la lista (todas push). Causas documentadas (https://github.com/orgs/community/discussions/185355, ene-sep 2026; https://devopsjournal.io/blog/2022/08/12/workflows-not-starting): schedule solo desde rama por defecto y a veces no se registra hasta un commit humano/PAT en main (los commits con GITHUB_TOKEN no disparan nada); los cron de alta frecuencia (*/5, */10) se retrasan o se descartan sin dejar rastro (un usuario vio 5 de ~76 huecos de 10 min); evitar minuto :00. Propuesta (para la sesión de código): pasar approve.yml a "7,37 * * * *" (cada 30 min, fuera de :00), añadir workflow_dispatch, y que produce.yml/await-approval siga cubriendo la escucha en tiempo real. Comprobar en la próxima tanda (14:17 o 06:17) si produce.yml aparece como "schedule".
+- [ ] RIESGO MONETIZACIÓN YouTube (política "inauthentic content", aclarada 16-jul-2026: \"templated storylines\" no monetizan): medir y forzar variedad entre vídeos seguidos (escenario, estructura, tipo de giro, música). Ver platform_rules.md.
+- [ ] Render: verificar en director.py denoise OIDN con pases Albedo+Normal, prefilter ACCURATE y seed animada (anti-flicker). Ver render_techniques.md.

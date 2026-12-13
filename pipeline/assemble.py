@@ -48,9 +48,9 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     af.append(f"{mixl}amix=inputs={2 + len(events)}:normalize=0:dropout_transition=0,alimiter=limit=0.95,"
               f"loudnorm=I=-14:TP=-1.0:LRA=11[aout]")
     ass = ass_path.replace(":", r"\:")
-    # 864x1536 render -> 1080p, light sharpening, soft bloom on the highlights (blurred quarter-size copy screened back in RGB),
+    # 720p render -> 1080p, light sharpening, soft bloom on the highlights (blurred quarter-size copy screened back in RGB),
     # then grade + vignette and captions. The bloom costs ~nothing and makes lamps, skies and screens glow.
-    vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.35:3:3:0.0,format=gbrp,split[base][hl];"
+    vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.45:3:3:0.0,format=gbrp,split[base][hl];"
           f"[hl]scale=270:480,curves=all='0/0 0.6/0 1/1',gblur=sigma=8,scale=1080:1920:flags=bilinear[glow];"
           f"[base][glow]blend=all_mode=screen:all_opacity=0.35,"
           f"eq=saturation=1.14:contrast=1.05:gamma=1.0,vignette=angle=0.38,"

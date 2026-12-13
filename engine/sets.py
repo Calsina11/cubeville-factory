@@ -681,7 +681,7 @@ def set_office(sc, B, time="indoor", seed=0, opts=None):
             if rnd.random() < 0.7: B.cyl(0.16, 0.36, (x - 1.0, y - 1.4, 2.17), rnd.choice(PAL), n=10, solid=False)
             if rnd.random() < 0.6:
                 for k in range(3): B.box((0.9, 0.7, 0.06), (x - 0.5 + 0.03 * k, y - 1.75, 2.02 + k * 0.06), "#FFFFFF", 0, rz=0.1 * k, solid=False)
-            B.box((3.4, 0.14, 3.0), (x, y - 2.35, 1.5), shade(acc, 1.3), 0.03, tag="partition")
+            B.box((3.0, 0.14, 3.0), (x, y - 2.35, 1.5), shade(acc, 1.3), 0.03, tag="partition")
             seats.append((x, y, 0.0, 0.0, 1.35))
     seats.sort(key=lambda s: abs(s[0]) * 0.5 + s[1])
     # back wall: skyline windows, whiteboard, cooler, plants, printer

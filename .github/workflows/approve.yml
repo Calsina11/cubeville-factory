@@ -25,7 +25,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python pipeline/approve.py
+        run: |
+          set -o pipefail
+          python pipeline/approve.py 2>&1 | tee /tmp/job.log
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/report.sh approve /tmp/job.log
       - name: Save state
         if: always()
         env:

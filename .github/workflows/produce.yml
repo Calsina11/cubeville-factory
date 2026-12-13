@@ -14,7 +14,6 @@ permissions:
   contents: write
   actions: read
 
-concurrency: {group: produce, cancel-in-progress: false}
 
 env:
   GH_TOKEN: ${{ github.token }}
@@ -40,9 +39,10 @@ jobs:
           else python pipeline/story.py "$COUNT" out/stories; fi
       - name: Narration + shot plan
         run: |
+          set -o pipefail
           for f in out/stories/story*.json; do
             i=$(basename $f .json | sed 's/story//')
-            python pipeline/run_story.py prepare $f out/work$i --tts $(python -c "import json;print(json.load(open('config.json'))['tts'])")
+            python pipeline/run_story.py prepare $f out/work$i --tts $(python -c "import json;print(json.load(open('config.json'))['tts'])") 2>&1 | tee -a /tmp/job.log
           done
       - id: m
         run: |
@@ -56,6 +56,10 @@ jobs:
         with: {name: prep, path: out, retention-days: 1}
       - name: Save story history
         run: .github/scripts/save_state.sh "story history" state/history.json
+
+      - name: Report failure
+        if: failure()
+        run: .github/scripts/report.sh produce-write /tmp/job.log /tmp/setup.log
 
   render:
     needs: write
@@ -76,12 +80,17 @@ jobs:
       - name: Render shard
         run: |
           N=$(python -c "import json;print(json.load(open('config.json'))['render_shards'])")
-          python pipeline/run_story.py render out/work${{ matrix.story }} --shard ${{ matrix.shard }}/$N
+          set -o pipefail
+          python pipeline/run_story.py render out/work${{ matrix.story }} --shard ${{ matrix.shard }}/$N 2>&1 | tee -a /tmp/job.log
       - uses: actions/upload-artifact@v4
         with:
           name: renders-${{ matrix.story }}-${{ matrix.shard }}
           path: out/work${{ matrix.story }}/renders
           retention-days: 1
+
+      - name: Report failure
+        if: failure()
+        run: .github/scripts/report.sh produce-render-${{ matrix.story }}-${{ matrix.shard }} /tmp/job.log /tmp/setup.log
 
   assemble:
     needs: [write, render]
@@ -103,7 +112,9 @@ jobs:
           path: out/work${{ matrix.story }}/renders
           merge-multiple: true
       - name: Assemble
-        run: python pipeline/run_story.py assemble out/work${{ matrix.story }} out/cubeville_${{ matrix.story }}.mp4
+        run: |
+          set -o pipefail
+          python pipeline/run_story.py assemble out/work${{ matrix.story }} out/cubeville_${{ matrix.story }}.mp4 2>&1 | tee -a /tmp/job.log
       - uses: actions/upload-artifact@v4
         with:
           name: video-${{ matrix.story }}
@@ -113,6 +124,13 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
+          set -o pipefail
           rm -rf state/queue; mkdir -p state/queue
-          python pipeline/notify.py out/cubeville_${{ matrix.story }}.mp4 out/stories/story${{ matrix.story }}.json ${{ github.run_id }} ${{ matrix.story }}
+          python pipeline/notify.py out/cubeville_${{ matrix.story }}.mp4 out/stories/story${{ matrix.story }}.json ${{ github.run_id }} ${{ matrix.story }} 2>&1 | tee -a /tmp/job.log
           .github/scripts/save_state.sh "queue video ${{ matrix.story }}" state/queue
+      - name: Report failure
+        if: failure()
+        run: .github/scripts/report.sh produce-assemble-${{ matrix.story }} /tmp/job.log /tmp/setup.log
+      - name: Report ok
+        if: success()
+        run: .github/scripts/report.sh produce-ok-${{ matrix.story }} /tmp/job.log

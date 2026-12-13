@@ -302,7 +302,9 @@ def set_snow(sc, B, time="day", seed=0, opts=None):
 def set_pool(sc, B, time="day", seed=0, opts=None):
     rnd = random.Random(seed); night = time == "night"
     K.outdoor_light(sc, time)
-    B.box((400, 400, 0.4), (0, 60, -0.45), tex_mat("noise", "#86CC74", "#79C168", scale=3), 0, solid=False)
+    B.box((400, 400, 0.4), (0, 60, -3.2), tex_mat("noise", "#86CC74", "#79C168", scale=3), 0, solid=False)   # below the pool basin
+    for (sx, sy, cx, cy) in ((400, 160, 0, -93), (400, 160, 0, 113.5), (170, 47, -115, 10), (170, 47, 115, 10)):                # lawn around the deck
+        B.box((sx, sy, 0.4), (cx, cy, -0.3), tex_mat("noise", "#86CC74", "#79C168", scale=3), 0, solid=False)
     deck = tex_mat("tiles", "#EFE6D3", "#E6DCC6", scale=1.6, c3="#CFC4AB")
     for (sx, sy, cx, cy) in ((60, 24.5, 0, -7.7), (60, 12, 0, 27.5), (21, 17, -19.5, 13), (21, 17, 19.5, 13)):
         B.box((sx, sy, 0.5), (cx, cy, -0.25), deck, 0, solid=False)
@@ -427,7 +429,7 @@ def set_bedroom(sc, B, time="indoor", seed=0, opts=None):
     K.poster(B, (0.6, D - 0.04, 6.3), 1.6, 2.0, kind=seed + 1); K.poster(B, (W / 2 - 0.05, 4.5, 5.0), 2.2, 3.0, axis="x", kind=seed + 3); K.poster(B, (-W / 2 + 0.05, 1.0, 5.0), 2.0, 2.6, axis="x", kind=seed)
     K.string_lights(B, -8, 8, D - 0.25, 7.4, n=18, sag=0.5, night=True)
     K.rug(B, (0.3, 3.0), 6.2, 4.6, shade(acc, 1.15))
-    B.sphere(1.25, (7.0, 3.6, 0.55), mat(PAL[(seed + 2) % 6], rough=0.9), scale=(1, 1, 0.62), tag="beanbag")
+    B.sphere(1.25, (-6.7, 0.6, 0.55), mat(PAL[(seed + 2) % 6], rough=0.9), scale=(1, 1, 0.62), tag="beanbag")
     B.box((1.4, 1.4, 1.7), (-0.2 + bx - 4.9 + 0.2, by + 0.9, 0.85), WOOD, 0.07, tag="nightstand")
     for k in range(6):
         tx, ty = rnd.choice(((-7.4, 2.6), (7.3, 0.6), (-7.2, 0.2), (6.2, 6.6), (-3.2, 9.6), (7.4, -2.5)))

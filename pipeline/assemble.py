@@ -1,6 +1,6 @@
 """Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
 import os, glob, subprocess, json, random
-from audio import music, sfx_whoosh, sfx_boom, sfx_ding, _dur
+from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, _dur
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
@@ -28,12 +28,17 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     total = _dur(narration)
     # music with drop-outs on 'silence' lines
     sil = [(seg["speech_end"], seg["speech_end"] + seg["pause"]) for seg in timeline if seg.get("silence")]
-    mus = music(total + 0.6, os.path.join(workdir, "music.wav"), seed=seed, silences=sil)
+    # comedic drop: the music cuts ~0.5 s before the final punchline and only comes back after it lands
+    if len(timeline) > 2 and not timeline[-1].get("silence"):
+        last = timeline[-1]
+        sil.append((max(timeline[-2]["start"] + 0.3, last["start"] - 0.5), last["speech_end"] + 0.35))
+    mus = music(total + 0.6, os.path.join(workdir, "music.wav"), seed=seed, silences=sil, mood=story.get("mood"))
     wh = sfx_whoosh(os.path.join(workdir, "whoosh.wav"), seed); bo = sfx_boom(os.path.join(workdir, "boom.wav"))
     di = sfx_ding(os.path.join(workdir, "ding.wav"))
     cuts = [s["start"] for s in shots[1:]]
     events = [(t, wh, 0.35) for t in cuts if rnd.random() < 0.35]
-    events.append((0.0, wh, 0.5))      # sound hook: whoosh under the camera punch-in of the very first shot
+    events.append((0.0, wh, 0.5))      # sound hook: whoosh under the camera punch-in of the very first shot...
+    events.append((0.36, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
     for seg in timeline:
         if seg.get("silence"):
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))

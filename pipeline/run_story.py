@@ -5,7 +5,7 @@
   python pipeline/run_story.py assemble WORKDIR OUT.mp4
   python pipeline/run_story.py all STORY.json WORKDIR OUT.mp4 [--preview] [--tts ...]
 """
-import sys, os, json, subprocess, time
+import sys, os, json, subprocess, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audio import narrate
 from plan import plan_shots, shard
@@ -62,7 +62,7 @@ def do_assemble(wd, out):
     shots = json.load(open(os.path.join(wd, "shots.json")))
     timeline = json.load(open(os.path.join(wd, "audio", "timeline.json")))
     assemble(story, shots, timeline, os.path.join(wd, "audio", "narration.wav"), os.path.join(wd, "renders"),
-             os.path.join(wd, "captions.ass"), out, wd)
+             os.path.join(wd, "captions.ass"), out, wd, seed=zlib.crc32(story.get("id", "x").encode()) % 10_000)
     print("[assemble] ->", out)
 
 

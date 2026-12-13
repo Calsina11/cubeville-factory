@@ -75,6 +75,7 @@ Return ONLY JSON:
   "first_comment": "<short question to the viewers that invites replies, e.g. 'Would you survive in this town? 👇'>",
   "tags": ["5-8 tags"],
   "festive": false,
+  "mood": "<background music mood that fits THIS story: upbeat | silly | tense | epic | chill>",
   "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
              "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
              "shots": [{{"set": "...", "time": "...", "hero": {{"action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}},
@@ -202,6 +203,7 @@ def sanitize(st):
     st["headline"] = hl
     st["first_comment"] = str(st.get("first_comment") or "Would you survive in this town? 👇")[:300]
     st["festive"] = bool(st.get("festive"))
+    st["mood"] = st.get("mood") if st.get("mood") in ("upbeat", "silly", "tense", "epic", "chill") else None
     return st
 
 

@@ -1,0 +1,16 @@
+[render] s009 bleachers/full 49f in 249s
+[render] s012 bedroom/medium 56f in 322s
+[render] s014 park/wide 35f in 156s
+[render] s022 street/crowd 35f in 193s
+[render] s023 street/medium 34f in 174s
+[render] s027 stage/medium 31f in 210s
+[render] s029 park/closeup 45f in 253s
+[render] s031 park/wide 31f in 135s
+[render] s037 stage/crowd 34f in 164s
+[render] s038 stage/closeup 33f in 231s
+[render] s043 park/medium 42f in 188s
+[render] s044 park/crowd 41f in 219s
+
+real	41m31.251s
+user	162m4.127s
+sys	0m38.765s

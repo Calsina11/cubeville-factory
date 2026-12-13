@@ -44,8 +44,29 @@ def next_slot(q):
     return now + datetime.timedelta(hours=1)
 
 
+_profile = None
+
+
+def profile():
+    """Configured Upload-Post profile, or (auto) the first profile with YouTube connected."""
+    global _profile
+    if _profile: return _profile
+    want = CONFIG.get("upload_post_profile", "auto")
+    r = requests.get("https://api.upload-post.com/api/uploadposts/users",
+                     headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}, timeout=60).json()
+    profs = r.get("profiles", [])
+    names = [p.get("username") for p in profs]
+    if want != "auto" and want in names:
+        _profile = want
+    else:
+        yt = [p.get("username") for p in profs if (p.get("social_accounts") or {}).get("youtube")]
+        if not yt: raise RuntimeError("No Upload-Post profile has YouTube connected")
+        _profile = yt[0]
+    return _profile
+
+
 def upload(item, video, when):
-    data = [("user", CONFIG["upload_post_profile"]), ("platform[]", "youtube"),
+    data = [("user", profile()), ("platform[]", "youtube"),
             ("title", item["title"][:100]), ("description", item["description"][:4900]),
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"),
             ("categoryId", "24"), ("defaultLanguage", "en"), ("defaultAudioLanguage", "en"),
@@ -88,6 +109,10 @@ def main():
         except ValueError:
             continue
         item = q["items"].get(key)
+        if not item:  # the video may have been queued after this job started: refresh from main once
+            os.system(f"cd {ROOT} && git pull -q --rebase origin main >/dev/null 2>&1")
+            p = os.path.join(QDIR, key.replace(":", "-") + ".json")
+            if os.path.exists(p): item = q["items"][key] = json.load(open(p))
         if not item or item["status"] not in ("pending", "error"):
             tg.answer(cb["id"], "Ya estaba gestionado"); continue
         chat = cb["message"]["chat"]["id"]; mid = cb["message"]["message_id"]

@@ -1,6 +1,8 @@
 name: produce
 # Every morning: write N stories, render them in parallel, send each finished video to Telegram for approval.
 on:
+  push:
+    branches: [run-now]     # push to this branch = produce 1 story right now (for testing)
   schedule:
     - cron: "17 5 * * *"      # 06:17 Madrid
   workflow_dispatch:
@@ -13,6 +15,10 @@ permissions:
   actions: read
 
 concurrency: {group: produce, cancel-in-progress: false}
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  COUNT: ${{ inputs.count || (github.event_name == 'push' && '1') || '5' }}
 
 jobs:
   write:
@@ -31,7 +37,7 @@ jobs:
         run: |
           mkdir -p out/stories
           if [ -n "${{ inputs.story_file }}" ]; then cp "${{ inputs.story_file }}" out/stories/story1.json
-          else python pipeline/story.py "${{ inputs.count || '5' }}" out/stories; fi
+          else python pipeline/story.py "$COUNT" out/stories; fi
       - name: Narration + shot plan
         run: |
           for f in out/stories/story*.json; do
@@ -49,11 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: prep, path: out, retention-days: 3}
       - name: Save story history
-        run: |
-          git config user.name "cubeville-bot"; git config user.email "bot@users.noreply.github.com"
-          git add state/history.json || true
-          git commit -m "story history" || true
-          git pull --rebase -q && git push -q || true
+        run: .github/scripts/save_state.sh "story history" state/history.json
 
   render:
     needs: write
@@ -111,7 +113,6 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
+          rm -rf state/queue; mkdir -p state/queue
           python pipeline/notify.py out/cubeville_${{ matrix.story }}.mp4 out/stories/story${{ matrix.story }}.json ${{ github.run_id }} ${{ matrix.story }}
-          git config user.name "cubeville-bot"; git config user.email "bot@users.noreply.github.com"
-          git add state/queue; git commit -qm "queue video ${{ matrix.story }}" || exit 0
-          for t in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 10 + 3)); done
+          .github/scripts/save_state.sh "queue video ${{ matrix.story }}" state/queue

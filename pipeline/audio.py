@@ -29,15 +29,24 @@ _kokoro = None
 
 
 def tts_kokoro(text, out_wav, voice="am_puck"):
+    """Returns word timestamps [(word, start, end)] in seconds of the raw audio (or None)."""
     global _kokoro
     from kokoro import KPipeline
     import soundfile as sf
     if _kokoro is None:
         _kokoro = KPipeline(lang_code="a")
-    chunks = []
-    for _, _, audio in _kokoro(text, voice=voice, speed=1.0):
-        chunks.append(audio.numpy() if hasattr(audio, "numpy") else np.asarray(audio))
+    chunks, words, offset = [], [], 0.0
+    for res in _kokoro(text, voice=voice, speed=1.0):
+        audio = getattr(res, "audio", None)
+        if audio is None: audio = res[2]
+        a = audio.numpy() if hasattr(audio, "numpy") else np.asarray(audio)
+        for tk in (getattr(res, "tokens", None) or []):
+            st, en = getattr(tk, "start_ts", None), getattr(tk, "end_ts", None)
+            if st is not None and en is not None and re.search(r"[A-Za-z0-9]", tk.text or ""):
+                words.append((tk.text, offset + st, offset + en))
+        chunks.append(a); offset += len(a) / 24000
     sf.write(out_wav, np.concatenate(chunks), 24000)
+    return words or None
 
 
 def tts_espeak(text, out_wav, voice="en-us"):
@@ -54,7 +63,31 @@ def tts(text, out_wav, backend):
                 return tts_kokoro(text, out_wav, voice="am_michael")
             except Exception as e2:
                 print("[tts] kokoro fallback failed:", e2)
-    return tts_espeak(text, out_wav)
+    tts_espeak(text, out_wav)
+    return None
+
+
+def align(text, tts_words, start, dur):
+    """Map our caption words onto TTS word timestamps (already scaled); fallback to estimated timing."""
+    words = text.split()
+    if not tts_words:
+        return word_times(text, start, dur)
+    norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    out, j = [], 0
+    for w in words:
+        key = norm(w); hit = None
+        for k in range(j, min(j + 4, len(tts_words))):
+            tw = norm(tts_words[k][0])
+            if tw and (tw == key or key.startswith(tw) or tw.startswith(key)):
+                hit = k; break
+        if hit is None:
+            return word_times(text, start, dur)
+        # merge following TTS tokens that belong to the same caption word (e.g. "four A M" -> "4AM")
+        s_, e_ = tts_words[hit][1], tts_words[hit][2]; j = hit + 1
+        out.append({"w": w, "start": round(start + s_, 3), "end": round(start + e_, 3)})
+    for k in range(len(out) - 1):  # no gaps: each word stays until the next one starts
+        out[k]["end"] = max(out[k]["end"], out[k + 1]["start"])
+    return out
 
 
 # ---------------------------------------------------------------- narration
@@ -90,17 +123,19 @@ def narrate(story, workdir, backend="espeak"):
     for i, line in enumerate(story["lines"]):
         raw = os.path.join(workdir, f"line{i:02d}_raw.wav")
         fast = os.path.join(workdir, f"line{i:02d}.wav")
-        tts(speakable(line["text"]), raw, backend)
-        # speed+pitch up together, trim silence, resample to 44.1k stereo
+        tw = tts(speakable(line["text"]), raw, backend)
+        trim = "" if tw else ("silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"
+                              "stop_threshold=-45dB:stop_duration=0.25,")
+        # speed+pitch up together, resample to 44.1k stereo
         _run(["ffmpeg", "-y", "-i", raw, "-af",
-              f"silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB:stop_duration=0.25,"
-              f"aresample=44100,asetrate={int(44100 * SPEEDUP)},aresample=44100,"
+              f"{trim}aresample=44100,asetrate={int(44100 * SPEEDUP)},aresample=44100,"
               f"highpass=f=90,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,volume=1.6",
               "-ac", "2", fast])
         d = _dur(fast)
         pause = GAP + float(line.get("pause_after", 0))
         timeline.append({"i": i, "start": round(t, 3), "end": round(t + d, 3), "speech_end": round(t + d, 3),
-                         "words": word_times(line["text"], t, d), "silence": bool(line.get("silence")),
+                         "words": align(line["text"], [(w, s / SPEEDUP, e / SPEEDUP) for w, s, e in tw] if tw else None, t, d),
+                         "silence": bool(line.get("silence")),
                          "pause": pause})
         parts.append((fast, pause)); t += d + pause
     # concat with gaps

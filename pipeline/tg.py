@@ -35,6 +35,14 @@ def updates(st):
 
 
 def chat_id(st):
+    if not st.get("chat_id"):  # newest saved state on main (approve.py may have learned the chat already)
+        try:
+            import subprocess
+            subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "main"], cwd=ROOT, check=True)
+            remote = json.loads(subprocess.check_output(["git", "show", "FETCH_HEAD:state/telegram.json"], cwd=ROOT))
+            if remote.get("chat_id"): st["chat_id"] = remote["chat_id"]
+        except Exception as e:
+            print("[tg] could not read state from main:", e)
     if not st.get("chat_id"):
         updates(st)
     if not st.get("chat_id"):

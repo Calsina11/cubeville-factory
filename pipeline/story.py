@@ -26,9 +26,9 @@ THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "w
 PROMPT = """You write viral YouTube Shorts in the "In this town" format: a deadpan kid narrator describes a town with one absurd rule, and how HE is the exception.
 Write ONE new story, theme hint: "{theme}". Audience: English-speaking teens/young adults. Family-friendly: no violence, romance, real people, real brands, politics, religion, drugs or the word "Roblox".
 
-STRUCTURE (follow it, about 18-24 short lines, 160-210 words total, ~65-80 seconds narrated):
+STRUCTURE (follow it, about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated):
 1. Rule: "In this town, everybody <does X>." then "Everybody... except me." (hook in the FIRST line)
-2. Proof: 2-4 punchy absurd examples of townspeople living the rule (named locals, one line each, often ending in a one-word punchline).
+2. Proof: 3-5 punchy absurd examples of townspeople living the rule (named locals, one line each, often ending in a one-word punchline).
 3. The narrator's problem with a concrete number ("Twelve years. Zero ...").
 4. The plan + the grind montage, including the exact line "Huss. Huss. Huss." once.
 5. The big day (an event, contest or moment everyone watches).

@@ -98,6 +98,14 @@ def desk(loc, rot=0):
     return r
 
 
+def laptop(loc, rot=0):
+    r = empty("laptop", loc); r.rotation_euler.z = rot
+    box("base", (1.3, 0.9, 0.06), (0, 0, 0), "#B8BCC6", r, 0.02)
+    scr = empty("scr", (0, 0.42, 0.03), r); scr.rotation_euler.x = -0.35
+    box("lid", (1.3, 0.05, 0.85), (0, 0, 0.42), "#B8BCC6", scr, 0.02)
+    return r
+
+
 def chair(loc, rot=0, color="#3A6FE8"):
     r = empty("chair", loc); r.rotation_euler.z = rot
     box("seat", (1.3, 1.2, 0.2), (0, 0, 1.35), color, r, 0.05)
@@ -184,8 +192,9 @@ def set_classroom(sc, time="indoor", seed=0):
             x, y = -5.4 + c * 3.6, 3 + r * 3.2
             desk((x, y - 0.9, 0)); chair((x, y + 0.2, 0), color=["#3A6FE8", "#E8553A", "#3BB273"][r])
             crowd.append((x, y + 0.2, 0))
+    desk((0, -2.9, 0)); chair((0, -1.5, 0), color="#FFD43B"); laptop((0, -3.0, 2.0), rot=math.pi) if seed % 2 else None
     area_light((0, 4, 7.6), size=10, energy=900)
-    return dict(hero=(0, -1.5, 0), crowd=crowd, seated=True, wide_target=(0, 6, 2.5))
+    return dict(hero=(0, -1.5, 0), crowd=crowd, seated=True, desk_chair=(0, -1.5, 0), wide_target=(0, 6, 2.5), indoor=True)
 
 
 def set_bedroom(sc, time="indoor", seed=0):
@@ -196,9 +205,9 @@ def set_bedroom(sc, time="indoor", seed=0):
     box("blanket", (4.6, 4.8, 0.4), (4.5, 6.6, 1.35), "#3A6FE8", None, 0.12)
     box("pillow", (3, 1.3, 0.6), (4.5, 10.2, 1.5), "#FFFFFF", None, 0.2)
     box("headboard", (4.8, 0.4, 3), (4.5, 11.3, 1.5), "#8A5A33", None, 0.05)
-    desk((-4.5, 9.5, 0)); chair((-4.5, 7.8, 0), rot=math.pi, color="#E8553A")
-    box("monitor", (2.0, 0.15, 1.3), (-4.5, 9.9, 2.9), "#1E1E2A", None, 0.04)
-    box("screen", (1.8, 0.05, 1.1), (-4.5, 9.8, 2.9), "#7FD3F5", material=emissive("#9FE3FF", 2.5))
+    desk((-4.0, 6.6, 0)); chair((-4.0, 8.0, 0), color="#E8553A")
+    laptop((-4.0, 6.5, 2.0), rot=math.pi)
+    box("screenglow", (1.1, 0.02, 0.7), (-4.0, 6.08, 2.45), "#9FE3FF", material=emissive("#9FE3FF", 2.0))
     box("poster", (2.2, 0.08, 3), (0, 11.8, 4.8), "#FFD43B")
     box("poster2", (1.6, 0.08, 2.0), (-2.4, 11.8, 5.2), "#E8553A")
     box("window", (3.5, 0.1, 3), (2.5, 11.85, 5.2), "#BFE6F7", material=emissive("#1B2B55" if night else "#DFF3FF", 1.0))
@@ -207,7 +216,7 @@ def set_bedroom(sc, time="indoor", seed=0):
         point_light((-4.5, 9, 4), color="#9FE3FF", energy=250); point_light((0, 3, 6), color="#FFB86B", energy=350)
     else:
         area_light((0, 5, 7.6), size=8, energy=700)
-    return dict(hero=(0, 0.5, 0), crowd=crowd_grid(-1, 3.5, 3, 1, seed=seed), bed=(4.5, 7.5, 1.4), desk_chair=(-4.5, 7.8, 0), wide_target=(0, 6, 2.5))
+    return dict(hero=(0, 0.5, 0), crowd=crowd_grid(-1, 3.5, 3, 1, seed=seed), bed=(4.5, 7.5, 1.4), desk_chair=(-4.0, 8.0, 0), wide_target=(0, 6, 2.5), indoor=True)
 
 
 def set_park(sc, time="day", seed=0):
@@ -247,7 +256,7 @@ def set_gym(sc, time="indoor", seed=0):
         box("treadmill", (2, 4.5, 0.6), (x, 9, 0.3), "#2E2E3A"); box("handle", (2, 0.3, 2.6), (x, 11, 1.6), "#555555")
     box("banner", (8, 0.1, 1.5), (0, 13.7, 6.3), "#E8553A")
     area_light((0, 5, 7.6), size=12, energy=1100, color="#F2F6FF")
-    return dict(hero=(0, 0.5, 0), crowd=crowd_grid(0, 5.5, 4, 2, seed=seed), wide_target=(0, 6, 2.5))
+    return dict(hero=(0, 0.5, 0), crowd=crowd_grid(0, 5.5, 4, 2, seed=seed), wide_target=(0, 6, 2.5), indoor=True)
 
 
 def set_stage(sc, time="night", seed=0):
@@ -285,7 +294,7 @@ def set_shop(sc, time="indoor", seed=0):
                     ["#E8553A", "#FFD43B", "#3A6FE8", "#3BB273", "#F4A7C0"][rnd.randint(0, 4)])
     box("sign", (6, 0.1, 1.4), (0, 11.7, 6), "#3BB273", material=emissive("#3BB273", 1.2))
     area_light((0, 4, 7.6), size=10, energy=800)
-    return dict(hero=(0, 2, 0), crowd=crowd_grid(-1, 4, 3, 1, seed=seed), clerk=(0, 8.5, 0), wide_target=(0, 6, 2.5))
+    return dict(hero=(0, 2, 0), crowd=crowd_grid(-1, 4, 3, 1, seed=seed), clerk=(0, 8.5, 0), wide_target=(0, 6, 2.5), indoor=True)
 
 
 SETS = {

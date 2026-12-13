@@ -68,7 +68,11 @@ def camera_shot(sc, kind, move, H, anchors, crowd_c, frames, rnd):
     }
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
     if kind == "wide":
-        wt = anchors.get("wide_target", (0, 6, 2)); loc = (wt[0] + 3, wt[1] - 22, wt[2] + 6.5); tgt = wt; lens, fs = 24, 8.0
+        wt = anchors.get("wide_target", (0, 6, 2))
+        if anchors.get("indoor"):
+            loc = (wt[0] + 2.5, -4.2, 6.2); tgt = (wt[0], wt[1], 2.0); lens, fs = 16, 8.0
+        else:
+            loc = (wt[0] + 3, wt[1] - 22, wt[2] + 6.5); tgt = wt; lens, fs = 24, 8.0
     elif kind == "crowd" and crowd_c:
         cx, cy, cz = crowd_c
         if anchors.get("crowd_faces_away"):
@@ -79,6 +83,8 @@ def camera_shot(sc, kind, move, H, anchors, crowd_c, frames, rnd):
     else:
         kind = kind if kind in presets else "medium"
         off, toff, lens, fs = presets[kind]
+        if kind == "top" and anchors.get("indoor"):
+            off, lens = (0.0, -2.5, 7.2), 14
         loc = (hx + off[0], hy + off[1], hz + off[2])
         if kind == "ots":
             tgt = (crowd_c[0], crowd_c[1], crowd_c[2] + 2.6) if crowd_c else (hx, hy - 10, 2.5)
@@ -197,7 +203,7 @@ def build_shot(spec):
     kw = {}
     if hs.get("action") in ("sit", "study"):
         if "desk_chair" in anchors:
-            dc = anchors["desk_chair"]; hero["root"].location = (dc[0], dc[1], 0); hero["root"].rotation_euler.z = math.pi
+            dc = anchors["desk_chair"]; hero["root"].location = (dc[0], dc[1], 0); hero["root"].rotation_euler.z = 0
             H = (dc[0], dc[1], 0)
     if hs.get("action") == "sleep" and "bed" in anchors: kw["bed"] = anchors["bed"]
     if hs.get("action") in ("walk", "run"):

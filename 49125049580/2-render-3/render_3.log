@@ -1,0 +1,12 @@
+[render] s008 gym/closeup 39f in 152s
+[render] s010 bedroom/closeup 41f in 174s
+[render] s012 bedroom/low 54f in 228s
+[render] s016 bedroom/closeup 32f in 124s
+[render] s023 stage/medium 27f in 94s
+[render] s025 stage/low 46f in 138s
+[render] s029 bleachers/crowd 29f in 74s
+[render] s032 street/medium 31f in 90s
+
+real	17m53.852s
+user	68m20.379s
+sys	0m36.782s

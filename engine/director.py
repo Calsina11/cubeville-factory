@@ -363,7 +363,12 @@ def main():
         if "--audit" in sys.argv: raise
         plain = {k: spec[k] for k in ("set", "time", "frames", "fps", "seed", "set_seed", "hero_look", "hero_seed", "id", "start", "festive") if k in spec}
         plain.update(hero={"action": "idle", "expr": (spec.get("hero") or {}).get("expr", "happy")}, crowd={"count": 0}, camera="medium", move="push")
-        sc, ctx = build_shot(plain)
+        try:
+            sc, ctx = build_shot(plain)
+        except Exception:
+            print(f"[director] ERROR again ({traceback.format_exc().splitlines()[-1]}): using the street set", flush=True)
+            plain["set"] = "street"; plain["time"] = "day"
+            sc, ctx = build_shot(plain)
     render_settings(sc, preview)
     print(f"[director] built {spec.get('id', '?')} in {time.time() - t0:.1f}s {ctx['info']}")
     if "--audit" in sys.argv:

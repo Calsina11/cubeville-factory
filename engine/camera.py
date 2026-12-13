@@ -49,7 +49,7 @@ class Solver:
         q = self.clamp(p)
         c += (q - p).length * 3.0
         if self.w.point_inside(p, 0.55): c += 10
-        if p.z < self.A.get("cam_floor", 0.0) * 0 + 0.5: c += 10
+        if p.z < getattr(self, "floor", 0.0) + 0.5: c += 10
         for (cx, cy, cz) in self.crowd:
             d = math.hypot(p.x - cx, p.y - cy)
             if d < near and cz - 0.5 < p.z < cz + 5.6: c += 8 * (near - d) / near * 2.3

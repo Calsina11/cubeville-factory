@@ -5,7 +5,8 @@ Vertical 9:16 framing means only ~7 units of width are visible at the hero's dep
 height (tall backdrops, hanging decoration, sky) rather than sideways.
 
 Anchors:
-  hero        (x, y, z) hero mark                     spots   candidate crowd positions, best first
+  hero        (x, y, z) hero mark                     spots   explicit crowd positions, best first (tiered seating)
+  zone        [(x0, x1, y0, y1, z)] areas the director packs bystanders into (sides of the hero first, never in front of him)
   seats       [(x, y, z, yaw, seat_h)] seated crowd   hero_seat  same tuple for the hero's own chair
   lanes       [(x0, y0, x1, y1)] obstacle-free travel corridors ending at the hero mark (walk / run)
   bounds      (x0, x1, y0, y1, z1) volume the camera must stay in (rooms)     indoor   bool
@@ -16,19 +17,6 @@ import math, random
 from build import mat, tex_mat, shade, emissive
 import kit as K
 from kit import PAL, WOOD, WOOD_D, METAL, DARK
-
-
-def _spots(hx, hy, z, rows=3, cols=4, dx=4.3, dy=3.2, first=3.2, rnd=None, jitter=0.25, xmax=99):
-    pts = []
-    for r in range(rows):
-        for c in range(cols):
-            x = hx + (c - cols // 2) * dx + (dx / 2 if r % 2 == 0 else 0.0)
-            if abs(x - hx) > xmax: continue
-            y = hy + first + r * dy
-            j = (rnd.uniform(-jitter, jitter), rnd.uniform(-jitter, jitter)) if rnd else (0, 0)
-            pts.append((x + j[0], y + j[1], z))
-    pts.sort(key=lambda p: abs(p[0] - hx) * 0.9 + (p[1] - hy) * 0.7)
-    return pts
 
 
 def _sky_dressing(B, rnd, time, hills=True, n_clouds=9):
@@ -218,8 +206,7 @@ def set_stage(sc, B, time="night", seed=0, opts=None):
     else:
         _sky_dressing(B, rnd, "day")
     z = 0.0
-    return dict(hero=(0, 5, 1.2), zone=[(-10.5, 10.5, -13.0, -2.4, 0.0)], lanes=[(0, 9.0, 0, 3.4)], wide=(0, 5, 4.0), audience_front=True, ambient=[],
-                cam_floor=1.2)
+    return dict(hero=(0, 5, 1.2), zone=[(-10.5, 10.5, -13.0, -2.4, 0.0)], lanes=[(0, 9.0, 0, 3.4)], wide=(0, 5, 4.0), audience_front=True, ambient=[])
 
 
 def set_beach(sc, B, time="day", seed=0, opts=None):
@@ -309,7 +296,7 @@ def set_snow(sc, B, time="day", seed=0, opts=None):
     K.clouds(B, rnd, time, n=8)
     if night: K.stars(B, rnd)
     K.sun_disc(B, time)
-    return dict(hero=(0, 0, 0.03), spots=_spots(0, 0, 0.03, rows=4, cols=4, rnd=rnd), lanes=[(0, 9.6, 0, -3.0)], wide=(0, 10, 4.0), ambient=["snow"], festive=True)
+    return dict(hero=(0, 0, 0.03), zone=[(-12, 12, 0.6, 11.0, 0.03)], lanes=[(0, 9.6, 0, -3.0)], wide=(0, 10, 4.0), ambient=["snow"], festive=True)
 
 
 def set_pool(sc, B, time="day", seed=0, opts=None):

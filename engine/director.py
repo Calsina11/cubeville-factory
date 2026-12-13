@@ -182,6 +182,7 @@ def build_shot(spec):
         if ok is None:
             info["notes"].append(f"{act}: no room -> {'shock' if act == 'fall' else 'huss'}"); act = "shock" if act == "fall" else "huss"
         else: hero_yaw = ok
+    if act in ("fall", "pushup", "sleep", "swim") and hs.get("prop") in AC.PROP_PAD: hs.pop("prop")     # nobody falls or swims holding an umbrella
     hprop = hs.get("prop") if hs.get("prop") in PROP_KINDS else None
     def hero_foot(tight):
         f = AC.footprint(act, tight=tight, seated=False, prop=hprop)

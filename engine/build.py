@@ -583,7 +583,7 @@ def prop(kind, rig):
         cyl("glow", 0.2, 0.03, (0, 0, 0.79), mat("#FFF5C8", emit=6.0), r)
     elif kind == "broom":
         r = empty("broom", (0, -0.3, 0.1), h)
-        box("stick", (0.1, 0.1, 2.9), (0, 0, -0.1), "#C8935A", r); box("head", (0.9, 0.3, 0.5), (0, 0, -1.45), "#E0B43A", r, 0.05)
+        box("stick", (0.1, 0.1, 2.7), (0, 0, 0.1), "#C8935A", r); box("head", (0.9, 0.3, 0.45), (0, 0, -1.12), "#E0B43A", r, 0.05)
     else:
         return None
     if kind not in HEAD_PROPS:   # hand props stay upright whatever the arm does (raised trophy, swinging bag...)

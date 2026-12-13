@@ -55,7 +55,7 @@ def tts_espeak(text, out_wav, voice="en-us"):
 
 # ---------------------------------------------------------------- Gemini TTS (expressive, prompt-directed)
 _gem_model = None
-GEM_VOICE = os.environ.get("CUBE_VOICE", "Puck")
+GEM_VOICE = os.environ.get("CUBE_VOICE", "Fenrir")   # elegida por Bernat (13/12)
 DIRECTION = ("You are the narrator of a viral animated YouTube Short. Voice: a young teen boy, fast, punchy, "
              "deadpan comedic timing, clear articulation, lively and expressive (never monotone). ")
 
@@ -138,7 +138,8 @@ def _gem_request(prompt, out_wav, tries=4):
 def _whisper_words(wav):
     from faster_whisper import WhisperModel
     m = WhisperModel(os.environ.get("CUBE_WHISPER", "base.en"), device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(wav, word_timestamps=True, language="en", vad_filter=False, beam_size=1)
+    pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", wav, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"])
+    segs, _ = m.transcribe(np.frombuffer(pcm, np.float32).copy(), word_timestamps=True, language="en", vad_filter=False, beam_size=1)
     return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
 
 

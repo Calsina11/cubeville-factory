@@ -3,8 +3,7 @@ import os, sys, json, subprocess, shutil, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audio
 story = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
-configs = [("E_gemini_Puck_completa", "Puck", "1.10"),
-           ("F_gemini_Fenrir_completa", "Fenrir", "1.10")]
+configs = [("F_gemini_Fenrir_completa", "Fenrir", "1.10")]
 for n, (name, voice, speed) in enumerate(configs):
     if n: time.sleep(30)
     audio.GEM_VOICE = voice; audio.GEM_SPEED = float(speed)

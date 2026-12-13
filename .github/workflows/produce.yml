@@ -53,7 +53,7 @@ jobs:
           print('matrix=' + json.dumps(idx)); print('shards=' + json.dumps(list(range(n))))
           PY
       - uses: actions/upload-artifact@v4
-        with: {name: prep, path: out, retention-days: 3}
+        with: {name: prep, path: out, retention-days: 1}
       - name: Save story history
         run: .github/scripts/save_state.sh "story history" state/history.json
 
@@ -81,7 +81,7 @@ jobs:
         with:
           name: renders-${{ matrix.story }}-${{ matrix.shard }}
           path: out/work${{ matrix.story }}/renders
-          retention-days: 3
+          retention-days: 1
 
   assemble:
     needs: [write, render]
@@ -108,7 +108,7 @@ jobs:
         with:
           name: video-${{ matrix.story }}
           path: out/cubeville_${{ matrix.story }}.mp4
-          retention-days: 30
+          retention-days: 14
       - name: Send to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

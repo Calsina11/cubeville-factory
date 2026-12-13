@@ -1,10 +1,6 @@
 {
  "queue": [
   {
-   "theme": "larping (pretending to be something you are not)",
-   "brief": "Internet slang 'larping' = being a poser, faking a lifestyle (rich, gym bro, genius, influencer). Rule: in this town everybody larps as something they are not; everybody except me, I'm painfully real. Funny examples of locals larping (fake millionaire renting a cardboard sports car, gym larper who never lifts, etc.). Twist at the end: the narrator was larping too, or the whole town flips to being real."
-  },
-  {
    "theme": "nonchalant vs chalant",
    "brief": "Slang 'nonchalant' = acting unbothered and too cool to react. Rule: in this town everybody is nonchalant, nobody reacts to anything (fires, birthdays, aliens). Everybody except me: I'm chalant (I care too much, I react to everything). Twist at the end."
   },
@@ -21,5 +17,11 @@
    "brief": "In this town money doesn't exist: everybody pays with aura points (gain aura for cool moves, lose aura for cringe). Everybody has millions of aura except me. Funny ways to farm aura, a big day, twist."
   }
  ],
- "done": []
+ "done": [
+  {
+   "theme": "larping (pretending to be something you are not)",
+   "brief": "Internet slang 'larping' = being a poser, faking a lifestyle (rich, gym bro, genius, influencer). Rule: in this town everybody larps as something they are not; everybody except me, I'm painfully real. Funny examples of locals larping (fake millionaire renting a cardboard sports car, gym larper who never lifts, etc.). Twist at the end: the narrator was larping too, or the whole town flips to being real.",
+   "used": "2026-12-13"
+  }
+ ]
 }

@@ -144,19 +144,15 @@ def _whisper_words(wav):
 
 
 def _seq_align(script_words, heard):
-    """script_words: list of words; heard: [(w,s,e)]. Returns [(s,e)|None] per script word (monotonic)."""
+    """Global alignment (difflib) of script words to heard words. Returns [(s,e)] per script word (monotonic)."""
+    import difflib
     norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
-    out, j = [], 0
-    for w in script_words:
-        k0 = norm(w); hit = None
-        for k in range(j, min(j + 6, len(heard))):
-            h = norm(heard[k][0])
-            if h and k0 and (h == k0 or h.startswith(k0) or k0.startswith(h)):
-                hit = k; break
-        if hit is None:
-            out.append(None)
-        else:
-            out.append((heard[hit][1], heard[hit][2])); j = hit + 1
+    A = [norm(w) for w in script_words]; B = [norm(h[0]) for h in heard]
+    out = [None] * len(A)
+    for blk in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            out[blk.a + k] = (heard[blk.b + k][1], heard[blk.b + k][2])
+    print(f"[tts] aligned {sum(1 for o in out if o)}/{len(A)} words")
     # interpolate gaps
     n = len(out); known = [i for i in range(n) if out[i]]
     if not known: return None
@@ -192,16 +188,24 @@ def gemini_story_segments(story, workdir):
     for i in range(len(lines)):
         idx = [k for k in range(len(words)) if owner[k] == i]
         spans.append((st[idx[0]][0], st[idx[-1]][1]) if idx else None)
+    n = len(lines)
+    if any(sp is None for sp in spans): raise RuntimeError("line not aligned")
+    # cut points between consecutive lines, forced strictly increasing (min 0.35 s per line)
+    cuts = [0.0]
+    for i in range(1, n):
+        c = (spans[i - 1][1] + spans[i][0]) / 2
+        cuts.append(c)
+    cuts.append(total)
+    for i in range(1, n + 1):
+        if cuts[i] < cuts[i - 1] + 0.35: cuts[i] = cuts[i - 1] + 0.35
+    if cuts[n] > total + 0.01: raise RuntimeError("alignment not monotonic")
     for i, l in enumerate(lines):
-        if not spans[i]: raise RuntimeError(f"line {i} not aligned")
-        s, e = spans[i]
-        prev_e = spans[i - 1][1] if i else 0.0
-        nxt_s = spans[i + 1][0] if i + 1 < len(lines) else total
-        a = max(prev_e + (s - prev_e) * 0.5, s - 0.12, 0.0)
-        b = min(e + (nxt_s - e) * 0.5, e + 0.18, total)
+        s0, e0 = spans[i]
+        a = max(cuts[i], s0 - 0.12); b = min(cuts[i + 1], max(e0 + 0.18, a + 0.35))
+        if not (cuts[i] <= a < b <= cuts[i + 1] + 1e-6): a, b = cuts[i], cuts[i + 1]
         raw = os.path.join(workdir, f"line{i:02d}_raw.wav")
         _run(["ffmpeg", "-y", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", raw])
-        tw = [(words[k], st[k][0] - a, st[k][1] - a) for k in range(len(words)) if owner[k] == i]
+        tw = [(words[k], max(0.0, st[k][0] - a), max(0.05, st[k][1] - a)) for k in range(len(words)) if owner[k] == i]
         res.append((raw, tw))
     print(f"[tts] gemini single-call OK: {total:.1f}s audio, {len(heard)} words heard / {len(words)} script")
     return res

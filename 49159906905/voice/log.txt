@@ -1,0 +1,9 @@
+[tts] gemini model: gemini-3.8-flash-tts | available: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+[tts] heard: In this town, everybody gets a trophy just for showing up. Everybody, except me. Tim tied his shoes, trophy. Sarah woke up before noon, trophy. Even the mailman got one for walking. Me? I have been showing up for 12 years, zero trophies. So I made a plan. If showing up isn't enough, I'll show up harder. I showed up to the gym at 4 a .m. I showed up to school before the teacher. I showed up to my own birthday party twice. Then came the big day, the showing up awards. And the winner is... Me, one trophy. Finally, I showed up. But the next morning, everybody else got two.
+[tts] aligned 108/114 words
+[tts] gemini single-call OK: 47.9s audio, 112 words heard / 114 script
+[voice] F_gemini_Fenrir_completa: 38.3s ok
+    0.0 3.255 In this town,
+    3.355 5.536 Everybody... except me.
+    5.636 7.436 Tim tied his
+    7.536 9.627 Sarah woke up

@@ -1,0 +1,16 @@
+[render] s000 street/medium 51f in 319s
+[render] s001 street/medium 51f in 297s
+[render] s006 bus/closeup 49f in 373s
+[render] s010 classroom/medium 63f in 418s
+[render] s013 bedroom/closeup 64f in 416s
+[render] s015 park/full 44f in 204s
+[render] s022 bedroom/medium 43f in 261s
+[render] s024 street/medium 46f in 261s
+[render] s032 bleachers/closeup 47f in 296s
+[render] s033 park/wide 43f in 207s
+[render] s040 bleachers/medium 38f in 214s
+[render] s041 street/closeup 45f in 250s
+
+real	58m34.701s
+user	229m25.921s
+sys	0m49.372s

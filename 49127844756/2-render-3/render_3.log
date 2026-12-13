@@ -1,0 +1,15 @@
+[render] s004 shop/closeup 52f in 205s
+[render] s006 park/closeup 46f in 96s
+[render] s009 bedroom/medium 54f in 187s
+[render] s012 bedroom/medium 54f in 221s
+[render] s013 classroom/ots 43f in 191s
+[render] s017 bedroom/medium 34f in 133s
+[render] s019 gym/low 36f in 132s
+[render] s027 street/medium 32f in 82s
+[render] s032 street/low 32f in 87s
+[render] s036 street/closeup 34f in 96s
+[render] s043 bedroom/medium 29f in 98s
+
+real	25m27.760s
+user	98m18.818s
+sys	0m42.778s

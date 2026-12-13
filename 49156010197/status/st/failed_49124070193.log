@@ -1,0 +1,150 @@
+write	UNKNOWN STEP	2026-12-13T14:52:08.7200179Z [command]/usr/bin/git log -1 --format=%H
+write	UNKNOWN STEP	2026-12-13T14:52:08.7221753Z 8acd73f2f9e4cf7f2196280af2b253ab2b5c47e7
+write	UNKNOWN STEP	2026-12-13T14:52:08.7417700Z ##[group]Run echo "started" > /tmp/started.txt && .github/scripts/report.sh 0-start /tmp/started.txt
+write	UNKNOWN STEP	2026-12-13T14:52:08.7419444Z ^[[36;1mecho "started" > /tmp/started.txt && .github/scripts/report.sh 0-start /tmp/started.txt^[[0m
+write	UNKNOWN STEP	2026-12-13T14:52:08.7451132Z shell: /usr/bin/bash -e {0}
+write	UNKNOWN STEP	2026-12-13T14:52:08.7451835Z env:
+write	UNKNOWN STEP	2026-12-13T14:52:08.7457790Z   GH_TOKEN: ***
+write	UNKNOWN STEP	2026-12-13T14:52:08.7458399Z ##[endgroup]
+write	UNKNOWN STEP	2026-12-13T14:52:10.3024616Z reported 0-start
+write	UNKNOWN STEP	2026-12-13T14:52:10.3197873Z Prepare all required actions
+write	UNKNOWN STEP	2026-12-13T14:52:10.3198363Z Getting action download info
+write	UNKNOWN STEP	2026-12-13T14:52:10.4838352Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+write	UNKNOWN STEP	2026-12-13T14:52:10.5568721Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+write	UNKNOWN STEP	2026-12-13T14:52:10.6625630Z ##[group]Run ./.github/actions/setup
+write	UNKNOWN STEP	2026-12-13T14:52:10.6625837Z with:
+write	UNKNOWN STEP	2026-12-13T14:52:10.6625985Z   tts: true
+write	UNKNOWN STEP	2026-12-13T14:52:10.6626141Z   blender: false
+write	UNKNOWN STEP	2026-12-13T14:52:10.6626289Z env:
+write	UNKNOWN STEP	2026-12-13T14:52:10.6627849Z   GH_TOKEN: ***
+write	UNKNOWN STEP	2026-12-13T14:52:10.6628006Z ##[endgroup]
+write	UNKNOWN STEP	2026-12-13T14:52:10.6666624Z ##[start-action display=Run actions/setup-python@v5;id=__self.__actions_setup-python]
+write	UNKNOWN STEP	2026-12-13T14:52:10.6717307Z ##[group]Run actions/setup-python@v5
+write	UNKNOWN STEP	2026-12-13T14:52:10.6717513Z with:
+write	UNKNOWN STEP	2026-12-13T14:52:10.6717681Z   python-version: 3.13
+write	UNKNOWN STEP	2026-12-13T14:52:10.6717851Z   check-latest: false
+write	UNKNOWN STEP	2026-12-13T14:52:10.6719336Z   token: ***
+write	UNKNOWN STEP	2026-12-13T14:52:10.6719495Z   update-environment: true
+write	UNKNOWN STEP	2026-12-13T14:52:10.6719673Z   allow-prereleases: false
+write	UNKNOWN STEP	2026-12-13T14:52:10.6719847Z   freethreaded: false
+write	UNKNOWN STEP	2026-12-13T14:52:10.6720003Z env:
+write	UNKNOWN STEP	2026-12-13T14:52:10.6721634Z   GH_TOKEN: ***
+write	UNKNOWN STEP	2026-12-13T14:52:10.6721792Z ##[endgroup]
+write	UNKNOWN STEP	2026-12-13T14:52:10.7539554Z ##[group]Installed versions
+write	UNKNOWN STEP	2026-12-13T14:52:10.7611488Z (node:2208) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+write	UNKNOWN STEP	2026-12-13T14:52:10.7612102Z (Use `node --trace-deprecation ...` to show where the warning was created)
+write	UNKNOWN STEP	2026-12-13T14:52:10.7621149Z Successfully set up CPython (3.13.18)
+write	UNKNOWN STEP	2026-12-13T14:52:10.7621738Z ##[endgroup]
+write	UNKNOWN STEP	2026-12-13T14:52:10.7694273Z ##[end-action id=__self.__actions_setup-python;outcome=success;conclusion=success;duration_ms=102]
+write	UNKNOWN STEP	2026-12-13T14:52:10.7696541Z ##[start-action display=System packages;id=__self.__run]
+write	UNKNOWN STEP	2026-12-13T14:52:10.7714743Z ##[group]Run sudo apt-get update -qq
+write	UNKNOWN STEP	2026-12-13T14:52:10.7715015Z ^[[36;1msudo apt-get update -qq^[[0m
+write	UNKNOWN STEP	2026-12-13T14:52:10.7715428Z ^[[36;1msudo apt-get install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null^[[0m
+write	UNKNOWN STEP	2026-12-13T14:52:10.7756446Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+write	UNKNOWN STEP	2026-12-13T14:52:10.7756680Z env:
+write	UNKNOWN STEP	2026-12-13T14:52:10.7758308Z   GH_TOKEN: ***
+write	UNKNOWN STEP	2026-12-13T14:52:10.7758510Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:10.7758799Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+write	UNKNOWN STEP	2026-12-13T14:52:10.7759087Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:10.7759343Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:10.7759604Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:10.7759868Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+write	UNKNOWN STEP	2026-12-13T14:52:10.7760089Z ##[endgroup]
+write	UNKNOWN STEP	2026-12-13T14:52:22.9227748Z 
+write	UNKNOWN STEP	2026-12-13T14:52:22.9228574Z Running kernel seems to be up-to-date.
+write	UNKNOWN STEP	2026-12-13T14:52:22.9228938Z 
+write	UNKNOWN STEP	2026-12-13T14:52:22.9229240Z Restarting services...
+write	UNKNOWN STEP	2026-12-13T14:52:22.9299946Z 
+write	UNKNOWN STEP	2026-12-13T14:52:22.9300210Z Service restarts being deferred:
+write	UNKNOWN STEP	2026-12-13T14:52:22.9302571Z  systemctl restart hosted-compute-agent.service
+write	UNKNOWN STEP	2026-12-13T14:52:22.9302807Z 
+write	UNKNOWN STEP	2026-12-13T14:52:22.9303641Z No containers need to be restarted.
+write	UNKNOWN STEP	2026-12-13T14:52:22.9321164Z 
+write	UNKNOWN STEP	2026-12-13T14:52:22.9321407Z No user sessions are running outdated binaries.
+write	UNKNOWN STEP	2026-12-13T14:52:22.9321604Z 
+write	UNKNOWN STEP	2026-12-13T14:52:22.9321789Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+write	UNKNOWN STEP	2026-12-13T14:52:23.5773182Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=12807]
+write	UNKNOWN STEP	2026-12-13T14:52:23.5775571Z ##[start-action display=Cache pip;id=__self.__actions_cache]
+write	UNKNOWN STEP	2026-12-13T14:52:23.5826806Z ##[group]Run actions/cache@v4
+write	UNKNOWN STEP	2026-12-13T14:52:23.5826966Z with:
+write	UNKNOWN STEP	2026-12-13T14:52:23.5827092Z   path: ~/.cache/pip
+write	UNKNOWN STEP	2026-12-13T14:52:23.5827413Z   key: pip-Linux-false-true-v3
+write	UNKNOWN STEP	2026-12-13T14:52:23.5827580Z   enableCrossOsArchive: false
+write	UNKNOWN STEP	2026-12-13T14:52:23.5827736Z   fail-on-cache-miss: false
+write	UNKNOWN STEP	2026-12-13T14:52:23.5827888Z   lookup-only: false
+write	UNKNOWN STEP	2026-12-13T14:52:23.5828024Z   save-always: false
+write	UNKNOWN STEP	2026-12-13T14:52:23.5828156Z env:
+write	UNKNOWN STEP	2026-12-13T14:52:23.5829704Z   GH_TOKEN: ***
+write	UNKNOWN STEP	2026-12-13T14:52:23.5829880Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:23.5830143Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+write	UNKNOWN STEP	2026-12-13T14:52:23.5830393Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:23.5830621Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:23.5831010Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:23.5831253Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+write	UNKNOWN STEP	2026-12-13T14:52:23.5831451Z ##[endgroup]
+write	UNKNOWN STEP	2026-12-13T14:52:23.6525615Z (node:3421) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+write	UNKNOWN STEP	2026-12-13T14:52:23.6526285Z (Use `node --trace-deprecation ...` to show where the warning was created)
+write	UNKNOWN STEP	2026-12-13T14:52:23.7890411Z Cache not found for input keys: pip-Linux-false-true-v3
+write	UNKNOWN STEP	2026-12-13T14:52:23.7945098Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=216]
+write	UNKNOWN STEP	2026-12-13T14:52:23.7947033Z ##[start-action display=Python packages;id=__self.__run_2]
+write	UNKNOWN STEP	2026-12-13T14:52:23.7979176Z ##[group]Run pip install -q numpy requests cairocffi pillow
+write	UNKNOWN STEP	2026-12-13T14:52:23.7979451Z ^[[36;1mpip install -q numpy requests cairocffi pillow^[[0m
+write	UNKNOWN STEP	2026-12-13T14:52:23.7979694Z ^[[36;1mif [ "false" = "true" ]; then pip install -q bpy==5.3.1; fi^[[0m
+write	UNKNOWN STEP	2026-12-13T14:52:23.7979959Z ^[[36;1mif [ "true" = "true" ]; then pip install -q "kokoro>=0.9" soundfile; fi^[[0m
+write	UNKNOWN STEP	2026-12-13T14:52:23.8008277Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+write	UNKNOWN STEP	2026-12-13T14:52:23.8008486Z env:
+write	UNKNOWN STEP	2026-12-13T14:52:23.8009983Z   GH_TOKEN: ***
+write	UNKNOWN STEP	2026-12-13T14:52:23.8010169Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:23.8010428Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+write	UNKNOWN STEP	2026-12-13T14:52:23.8010683Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:23.8011009Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:23.8011236Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:23.8011466Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+write	UNKNOWN STEP	2026-12-13T14:52:23.8011668Z ##[endgroup]
+write	UNKNOWN STEP	2026-12-13T14:52:27.1440973Z 
+write	UNKNOWN STEP	2026-12-13T14:52:27.1447573Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+write	UNKNOWN STEP	2026-12-13T14:52:27.1448026Z [notice] To update, run: pip install --upgrade pip
+write	UNKNOWN STEP	2026-12-13T14:52:27.4865670Z ERROR: Ignored the following versions that require a different python version: 0.8.1 Requires-Python >=3.10,<3.13; 0.8.2 Requires-Python >=3.10,<3.13; 0.8.3 Requires-Python >=3.10,<3.13; 0.8.4 Requires-Python >=3.10,<3.13; 0.9.2 Requires-Python >=3.10,<3.13; 0.9.4 Requires-Python >=3.10,<3.13
+write	UNKNOWN STEP	2026-12-13T14:52:27.4866921Z ERROR: Could not find a version that satisfies the requirement kokoro>=0.9 (from versions: 0.2.1, 0.2.2, 0.2.3, 0.3.0, 0.3.1, 0.3.2, 0.3.3, 0.3.4, 0.3.5, 0.7.0, 0.7.1, 0.7.2, 0.7.3, 0.7.4, 0.7.6, 0.7.8, 0.7.9, 0.7.11, 0.7.12, 0.7.13, 0.7.14, 0.7.15, 0.7.16)
+write	UNKNOWN STEP	2026-12-13T14:52:27.4887990Z 
+write	UNKNOWN STEP	2026-12-13T14:52:27.4888281Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+write	UNKNOWN STEP	2026-12-13T14:52:27.4888678Z [notice] To update, run: pip install --upgrade pip
+write	UNKNOWN STEP	2026-12-13T14:52:27.4889425Z ERROR: No matching distribution found for kokoro>=0.9
+write	UNKNOWN STEP	2026-12-13T14:52:27.5204052Z ##[error]Process completed with exit code 1.
+write	UNKNOWN STEP	2026-12-13T14:52:27.5209863Z ##[end-action id=__self.__run_2;outcome=failure;conclusion=failure;duration_ms=3726]
+write	UNKNOWN STEP	2026-12-13T14:52:27.5213114Z ##[start-action display=Cache Kokoro model;id=__self.__actions_cache_2]
+write	UNKNOWN STEP	2026-12-13T14:52:27.5216685Z ##[end-action id=__self.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+write	UNKNOWN STEP	2026-12-13T14:52:27.5254545Z ##[group]Run .github/scripts/report.sh 1-write out/ci
+write	UNKNOWN STEP	2026-12-13T14:52:27.5254793Z ^[[36;1m.github/scripts/report.sh 1-write out/ci^[[0m
+write	UNKNOWN STEP	2026-12-13T14:52:27.5282388Z shell: /usr/bin/bash -e {0}
+write	UNKNOWN STEP	2026-12-13T14:52:27.5282539Z env:
+write	UNKNOWN STEP	2026-12-13T14:52:27.5284008Z   GH_TOKEN: ***
+write	UNKNOWN STEP	2026-12-13T14:52:27.5284182Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:27.5284445Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+write	UNKNOWN STEP	2026-12-13T14:52:27.5284696Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:27.5284923Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:27.5285155Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+write	UNKNOWN STEP	2026-12-13T14:52:27.5285394Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+write	UNKNOWN STEP	2026-12-13T14:52:27.5285591Z ##[endgroup]
+write	UNKNOWN STEP	2026-12-13T14:52:29.0436507Z reported 1-write
+write	UNKNOWN STEP	2026-12-13T14:52:29.0502970Z Post job cleanup.
+write	UNKNOWN STEP	2026-12-13T14:52:29.0505900Z ##[start-action display=Cache pip;id=__43e82bf0-bac6-4279-bf25-f08de0ff47f1.__actions_cache]
+write	UNKNOWN STEP	2026-12-13T14:52:29.0507200Z ##[end-action id=__43e82bf0-bac6-4279-bf25-f08de0ff47f1.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+write	UNKNOWN STEP	2026-12-13T14:52:29.0508375Z ##[start-action display=Run actions/setup-python@v5;id=__43e82bf0-bac6-4279-bf25-f08de0ff47f1.__actions_setup-python]
+write	UNKNOWN STEP	2026-12-13T14:52:29.0509504Z ##[end-action id=__43e82bf0-bac6-4279-bf25-f08de0ff47f1.__actions_setup-python;outcome=skipped;conclusion=skipped;duration_ms=0]
+write	UNKNOWN STEP	2026-12-13T14:52:29.0548032Z Post job cleanup.
+write	UNKNOWN STEP	2026-12-13T14:52:29.1125814Z [command]/usr/bin/git version
+write	UNKNOWN STEP	2026-12-13T14:52:29.1153573Z git version 2.56.1
+write	UNKNOWN STEP	2026-12-13T14:52:29.1178335Z Temporarily overriding HOME='/home/runner/work/_temp/b0e0596c-2c46-42e2-aa1f-d188fef20c3a' before making global git config changes
+write	UNKNOWN STEP	2026-12-13T14:52:29.1179083Z Adding repository directory to the temporary git global config as a safe directory
+write	UNKNOWN STEP	2026-12-13T14:52:29.1182074Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cubeville-factory/cubeville-factory
+write	UNKNOWN STEP	2026-12-13T14:52:29.1215741Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+write	UNKNOWN STEP	2026-12-13T14:52:29.1244422Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+write	UNKNOWN STEP	2026-12-13T14:52:29.1489953Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+write	UNKNOWN STEP	2026-12-13T14:52:29.1519228Z http.https://github.com/.extraheader
+write	UNKNOWN STEP	2026-12-13T14:52:29.1528295Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+write	UNKNOWN STEP	2026-12-13T14:52:29.1562717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+write	UNKNOWN STEP	2026-12-13T14:52:29.1815665Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+write	UNKNOWN STEP	2026-12-13T14:52:29.1846874Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+write	UNKNOWN STEP	2026-12-13T14:52:29.2187260Z Cleaning up orphan processes
+write	UNKNOWN STEP	2026-12-13T14:52:29.2464585Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

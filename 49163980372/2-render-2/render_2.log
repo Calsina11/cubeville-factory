@@ -1,0 +1,15 @@
+[render] s005 bus/closeup 38f in 388s
+[render] s006 bus/medium 38f in 370s
+[render] s008 supermarket/medium 50f in 469s
+[render] s013 bedroom/low 48f in 427s
+[render] s015 park/medium 34f in 229s
+[render] s017 street/full 33f in 223s
+[render] s018 street/closeup 33f in 233s
+[render] s025 street/closeup 53f in 395s
+[render] s033 street/low 34f in 278s
+[render] s041 street/wide 32f in 235s
+[render] s045 park/closeup 42f in 304s
+
+real	59m10.468s
+user	231m59.104s
+sys	0m40.395s

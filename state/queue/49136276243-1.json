@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49136276243",
  "idx": "1",
  "story_id": "2026-12-13-1",
@@ -16,5 +16,16 @@
  ],
  "message_id": 5,
  "caption": "\ud83c\udfac <b>In this town, everybody sleeps with their eyes open \ud83d\ude33</b>\nRegla: everybody sleeps with their eyes wide open\n\u23f1 78s \u00b7 #1",
- "created": "2026-12-13T17:49:53Z"
+ "created": "2026-12-13T17:49:53Z",
+ "scheduled": "2026-12-13T15:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "upload_response": {
+  "request_id": "cubeville-49136276243-1",
+  "job_id": "b57f398c5a40432091a90f9a78475302",
+  "post_id": null,
+  "success": true
+ }
 }

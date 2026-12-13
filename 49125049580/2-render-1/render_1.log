@@ -1,0 +1,13 @@
+[render] s005 classroom/ots 43f in 212s
+[render] s007 gym/low 39f in 150s
+[render] s011 street/wide 55f in 108s
+[render] s014 bedroom/closeup 32f in 123s
+[render] s015 bedroom/top 31f in 54s
+[render] s017 gym/low 13f in 51s
+[render] s018 gym/closeup 12f in 50s
+[render] s026 stage/wide 43f in 111s
+[render] s031 street/wide 30f in 68s
+
+real	15m26.513s
+user	59m14.912s
+sys	0m31.518s

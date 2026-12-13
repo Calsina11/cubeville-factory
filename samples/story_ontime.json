@@ -1,0 +1,547 @@
+{
+ "id": "sample-ontime",
+ "rule": "nobody is ever allowed to be late",
+ "headline": "I AM ALWAYS LATE",
+ "youtube_title": "In this town, nobody is ever late... except me \u23f0",
+ "description": "In this town, nobody is ever allowed to be late. Nobody except me. #shorts #inthistown #animation #story",
+ "tags": [
+  "in this town",
+  "animation",
+  "story",
+  "funny",
+  "shorts"
+ ],
+ "festive": false,
+ "lines": [
+  {
+   "text": "In this town, nobody is ever allowed to be late.",
+   "emph": [
+    "LATE"
+   ],
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "Nobody... except me.",
+   "emph": [
+    "ME"
+   ],
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "laugh",
+      "expr": "laugh"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "Dario eats breakfast at four A M. Just in case.",
+   "emph": [
+    "FOUR"
+   ],
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "night",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "burger",
+      "look": {
+       "shirt": "#3BB273",
+       "pants": "#3A3A48",
+       "hat_style": "hair",
+       "hair": "#B5541E",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "Mina sleeps on the bus. Standing.",
+   "emph": [
+    "STANDING"
+   ],
+   "shots": [
+    {
+     "set": "bus",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "look": {
+       "shirt": "#F4A7C0",
+       "pants": "#2F4A7A",
+       "hat_style": "beanie",
+       "hat": "#8E5AC8",
+       "pattern": [
+        "dots",
+        "#F4A7C0",
+        "#FFFFFF"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "phone",
+      "expr": "neutral"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "Even the lifeguard arrives before the water.",
+   "emph": [
+    "WATER"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "grin",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "My boss gives out medals for being early.",
+   "emph": [
+    "MEDALS"
+   ],
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "Me? Seven years. Late every single day.",
+   "emph": [
+    "SEVEN"
+   ],
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "angry"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "So I made a plan.",
+   "emph": [
+    "PLAN"
+   ],
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "emph": [
+    "HUSS"
+   ],
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "lift",
+      "expr": "angry"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "I ran laps before sunrise.",
+   "emph": [
+    "LAPS"
+   ],
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "sunset",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "I did push ups in the cereal aisle.",
+   "emph": [
+    "CEREAL"
+   ],
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "I swam to work. Twice.",
+   "emph": [
+    "TWICE"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "sunset",
+     "hero": {
+      "action": "swim",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "top",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "I even practiced on the beach.",
+   "emph": [
+    "BEACH"
+   ],
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "sneak",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "dance",
+      "expr": "laugh"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "Then came the big day. The Town Punctuality Finals.",
+   "emph": [
+    "FINALS"
+   ],
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "clap",
+      "expr": "happy"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "The whole town held its breath.",
+   "emph": [
+    "BREATH"
+   ],
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "shock"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "I arrived... one second early.",
+   "emph": [
+    "ONE"
+   ],
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "shock",
+      "action2": "cheer",
+      "expr2": "laugh"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "shock",
+      "expr": "shock"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "delivery": "deadpan",
+   "silence": true,
+   "pause_after": 0.9
+  },
+  {
+   "text": "Finally. On time.",
+   "emph": [
+    "FINALLY"
+   ],
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "laugh"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "We celebrated in the snow until midnight.",
+   "emph": [
+    "MIDNIGHT"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "laugh"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "dance",
+      "expr": "laugh",
+      "hats": "party"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "music"
+     ]
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "But the next morning, the whole town overslept.",
+   "emph": [
+    "OVERSLEPT"
+   ],
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "calm"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  },
+  {
+   "text": "Everybody... except me.",
+   "emph": [
+    "ME"
+   ],
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "drink",
+      "expr": "wink",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "delivery": "deadpan"
+  }
+ ]
+}

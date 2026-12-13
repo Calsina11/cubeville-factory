@@ -46,7 +46,7 @@ def render(wd, k=0, n=1, preview=False):
             cmd = [sys.executable, DIRECTOR, p, out] + (["--preview"] if prev else [])
             try:
                 r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                                   timeout=max(600, s["frames"] * 12))
+                                   timeout=max(900, s["frames"] * 22))
                 if r.returncode == 0: ok = True; break
                 print(r.stdout[-2500:])
             except subprocess.TimeoutExpired:

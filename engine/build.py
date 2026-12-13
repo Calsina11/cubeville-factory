@@ -45,7 +45,11 @@ def mat(h, rough=0.5, metal=0.0, emit=0.0, coat=0.0):
         m.diffuse_color = hexcol(h)
         _set(b, "Base Color", hexcol(h)); _set(b, "Roughness", rough); _set(b, "Metallic", metal)
         if coat: _set(b, "Coat Weight", coat); _set(b, "Coat Roughness", 0.15)
-        if emit: _set(b, "Emission Color", hexcol(h)); _set(b, "Emission Strength", emit)
+        if emit:
+            _set(b, "Emission Color", hexcol(h)); _set(b, "Emission Strength", emit)
+            if os.environ.get("CV_EMIS", "NONE") == "NONE":
+                try: m.cycles.emission_sampling = 'NONE'     # glowing decor is seen, real lamps do the lighting: fewer light samples, less noise
+                except Exception: pass
         _mats[key] = m
     return _mats[key]
 

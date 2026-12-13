@@ -67,7 +67,9 @@ def outdoor_light(sc, time="day"):
 def indoor_light(sc, time, w, d, h, hero, warm="#FFE9CC", key=1.0):
     """Room lighting: ceiling key, side fill, rim behind the hero. time: indoor | sunset | night."""
     night = time == "night"; sunset = time == "sunset"
-    world_sky(sc, "night" if night else ("sunset" if sunset else "day"), strength=0.25 if night else 0.6)
+    wd = bpy.data.worlds.new("world"); sc.world = wd; wd.use_nodes = True   # rooms are closed: the world only feeds the ambient term
+    bg = wd.node_tree.nodes["Background"]
+    bg.inputs[0].default_value = hexcol("#5A6AA8" if night else ("#FFD9B0" if sunset else "#FFF3E2")); bg.inputs[1].default_value = 0.3 if night else 0.62
     hx, hy, hz = hero
     A = w * d
     kcol = "#FFD9A8" if night else ("#FFD2A6" if sunset else warm)

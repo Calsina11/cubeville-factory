@@ -9,15 +9,20 @@ HISTORY = os.path.join(ROOT, "state", "history.json")
 API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
-SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop"]
+SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office"]
+INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office")
+SEAT_SETS = ("classroom", "bedroom", "bus", "office")
 TIMES = ["day", "sunset", "night", "indoor"]
 ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm",
-           "shock", "sit", "study", "sleep", "fall", "spin", "wave", "stare", "laugh", "phone"]
-EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "neutral"]
+           "shock", "sit", "study", "sleep", "fall", "spin", "wave", "stare", "laugh", "phone",
+           "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim"]
+EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "neutral", "smug", "cry", "scared", "wink"]
 CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top"]
-MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static"]
-PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones"]
-FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat"]
+MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
+PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
+         "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom"]
+FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger"]
 USED_NAMES = []
 THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "weather", "holidays and Christmas", "pets",
           "music and dancing", "video games", "family", "first jobs", "gym and fitness", "manners and politeness", "birthdays",
@@ -45,8 +50,12 @@ Already used rules (do NOT repeat or closely resemble): {used}
 NAMES: invent fresh, varied first names for the locals in every story (mix of cultures, some funny). Do NOT use any of these already used names: {names}
 
 VISUALS: every line has 1-2 "shots". Use ONLY these values:
-- set: {sets}   time: {times} (indoor sets -> "indoor"; bedroom can be "night")
-- hero.action / crowd.action: {actions}  (sit/study only in classroom or bedroom; sleep in bedroom; lift in gym)
+- set: {sets}
+  time: {times}  (outdoor sets street/bleachers/park/stage/beach/snow/pool: day, sunset or night; indoor sets: "indoor" = daytime, or "sunset" / "night")
+  Use MANY different sets in one story (5-8), pick the place that fits each line (kitchen for food, bus for commuting, office for jobs, pool/beach for summer, snow for winter and Christmas, supermarket for shopping...).
+- hero.action / crowd.action: {actions}
+  (sit/study only in classroom, bedroom, bus or office; sleep only in bedroom; lift and pushup fit the gym; swim only in pool; walk/run/sneak move the character through the set)
+- hero.action2 (optional): a second action for the second half of the same shot, e.g. action "idle" then action2 "shock", or "think" then "cheer"
 - hero.expr / crowd.expr: {exprs}
 - camera: {cams}   move: {moves}
 - hero.prop / crowd.prop (optional): {props}
@@ -68,7 +77,7 @@ Return ONLY JSON:
   "festive": false,
   "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
              "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
-             "shots": [{{"set": "...", "time": "...", "hero": {{"action": "...", "expr": "...", "prop": null}},
+             "shots": [{{"set": "...", "time": "...", "hero": {{"action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}},
                         "crowd": {{"count": 0, "action": "...", "expr": "...", "hats": "random"}}, "camera": "...", "move": "...", "fx": []}}]}}]}}
 """
 
@@ -130,9 +139,8 @@ def sanitize(st):
             s = sh if isinstance(sh, dict) else {}
             set_ = _pick(s.get("set"), SETS, "street")
             time_ = _pick(s.get("time"), TIMES, "day")
-            if set_ in ("classroom", "gym", "shop"): time_ = "indoor"
-            if set_ == "bedroom" and time_ not in ("indoor", "night"): time_ = "indoor"
-            if set_ in ("street", "park", "bleachers") and time_ == "indoor": time_ = "day"
+            if set_ in INDOOR_SETS and time_ == "day": time_ = "indoor"
+            if set_ not in INDOOR_SETS and time_ == "indoor": time_ = "night" if set_ == "stage" else "day"
             h = s.get("hero") if isinstance(s.get("hero"), dict) else {}
             c = s.get("crowd") if isinstance(s.get("crowd"), dict) else {}
             hero = {"action": _pick(h.get("action"), ACTIONS, "talk"), "expr": _pick(h.get("expr"), EXPRS, "happy")}
@@ -148,14 +156,19 @@ def sanitize(st):
                 lk["logo"] = False
                 lk.setdefault("hat_style", "hair")
                 hero["look"] = lk
-            if hero["action"] in ("sit", "study", "sleep") and set_ not in ("classroom", "bedroom"): hero["action"] = "talk"
+            if hero["action"] in ("sit", "study") and set_ not in SEAT_SETS: hero["action"] = "talk" if hero["action"] == "sit" else "think"
             if hero["action"] == "sleep" and set_ != "bedroom": hero["action"] = "idle"
             if hero["action"] == "lift" and set_ != "gym": hero["action"] = "cheer"
+            if hero["action"] == "swim" and set_ != "pool": hero["action"] = "wave"
+            a2 = h.get("action2")
+            if a2 in ACTIONS and a2 != hero["action"] and a2 not in ("walk", "run", "sneak", "swim", "sit", "study", "sleep", "pushup", "fall") \
+                    and hero["action"] not in ("walk", "run", "sneak", "swim", "sit", "study", "sleep", "pushup", "fall"): hero["action2"] = a2
+            if h.get("expr2") in EXPRS: hero["expr2"] = h["expr2"]
             try: cnt = max(0, min(14, int(c.get("count", 0))))
             except Exception: cnt = 0
             crowd = {"count": cnt, "action": _pick(c.get("action"), ACTIONS, "idle"), "expr": _pick(c.get("expr"), EXPRS, "happy"),
                      "hats": _pick(c.get("hats"), ["party", "random", "none"], "random")}
-            if crowd["action"] in ("sleep", "walk", "run", "fall", "spin"): crowd["action"] = "cheer" if crowd["action"] == "spin" else "idle"
+            if crowd["action"] in ("sleep", "walk", "run", "fall", "spin", "sneak", "swim", "pushup", "study"): crowd["action"] = "cheer" if crowd["action"] == "spin" else "idle"
             if c.get("prop") in PROPS: crowd["prop"] = c["prop"]
             fx = [f for f in (s.get("fx") or []) if f in FX][:2]
             shots.append({"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),

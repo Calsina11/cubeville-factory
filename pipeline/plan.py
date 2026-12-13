@@ -6,7 +6,8 @@ MAX_SHOT = 2.4   # seconds; longer segments get split into extra angles (fast cu
 
 ALT_CAM = {"closeup": "medium", "medium": "closeup", "full": "closeup", "wide": "medium", "low": "closeup",
            "crowd": "closeup", "ots": "crowd", "top": "medium"}
-MOVES = ["push", "pull", "left", "right", "orbit", "push"]
+MOVES = ["push", "pull", "left", "right", "orbit", "push", "crane"]
+TRAVEL = ("walk", "run", "sneak", "swim")
 
 
 def plan_shots(story, timeline, seed=0):
@@ -31,6 +32,19 @@ def plan_shots(story, timeline, seed=0):
             s["seed"] = rnd.randint(0, 10_000)
             s["set_seed"] = hash((story.get("id", ""), s.get("set"))) % 997  # same set looks identical within a story
             s["start"] = round(t, 3); s["dur"] = round(d, 3)
+            # narrator mouth: word timings that fall inside this shot, relative to its start (the engine flaps the mouth on them)
+            if not seg.get("silence"):
+                s["speech"] = [[round(max(w["start"], t) - t, 3), round(min(w.get("end", w["start"] + 0.25), t + d) - t, 3)]
+                               for w in seg.get("words", []) if w["start"] < t + d and w.get("end", w["start"] + 0.25) > t]
+            if k > 0:   # extra angle of the same line: do not replay one-shot gestures or the second action
+                h = s.get("hero") or {}
+                if h.get("action2"): h["action"] = h.pop("action2")
+                if h.get("expr2"): h["expr"] = h.pop("expr2")
+                same = (specs[k - 1].get("hero") or {}).get("action") == h.get("action") and specs[k - 1].get("set") == s.get("set")
+                s["act_t"] = round(specs[k - 1].get("act_t", 0.0) + specs[k - 1]["dur"], 3) if same else 0.0
+            acts = [(x.get("hero") or {}).get("action") for x in specs]
+            if n > 1 and acts[0] in TRAVEL and len(set(acts)) == 1 and len({x.get("set") for x in specs}) == 1:
+                s["part"] = [k, n]      # one continuous walk / run filmed from n angles: each shot covers its slice of the path
             shots.append(s); t += d
     # hook: never open on a slow wide establishing shot (retention cliff); vary the opening look every story
     if shots:
@@ -38,11 +52,13 @@ def plan_shots(story, timeline, seed=0):
                             ("medium", "left"), ("medium", "right"), ("top", "pull"), ("closeup", "shake")])
         shots[0]["camera"], shots[0]["move"] = intro
         if intro[0] == "top": shots[0]["camera"] = "top"
+        if (shots[0].get("hero") or {}).get("action") in TRAVEL: shots[0]["camera"] = "medium"
+        shots[0]["hook"] = True     # engine: fast punch-in + character pop on the very first frames
     # the narrator wears a different outfit in every story
     import sys, os
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine"))
     hl = _hero_look(seed)
-    for s in shots: s["hero_look"] = hl
+    for s in shots: s["hero_look"] = hl; s["hero_seed"] = seed % 97 + 1
     # frames: accumulate rounding so total matches the audio exactly
     acc = 0.0; prev = 0
     for i, s in enumerate(shots):

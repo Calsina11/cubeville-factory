@@ -39,7 +39,7 @@ class Solver:
         self.bounds = anchors.get("bounds")
 
     def clamp(self, p):
-        if not self.bounds: return p
+        if not self.bounds: return Vector((p.x, p.y, max(p.z, getattr(self, "floor", 0.0) + 0.7)))
         x0, x1, y0, y1, z1 = self.bounds
         return Vector((min(max(p.x, x0), x1), min(max(p.y, y0), y1), min(max(p.z, 0.7), z1)))
 
@@ -66,11 +66,11 @@ def _basis(az):
     return Vector((math.sin(az), -math.cos(az), 0.0)), Vector((math.cos(az), math.sin(az), 0.0))
 
 
-def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False):
+def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False, floor=0.0, swim=False):
     """Returns per-frame camera states [(pos, target, roll, lens)], f-stop and the focus point."""
     f_end = max(hero_track); f_mid = (1 + f_end) // 2
     H0 = Vector(hero_track[1][:3]); H1 = Vector(hero_track[f_end][:3]); Hm = Vector(hero_track[f_mid][:3])
-    S = Solver(world, anchors, tuple(H1), crowd_pts)
+    S = Solver(world, anchors, tuple(H1), crowd_pts); S.floor = floor
     indoor = bool(anchors.get("indoor")); front_aud = bool(anchors.get("audience_front"))
     crowd_c = None
     if crowd_pts:
@@ -88,7 +88,8 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
         dist, lens, v, fs, h, spread = KINDS[kind]
         if narrow: spread *= 0.35
         if indoor and kind == "top": h, dist = min(h, (S.bounds[4] if S.bounds else 7.5) - 3.95 + 3.4), 5.5
-        if head_down and kind in ("closeup", "medium", "full"): h = 2.3       # face is tilted down (studying, phone): look up at it
+        if head_down and kind in ("closeup", "medium", "full"): h = 2.3; dist += 1.2   # face is tilted down (studying, phone): look up at it
+        if swim: h, dist = 6.5, 6.5
         a0 = rnd.uniform(0.12, spread) * side_pref
         for ds in (1.0, 0.82, 0.66, 0.5):
             for az in (a0, -a0, a0 * 0.4, 0.0, -a0 * 0.4):

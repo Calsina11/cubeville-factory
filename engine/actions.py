@@ -318,7 +318,7 @@ def a_pushup(c, t):
     p = 0.5 - 0.5 * math.cos(c.cyc(t) * TAU / 1.1)      # 0 = up, 1 = down
     ang = 1.36 + 0.12 * p
     return dict(pitch=ang, flat=0.0, dz=0.42, fwd=-2.2, aL=(ang - 0.02 + 0.5 * p, 0.15 + 0.5 * p, 0), aR=(ang - 0.02 + 0.5 * p, 0.15 + 0.5 * p, 0),
-                neck=(-0.5, 0, 0), look=0.0, loose=0.0)
+                neck=(-1.05, 0, 0), look=0.0, loose=0.0)
 
 
 # ---------------------------------------------------------------- travelling
@@ -362,7 +362,7 @@ def a_swim(c, t):
     pos, yaw, v = _path(c, t)                       # the path is where the HEAD goes; the root (feet) trails 4.2 behind
     pos = (pos[0] - math.sin(yaw) * 4.2, pos[1] + math.cos(yaw) * 4.2)
     u = (c.t0 + t) * 1.5 * TAU
-    return dict(pos=pos, yaw_abs=yaw, posz=c.kw.get("water_z", 0.0) - 0.75 + 0.06 * math.sin(u), pitch=1.42, flat=0.0, roll=0.2 * math.sin(u),
+    return dict(pos=pos, yaw_abs=yaw, posz=c.kw.get("water_z", 0.0) - 0.12 + 0.06 * math.sin(u), pitch=1.42, flat=0.0, roll=0.2 * math.sin(u),
                 aL=(1.6 + u, 0.1, 0), aR=(1.6 + u + math.pi, 0.1, 0), lL=(0.3 * math.sin(u * 2.5), 0), lR=(-0.3 * math.sin(u * 2.5), 0),
                 neck=(-0.75, 0, 0.3 * math.sin(u)), look=0.0, loose=0.0)
 
@@ -433,12 +433,13 @@ def _full(p):
 
 
 def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, action2=None, switch=None, mirror=False,
-            look=None, look_w=1.0, alive=1.0, base=None, base_yaw=None, **kw):
+            look=None, look_w=1.0, alive=1.0, base=None, base_yaw=None, t_off=0.0, **kw):
     """Bake `action` on frames f0..f1 (every frame). Returns {frame: (x, y, z, yaw)} root track for collision/camera code.
 
     delay     seconds of idle before the action kicks in (crowd reactions ripple instead of starting in sync)
     action2   second action, cross-faded in at `switch` seconds (default: mid-shot)
     look      callable frame -> (x, y, z) world point the head should follow (None = no tracking)
+    t_off     seconds the action has already been running (a one-shot gesture is not replayed on the next camera angle)
     """
     c = Ctx(fps=fps, dur=(f1 - f0 + 1) / fps, t0=t0, seed=seed, vary=vary, **kw)
     fn = POSES.get(action, a_idle); fn2 = POSES.get(action2) if action2 else None
@@ -458,7 +459,7 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
                 p = blend(q, p, w) if p else q
                 p["hz"] -= 0.1 * bell((tl + 0.25) / 0.25, 0.6, 0.3)        # small dip before reacting = anticipation
         else:
-            p = _full(fn(c, t))
+            p = _full(fn(c, t + t_off))
         if fn2:
             w = smooth((t - sw) / 0.28)
             if w > 0: p = blend(p, _full(fn2(c, max(0.0, t - sw))), w)

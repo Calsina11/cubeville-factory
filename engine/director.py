@@ -99,15 +99,19 @@ def render_settings(sc, preview=False):
     sc.cycles.device = 'CPU'
     sc.cycles.samples = int(env("CV_SAMPLES", 3 if preview else 6))
     sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.05
-    sc.cycles.max_bounces = 2; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 1
+    nb = int(env("CV_BOUNCES", 2))
+    sc.cycles.max_bounces = nb; sc.cycles.diffuse_bounces = nb; sc.cycles.glossy_bounces = 1
+    if env("CV_FASTGI", "REPLACE") != "0":   # after the first bounce, ambient occlusion replaces full GI: ~2x faster, same toy look
+        sc.cycles.use_fast_gi = True; sc.cycles.fast_gi_method = env("CV_FASTGI", "REPLACE"); sc.cycles.ao_bounces_render = 1
+        if sc.world: sc.world.light_settings.distance = 8.0; sc.world.light_settings.ao_factor = float(env("CV_AO", 1.0))
     sc.cycles.transparent_max_bounces = 6; sc.cycles.transmission_bounces = 0; sc.cycles.volume_bounces = 0
     sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
     sc.cycles.sample_clamp_indirect = 3.0; sc.cycles.sample_clamp_direct = 12.0
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
     sc.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; sc.cycles.denoising_prefilter = 'FAST'
     sc.render.use_persistent_data = True
-    sc.render.use_motion_blur = env("CV_MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.4
-    w, h = (360, 640) if preview else (540, 960)
+    sc.render.use_motion_blur = env("CV_MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.32
+    w, h = (360, 640) if preview else (720, 1280)
     if env("CV_RES"): w = int(env("CV_RES")); h = w * 16 // 9
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.film_transparent = False
@@ -157,8 +161,10 @@ def build_shot(spec):
         speed = {"walk": 3.1, "run": 7.6, "sneak": 1.7, "swim": 2.4}[act]
         if lane:
             x0, y0, x1, y1 = lane; LL = math.hypot(x1 - x0, y1 - y0); ux, uy = (x0 - x1) / LL, (y0 - y1) / LL
-            L = min(LL, speed * dur)
-            start = (x1 + ux * L, y1 + uy * L); end = (x1, y1)
+            part = spec.get("part") or [0, 1]; k_, n_ = int(part[0]), max(1, int(part[1]))
+            L = min(LL, speed * dur * n_) / n_                       # this shot's slice of the whole trip
+            end = (x1 + ux * L * (n_ - 1 - k_), y1 + uy * L * (n_ - 1 - k_)); x1, y1 = end
+            start = (x1 + ux * L, y1 + uy * L)
             foot = AC.footprint(act, prop=hs.get("prop") if hs.get("prop") in PROP_KINDS else None)
             while act != "swim" and L > 2.5 and not W.path_free(start, end, hz, foot, ignore=allow):
                 L -= 0.8; start = (x1 + ux * L, y1 + uy * L)                 # shorten the run until its whole sweep is clear
@@ -204,6 +210,7 @@ def build_shot(spec):
             s = min(1.0, (f - 1) / max(1, frames - 1)); a, b = kw["start"], kw["end"]
             return (a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, hz if act != "swim" else kw["water_z"] + 0.3 - CAM.HEAD)
         if act == "sleep": return (A["bed"]["pos"][0] + 3.9, A["bed"]["pos"][1], A["bed"]["pos"][2] + 0.5 - CAM.HEAD)
+        if act == "pushup": return (H[0] + math.sin(hero_yaw) * 2.4, H[1] - math.cos(hero_yaw) * 2.4, hz + 1.5 - CAM.HEAD)
         return H
     pred = {f: hero_at(f) + (0.0,) for f in range(1, frames + 1)}
     hero_head = lambda f: (pred[f][0], pred[f][1], pred[f][2] + CAM.HEAD)
@@ -247,7 +254,8 @@ def build_shot(spec):
     # ---------------- camera
     kind = spec.get("camera", "medium"); move = spec.get("move", "push")
     if act == "swim" and kind != "wide": kind = "top"
-    cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")),
+    if act == "pushup" and kind in ("top", "ots", "crowd", "full"): kind = "medium"
+    cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))
     cam_pos = CAM.positions(cp)
     cam_at = lambda f: cam_pos[min(len(cam_pos), max(1, f)) - 1]
@@ -256,7 +264,8 @@ def build_shot(spec):
     # ---------------- hero animation
     hero_look_w = 0.0 if act in ("sleep", "swim", "pushup", "study") else (0.9 if cp["kind"] not in ("ots", "crowd") else 0.4)
     track = AC.animate(hero, act, 1, frames, fps, seed=seed, vary=0.0, t0=t0, action2=act2, look=cam_at, look_w=hero_look_w,
-                       base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight, **kw)
+                       base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight,
+                       t_off=float(spec.get("act_t", 0.0)) if act in AC.ONE_SHOT else 0.0, **kw)
     speech = spec.get("speech") if (not custom_look and act in TALKY) else None
     key_faces(hero, AC.face_track(hs.get("expr", "happy"), 1, frames, fps, seed=seed, expr2=hs.get("expr2"), speech=speech,
                                   talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk")), 1, frames)

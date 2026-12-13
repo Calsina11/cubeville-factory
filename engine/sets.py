@@ -312,7 +312,7 @@ def set_pool(sc, B, time="day", seed=0, opts=None):
     deck = tex_mat("tiles", "#EFE6D3", "#E6DCC6", scale=1.6, c3="#CFC4AB")
     for (sx, sy, cx, cy) in ((60, 24.5, 0, -7.7), (60, 12, 0, 27.5), (21, 17, -19.5, 13), (21, 17, 19.5, 13)):
         B.box((sx, sy, 0.5), (cx, cy, -0.25), deck, 0, solid=False)
-    water = tex_mat("water", "#2FA8E0", "#63CBF2", scale=1.2, emit=0.7 if night else 0.25)
+    water = tex_mat("water", "#1E9BE0", "#4FC3F5", scale=1.2, emit=1.0 if time != "day" else 0.45)
     B.box((18, 17, 0.1), (0, 13, -0.4), water, 0, solid=False); B.box((18, 17, 0.2), (0, 13, -2.4), tex_mat("tiles", "#7FD3F5", "#6FC8EE", scale=1.0), 0, solid=False)
     wall = tex_mat("tiles", "#9ADDF7", "#8AD3F2", scale=0.8, axis="y")
     B.box((18, 0.2, 2.2), (0, 4.6, -1.3), wall, 0, solid=False); B.box((18, 0.2, 2.2), (0, 21.4, -1.3), wall, 0, solid=False)
@@ -375,7 +375,7 @@ def set_classroom(sc, B, time="indoor", seed=0, opts=None):
     seats = []
     cols = ["#3A6FE8", "#E8553A", "#3BB273", "#8E5AC8"]
     for r, y in enumerate((4.2, 7.6, 11.0)):
-        for c, x in enumerate((-9.3, -4.65, 4.65, 9.3)):
+        for c, x in enumerate((-8.0, -3.5, 3.5, 8.0)):
             K.desk(B, (x, y - 1.5, 0)); K.chair(B, (x, y, 0), color=cols[(r + seed) % 4])
             if rnd.random() < 0.6: B.box((0.8, 1.0, 0.07), (x + rnd.uniform(-0.5, 0.5), y - 1.5, 2.03), rnd.choice(("#FFFFFF", "#FFF3B0", "#CFE8F7")), 0.03, rz=rnd.uniform(-0.3, 0.3), solid=False)
             if rnd.random() < 0.5: B.box((0.7, 0.45, 0.9), (x + 1.25, y + 0.3, 0.45), rnd.choice(PAL), 0.14, solid=False)          # backpack
@@ -405,8 +405,8 @@ def set_classroom(sc, B, time="indoor", seed=0, opts=None):
     K.strip_lights(B, W, D, H, 2, 2, emit=6.0 if night else 4.0, y0=2.0)
     for k, yy in enumerate((1.0, 6.0, 11.0)): K.bunting(B, -W / 2 + 0.3, W / 2 - 0.3, yy, H - 0.5, sag=1.6, n=20)
     seat = _hero_desk(B, 0, 0, opts, laptop=bool(seed % 2))
-    zone = [(-5.5, 5.5, 0.6, 12.8, 0.0)]
-    return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, lanes=[(0, 12.6, 0, -0.5)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
+    zone = [(-1.2, 1.2, 3.4, 12.8, 0.0), (-12, 12, 0.4, 1.4, 0.0)]
+    return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, lanes=[(0, 1.6, 0, -6.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
 
 
 def set_bedroom(sc, B, time="indoor", seed=0, opts=None):
@@ -678,7 +678,7 @@ def set_office(sc, B, time="indoor", seed=0, opts=None):
     bounds = K.room(B, W, D, H, wall="#EEF1F5", floor=tex_mat("noise", "#7A8596", "#6F7A8B", scale=0.25, rough=0.95), wain=None)
     seats = []
     for r, y in enumerate((4.4, 9.0)):
-        for c, x in enumerate((-9.3, -4.65, 4.65, 9.3)):
+        for c, x in enumerate((-8.3, -3.7, 3.7, 8.3)):
             K.desk(B, (x, y - 1.5, 0), color="#F4F1EA", legs=METAL, w=3.0)
             K.monitor(B, (x + 0.7, y - 1.75, 2.0), rz=math.pi + rnd.uniform(-0.15, 0.15), color=rnd.choice(("#9FE3FF", "#B8F5C8", "#FFE2A8")))
             K.chair(B, (x, y, 0), color=DARK)
@@ -706,8 +706,8 @@ def set_office(sc, B, time="indoor", seed=0, opts=None):
     seat = (0, 0, 0.0, 0.0, 1.35)
     if (opts or {}).get("hero_sits"):
         K.desk(B, (0, -1.5, 0), color="#F4F1EA", legs=METAL, w=3.0); K.chair(B, (0, 0, 0), color=acc, tag="hero_seat"); K.laptop(B, (0, -1.6, 2.0), rz=math.pi, night=night)
-    zone = [(-5.5, 5.5, 0.6, 12.8, 0.0)]
-    return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, lanes=[(0, 12.4, 0, -0.5)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
+    zone = [(-1.2, 1.2, 3.4, 12.8, 0.0), (-12, 12, 0.4, 1.4, 0.0)]
+    return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, lanes=[(0, 1.6, 0, -6.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
 
 
 SETS = {

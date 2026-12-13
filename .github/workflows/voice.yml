@@ -1,0 +1,28 @@
+name: voice
+# Push to branch voice-test -> A/B narrator voice samples land in ci-results/<run_id>/voice/
+on:
+  push:
+    branches: [voice-test]
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          tts: "true"
+          python: "3.12"
+      - name: Voices
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p out/voice
+          python pipeline/voice_test.py samples/story_trophy.json out/voice 2>&1 | tee out/voice/log.txt
+      - name: Report
+        if: always()
+        run: .github/scripts/report.sh voice out/voice/log.txt out/voice/A_kokoro_actual.mp3 out/voice/B_gemini_Puck.mp3 out/voice/C_gemini_Fenrir.mp3 out/voice/D_gemini_Puck_sin_acelerar.mp3

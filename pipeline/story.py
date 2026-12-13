@@ -66,7 +66,8 @@ Return ONLY JSON:
   "first_comment": "<short question to the viewers that invites replies, e.g. 'Would you survive in this town? 👇'>",
   "tags": ["5-8 tags"],
   "festive": false,
-  "lines": [{{"text": "...", "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
+  "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
+             "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
              "shots": [{{"set": "...", "time": "...", "hero": {{"action": "...", "expr": "...", "prop": null}},
                         "crowd": {{"count": 0, "action": "...", "expr": "...", "hats": "random"}}, "camera": "...", "move": "...", "fx": []}}]}}]}}
 """
@@ -160,7 +161,7 @@ def sanitize(st):
             shots.append({"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                           "move": _pick(s.get("move"), MOVES, "push"), "fx": fx})
         emph = [re.sub(r"[^A-Za-z0-9]", "", str(e)).upper() for e in (ln.get("emph") or [])][:2]
-        lines.append({"text": text, "emph": [e for e in emph if e], "silence": bool(ln.get("silence")),
+        lines.append({"text": text, "delivery": str(ln.get("delivery") or "")[:60], "emph": [e for e in emph if e], "silence": bool(ln.get("silence")),
                       "pause_after": 0.9 if ln.get("silence") else min(0.6, max(0.0, float(ln.get("pause_after") or 0))),
                       "shots": shots})
     if len(lines) < 8: raise ValueError("story too short")

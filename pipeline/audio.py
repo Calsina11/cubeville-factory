@@ -3,7 +3,7 @@ import os, re, subprocess, json, math, wave
 import numpy as np
 
 SR = 44100
-SPEEDUP = 1.22          # narrator is sped up and pitched up together (asetrate)
+SPEEDUP = float(os.environ.get("CUBE_SPEEDUP", "1.22"))   # narrator sped up + pitched up together (asetrate)
 GAP = 0.10              # seconds between lines
 
 
@@ -53,7 +53,65 @@ def tts_espeak(text, out_wav, voice="en-us"):
     _run(["espeak-ng", "-v", voice, "-s", "165", "-w", out_wav, text])
 
 
-def tts(text, out_wav, backend):
+# ---------------------------------------------------------------- Gemini TTS (expressive, prompt-directed)
+_gem_model = None
+GEM_VOICE = os.environ.get("CUBE_VOICE", "Puck")
+DIRECTION = ("You are the narrator of a viral animated YouTube Short. Voice: a young teen boy, fast, punchy, "
+             "deadpan comedic timing, clear articulation, lively and expressive (never monotone). ")
+
+
+def _gem_pick(key):
+    global _gem_model
+    if _gem_model: return _gem_model
+    import urllib.request
+    want = os.environ.get("CUBE_TTS_MODEL")
+    try:
+        r = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+                                   headers={"x-goog-api-key": key})
+        names = [m["name"].split("/")[-1] for m in json.load(urllib.request.urlopen(r, timeout=60)).get("models", [])]
+    except Exception as e:
+        print("[tts] list models failed", e); names = []
+    tts_models = [n for n in names if "tts" in n]
+    pref = [n for n in tts_models if "flash" in n and "lite" not in n] or tts_models
+    _gem_model = want or (sorted(pref)[-1] if pref else "gemini-2.5-flash-preview-tts")
+    print("[tts] gemini model:", _gem_model, "| available:", tts_models)
+    return _gem_model
+
+
+def tts_gemini(text, out_wav, delivery=""):
+    import urllib.request, base64, time as _t
+    key = os.environ["GEMINI_API_KEY"]
+    model = _gem_pick(key)
+    prompt = DIRECTION + (f"Delivery for this line: {delivery}. " if delivery else "") + f"Say: {text}"
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEM_VOICE}}}}}
+    last = None
+    for attempt in range(5):
+        try:
+            r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                       data=json.dumps(body).encode(),
+                                       headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            j = json.load(urllib.request.urlopen(r, timeout=120))
+            part = j["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = base64.b64decode(part["data"])
+            rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "")).group(1)) if "rate=" in part.get("mimeType", "") else 24000
+            with wave.open(out_wav, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
+            return
+        except Exception as e:
+            last = e; _t.sleep(4 * (attempt + 1))
+    raise RuntimeError(f"gemini tts failed: {last}")
+
+
+def tts(text, out_wav, backend, delivery=""):
+    if backend == "gemini":
+        try:
+            tts_gemini(text, out_wav, delivery)
+            return None
+        except Exception as e:
+            print("[tts] gemini failed, falling back to kokoro:", e)
+            backend = "kokoro"
     if backend == "kokoro":
         try:
             return tts_kokoro(text, out_wav)
@@ -123,7 +181,7 @@ def narrate(story, workdir, backend="espeak"):
     for i, line in enumerate(story["lines"]):
         raw = os.path.join(workdir, f"line{i:02d}_raw.wav")
         fast = os.path.join(workdir, f"line{i:02d}.wav")
-        tw = tts(speakable(line["text"]), raw, backend)
+        tw = tts(speakable(line["text"]), raw, backend, line.get("delivery", ""))
         trim = "" if tw else ("silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"
                               "stop_threshold=-45dB:stop_duration=0.25,")
         # speed+pitch up together, resample to 44.1k stereo

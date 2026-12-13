@@ -1,0 +1,811 @@
+{
+ "rule": "Everybody apologizes to everything they touch",
+ "youtube_title": "In this town, everyone apologizes to objects \ud83d\ude2d",
+ "description": "Living in a town with extreme manners is tough until you beat them at their own game. #shorts #storytime #animation #comedy #relatable",
+ "tags": [
+  "in this town",
+  "shorts",
+  "animation",
+  "storytime",
+  "comedy",
+  "manners"
+ ],
+ "festive": false,
+ "lines": [
+  {
+   "text": "In this town, everybody apologizes to everything they touch.",
+   "emph": [
+    "APOLOGIZES",
+    "EVERYTHING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "facepalm",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    },
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "wave",
+      "expr": "squeeze",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "grin",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My neighbor Greg bumped a streetlamp and bought it coffee. Iced.",
+   "emph": [
+    "GREG",
+    "ICED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "look": {
+       "shirt": "#2b6cb0",
+       "pants": "#2d3748",
+       "hat_style": "cap",
+       "hat": "#dd6b20",
+       "hair": "#4a3728",
+       "pattern": [
+        "stripes",
+        "#2b6cb0",
+        "#63b3ed"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    },
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#2b6cb0",
+       "pants": "#2d3748",
+       "hat_style": "cap",
+       "hat": "#dd6b20",
+       "hair": "#4a3728",
+       "pattern": [
+        "stripes",
+        "#2b6cb0",
+        "#63b3ed"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mrs. Finch dropped her textbook and wrote it an apology note. Single-spaced.",
+   "emph": [
+    "TEXTBOOK",
+    "SINGLESPACED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "squeeze",
+      "prop": "book",
+      "look": {
+       "shirt": "#805ad5",
+       "pants": "#1a202c",
+       "hat_style": "hair",
+       "hat": "#e2e8f0",
+       "hair": "#cbd5e0",
+       "pattern": [
+        "dots",
+        "#805ad5",
+        "#d6bcfa"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 6,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "left",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Coach Miller caught a basketball and apologized to the leather. Tears.",
+   "emph": [
+    "BASKETBALL",
+    "TEARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "prop": "ball",
+      "look": {
+       "shirt": "#c53030",
+       "pants": "#1a202c",
+       "hat_style": "cap",
+       "hat": "#1a202c",
+       "hair": "#2d3748",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 7,
+      "action": "clap",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Meanwhile, I just step over cracks and keep moving.",
+   "emph": [
+    "KEEP",
+    "MOVING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "headphones"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Twelve years. Zero Manner Medals.",
+   "emph": [
+    "TWELVE",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody even invites me to step on their sidewalk.",
+   "emph": [
+    "NOBODY",
+    "SIDEWALK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "angry",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I decided to out-apologize the entire town.",
+   "emph": [
+    "OUTAPOLOGIZE",
+    "ENTIRE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every night, I practiced bowing to my bedroom alarm clock.",
+   "emph": [
+    "NIGHT",
+    "ALARM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I apologized to my sneakers. My desk. My own shadow.",
+   "emph": [
+    "SNEAKERS",
+    "SHADOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "calm",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "static",
+     "fx": []
+    },
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "wave",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "emph": [
+    "HUSS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then came the Annual Politeness Finals.",
+   "emph": [
+    "ANNUAL",
+    "FINALS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every citizen packed the bleachers to watch me fail.",
+   "emph": [
+    "PACKED",
+    "FAIL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The stage was packed with shiny trophies and stacked books.",
+   "emph": [
+    "TROPHIES",
+    "BOOKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I hit the obstacle course like a polite tornado.",
+   "emph": [
+    "POLITE",
+    "TORNADO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "spin",
+      "expr": "squeeze",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "One hundred apologies in ten seconds flat.",
+   "emph": [
+    "HUNDRED",
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Dead silence.",
+   "emph": [
+    "SILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Even Greg dropped his iced coffee and stared.",
+   "emph": [
+    "GREG",
+    "STARED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#2b6cb0",
+       "pants": "#2d3748",
+       "hat_style": "cap",
+       "hat": "#dd6b20",
+       "hair": "#4a3728",
+       "pattern": [
+        "stripes",
+        "#2b6cb0",
+        "#63b3ed"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then I bumped the podium and said nothing.",
+   "emph": [
+    "BUMPED",
+    "NOTHING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Turns out, everyone just needed permission to stop.",
+   "emph": [
+    "PERMISSION",
+    "STOP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town bumps everything on purpose.",
+   "emph": [
+    "WHOLE",
+    "PURPOSE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "grin",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "dance",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-13-1",
+ "theme": "manners and politeness",
+ "model": "gemini-4-hydrogen"
+}

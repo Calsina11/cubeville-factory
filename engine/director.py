@@ -45,6 +45,41 @@ def make_char(name, look, loc, expr, seed=0):
                      hat_style=look.get("hat_style", "hair"), hair=look.get("hair", "#2B1B12"), pattern=pat, logo=logo, expr=expr)
 
 
+WALKABLE = ("ground", "road", "stripe", "walk_", "floor", "rug", "mat", "path", "stage", "bleach", "step", "skirting",
+            "back", "left", "right", "ceiling", "backdrop", "banner", "board", "window", "poster", "sign", "mirror", "fx", "flower", "chalk", "screenglow")
+
+
+def obstacles():
+    """XY boxes (with height range) of everything a character must not stand inside."""
+    from mathutils import Vector
+    obs = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or any(o.name.startswith(w) for w in WALKABLE): continue
+        if o.parent and o.parent.name.startswith(("hero", "npc")): continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        xs = [v.x for v in bb]; ys = [v.y for v in bb]; zs = [v.z for v in bb]
+        if max(zs) - min(zs) < 0.12: continue
+        obs.append((min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)))
+    return obs
+
+
+def blocked(p, obs, others=(), pad=0.75, other_gap=1.9):
+    x, y, z = p
+    for (x0, x1, y0, y1, z0, z1) in obs:
+        if z1 < z + 0.3 or z0 > z + 4.0: continue
+        if x0 - pad < x < x1 + pad and y0 - pad < y < y1 + pad: return True
+    return any((x - o[0]) ** 2 + (y - o[1]) ** 2 < other_gap ** 2 for o in others)
+
+
+def free_spot(p, obs, others, rnd, tries=40):
+    if not blocked(p, obs, others): return p
+    for k in range(tries):
+        r = 0.8 + k * 0.25; a = rnd.uniform(0, 6.283)
+        q = (p[0] + r * math.cos(a), p[1] + abs(r * math.sin(a)) * 0.8, p[2])
+        if not blocked(q, obs, others): return q
+    return None
+
+
 def face_towards(rig, target):
     x, y = rig["root"].location.x, rig["root"].location.y
     rig["root"].rotation_euler.z = math.atan2(target[0] - x, -(target[1] - y))
@@ -59,9 +94,9 @@ def _look(cam, loc, target):
 def camera_shot(sc, kind, move, H, anchors, crowd_c, frames, rnd):
     hx, hy, hz = H
     presets = {
-        "closeup": ((0.35, -4.4, 3.95), (0, 0, 3.8), 32, 2.0),
-        "medium":  ((0.7, -7.6, 3.6), (0, 0, 2.9), 32, 2.8),
-        "full":    ((1.0, -11.5, 2.7), (0, 0, 2.3), 30, 4.0),
+        "closeup": ((0.4, -5.0, 3.9), (0, 0, 3.6), 30, 2.2),
+        "medium":  ((0.9, -9.5, 3.9), (0, 0, 2.7), 28, 3.2),
+        "full":    ((1.2, -14.0, 3.6), (0, 0, 2.4), 26, 4.5),
         "low":     ((0.9, -5.2, 0.9), (0, 0, 3.4), 22, 2.8),
         "top":     ((0.0, -3.5, 13.5), (0, 0, 1.0), 24, 5.0),
         "ots":     ((2.6, 6.0, 5.2), None, 28, 4.0),
@@ -172,6 +207,7 @@ def render_settings(sc, preview=False):
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
     sc.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; sc.cycles.denoising_prefilter = 'FAST'
     sc.render.use_persistent_data = True
+    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.35
     sc.render.resolution_x, sc.render.resolution_y = (360, 640) if preview else (540, 960)
     sc.render.film_transparent = False
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0
@@ -189,6 +225,11 @@ def build_shot(spec):
     sc.frame_start, sc.frame_end = 1, frames
     festive = spec.get("festive", False)
 
+    # the hero's own desk only exists when he is sitting at it
+    if anchors.get("hero_desk") and (spec.get("hero") or {}).get("action") not in ("sit", "study"):
+        for root in anchors["hero_desk"]:
+            for o in [root] + list(root.children_recursive):
+                bpy.data.objects.remove(o, do_unlink=True)
     # hero
     H = tuple(anchors["hero"])
     hs = spec.get("hero", {}) or {}
@@ -207,7 +248,13 @@ def build_shot(spec):
             H = (dc[0], dc[1], 0)
     if hs.get("action") == "sleep" and "bed" in anchors: kw["bed"] = anchors["bed"]
     if hs.get("action") in ("walk", "run"):
-        kw["start"] = (H[0], H[1] + (4 if hs["action"] == "walk" else 8)); kw["end"] = (H[0], H[1] - 1)
+        L = 4 if hs["action"] == "walk" else 8
+        obs0 = obstacles()
+        path_ok = all(not blocked((H[0], H[1] + L * t / 10, H[2]), obs0, pad=0.6) for t in range(11))
+        if path_ok:
+            kw["start"] = (H[0], H[1] + L); kw["end"] = (H[0], H[1] - 1)
+        else:
+            kw["start"] = (H[0] - L, H[1]); kw["end"] = (H[0] + 0.5, H[1])
     act(hero, 1, frames, FPS, phase=0.0, **kw)
     if hs.get("expr2"):
         set_expr(hero, hs.get("expr", "happy"), 1); set_expr(hero, hs["expr2"], max(2, frames // 2))
@@ -220,7 +267,14 @@ def build_shot(spec):
         pts.sort(key=lambda p: p[1])
     crowd_c = None
     if n:
-        pts = pts[:n]
+        obs = obstacles(); placed = [H]; ok = []
+        for p in pts:
+            q = free_spot(p, obs, placed, rnd) if not anchors.get("seated") else p
+            if q is None: continue
+            ok.append(q); placed.append(q)
+            if len(ok) >= n: break
+        pts = ok; n = len(pts)
+    if n:
         crowd_c = (sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n, sum(p[2] for p in pts) / n)
         for i, p in enumerate(pts):
             lk = npc_look(rnd, cs.get("hats", "random"), festive)

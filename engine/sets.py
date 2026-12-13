@@ -192,9 +192,11 @@ def set_classroom(sc, time="indoor", seed=0):
             x, y = -5.4 + c * 3.6, 3 + r * 3.2
             desk((x, y - 0.9, 0)); chair((x, y + 0.2, 0), color=["#3A6FE8", "#E8553A", "#3BB273"][r])
             crowd.append((x, y + 0.2, 0))
-    desk((0, -2.9, 0)); chair((0, -1.5, 0), color="#FFD43B"); laptop((0, -3.0, 2.0), rot=math.pi) if seed % 2 else None
+    hd = [desk((0, -2.9, 0)), chair((0, -1.5, 0), color="#FFD43B")]
+    if seed % 2: hd.append(laptop((0, -3.0, 2.0), rot=math.pi))
     area_light((0, 4, 7.6), size=10, energy=900)
-    return dict(hero=(0, -1.5, 0), crowd=crowd, seated=True, desk_chair=(0, -1.5, 0), wide_target=(0, 6, 2.5), indoor=True)
+    return dict(hero=(0, -1.5, 0), crowd=crowd, seated=True, desk_chair=(0, -1.5, 0), wide_target=(0, 6, 2.5), indoor=True,
+                hero_desk=hd)
 
 
 def set_bedroom(sc, time="indoor", seed=0):

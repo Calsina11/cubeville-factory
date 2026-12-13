@@ -25,7 +25,7 @@ THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "w
           "a mysterious town secret (spooky but family friendly)", "a strange town tradition nobody explains"]
 
 PROMPT = """You write viral YouTube Shorts in the "In this town" format: a deadpan kid narrator describes a town with one absurd rule, and how HE is the exception.
-Write ONE new story, theme hint: "{theme}". Audience: English-speaking teens/young adults. Family-friendly: no violence, romance, real people, real brands, politics, religion, drugs or the word "Roblox".
+Write ONE new story, theme hint: "{theme}".{brief} Audience: English-speaking teens/young adults. Family-friendly: no violence, romance, real people, real brands, politics, religion, drugs or the word "Roblox".
 
 STRUCTURE (follow it, about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated):
 1. Rule: "In this town, everybody <does X>." then "Everybody... except me." (hook in the FIRST line)
@@ -37,6 +37,7 @@ STRUCTURE (follow it, about 24-30 short lines, 210-250 words total, ~65-80 secon
 7. A callback line to an earlier joke.
 8. Final twist where the whole town flips (last line 2-9 words, deadpan).
 HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
+SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, mogging, -maxxing, delulu, locked in, cooked), never forced.
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
 
 Already used rules (do NOT repeat or closely resemble): {used}
@@ -83,8 +84,9 @@ def pick_models(key):
     return out
 
 
-def generate(key, theme, used, models):
-    prompt = PROMPT.format(theme=theme, used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
+def generate(key, theme, used, models, brief=""):
+    prompt = PROMPT.format(theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
+                                               "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -169,13 +171,19 @@ def main():
     hist = json.load(open(HISTORY)) if os.path.exists(HISTORY) else {"rules": []}
     models = pick_models(key); print("[story] models:", models)
     today = datetime.date.today().isoformat()
-    themes = random.sample(THEMES, n)
-    if datetime.date.today().month == 12 and n > 1: themes[0] = "holidays and Christmas"
+    themes = [(t, "") for t in random.sample(THEMES, n)]
+    if datetime.date.today().month == 12 and n > 2: themes[-1] = ("holidays and Christmas", "")
+    # owner requests (state/requests.json) go first
+    reqf = os.path.join(ROOT, "state", "requests.json")
+    req = json.load(open(reqf)) if os.path.exists(reqf) else {"queue": [], "done": []}
+    take = req["queue"][:n]
+    for k, r in enumerate(take):
+        themes[k] = (r["theme"], r.get("brief", ""))
     made = 0
-    for i, theme in enumerate(themes):
+    for i, (theme, brief) in enumerate(themes):
         for attempt in range(3):
             try:
-                st, model = generate(key, theme, hist["rules"], models)
+                st, model = generate(key, theme, hist["rules"], models, brief)
                 st = sanitize(st)
                 st["id"] = f"{today}-{i + 1}"; st["theme"] = theme; st["model"] = model
                 json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)
@@ -184,6 +192,10 @@ def main():
                 break
             except Exception as e:
                 print(f"[story] attempt {attempt + 1} failed: {e}")
+    if take:
+        req["queue"] = req["queue"][len(take):]
+        req["done"] = (req.get("done", []) + [dict(r, used=today) for r in take])[-100:]
+        json.dump(req, open(reqf, "w"), indent=1, ensure_ascii=False)
     hist["rules"] = hist["rules"][-300:]
     os.makedirs(os.path.dirname(HISTORY), exist_ok=True); json.dump(hist, open(HISTORY, "w"), indent=1)
     if made == 0: raise SystemExit("no stories generated")

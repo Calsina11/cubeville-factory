@@ -55,7 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: prep, path: out, retention-days: 1}
       - name: Save story history
-        run: .github/scripts/save_state.sh "story history" state/history.json
+        run: .github/scripts/save_state.sh "story history" state/history.json state/requests.json
 
       - name: Report failure
         if: failure()

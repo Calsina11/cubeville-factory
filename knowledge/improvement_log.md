@@ -35,7 +35,7 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 
 **Iluminación y look**
 - Luz clave + relleno + contraluz en cada set, luces de ventana, materiales procedurales (tablones, baldosas, ladrillo, césped, arena, agua), metal real para trofeos y espejo.
-- Render a 720×1280 (antes 540×960) y bloom + etalonaje en el montaje.
+- Render a 720×1280 y 30 fps (antes 540×960 a 24 fps) y bloom + etalonaje en el montaje.
 
 **Cámara**
 - Solver que prueba varios ángulos y elige uno con línea de visión limpia, dentro de la sala y lejos de cualquier objeto o personaje. Encuadre pensado para el titular (arriba) y los subtítulos (66–73 %).
@@ -45,16 +45,11 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 - Huellas reales medidas por acción (`footprints.json`), público con brazos que suben por delante, zonas de público que se rellenan solas, rutas de caminar/correr comprobadas en todo su barrido.
 - `engine/stress_test.py`: auditoría geométrica (cajas orientadas 3D de cada pieza) sobre planos aleatorios. Últimas pasadas: 0 intersecciones.
 
-**Coste de render (medido, s/fotograma en 2 núcleos ≈ runner de GitHub)**
-| Plano | v1 540p | v2 720p |
-|---|---|---|
-| classroom medium + 8 | 6,6 | 7,2 |
-| stage low + 14 + confeti | 5,0 | 6,8 |
-| street medium + 6 + confeti | 5,1 | 5,7 |
-| bedroom noche | 6,3 | 6,5 |
-| gym closeup | 6,9 | 7,5 |
-| park wide | 3,0 | 4,6 |
-- Media ≈ 6,4 vs 5,5 (+17 %) con un 78 % más de píxeles; el arranque de cada plano baja de 8–26 s a 5–9 s. La clave es Fast GI (ver `library/render_techniques.md`).
+**Coste de render**
+- Local (2 núcleos, s/fotograma, mismo plano): classroom 6,6 → 7,2 · stage 5,0 → 6,8 · street 5,1 → 5,7 · bedroom noche 6,3 → 6,5 · gym 6,9 → 7,5 · park wide 3,0 → 4,6 (v1 540p → v2 720p).
+- CI (runners de GitHub): historia de 76 s a 720p/24 fps = 30,5 · 30,6 · 44,7 min por trozo (v1: 40 min). Con 30 fps (+25 % de fotogramas): ≈ 38–56 min por trozo, media ≈ +15 % sobre v1.
+- La clave es Fast GI (ver `library/render_techniques.md`): paga el 78 % más de píxeles y los 30 fps. El arranque de cada plano baja de 8–26 s a 5–9 s.
+- Render a 720×1280 y **30 fps** (`config.json` → `fps`): cadencia limpia en pantallas de 60 Hz.
 
 **Pipeline**
 - `story.py`: vocabulario nuevo (15 sets, 35 acciones, `action2`, `expr2`, fx y props nuevos), horas del día libres en interiores.

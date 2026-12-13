@@ -10,17 +10,18 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [x] Animaciones nuevas (nod, no, think, cry, scared, bow, eat, drink, stomp, pushup, sneak, swim) y las 23 anteriores rehechas (caminar con peso y pies planos, saltos con agachada, reacciones con variantes).
 - [x] Animación secundaria: respiración, balanceo, parpadeo, boca que se mueve con las palabras del narrador, cabeza que sigue a la cámara o al héroe, público desfasado y variado.
 - [x] Gancho visual en el segundo 0: punch-in de cámara + personaje que entra con rebote (`hook` en el primer plano).
-- [x] Iluminación clave + relleno + contraluz por plano, materiales procedurales, bloom en el montaje, render a 720p.
+- [x] Iluminación clave + relleno + contraluz por plano, materiales procedurales, bloom en el montaje, render a 720p y 30 fps.
+- [x] Whoosh en el segundo 0 bajo el punch-in; coches cruzando la calle al fondo (carril reservado en colisiones).
 
 ## Pendiente (prioridad de arriba abajo)
 1. [ ] Guiones: más gracia, giros mejores; estudiar los vídeos virales del formato. Usar más los sets, acciones y fx nuevos (el prompt ya los ofrece).
-2. [ ] Gancho sonoro en el segundo 0 (golpe/whoosh) sincronizado con el punch-in de cámara.
-3. [ ] Vehículos y figurantes en movimiento al fondo (coche que cruza la calle, gente paseando). Requiere reservar carriles en el sistema de colisiones (`World.add_path`).
+2. [ ] Gancho sonoro más trabajado (golpe grave al aterrizar el punch-in, a 0,4 s).
+3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).
 4. [ ] Interacción entre personajes: chocar la mano, entregar un objeto, sentarse/levantarse (hoy cada personaje actúa en su sitio).
 5. [ ] Transiciones de plano con movimiento (barrido rápido de cámara en los 3 últimos fotogramas) en momentos clave.
 6. [ ] Más variantes por set (distribuciones alternativas de muebles por `set_seed`, no solo colores) y más sets: cafetería, hospital-no, cine, parque de atracciones, granja, espacio.
 7. [ ] Voz: seguir afinando la interpretación (campo `delivery`).
-8. [ ] Probar 30 fps (≈ +25 % de render) cuando el tiempo por trozo lo permita.
+8. [ ] Subir a 864×1536 o 1080p nativo si GitHub da runners más rápidos (hoy sería ≈ +44 % / +125 % de coste).
 9. [ ] Mirada: pupilas que se mueven (hoy solo gira la cabeza) con más variantes de cara.
 10. [ ] Ropa: capuchas, faldas, uniformes por set (profesor, socorrista, cocinero).
 

@@ -14,12 +14,16 @@ fotograma sin el arranque. En esta máquina de pruebas (2 núcleos) los tiempos 
 - Qué dice: tras el primer rebote, Cycles sustituye la iluminación global por AO contra el color del mundo.
 - Aplicación: `render_settings()` → `use_fast_gi`, `fast_gi_method='REPLACE'`, `ao_bounces_render=1`, distancia AO 8.
   En interiores el mundo es un color cálido plano (`kit.indoor_light`) porque solo alimenta ese término ambiental.
-- Coste: aula 8,2 → 4,0 s/fotograma (−51 %). Es lo que paga el salto a 720p. Aspecto: sombras de contacto limpias, look de juguete.
+- Coste: aula 8,2 → 4,0 s/fotograma (−51 %). Es lo que paga el salto a 720p y a 30 fps. Aspecto: sombras de contacto limpias, look de juguete.
 
-### 720×1280 en vez de 540×960 — 2026-12-13
-- Aplicación: resolución por defecto en `render_settings()`; el montaje escala a 1080×1920 (lanczos + unsharp 0,45).
-- Coste: ×1,78 píxeles. Con Fast GI el total queda en ≈ 6,4 s/fotograma de media (v1: 5,5) → +17 % por fotograma, pero el
-  arranque de cada plano baja de 8–26 s a 5–9 s. Variables de entorno para probar: `CV_RES`, `CV_SAMPLES`, `CV_FASTGI=0`, `CV_BOUNCES`.
+### 720×1280 a 30 fps en vez de 540×960 a 24 fps — 2026-12-13
+- Aplicación: resolución por defecto en `render_settings()`; `fps` en `config.json` (lo leen `plan.py`, el director y el montaje);
+  el montaje escala a 1080×1920 (lanczos + unsharp 0,45). 30 fps encaja en pantallas de 60 Hz (cada fotograma 2 refrescos); 24 fps da tirones.
+- Coste medido en CI (run 49160020655, historia de 76 s, 1.834 fotogramas a 24 fps, 4 trozos): 30,5 · 30,6 · 44,7 min por trozo
+  → 4,0–6,0 s/fotograma según el runner que toque (v1: 40 min, ≈ 5,1 s/fotograma a 540p). A 30 fps hay un 25 % más de fotogramas:
+  ≈ 38–56 min por trozo, media ≈ +15 % sobre v1, muy lejos del límite de 180 min.
+- Probado y descartado: 864×1536 (×1,44 píxeles → sumado a los 30 fps se iría a ≈ 55–80 min por trozo, casi el doble que v1).
+- El arranque de cada plano baja de 8–26 s a 5–9 s. Variables para experimentar: `CV_RES`, `CV_SAMPLES`, `CV_FASTGI=0`, `CV_BOUNCES`.
 
 ### Emisivos sin muestreo de luz — 2026-12-13
 - Qué dice: cada material emisivo entra en el árbol de luces; con 6 muestras eso es ruido y tiempo.

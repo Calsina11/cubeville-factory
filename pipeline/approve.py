@@ -74,8 +74,9 @@ def profile():
     return _profile
 
 
-def upload(item, video, when):
-    plats = platforms()
+def upload(item, video, when, only=None):
+    plats = [p for p in platforms() if (only is None or p in only)]
+    if not plats: raise RuntimeError(f"none of {only} is connected in Upload-Post")
     # hashtags in the title are visible on the Short itself; keep the title <= 100 chars
     title = item["title"].strip()
     for h in ["#shorts"] + [h for h in item.get("hashtags", []) if h != "#shorts"][1:3]:
@@ -85,7 +86,7 @@ def upload(item, video, when):
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"),
             ("categoryId", "24"), ("defaultLanguage", "en"), ("defaultAudioLanguage", "en"),
             ("scheduled_date", when.strftime("%Y-%m-%dT%H:%M:%S")), ("timezone", CONFIG["post_timezone"]),
-            ("async_upload", "true"), ("request_id", f"cubeville-{item['run_id']}-{item['idx']}")]
+            ("async_upload", "true"), ("request_id", f"cubeville-{item['run_id']}-{item['idx']}{'-' + '-'.join(plats) if only else ''}")]
     if item.get("first_comment"):
         data.append(("first_comment", item["first_comment"][:300]))
     if "instagram" in plats:
@@ -96,7 +97,7 @@ def upload(item, video, when):
     with open(video, "rb") as f:
         r = requests.post("https://api.upload-post.com/api/upload",
                           headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}",
-                                   "Idempotency-Key": f"cubeville-{item['run_id']}-{item['idx']}"},
+                                   "Idempotency-Key": f"cubeville-{item['run_id']}-{item['idx']}{'-' + '-'.join(plats) if only else ''}"},
                           data=data, files={"video": ("video.mp4", f, "video/mp4")}, timeout=600)
     try: j = r.json()
     except Exception: j = {"raw": r.text[:500]}

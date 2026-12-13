@@ -1,0 +1,35 @@
+name: repost
+# Push to branch repost-now -> publishes the videos listed in state/repost.json on extra platforms.
+on:
+  push:
+    branches: [repost-now]
+permissions:
+  contents: write
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  repost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: {group: state-writer, cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - name: Repost
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python pipeline/repost.py 2>&1 | tee /tmp/job.log
+      - name: Report
+        if: always()
+        run: .github/scripts/report.sh repost /tmp/job.log state/repost.json
+      - name: Save state
+        if: always()
+        run: .github/scripts/save_state.sh "repost" state/repost.json

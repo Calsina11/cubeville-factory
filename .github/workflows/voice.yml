@@ -25,4 +25,4 @@ jobs:
           python pipeline/voice_test.py samples/story_trophy.json out/voice 2>&1 | tee out/voice/log.txt
       - name: Report
         if: always()
-        run: .github/scripts/report.sh voice out/voice/log.txt out/voice/A_kokoro_actual.mp3 out/voice/B_gemini_Puck.mp3 out/voice/C_gemini_Fenrir.mp3 out/voice/D_gemini_Puck_sin_acelerar.mp3
+        run: .github/scripts/report.sh voice out/voice/log.txt out/voice/E_gemini_Puck_completa.mp3 out/voice/F_gemini_Fenrir_completa.mp3

@@ -18,18 +18,19 @@ runs:
       uses: actions/cache@v4
       with:
         path: ~/.cache/pip
-        key: pip-${{ runner.os }}-${{ inputs.blender }}-${{ inputs.tts }}-v3
+        key: pip-${{ runner.os }}-${{ inputs.blender }}-${{ inputs.tts }}-v4
     - name: Python packages
       shell: bash
       run: |
         set -o pipefail
         pip install -q numpy requests cairocffi pillow 2>&1 | tee -a /tmp/setup.log
         if [ "${{ inputs.blender }}" = "true" ]; then pip install -q bpy==5.3.1 2>&1 | tee -a /tmp/setup.log; fi
-        if [ "${{ inputs.tts }}" = "true" ]; then pip install -q "kokoro>=0.9" soundfile 2>&1 | tee -a /tmp/setup.log; fi
+        if [ "${{ inputs.tts }}" = "true" ]; then pip install -q "kokoro>=0.9" soundfile faster-whisper 2>&1 | tee -a /tmp/setup.log; fi
         python --version >> /tmp/setup.log
     - name: Cache Kokoro model
       if: inputs.tts == 'true'
       uses: actions/cache@v4
       with:
         path: ~/.cache/huggingface
-        key: hf-kokoro-v1
+        key: hf-kokoro-whisper-v2
+        restore-keys: hf-kokoro-

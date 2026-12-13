@@ -104,6 +104,108 @@ def tts_gemini(text, out_wav, delivery=""):
     raise RuntimeError(f"gemini tts failed: {last}")
 
 
+# ---------------------------------------------------------------- Gemini: whole story in ONE request (avoids 429 rate limits)
+GEM_SPEED = float(os.environ.get("CUBE_SPEEDUP_GEMINI", "1.10"))
+
+
+def _gem_request(prompt, out_wav, tries=4):
+    import urllib.request, base64, time as _t
+    key = os.environ["GEMINI_API_KEY"]
+    model = _gem_pick(key)
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEM_VOICE}}}}}
+    last = None
+    for attempt in range(tries):
+        try:
+            r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                       data=json.dumps(body).encode(),
+                                       headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            j = json.load(urllib.request.urlopen(r, timeout=300))
+            part = j["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = base64.b64decode(part["data"])
+            m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
+            with wave.open(out_wav, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(int(m.group(1)) if m else 24000); w.writeframes(pcm)
+            return
+        except Exception as e:
+            last = e
+            wait = 65 if "429" in str(e) else 6 * (attempt + 1)
+            print(f"[tts] gemini attempt {attempt + 1} failed ({e}); retry in {wait}s"); _t.sleep(wait)
+    raise RuntimeError(f"gemini tts failed: {last}")
+
+
+def _whisper_words(wav):
+    from faster_whisper import WhisperModel
+    m = WhisperModel(os.environ.get("CUBE_WHISPER", "base.en"), device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(wav, word_timestamps=True, language="en", vad_filter=False, beam_size=1)
+    return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
+
+
+def _seq_align(script_words, heard):
+    """script_words: list of words; heard: [(w,s,e)]. Returns [(s,e)|None] per script word (monotonic)."""
+    norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    out, j = [], 0
+    for w in script_words:
+        k0 = norm(w); hit = None
+        for k in range(j, min(j + 6, len(heard))):
+            h = norm(heard[k][0])
+            if h and k0 and (h == k0 or h.startswith(k0) or k0.startswith(h)):
+                hit = k; break
+        if hit is None:
+            out.append(None)
+        else:
+            out.append((heard[hit][1], heard[hit][2])); j = hit + 1
+    # interpolate gaps
+    n = len(out); known = [i for i in range(n) if out[i]]
+    if not known: return None
+    for i in range(n):
+        if out[i]: continue
+        a = max([k for k in known if k < i], default=None); b = min([k for k in known if k > i], default=None)
+        if a is None: s = max(0.0, out[b][0] - 0.3 * (b - i)); out[i] = (s, s + 0.25)
+        elif b is None: s = out[a][1] + 0.3 * (i - a); out[i] = (s, s + 0.25)
+        else:
+            t0, t1 = out[a][1], out[b][0]; f = (i - a) / (b - a); s = t0 + (t1 - t0) * f
+            out[i] = (s, s + max(0.08, (t1 - t0) / (b - a) * 0.9))
+    return out
+
+
+def gemini_story_segments(story, workdir):
+    """One TTS call for the whole script; split back into per-line wavs + word stamps (relative to each piece)."""
+    lines = story["lines"]
+    script = "\n".join(f"{i + 1}. [{l.get('delivery') or 'natural'}] {speakable(l['text'])}" for i, l in enumerate(lines))
+    prompt = (DIRECTION + "Read this script from start to finish as one continuous performance. Each numbered line has a "
+              "delivery cue in square brackets: ACT it (emotion, pace, emphasis) but NEVER read the cue or the number aloud. "
+              "Leave a short beat between lines. React like a storyteller: build suspense, land punchlines, sound amazed, "
+              "shocked or sarcastic where it fits.\n\n" + script)
+    full = os.path.join(workdir, "gemini_full.wav")
+    _gem_request(prompt, full)
+    heard = _whisper_words(full)
+    words, owner = [], []
+    for i, l in enumerate(lines):
+        for w in l["text"].split(): words.append(w); owner.append(i)
+    st = _seq_align(words, heard)
+    if not st: raise RuntimeError("alignment failed")
+    total = _dur(full); res = []
+    spans = []
+    for i in range(len(lines)):
+        idx = [k for k in range(len(words)) if owner[k] == i]
+        spans.append((st[idx[0]][0], st[idx[-1]][1]) if idx else None)
+    for i, l in enumerate(lines):
+        if not spans[i]: raise RuntimeError(f"line {i} not aligned")
+        s, e = spans[i]
+        prev_e = spans[i - 1][1] if i else 0.0
+        nxt_s = spans[i + 1][0] if i + 1 < len(lines) else total
+        a = max(prev_e + (s - prev_e) * 0.5, s - 0.12, 0.0)
+        b = min(e + (nxt_s - e) * 0.5, e + 0.18, total)
+        raw = os.path.join(workdir, f"line{i:02d}_raw.wav")
+        _run(["ffmpeg", "-y", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", raw])
+        tw = [(words[k], st[k][0] - a, st[k][1] - a) for k in range(len(words)) if owner[k] == i]
+        res.append((raw, tw))
+    print(f"[tts] gemini single-call OK: {total:.1f}s audio, {len(heard)} words heard / {len(words)} script")
+    return res
+
+
 def tts(text, out_wav, backend, delivery=""):
     if backend == "gemini":
         try:
@@ -178,21 +280,30 @@ def narrate(story, workdir, backend="espeak"):
     """Creates narration.wav and returns timeline: per line start/end + words."""
     os.makedirs(workdir, exist_ok=True)
     parts, timeline, t = [], [], 0.0
+    pre, speed = None, SPEEDUP
+    if backend == "gemini":
+        try:
+            pre = gemini_story_segments(story, workdir); speed = GEM_SPEED
+        except Exception as e:
+            print("[tts] gemini story failed, falling back to kokoro:", e); backend = "kokoro"
     for i, line in enumerate(story["lines"]):
         raw = os.path.join(workdir, f"line{i:02d}_raw.wav")
         fast = os.path.join(workdir, f"line{i:02d}.wav")
-        tw = tts(speakable(line["text"]), raw, backend, line.get("delivery", ""))
+        if pre:
+            raw, tw = pre[i]
+        else:
+            tw = tts(speakable(line["text"]), raw, backend, line.get("delivery", ""))
         trim = "" if tw else ("silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"
                               "stop_threshold=-45dB:stop_duration=0.25,")
         # speed+pitch up together, resample to 44.1k stereo
         _run(["ffmpeg", "-y", "-i", raw, "-af",
-              f"{trim}aresample=44100,asetrate={int(44100 * SPEEDUP)},aresample=44100,"
+              f"{trim}aresample=44100,asetrate={int(44100 * speed)},aresample=44100,"
               f"highpass=f=90,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,volume=1.6",
               "-ac", "2", fast])
         d = _dur(fast)
         pause = GAP + float(line.get("pause_after", 0))
         timeline.append({"i": i, "start": round(t, 3), "end": round(t + d, 3), "speech_end": round(t + d, 3),
-                         "words": align(line["text"], [(w, s / SPEEDUP, e / SPEEDUP) for w, s, e in tw] if tw else None, t, d),
+                         "words": align(line["text"], [(w, s / speed, e / speed) for w, s, e in tw] if tw else None, t, d),
                          "silence": bool(line.get("silence")),
                          "pause": pause})
         parts.append((fast, pause)); t += d + pause

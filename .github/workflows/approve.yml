@@ -1,6 +1,8 @@
 name: approve
 # Checks Telegram every ~10 min: ✅ = schedule on YouTube (Upload-Post), ❌ = discard.
 on:
+  push:
+    branches: [approve-now]   # push to this branch = check Telegram right now
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:

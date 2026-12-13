@@ -1,0 +1,16 @@
+[render] s000 street/wide 36f in 137s
+[render] s003 bedroom/medium 38f in 257s
+[render] s005 classroom/ots 49f in 412s
+[render] s013 park/full 38f in 107s
+[render] s017 bedroom/medium 49f in 294s
+[render] s027 street/crowd 35f in 167s
+[render] s036 stage/full 40f in 177s
+[render] s038 stage/low 33f in 152s
+[render] s039 stage/closeup 32f in 209s
+[render] s041 stage/closeup 45f in 292s
+[render] s048 street/closeup 29f in 144s
+[render] s049 street/medium 30f in 118s
+
+real	41m5.914s
+user	157m50.827s
+sys	1m6.361s

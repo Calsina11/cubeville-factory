@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/run_story.py", line 67, in <module>
+    do_assemble(sys.argv[2], sys.argv[3])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/run_story.py", line 54, in do_assemble
+    assemble(story, shots, timeline, os.path.join(wd, "audio", "narration.wav"), os.path.join(wd, "renders"),
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             os.path.join(wd, "captions.ass"), out, wd)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/assemble.py", line 17, in assemble
+    raise RuntimeError(f"missing frames for shot {s['id']}")
+RuntimeError: missing frames for shot s002

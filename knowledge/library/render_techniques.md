@@ -21,7 +21,7 @@ fotograma sin el arranque. En esta máquina de pruebas (2 núcleos) los tiempos 
   el montaje escala a 1080×1920 (lanczos + unsharp 0,45). 30 fps encaja en pantallas de 60 Hz (cada fotograma 2 refrescos); 24 fps da tirones.
 - Coste medido en CI (run 49160020655, historia de 76 s, 1.834 fotogramas a 24 fps, 4 trozos): 30,5 · 30,6 · 44,7 min por trozo
   → 4,0–6,0 s/fotograma según el runner que toque (v1: 40 min, ≈ 5,1 s/fotograma a 540p). A 30 fps hay un 25 % más de fotogramas:
-  ≈ 38–56 min por trozo, media ≈ +15 % sobre v1, muy lejos del límite de 180 min.
+  medido en el run final 49166304130 (2.294 fotogramas): 38 · 51 · 59 · 55 min por trozo, sin errores; muy lejos del límite de 180 min.
 - Probado y descartado: 864×1536 (×1,44 píxeles → sumado a los 30 fps se iría a ≈ 55–80 min por trozo, casi el doble que v1).
 - El arranque de cada plano baja de 8–26 s a 5–9 s. Variables para experimentar: `CV_RES`, `CV_SAMPLES`, `CV_FASTGI=0`, `CV_BOUNCES`.
 
@@ -93,3 +93,10 @@ fotograma sin el arranque. En esta máquina de pruebas (2 núcleos) los tiempos 
 ### Bloom barato en ffmpeg — 2026-12-13
 - Aplicación: `assemble.py` separa una copia a 1/4, se queda con las luces altas (`curves`), la desenfoca (`gblur`) y la
   mezcla en modo screen al 35 % **en RGB** (`format=gbrp`; en YUV tiñe de morado). Coste despreciable frente al compositor de Blender.
+
+## Fichas de hemeroteca (pendientes de aplicar)
+
+- 2026-12-13 · https://irendering.net/blender-cycles-denoising-animation-oidn-optix/ (16-nov-2026, act. 2-dic) + https://studio.blender.org/blog/denoising-sprite-fright · Parpadeo (flicker) del denoiser en animación = pocas muestras: el denoiser "adivina" distinto cada fotograma. Recomendado: OIDN con pases Albedo+Normal, Prefilter Accurate; "Use Animated Seed" activado; Noise Threshold típico 0,1-0,001; "fix the noise first, then denoise". Blender Studio: con cámara en movimiento el patrón de ruido se desliza; triplicar muestras apenas ayudó; doblar resolución y bajar muestras mejoró el detalle pequeño; OIDN no hace denoise temporal. · APLICAR en director.py: comprobar que usamos denoising_input_passes='RGB_ALBEDO_NORMAL', prefilter ACCURATE y seed animada; si hay flicker en paredes lisas, bajar adaptive_threshold antes que subir samples. Coste: casi nulo (los pases auxiliares son baratos).
+- 2026-12-13 · https://www.strayspark.studio/blog/blender-camera-shake-guide-2026 (6-jun-2026) · Cámara en mano sutil: modificador Noise de F-curve en los canales de rotación con Phase distinta por canal y Strength pequeña, o un driver por fotograma (radianes): 0.004*sin(#frame*0.20) + 0.0015*sin(#frame*1.30+2.0), con término noise() para que no sea periódico; entrada suave de 8-12 fotogramas. OJO: una restricción Track To sobrescribe la rotación cada fotograma (la sacudida de rotación no se ve; la de posición sí). · APLICAR en director.py (hoy amp 0,05 "shake" / 0,012 resto en la línea ~155): si la cámara usa restricción de seguimiento, aplicar el ruido a la posición o a un empty padre; dos senos de frecuencias no múltiplos + rampa de entrada en vez de ruido uniforme, para que el movimiento se sienta de operador y no tembloroso.
+
+Nota de la sesión del motor v2 (2026-12-13): ya usamos OIDN con Albedo+Normal; siguen pendientes prefilter ACCURATE (medir coste) y `use_animated_seed`. La sacudida de cámara ya es suma de senos de frecuencias no múltiplos aplicada a la posición (`camera.py`), con decaimiento en los planos `shake`.

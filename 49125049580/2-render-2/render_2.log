@@ -1,0 +1,12 @@
+[render] s000 street/wide 34f in 76s
+[render] s002 street/closeup 31f in 97s
+[render] s003 street/medium 35f in 87s
+[render] s009 park/full 54f in 102s
+[render] s021 stage/ots 30f in 78s
+[render] s027 bleachers/closeup 47f in 111s
+[render] s028 stage/medium 41f in 154s
+[render] s030 bleachers/closeup 29f in 91s
+
+real	13m17.117s
+user	49m41.297s
+sys	0m40.217s

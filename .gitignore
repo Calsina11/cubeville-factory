@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+build/
+out/
+__pycache__/
+*.pyc

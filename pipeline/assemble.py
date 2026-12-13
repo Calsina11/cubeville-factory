@@ -1,0 +1,49 @@
+"""Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
+import os, glob, subprocess, json, random
+from audio import music, sfx_whoosh, sfx_boom, sfx_ding, _dur
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, "assets", "fonts")
+
+
+def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, workdir, seed=0):
+    rnd = random.Random(seed)
+    seq = os.path.join(workdir, "seq"); os.makedirs(seq, exist_ok=True)
+    for f in glob.glob(os.path.join(seq, "*.jpg")): os.remove(f)
+    k = 0
+    for s in shots:
+        frames = sorted(glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg")))
+        if not frames:
+            raise RuntimeError(f"missing frames for shot {s['id']}")
+        frames = (frames + [frames[-1]] * s["frames"])[: s["frames"]]
+        for fr in frames:
+            k += 1; os.symlink(os.path.abspath(fr), os.path.join(seq, f"{k:06d}.jpg"))
+    total = _dur(narration)
+    # music with drop-outs on 'silence' lines
+    sil = [(seg["speech_end"], seg["speech_end"] + seg["pause"]) for seg in timeline if seg.get("silence")]
+    mus = music(total + 0.6, os.path.join(workdir, "music.wav"), seed=seed, silences=sil)
+    wh = sfx_whoosh(os.path.join(workdir, "whoosh.wav"), seed); bo = sfx_boom(os.path.join(workdir, "boom.wav"))
+    di = sfx_ding(os.path.join(workdir, "ding.wav"))
+    cuts = [s["start"] for s in shots[1:]]
+    events = [(t, wh, 0.35) for t in cuts if rnd.random() < 0.35]
+    for seg in timeline:
+        if seg.get("silence"):
+            events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))
+    inputs = ["-framerate", "24", "-i", os.path.join(seq, "%06d.jpg"), "-i", narration, "-i", mus]
+    for t, p, g in events: inputs += ["-i", p]
+    af = ["[1:a]volume=1.0,asplit=2[nar][key]", "[2:a]volume=0.32[mus0]",
+          "[mus0][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=250[mus]"]
+    mixl = "[nar][mus]"
+    for i, (t, p, g) in enumerate(events):
+        ms = int(t * 1000); af.append(f"[{3 + i}:a]adelay={ms}|{ms},volume={g}[e{i}]"); mixl += f"[e{i}]"
+    af.append(f"{mixl}amix=inputs={2 + len(events)}:normalize=0:dropout_transition=0,alimiter=limit=0.95,"
+              f"loudnorm=I=-14:TP=-1.0:LRA=11[aout]")
+    ass = ass_path.replace(":", r"\:")
+    vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.6:3:3:0.0,"
+          f"ass='{ass}':fontsdir='{FONTS}',format=yuv420p")
+    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(af) + f";[0:v]{vf}[vout]",
+           "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+           "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart",
+           "-t", f"{total + 0.4:.2f}", out_mp4]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    return out_mp4

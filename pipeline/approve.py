@@ -1,0 +1,121 @@
+"""Poll Telegram for ✅/❌ taps; schedule approved videos on YouTube Shorts via Upload-Post.
+
+Runs every ~10 minutes from GitHub Actions. Needs TELEGRAM_BOT_TOKEN, UPLOAD_POST_API_KEY, GITHUB_TOKEN, GITHUB_REPOSITORY.
+"""
+import os, sys, json, io, zipfile, datetime, tempfile, requests
+from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tg
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+QDIR = os.path.join(ROOT, "state", "queue")
+CONFIG = json.load(open(os.path.join(ROOT, "config.json")))
+TZ = ZoneInfo(CONFIG["post_timezone"])
+
+
+def gh(path, **kw):
+    r = requests.get(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}",
+                     headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"},
+                     timeout=120, **kw)
+    r.raise_for_status(); return r
+
+
+def fetch_video(run_id, idx):
+    arts = gh(f"actions/runs/{run_id}/artifacts?per_page=100").json()["artifacts"]
+    art = next(a for a in arts if a["name"] == f"video-{idx}")
+    z = zipfile.ZipFile(io.BytesIO(gh(f"actions/artifacts/{art['id']}/zip").content))
+    name = next(n for n in z.namelist() if n.endswith(".mp4") and not n.endswith("_tg.mp4"))
+    path = os.path.join(tempfile.mkdtemp(), "video.mp4"); open(path, "wb").write(z.read(name))
+    return path
+
+
+def next_slot(q):
+    """Next free posting slot (local times from config), at least 20 minutes from now."""
+    taken = {i.get("scheduled") for i in q["items"].values() if i.get("scheduled")}
+    now = datetime.datetime.now(TZ) + datetime.timedelta(minutes=20)
+    day = now.date()
+    for _ in range(30):
+        for hhmm in CONFIG["post_slots"]:
+            h, m = map(int, hhmm.split(":"))
+            t = datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=TZ)
+            if t > now and t.strftime("%Y-%m-%dT%H:%M:%S") not in taken:
+                return t
+        day += datetime.timedelta(days=1)
+    return now + datetime.timedelta(hours=1)
+
+
+def upload(item, video, when):
+    data = [("user", CONFIG["upload_post_profile"]), ("platform[]", "youtube"),
+            ("title", item["title"][:100]), ("description", item["description"][:4900]),
+            ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"),
+            ("categoryId", "24"), ("defaultLanguage", "en"), ("defaultAudioLanguage", "en"),
+            ("scheduled_date", when.strftime("%Y-%m-%dT%H:%M:%S")), ("timezone", CONFIG["post_timezone"]),
+            ("async_upload", "true"), ("request_id", f"cubeville-{item['run_id']}-{item['idx']}")]
+    for t in item.get("tags", [])[:10]:
+        data.append(("tags[]", t))
+    with open(video, "rb") as f:
+        r = requests.post("https://api.upload-post.com/api/upload",
+                          headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}",
+                                   "Idempotency-Key": f"cubeville-{item['run_id']}-{item['idx']}"},
+                          data=data, files={"video": ("video.mp4", f, "video/mp4")}, timeout=600)
+    try: j = r.json()
+    except Exception: j = {"raw": r.text[:500]}
+    if r.status_code >= 300 or j.get("success") is False:
+        raise RuntimeError(f"upload-post {r.status_code}: {json.dumps(j)[:600]}")
+    return j
+
+
+def main():
+    st = tg.load_state()
+    q = {"items": {}}
+    os.makedirs(QDIR, exist_ok=True)
+    for fn in os.listdir(QDIR):
+        if fn.endswith(".json"):
+            it = json.load(open(os.path.join(QDIR, fn))); q["items"][f"{it['run_id']}:{it['idx']}"] = it
+    ups = tg.updates(st)
+    for u in ups:
+        msg = u.get("message")
+        if msg and msg.get("text", "").strip().lower() in ("/estado", "estado", "/status"):
+            pend = [i for i in q["items"].values() if i["status"] == "pending"]
+            sch = sorted([i for i in q["items"].values() if i["status"] == "scheduled"], key=lambda i: i["scheduled"])
+            lines = [f"⏳ Pendientes de revisar: {len(pend)}", f"📅 Programados: {len(sch)}"]
+            lines += [f"  · {i['scheduled'][5:16].replace('T', ' ')} — {i['title'][:45]}" for i in sch[-8:]]
+            tg.send(st, "\n".join(lines))
+        cb = u.get("callback_query")
+        if not cb: continue
+        try:
+            action, key = cb["data"].split("|", 1)
+        except ValueError:
+            continue
+        item = q["items"].get(key)
+        if not item or item["status"] not in ("pending", "error"):
+            tg.answer(cb["id"], "Ya estaba gestionado"); continue
+        chat = cb["message"]["chat"]["id"]; mid = cb["message"]["message_id"]
+        if action == "no":
+            item["status"] = "discarded"; tg.answer(cb["id"], "Descartado")
+            tg.edit_caption(chat, mid, item["caption"] + "\n\n❌ <b>Descartado</b>")
+            continue
+        tg.answer(cb["id"], "Subiendo a YouTube…")
+        try:
+            video = fetch_video(item["run_id"], item["idx"])
+            when = next_slot(q)
+            res = upload(item, video, when)
+            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"),
+                        upload_response={k: res.get(k) for k in ("request_id", "job_id", "post_id", "success")})
+            local = when.astimezone(ZoneInfo("Europe/Madrid"))
+            tg.edit_caption(chat, mid, item["caption"] + f"\n\n✅ <b>Programado</b> para el {local:%d/%m a las %H:%M} (hora España)")
+        except Exception as e:
+            item["status"] = "error"; item["error"] = str(e)[:500]
+            tg.edit_caption(chat, mid, item["caption"] + f"\n\n⚠️ Error al subir: {str(e)[:200]}\nPulsa ✅ otra vez más tarde.")
+            tg._api("editMessageReplyMarkup", chat_id=chat, message_id=mid,
+                    reply_markup={"inline_keyboard": [[{"text": "✅ Reintentar", "callback_data": f"ok|{key}"},
+                                                       {"text": "❌ Descartar", "callback_data": f"no|{key}"}]]})
+            print("[approve] error", e)
+    for it in q["items"].values():
+        json.dump(it, open(os.path.join(QDIR, f"{it['run_id']}-{it['idx']}.json"), "w"), indent=1)
+    tg.save_state(st)
+    print(f"[approve] processed {len(ups)} updates")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,191 @@
+"""Write 'In this town...' stories with Gemini, as JSON the engine understands.
+
+python pipeline/story.py N OUT_DIR          (needs GEMINI_API_KEY)
+"""
+import os, sys, json, random, re, time, datetime, urllib.request, urllib.error
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HISTORY = os.path.join(ROOT, "state", "history.json")
+API = "https://generativelanguage.googleapis.com/v1beta"
+PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
+
+SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop"]
+TIMES = ["day", "sunset", "night", "indoor"]
+ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm",
+           "shock", "sit", "study", "sleep", "fall", "spin", "wave", "stare", "laugh", "phone"]
+EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "neutral"]
+CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top"]
+MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static"]
+PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones"]
+FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat"]
+THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "weather", "holidays and Christmas", "pets",
+          "music and dancing", "video games", "family", "first jobs", "gym and fitness", "manners and politeness", "birthdays",
+          "shopping", "homework", "talent shows", "time and clocks", "gravity and physics", "colors", "voices and sounds",
+          "friendship", "winter and snow", "summer", "fame", "rules and laws", "breakfast", "transport"]
+
+PROMPT = """You write viral YouTube Shorts in the "In this town" format: a deadpan kid narrator describes a town with one absurd rule, and how HE is the exception.
+Write ONE new story, theme hint: "{theme}". Audience: English-speaking teens/young adults. Family-friendly: no violence, romance, real people, real brands, politics, religion, drugs or the word "Roblox".
+
+STRUCTURE (follow it, about 18-24 short lines, 160-210 words total, ~65-80 seconds narrated):
+1. Rule: "In this town, everybody <does X>." then "Everybody... except me." (hook in the FIRST line)
+2. Proof: 2-4 punchy absurd examples of townspeople living the rule (named locals, one line each, often ending in a one-word punchline).
+3. The narrator's problem with a concrete number ("Twelve years. Zero ...").
+4. The plan + the grind montage, including the exact line "Huss. Huss. Huss." once.
+5. The big day (an event, contest or moment everyone watches).
+6. The win: short line with a number, then a silent beat ("silence": true on that line).
+7. A callback line to an earlier joke.
+8. Final twist where the whole town flips (last line 2-9 words, deadpan).
+Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
+
+Already used rules (do NOT repeat or closely resemble): {used}
+
+VISUALS: every line has 1-2 "shots". Use ONLY these values:
+- set: {sets}   time: {times} (indoor sets -> "indoor"; bedroom can be "night")
+- hero.action / crowd.action: {actions}  (sit/study only in classroom or bedroom; sleep in bedroom; lift in gym)
+- hero.expr / crowd.expr: {exprs}
+- camera: {cams}   move: {moves}
+- hero.prop / crowd.prop (optional): {props}
+- fx (optional list): {fx}
+- crowd.count 0-14 (0 = hero alone), crowd.hats: "party" | "random" | "none"
+The hero is the narrator by default. When a line shows another townsperson, set hero.look to describe them:
+  {{"shirt": "#hex", "pants": "#hex", "hat_style": "hair|cap|beanie|party|none", "hat": "#hex", "hair": "#hex", "pattern": null or ["stripes|dots|stars|checker|knit", "#base", "#accent"], "logo": false}}
+Vary cameras a lot (closeup reactions, low angle for the win, crowd shots for the town). Match expressions to the line.
+
+Return ONLY JSON:
+{{"rule": "<the absurd rule, short>",
+  "youtube_title": "<max 70 chars, starts with 'In this town', may end with one emoji>",
+  "description": "<1-2 sentences + 4-6 hashtags incl. #shorts>",
+  "tags": ["5-8 tags"],
+  "festive": false,
+  "lines": [{{"text": "...", "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
+             "shots": [{{"set": "...", "time": "...", "hero": {{"action": "...", "expr": "...", "prop": null}},
+                        "crowd": {{"count": 0, "action": "...", "expr": "...", "hats": "random"}}, "camera": "...", "move": "...", "fx": []}}]}}]}}
+"""
+
+
+def _req(url, body=None, key=None, timeout=120):
+    data = json.dumps(body).encode() if body is not None else None
+    r = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    with urllib.request.urlopen(r, timeout=timeout) as resp:
+        return json.loads(resp.read())
+
+
+def pick_models(key):
+    try:
+        ms = _req(f"{API}/models?pageSize=200", key=key).get("models", [])
+        names = [m["name"].split("/")[-1] for m in ms if "generateContent" in m.get("supportedGenerationMethods", [])]
+    except Exception as e:
+        print("[story] list models failed:", e); names = []
+    out = [m for m in PREFERRED if m in names] or [m for m in names if "flash" in m and "image" not in m and "tts" not in m
+                                                    and "lite" not in m][:3] or PREFERRED
+    return out
+
+
+def generate(key, theme, used, models):
+    prompt = PROMPT.format(theme=theme, used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
+                           actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
+                           props=", ".join(PROPS), fx=", ".join(FX))
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 1.05}}
+    last = None
+    for m in models:
+        for attempt in range(3):
+            try:
+                r = _req(f"{API}/models/{m}:generateContent", body, key)
+                txt = r["candidates"][0]["content"]["parts"][0]["text"]
+                txt = re.sub(r"^```(json)?|```$", "", txt.strip())
+                return json.loads(txt), m
+            except urllib.error.HTTPError as e:
+                last = f"{m}: HTTP {e.code} {e.read()[:300]}"
+                if e.code in (404, 400): break
+                time.sleep(4 * (attempt + 1))
+            except Exception as e:
+                last = f"{m}: {e}"; time.sleep(3)
+    raise RuntimeError(f"Gemini failed: {last}")
+
+
+def _pick(v, allowed, default):
+    return v if v in allowed else default
+
+
+def sanitize(st):
+    """Force every value into the engine's vocabulary so a creative model can't break a render."""
+    lines = []
+    for ln in st.get("lines", []):
+        text = str(ln.get("text", "")).strip()
+        if not text: continue
+        shots = []
+        for sh in (ln.get("shots") or [{}])[:2]:
+            s = sh if isinstance(sh, dict) else {}
+            set_ = _pick(s.get("set"), SETS, "street")
+            time_ = _pick(s.get("time"), TIMES, "day")
+            if set_ in ("classroom", "gym", "shop"): time_ = "indoor"
+            if set_ == "bedroom" and time_ not in ("indoor", "night"): time_ = "indoor"
+            if set_ in ("street", "park", "bleachers") and time_ == "indoor": time_ = "day"
+            h = s.get("hero") if isinstance(s.get("hero"), dict) else {}
+            c = s.get("crowd") if isinstance(s.get("crowd"), dict) else {}
+            hero = {"action": _pick(h.get("action"), ACTIONS, "talk"), "expr": _pick(h.get("expr"), EXPRS, "happy")}
+            if h.get("prop") in PROPS: hero["prop"] = h["prop"]
+            if isinstance(h.get("look"), dict):
+                lk = {k: v for k, v in h["look"].items() if k in ("shirt", "pants", "hat_style", "hat", "hair", "pattern", "logo")}
+                for k in ("shirt", "pants", "hat", "hair"):
+                    if k in lk and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(lk[k])): lk.pop(k)
+                if lk.get("hat_style") not in ("hair", "cap", "beanie", "party", "none"): lk.pop("hat_style", None)
+                p = lk.get("pattern")
+                if not (isinstance(p, list) and len(p) == 3 and p[0] in ("stripes", "dots", "stars", "checker", "knit")
+                        and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(x)) for x in p[1:])): lk["pattern"] = None
+                lk["logo"] = False
+                lk.setdefault("hat_style", "hair")
+                hero["look"] = lk
+            if hero["action"] in ("sit", "study", "sleep") and set_ not in ("classroom", "bedroom"): hero["action"] = "talk"
+            if hero["action"] == "sleep" and set_ != "bedroom": hero["action"] = "idle"
+            if hero["action"] == "lift" and set_ != "gym": hero["action"] = "cheer"
+            try: cnt = max(0, min(14, int(c.get("count", 0))))
+            except Exception: cnt = 0
+            crowd = {"count": cnt, "action": _pick(c.get("action"), ACTIONS, "idle"), "expr": _pick(c.get("expr"), EXPRS, "happy"),
+                     "hats": _pick(c.get("hats"), ["party", "random", "none"], "random")}
+            if crowd["action"] in ("sleep", "walk", "run", "fall", "spin"): crowd["action"] = "cheer" if crowd["action"] == "spin" else "idle"
+            if c.get("prop") in PROPS: crowd["prop"] = c["prop"]
+            fx = [f for f in (s.get("fx") or []) if f in FX][:2]
+            shots.append({"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
+                          "move": _pick(s.get("move"), MOVES, "push"), "fx": fx})
+        emph = [re.sub(r"[^A-Za-z0-9]", "", str(e)).upper() for e in (ln.get("emph") or [])][:2]
+        lines.append({"text": text, "emph": [e for e in emph if e], "silence": bool(ln.get("silence")),
+                      "pause_after": 0.9 if ln.get("silence") else min(0.6, max(0.0, float(ln.get("pause_after") or 0))),
+                      "shots": shots})
+    if len(lines) < 8: raise ValueError("story too short")
+    st["lines"] = lines
+    st["youtube_title"] = str(st.get("youtube_title") or ("In this town, " + st.get("rule", "")))[:95]
+    st["tags"] = [str(t)[:30] for t in (st.get("tags") or [])][:10]
+    st["festive"] = bool(st.get("festive"))
+    return st
+
+
+def main():
+    n = int(sys.argv[1]); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
+    key = os.environ["GEMINI_API_KEY"]
+    hist = json.load(open(HISTORY)) if os.path.exists(HISTORY) else {"rules": []}
+    models = pick_models(key); print("[story] models:", models)
+    today = datetime.date.today().isoformat()
+    themes = random.sample(THEMES, n)
+    if datetime.date.today().month == 12 and n > 1: themes[0] = "holidays and Christmas"
+    made = 0
+    for i, theme in enumerate(themes):
+        for attempt in range(3):
+            try:
+                st, model = generate(key, theme, hist["rules"], models)
+                st = sanitize(st)
+                st["id"] = f"{today}-{i + 1}"; st["theme"] = theme; st["model"] = model
+                json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)
+                hist["rules"].append(st.get("rule", "")); made += 1
+                print(f"[story] {st['id']} ({model}): {st['youtube_title']}")
+                break
+            except Exception as e:
+                print(f"[story] attempt {attempt + 1} failed: {e}")
+    hist["rules"] = hist["rules"][-300:]
+    os.makedirs(os.path.dirname(HISTORY), exist_ok=True); json.dump(hist, open(HISTORY, "w"), indent=1)
+    if made == 0: raise SystemExit("no stories generated")
+
+
+if __name__ == "__main__":
+    main()

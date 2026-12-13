@@ -36,7 +36,7 @@ def decal_mat(path):
     b.inputs["Roughness"].default_value = 0.6
     _mats[key] = m; return m
 
-def pattern_mat(path, scale=0.9):
+def pattern_mat(path, scale=0.5):
     """Tiling fabric pattern projected on all faces (box projection, object space)."""
     key = f"pat:{path}:{scale}"
     if key in _mats: return _mats[key]
@@ -118,13 +118,14 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         box(f"{name}_arm{side}", (0.68, 0.72, 1.25), (0, 0, -0.55), shirt, sh, 0.12, shirt_m)
         box(f"{name}_hand{side}", (0.64, 0.68, 0.45), (0, 0, -1.38), skin, sh, 0.14)
         arms[side] = sh
+        arms["hand" + side] = empty(f"{name}_grip{side}", (0, -0.15, -1.45), sh)
     legs = {}
     for side, sx in (("L", -0.44), ("R", 0.44)):
         hp = empty(f"{name}_hip{side}", (sx, 0, 0.0), hips)
         box(f"{name}_leg{side}", (0.8, 0.8, 1.6), (0, 0, -0.8), pants, hp, 0.1)
         legs[side] = hp
     return dict(root=root, hips=hips, neck=neck, armL=arms["L"], armR=arms["R"],
-                legL=legs["L"], legR=legs["R"], faces=faces)
+                legL=legs["L"], legR=legs["R"], faces=faces, handL=arms["handL"], handR=arms["handR"])
 
 def set_expr(rig, expr, frame):
     """Switch facial expression at a given frame."""
@@ -150,7 +151,7 @@ def tree(loc, s=1.0):
     box("leaves2", (1.2 * s, 1.2 * s, 0.8 * s), (0, 0, 3.4 * s), "#5CC760", root, 0.08)
     return root
 
-def setup_scene(sky="#8FD3F5", ground="#7BC96F"):
+def setup_scene(sky="#8FD3F5", ground=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     _mats.clear()
     sc = bpy.context.scene
@@ -168,8 +169,9 @@ def setup_scene(sky="#8FD3F5", ground="#7BC96F"):
     sc.display.render_aa = '8'
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = 0.9
     sc.render.film_transparent = True
-    bpy.ops.mesh.primitive_plane_add(size=200)
-    g = bpy.context.active_object; g.data.materials.append(mat(ground))
+    if ground:
+        bpy.ops.mesh.primitive_plane_add(size=200)
+        g = bpy.context.active_object; g.data.materials.append(mat(ground))
     return sc
 
 def camera(sc, loc, target, lens=35):
@@ -199,3 +201,62 @@ def key_walk(rig, f0, f1, start, end, steps_per_sec=2.2, fps=24):
         for k in ('legL', 'legR', 'armL', 'armR'):
             rig[k].keyframe_insert("rotation_euler", frame=f)
         rig['hips'].keyframe_insert("location", frame=f)
+
+
+# ---------------------------------------------------------------- hand / head props
+def prop(kind, rig):
+    """Attach a prop to the character's right hand (or head). Returns root empty."""
+    h = rig["handR"]; n = rig["neck"]
+    if kind == "phone":
+        r = empty("phone", (0, -0.1, -0.1), h); r.rotation_euler.x = 0.6
+        box("ph", (0.5, 0.08, 0.95), (0, 0, 0), "#1E1E2A", r, 0.04)
+        box("scr", (0.42, 0.02, 0.82), (0, -0.05, 0), "#7FD3F5", r)
+    elif kind == "book":
+        r = empty("book", (0, -0.2, 0), h)
+        box("cover", (0.9, 0.25, 1.2), (0, 0, 0), "#E8553A", r, 0.03); box("pages", (0.8, 0.2, 1.1), (0.06, 0, 0), "#FFFFFF", r)
+    elif kind == "trophy":
+        r = empty("trophy", (0, -0.25, 0.1), h)
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.25, radius2=0.6, depth=0.8, location=(0, 0, 0.75))
+        c = bpy.context.active_object; c.parent = r; c.data.materials.append(mat("#FFC93B")); bpy.ops.object.shade_smooth()
+        box("stem", (0.15, 0.15, 0.4), (0, 0, 0.2), "#FFC93B", r); box("base", (0.6, 0.6, 0.2), (0, 0, 0), "#8A5A33", r)
+    elif kind == "pizza":
+        r = empty("pizza", (0, -0.3, 0.1), h); r.rotation_euler.x = -0.4
+        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.6, depth=0.1, location=(0, 0, 0))
+        c = bpy.context.active_object; c.parent = r; c.data.materials.append(mat("#F5C04A")); c.rotation_euler.x = math.pi / 2
+        for k in range(3): box("pep", (0.14, 0.05, 0.14), (-0.15 + k * 0.15, -0.06, 0.1 - k * 0.12), "#C8323C", r)
+    elif kind == "coffee":
+        r = empty("coffee", (0, -0.2, 0.05), h)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.25, depth=0.6, location=(0, 0, 0.2))
+        c = bpy.context.active_object; c.parent = r; c.data.materials.append(mat("#FFFFFF")); bpy.ops.object.shade_smooth()
+        box("lid", (0.55, 0.55, 0.1), (0, 0, 0.52), "#8A5A33", r, 0.04)
+    elif kind == "money":
+        r = empty("money", (0, -0.2, 0.05), h)
+        for k in range(4): box("bill", (0.9, 0.45, 0.05), (0, 0, k * 0.06), "#3BB273", r)
+        box("band", (0.2, 0.47, 0.3), (0, 0, 0.1), "#FFFFFF", r)
+    elif kind == "gift":
+        r = empty("gift", (0, -0.35, 0.1), h)
+        box("box", (0.8, 0.8, 0.8), (0, 0, 0.2), "#E8553A", r, 0.04); box("rib", (0.82, 0.18, 0.82), (0, 0, 0.2), "#FFD43B", r)
+        box("rib2", (0.18, 0.82, 0.82), (0, 0, 0.2), "#FFD43B", r)
+    elif kind == "ball":
+        r = empty("ball", (0, -0.35, 0.1), h)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.45, location=(0, 0, 0.1))
+        c = bpy.context.active_object; c.parent = r; c.data.materials.append(mat("#E0912F")); bpy.ops.object.shade_smooth()
+    elif kind == "burger":
+        r = empty("burger", (0, -0.3, 0.1), h)
+        for z, hh, col in ((0, 0.15, "#E0A85A"), (0.14, 0.12, "#6B3A1E"), (0.24, 0.05, "#3BB273"), (0.33, 0.2, "#E0A85A")):
+            box("l", (0.75, 0.75, hh), (0, 0, z), col, r, 0.05)
+    elif kind == "crown":
+        r = empty("crown", (0, 0, 1.4), n)
+        box("band", (1.2, 1.1, 0.35), (0, 0, 0), "#FFC93B", r, 0.04)
+        for sx in (-0.45, 0, 0.45): box("tip", (0.22, 0.22, 0.35), (sx, -0.5, 0.3), "#FFC93B", r)
+    elif kind == "sunglasses":
+        r = empty("shades", (0, -0.65, 0.72), n)
+        for sx in (-0.3, 0.3): box("lens", (0.42, 0.06, 0.26), (sx, 0, 0), "#111111", r, 0.04)
+        box("bridge", (0.2, 0.05, 0.06), (0, 0, 0.05), "#111111", r)
+    elif kind == "headphones":
+        r = empty("phones", (0, 0, 0.7), n)
+        box("band", (1.55, 0.25, 0.2), (0, 0, 0.75), "#1E1E2A", r, 0.06)
+        for sx in (-0.75, 0.75): box("cup", (0.3, 0.6, 0.6), (sx, 0, 0.05), "#E8553A", r, 0.1)
+    else:
+        return None
+    return r

@@ -1,0 +1,71 @@
+"""Run one story through the factory.
+
+  python pipeline/run_story.py prepare STORY.json WORKDIR [--tts kokoro|espeak]
+  python pipeline/run_story.py render  WORKDIR --shard K/N [--preview]
+  python pipeline/run_story.py assemble WORKDIR OUT.mp4
+  python pipeline/run_story.py all STORY.json WORKDIR OUT.mp4 [--preview] [--tts ...]
+"""
+import sys, os, json, subprocess, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from audio import narrate
+from plan import plan_shots, shard
+from captions import build_ass
+from assemble import assemble
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIRECTOR = os.path.join(ROOT, "engine", "director.py")
+
+
+def arg(name, default=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+
+def prepare(story_path, wd, tts="espeak"):
+    story = json.load(open(story_path)); os.makedirs(wd, exist_ok=True)
+    json.dump(story, open(os.path.join(wd, "story.json"), "w"), indent=1)
+    nar, timeline, total = narrate(story, os.path.join(wd, "audio"), backend=tts)
+    shots = plan_shots(story, timeline, seed=abs(hash(story.get("id", "x"))) % 10_000)
+    json.dump(shots, open(os.path.join(wd, "shots.json"), "w"), indent=1)
+    build_ass(timeline, story, os.path.join(wd, "captions.ass"))
+    print(f"[prepare] {len(story['lines'])} lines, {len(shots)} shots, {total:.1f}s, {sum(s['frames'] for s in shots)} frames")
+
+
+def render(wd, k=0, n=1, preview=False):
+    shots = json.load(open(os.path.join(wd, "shots.json")))
+    mine = shard(shots, k, n)
+    os.makedirs(os.path.join(wd, "renders"), exist_ok=True)
+    for s in mine:
+        out = os.path.join(wd, "renders", s["id"])
+        if os.path.exists(out) and len([f for f in os.listdir(out) if f.endswith(".jpg")]) >= s["frames"]:
+            continue
+        p = os.path.join(wd, "renders", s["id"] + ".json"); json.dump(s, open(p, "w"))
+        t = time.time()
+        cmd = [sys.executable, DIRECTOR, p, out] + (["--preview"] if preview else [])
+        r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if r.returncode != 0:
+            print(r.stdout[-3000:]); raise SystemExit(f"render failed for {s['id']}")
+        print(f"[render] {s['id']} {s['set']}/{s.get('camera')} {s['frames']}f in {time.time() - t:.0f}s", flush=True)
+
+
+def do_assemble(wd, out):
+    story = json.load(open(os.path.join(wd, "story.json")))
+    shots = json.load(open(os.path.join(wd, "shots.json")))
+    timeline = json.load(open(os.path.join(wd, "audio", "timeline.json")))
+    assemble(story, shots, timeline, os.path.join(wd, "audio", "narration.wav"), os.path.join(wd, "renders"),
+             os.path.join(wd, "captions.ass"), out, wd)
+    print("[assemble] ->", out)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "prepare":
+        prepare(sys.argv[2], sys.argv[3], arg("--tts", "espeak"))
+    elif cmd == "render":
+        k, n = map(int, arg("--shard", "0/1").split("/"))
+        render(sys.argv[2], k, n, "--preview" in sys.argv)
+    elif cmd == "assemble":
+        do_assemble(sys.argv[2], sys.argv[3])
+    elif cmd == "all":
+        prepare(sys.argv[2], sys.argv[3], arg("--tts", "espeak"))
+        render(sys.argv[3], 0, 1, "--preview" in sys.argv)
+        do_assemble(sys.argv[3], sys.argv[4])

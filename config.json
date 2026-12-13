@@ -1,0 +1,8 @@
+{
+  "stories_per_day": 5,
+  "render_shards": 4,
+  "tts": "kokoro",
+  "upload_post_profile": "cubeville_en",
+  "post_timezone": "America/New_York",
+  "post_slots": ["08:30", "11:30", "14:30", "17:30", "20:30"]
+}

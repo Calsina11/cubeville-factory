@@ -1,0 +1,150 @@
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.0564523Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +051669466625ecb0f7381b087ede7ad0a2a3b9fd:refs/remotes/origin/ci-test
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5085966Z From https://github.com/Calsina11/cubeville-factory
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5086478Z  * [new ref]         051669466625ecb0f7381b087ede7ad0a2a3b9fd -> origin/ci-test
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5101774Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5102448Z ##[group]Determining the checkout info
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5103028Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5103364Z [command]/usr/bin/git sparse-checkout disable
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5149663Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5167127Z ##[group]Checking out the ref
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5170665Z [command]/usr/bin/git checkout --progress --force -B ci-test refs/remotes/origin/ci-test
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5267388Z Switched to a new branch 'ci-test'
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5275789Z branch 'ci-test' set up to track 'origin/ci-test'.
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5319134Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5321296Z [command]/usr/bin/git log -1 --format=%H
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5337349Z 051669466625ecb0f7381b087ede7ad0a2a3b9fd
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5579332Z Prepare all required actions
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.5580011Z Getting action download info
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.7887581Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+assemble	UNKNOWN STEP	2026-12-13T14:34:04.9309206Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1367277Z ##[group]Run ./.github/actions/setup
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1367572Z with:
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1367784Z   blender: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1368030Z   tts: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1368269Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1419155Z ##[start-action display=Run actions/setup-python@v5;id=__self.__actions_setup-python]
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1495309Z ##[group]Run actions/setup-python@v5
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1495639Z with:
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1495864Z   python-version: 3.13
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1496109Z   check-latest: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1498172Z   token: ***
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1498391Z   update-environment: true
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1498943Z   allow-prereleases: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1499189Z   freethreaded: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.1499441Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.2517873Z ##[group]Installed versions
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4762055Z (node:2357) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4762798Z (Use `node --trace-deprecation ...` to show where the warning was created)
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4763258Z Successfully set up CPython (3.13.18)
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4763757Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4849303Z ##[end-action id=__self.__actions_setup-python;outcome=success;conclusion=success;duration_ms=342]
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4852553Z ##[start-action display=System packages;id=__self.__run]
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4891055Z ##[group]Run sudo apt-get update -qq
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4891598Z ^[[36;1msudo apt-get update -qq^[[0m
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4892543Z ^[[36;1msudo apt-get install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null^[[0m
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4942974Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4943452Z env:
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4943911Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4944534Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4945065Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4945686Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4946163Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4946722Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+assemble	UNKNOWN STEP	2026-12-13T14:34:05.4947167Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3542363Z 
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3543240Z Running kernel seems to be up-to-date.
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3543775Z 
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3543940Z Restarting services...
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3622473Z 
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3622782Z Service restarts being deferred:
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3627539Z  systemctl restart hosted-compute-agent.service
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3627765Z 
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3628109Z No containers need to be restarted.
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3628295Z 
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3628426Z No user sessions are running outdated binaries.
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3628783Z 
+assemble	UNKNOWN STEP	2026-12-13T14:34:34.3628983Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1127060Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=29627]
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1130326Z ##[start-action display=Cache pip;id=__self.__actions_cache]
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1181114Z ##[group]Run actions/cache@v4
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1181388Z with:
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1181637Z   path: ~/.cache/pip
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1181878Z   key: pip-Linux-false-false-v3
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1182126Z   enableCrossOsArchive: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1182406Z   fail-on-cache-miss: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1182670Z   lookup-only: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1183029Z   save-always: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1183260Z env:
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1183523Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1183935Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1184340Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1184751Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1185103Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1185461Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1185790Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1941961Z (node:3575) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.1942620Z (Use `node --trace-deprecation ...` to show where the warning was created)
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4872534Z Cache not found for input keys: pip-Linux-false-false-v3
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4914937Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=378]
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4917350Z ##[start-action display=Python packages;id=__self.__run_2]
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4934510Z ##[group]Run pip install -q numpy requests cairocffi pillow
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4934925Z ^[[36;1mpip install -q numpy requests cairocffi pillow^[[0m
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4935322Z ^[[36;1mif [ "false" = "true" ]; then pip install -q bpy==5.3.1; fi^[[0m
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4935729Z ^[[36;1mif [ "false" = "true" ]; then pip install -q "kokoro>=0.9" soundfile; fi^[[0m
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4954719Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4955064Z env:
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4955355Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4955733Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4956122Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4956493Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4956866Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4957227Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+assemble	UNKNOWN STEP	2026-12-13T14:34:35.4957534Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:40.9921031Z 
+assemble	UNKNOWN STEP	2026-12-13T14:34:40.9921748Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+assemble	UNKNOWN STEP	2026-12-13T14:34:40.9922138Z [notice] To update, run: pip install --upgrade pip
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0601740Z ##[end-action id=__self.__run_2;outcome=success;conclusion=success;duration_ms=5568]
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0604920Z ##[start-action display=Cache Kokoro model;id=__self.__actions_cache_2]
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0611605Z ##[end-action id=__self.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0658529Z ##[group]Run actions/download-artifact@v4
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0659169Z with:
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0659390Z   name: prep
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0659609Z   path: out
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0659832Z   merge-multiple: false
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0660077Z   repository: Calsina11/cubeville-factory
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0660352Z   run-id: 49122147923
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0660633Z env:
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0660878Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0661304Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0661688Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0662063Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0662404Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0662738Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.0663058Z ##[endgroup]
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.1817780Z Downloading single artifact
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.1932406Z (node:3608) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.1933079Z (Use `node --trace-deprecation ...` to show where the warning was created)
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5033230Z ##[error]Unable to download artifact(s): Artifact not found for name: prep
+assemble	UNKNOWN STEP	        Please ensure that your artifact is not expired and the artifact was uploaded using a compatible version of toolkit/upload-artifact.
+assemble	UNKNOWN STEP	        For more information, visit the GitHub Artifacts FAQ: https://github.com/actions/toolkit/blob/main/packages/artifact/docs/faq.md
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5173910Z Post job cleanup.
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5178979Z ##[start-action display=Cache pip;id=__23c00f86-beae-43bb-a03e-aedf50409e89.__actions_cache]
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5181204Z ##[end-action id=__23c00f86-beae-43bb-a03e-aedf50409e89.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5183233Z ##[start-action display=Run actions/setup-python@v5;id=__23c00f86-beae-43bb-a03e-aedf50409e89.__actions_setup-python]
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5185088Z ##[end-action id=__23c00f86-beae-43bb-a03e-aedf50409e89.__actions_setup-python;outcome=skipped;conclusion=skipped;duration_ms=0]
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5238408Z Post job cleanup.
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5885816Z [command]/usr/bin/git version
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5886148Z git version 2.56.1
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5905024Z Temporarily overriding HOME='/home/runner/work/_temp/90591727-dce4-430f-8867-922897aba4a7' before making global git config changes
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5906027Z Adding repository directory to the temporary git global config as a safe directory
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5909685Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cubeville-factory/cubeville-factory
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5943807Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.5961669Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.6150918Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.6165755Z http.https://github.com/.extraheader
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.6172689Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.6192980Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.6386317Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.6407863Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.6703951Z Cleaning up orphan processes
+assemble	UNKNOWN STEP	2026-12-13T14:34:41.6986162Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/download-artifact@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

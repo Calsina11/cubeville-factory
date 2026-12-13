@@ -59,6 +59,7 @@ Vary cameras a lot (closeup reactions, low angle for the win, crowd shots for th
 Return ONLY JSON:
 {{"rule": "<the absurd rule, short>",
   "names": ["every character name used in the story"],
+  "headline": "<2-6 WORD HOOK shown on screen during the whole video, CAPS, creates curiosity, e.g. 'NOBODY HERE IS REAL' or 'I'M THE ONLY ONE WHO CARES'>",
   "youtube_title": "<max 70 chars, starts with 'In this town', may end with one emoji>",
   "description": "<hook sentence + 1 line that makes people comment, no hashtags here>",
   "hashtags": ["6-8 specific hashtags for THIS story's topic, lowercase, e.g. #larping #nonchalant #gymtok"],
@@ -180,6 +181,11 @@ def sanitize(st):
         if h not in tags_all: tags_all.append(h)
     st["hashtags"] = tags_all[:14]
     st["description"] = (desc + "\n\n" + " ".join(st["hashtags"])).strip()[:4800]
+    hl = re.sub(r"[^A-Za-z0-9 '?!.,]", "", str(st.get("headline") or "")).strip().upper()
+    if not (2 <= len(hl.split()) <= 7):
+        hl = re.sub(r"[^A-Za-z0-9 ']", "", str(st.get("rule") or "")).strip().upper()
+        hl = " ".join(hl.split()[:6])
+    st["headline"] = hl
     st["first_comment"] = str(st.get("first_comment") or "Would you survive in this town? 👇")[:300]
     st["festive"] = bool(st.get("festive"))
     return st

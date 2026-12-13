@@ -28,11 +28,22 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Word,{font},118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,9,4,5,40,40,0,1
 Style: Emph,{font},140,&H003BD4FF,&H003BD4FF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,10,5,5,40,40,0,1
+Style: Head,{font},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,8,4,8,70,70,170,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
+    # persistent headline at the top (hook), word-wrapped in 2 lines, last word(s) in yellow
+    hl = (story.get("headline") or "").strip().upper()
+    if not hl and story.get("rule"):
+        hl = " ".join(re.sub(r"[^A-Za-z0-9 ']", "", story["rule"]).upper().split()[:6])
+    if hl:
+        words = hl.split(); half = (len(words) + 1) // 2
+        l1, l2 = " ".join(words[:half]), " ".join(words[half:])
+        txt = l1 + (r"\N{\c&H3BD4FF&}" + l2 if l2 else "")
+        end = timeline[-1]["end"] if timeline else 60
+        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end + 1)},Head,,0,0,0,,{{\\fad(120,0)\\fscx60\\fscy60\\t(0,180,\\fscx105\\fscy105)\\t(180,260,\\fscx100\\fscy100)}}{txt}")
     for seg in timeline:
         ws = seg["words"]
         for k, w in enumerate(ws):

@@ -47,6 +47,7 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
               f"loudnorm=I=-14:TP=-1.0:LRA=11[aout]")
     ass = ass_path.replace(":", r"\:")
     vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.6:3:3:0.0,"
+          f"eq=saturation=1.12:contrast=1.04:gamma=1.02,vignette=angle=0.35,"
           f"ass='{ass}':fontsdir='{FONTS}',format=yuv420p")
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(af) + f";[0:v]{vf}[vout]",
            "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",

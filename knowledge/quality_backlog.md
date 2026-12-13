@@ -9,3 +9,6 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 5. [ ] Animaciones nuevas y mejores (caminar con peso, reacciones, gestos con props).
 6. [ ] Guiones: más gracia, giros mejores; estudiar los vídeos virales del formato.
 7. [ ] Voz: probar otras voces Kokoro/ajuste de velocidad.
+8. [ ] Animación secundaria (respiración, parpadeo de ojos con cambios de cara, rebote al aterrizar) para que se vea más vivo.
+9. [ ] Gancho sonoro en el segundo 0 (golpe/whoosh) y "punch-in" de cámara en el primer plano.
+10. [ ] Probar 30 fps si el tiempo de render lo permite.

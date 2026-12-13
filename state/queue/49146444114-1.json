@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49146444114",
  "idx": "1",
  "story_id": "2026-12-13-1",
@@ -16,5 +16,16 @@
  ],
  "message_id": 7,
  "caption": "\ud83c\udfac <b>In this town, everybody is larping \ud83d\udc51</b>\nRegla: Everybody is larping as someone rich or famous\n\u23f1 81s \u00b7 #1",
- "created": "2026-12-13T19:25:56Z"
+ "created": "2026-12-13T19:25:56Z",
+ "scheduled": "2026-12-13T16:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "upload_response": {
+  "request_id": "cubeville-49146444114-1",
+  "job_id": "9a217a6440964943a561f48fcee60b13",
+  "post_id": null,
+  "success": true
+ }
 }

@@ -1,0 +1,15 @@
+[render] s010 classroom/closeup 59f in 415s
+[render] s011 classroom/closeup 42f in 273s
+[render] s016 bedroom/low 50f in 309s
+[render] s018 street/closeup 48f in 256s
+[render] s020 bedroom/closeup 56f in 360s
+[render] s021 park/full 53f in 246s
+[render] s023 park/closeup 41f in 197s
+[render] s025 bedroom/ots 55f in 339s
+[render] s027 street/medium 59f in 326s
+[render] s028 street/closeup 58f in 316s
+[render] s035 park/closeup 52f in 258s
+
+real	54m53.847s
+user	215m15.730s
+sys	0m43.541s

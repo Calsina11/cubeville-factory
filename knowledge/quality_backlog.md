@@ -129,3 +129,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - `bedroom` de noche cuesta ~7,8 s/fotograma en CI (un trozo llegó a 72 min): bajar luces/rebotes o limitar planos nocturnos de interior por historia.
 - Vídeo largo (`longform/`): regenerar con voz Gemini cuando haya cuota (una llamada por escena, espaciadas), publicar solo con el enlace real de la guía en la descripción.
 - Decidir con Bernat: Shorts de ~2 min (formato de los canales grandes) y emoji al final del título.
+## Nota 2026-12-14 22:40 (ejecución programada; lock de la sesión Fable activo → solo hemeroteca)
+- [ ] Voz y subtítulo en ≤0,5 s: medir el silencio inicial del audio final y que la 1ª palabra salga en el fotograma 0 (hooks.md, Virvid).
+- [ ] Apertura "micro-avance": 0,3-0,5 s del plano más loco del final antes del plano de la regla (sin desvelar el remate); titular gancho ≥2 s. A/B mirando reels_skip_rate (hooks.md, Opus/Bytecap).
+- [ ] Premisa VISIBLE en el plano 1: "nobody ever reacts" (premisa de ausencia) tuvo 40,8 % de salto frente a ~30 % del resto → regla en el prompt de story.py.
+- [ ] Estructura sorteable "plans" (Plan one/two/three con escalada + plano de grupo "todo el pueblo mira") (script_patterns.md, Fableclip).
+- [ ] Cámara en mano muy leve (Noise en un Empty padre) en close-ups/reacciones + golpe corto en sustos; coste de render 0 (render_techniques.md).

@@ -159,7 +159,7 @@ Return ONLY JSON:
   "share_line": "<1 short line that makes people SEND the video to a friend, tied to this story, e.g. 'Send this to your friend who never stops eating 🍔'>",
   "tags": ["5-8 tags"],
   "festive": false,
-  "mood": "<background music mood that fits THIS story: upbeat | silly | tense | epic | chill>",
+  "mood": "<background music mood that fits THIS story: whimsy (the channel's signature light 'tin-tin-tin' carousel tune: glockenspiel + pizzicato; best for funny, cozy and absurd stories) | upbeat | silly | tense | epic | chill>",
   "cast": {{"<id>": {{"kind": "person", "look": {{}}}}}},
   "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
              "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
@@ -370,7 +370,7 @@ def sanitize(st):
     st["first_comment"] = str(st.get("first_comment") or "Would you survive in this town? 👇")[:300]
     st["share_line"] = str(st.get("share_line") or "")[:150] or None
     st["festive"] = bool(st.get("festive"))
-    st["mood"] = st.get("mood") if st.get("mood") in ("upbeat", "silly", "tense", "epic", "chill") else None
+    st["mood"] = st.get("mood") if st.get("mood") in ("whimsy", "upbeat", "silly", "tense", "epic", "chill") else None
     return st
 
 

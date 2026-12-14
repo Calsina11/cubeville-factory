@@ -1,0 +1,871 @@
+{
+ "rule": "every time someone says your name you earn one dollar",
+ "names": [
+  "Mayor Okay",
+  "Bro",
+  "Like",
+  "Grandma Huh",
+  "Xanthophyll"
+ ],
+ "headline": "NAME SAYS  CASH GENERATOR",
+ "youtube_title": "In this town, your name prints infinite money \ud83d\udcb8",
+ "description": "In this town, every name earns money... but mine was impossible to say. Until I turned my sneeze into a viral trend.\n\n#shorts #inthistown #money #viral #lockedin #relatable #comedy #animation #storytime #funny #cartoon #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#money",
+  "#viral",
+  "#lockedin",
+  "#relatable",
+  "#comedy",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#fyp"
+ ],
+ "first_comment": "Who has the luckiest name in town: Bro, Like, or Mayor Okay? \ud83d\udc47",
+ "share_line": "Send this to the friend with the hardest name to pronounce \ud83d\udde3\ufe0f",
+ "tags": [
+  "in this town",
+  "storytime",
+  "shorts",
+  "comedy",
+  "animation",
+  "viral",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, every time someone says your name, a dollar hits your account.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYTIME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "phone"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody is rich... except me.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Okay has ninety million dollars because people say okay all day.",
+   "delivery": "deadpan explanation",
+   "emph": [
+    "NINETYMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#1A365D",
+       "pants": "#2D3748",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#4A5568",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "MAYOR CASH",
+    "value": "90,000,000"
+   }
+  },
+  {
+   "text": "A seven year old named Bro bought a yacht off two words.",
+   "delivery": "shocked observation",
+   "emph": [
+    "BRO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#ED8936",
+       "pants": "#000000",
+       "hat_style": "cap",
+       "hat": "#ECC94B",
+       "hair": "#2B6CB0",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "BRO CASH",
+    "value": "5,000,000"
+   }
+  },
+  {
+   "text": "A teenager named Like owns the whole shopping mall.",
+   "delivery": "deadpan, unimpressed",
+   "emph": [
+    "LIKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "phone",
+      "expr": "grin",
+      "prop": "phone",
+      "look": {
+       "shirt": "#D69E2E",
+       "pants": "#1A202C",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#E53E3E",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "LIKE CASH",
+    "value": "14,000,000"
+   }
+  },
+  {
+   "text": "And Grandma Huh earns forty thousand dollars whenever her dog barks.",
+   "delivery": "dry humor",
+   "emph": [
+    "HUH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "calm",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#9F7AEA",
+       "pants": "#4A5568",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#CBD5E0",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "HUH CASH",
+    "value": "40,000"
+   }
+  },
+  {
+   "text": "My legal name is Xanthophyll.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "XANTHOPHYLL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Sixteen years. One dollar.",
+   "delivery": "dramatic pause",
+   "emph": [
+    "ONEDOLLAR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "squeeze",
+      "prop": "phone"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MY CASH",
+    "value": "1"
+   }
+  },
+  {
+   "text": "From a confused nurse reading my birth certificate in two thousand eight.",
+   "delivery": "deadpan backstory",
+   "emph": [
+    "BIRTHCERTIFICATE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "neutral",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I hired a skywriter, but people thought it was a random wifi password.",
+   "delivery": "annoyed story",
+   "emph": [
+    "SKYWRITER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "think",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I tried bribing kids with free pizza to say Xanthophyll out loud.",
+   "delivery": "escalating frustration",
+   "emph": [
+    "FREEPIZZA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "squeeze",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "no",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They took the pizza and called me weirdo instead.",
+   "delivery": "deadpan disappointment",
+   "emph": [
+    "WEIRDO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "eat",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I got locked in and cooked a brand new trend.",
+   "delivery": "smug and confident",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "nod",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I remixed my name into the ultimate viral sneeze rhythm.",
+   "delivery": "excited setup",
+   "emph": [
+    "SNEEZERHYTHM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sneeze. Sneeze. Sneeze.",
+   "delivery": "rhythmic chant",
+   "emph": [
+    "SNEEZE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I practiced seventy-two hours until my nose echoed like a bass drop.",
+   "delivery": "intense narration",
+   "emph": [
+    "BASSDROP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Friday noon. The big school talent show.",
+   "delivery": "building up excitement",
+   "emph": [
+    "TALENTSHOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "microphone"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I sneezed directly into the main microphone.",
+   "delivery": "dramatic reveal",
+   "emph": [
+    "MICROPHONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stomp",
+      "expr": "shock",
+      "prop": "microphone"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It sounded exactly like Xanthophyll.",
+   "delivery": "smug punchline",
+   "emph": [
+    "XANTHOPHYLL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The entire crowd started fake sneezing my name to beatbox.",
+   "delivery": "fast escalating win",
+   "emph": [
+    "BEATBOX"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "dance",
+      "expr": "grin",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "shake",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "By four o'clock, sneezing Xanthophyll was trending across three continents.",
+   "delivery": "victorious tone",
+   "emph": [
+    "TRENDING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My bank balance blew past Mayor Okay in forty seconds.",
+   "delivery": "proud climax",
+   "emph": [
+    "BLEWPAST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "grin",
+      "prop": "money"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain",
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "MY CASH",
+    "value": "120,000,000"
+   }
+  },
+  {
+   "text": "One hundred and twenty million dollars.",
+   "delivery": "awe and quiet confidence",
+   "emph": [
+    "ONEHUNDREDTWENTYMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "crown"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "bow",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "FINAL CASH",
+    "value": "120,000,000"
+   }
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Okay tried to stop us, but everyone sneezed on him.",
+   "delivery": "callback joke",
+   "emph": [
+    "MAYOROKAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "laugh",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "laugh",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My nostrils now control the municipal budget.",
+   "delivery": "flat deadpan final twist",
+   "emph": [
+    "MUNICIPALBUDGET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "nod",
+      "expr": "neutral",
+      "prop": "money"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-14-1",
+ "theme": "every time someone says your name you get 1 euro",
+ "model": "gemini-3.6-flash"
+}

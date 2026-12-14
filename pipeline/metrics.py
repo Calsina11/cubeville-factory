@@ -13,8 +13,11 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "knowledge", "metrics.json")
 API = "https://api.upload-post.com/api/uploadposts/post-analytics/"
-REFRESH_H, MAX_AGE_D, MAX_CALLS = 3, 35, 40
-KEEP = ("views", "likes", "comments", "shares", "saves", "reach", "favorites")
+REFRESH_H, MAX_AGE_D, MAX_CALLS = 3, 35, 30   # up to 2 requests per video (live + /cached) < 100 / 5 min
+KEEP = ("views", "likes", "comments", "shares", "saves", "reach", "favorites",
+        # retention (docs read 2026-12-14): YouTube via the /cached variant once YouTube Analytics has the report,
+        # Instagram Reels skip rate = % who swipe away in the first seconds (our hook metric)
+        "average_view_duration_seconds", "average_view_percentage", "reels_skip_rate", "crossposted_views")
 
 
 def _now():
@@ -66,7 +69,18 @@ def collect():
                 m = (p or {}).get("post_metrics") or {}
                 plats[name] = {k: m.get(k) for k in KEEP if m.get(k) is not None}
                 if p.get("post_url"): plats[name]["url"] = p["post_url"]
+            if not (plats.get("youtube") or {}).get("average_view_percentage"):
+                try:   # the cached report carries YouTube retention when available; never fatal
+                    rc = requests.get(API + rid + "/cached", headers={"Authorization": f"Apikey {key}"}, timeout=60)
+                    if rc.status_code == 200:
+                        for name, p in (rc.json().get("platforms") or {}).items():
+                            m = (p or {}).get("post_metrics") or {}
+                            for k in KEEP[7:]:
+                                if m.get(k) is not None: plats.setdefault(name, {})[k] = m[k]
+                except Exception as e:
+                    print("[metrics] cached", rid, str(e)[:100])
             v["platforms"] = plats
+            v["mood"] = it.get("mood")
             v.setdefault("history", []).append({"t": v["fetched_at"], **{n: x.get("views") for n, x in plats.items()}})
             v["history"] = v["history"][-40:]
         except Exception as e:

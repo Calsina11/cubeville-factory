@@ -1,5 +1,10 @@
 # Backlog de calidad (prioridad de arriba abajo)
 
+**Criterio de Bernat (2026-12-14, tras ver el motor v2 y el formato de niveles): "me encantan, seguir así".** Dirección para TODA mejora futura (guiones, marketing, montaje):
+- Guiones con mucho enganche; números exagerados y escalada (formato `levels`); historias tan absurdas que por absurdas son buenas (formato `absurd`).
+- Nada aburrido: cada frase debe dar una pequeña recompensa (número, reacción, chiste, sitio nuevo, sonido). Si una mejora no añade "dopamina", no es prioritaria.
+- Mantener siempre la base "In this town…". Seguir mejorando también marketing (títulos, descripciones, hashtags, primer comentario).
+
 Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez, entorno, planos más abiertos que muestren más cosas, personajes que atraviesan objetos.
 
 ## Hecho en la sesión intensiva del motor v2 (2026-12-13)

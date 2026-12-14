@@ -54,6 +54,17 @@ STRUCTURES = {
 4. The narrator decides to give it to somebody else instead (a small kind plan, 3-4 lines, still funny).
 5. The moment: silent beat ("silence": true), the town notices.
 6. Warm twist: the whole town does it for the narrator (or a funny reversal of who needed it); last line 2-9 words, still deadpan.""",
+    "absurd": """Pure absurd comedy: the rule is so stupid it becomes brilliant, and the town treats it with total seriousness.
+1. FIRST line: a completely ridiculous rule stated as a boring fact, e.g. "In this town, everybody walks backwards on Tuesdays." /
+   "In this town, you must high-five every tree." / "In this town, soup is illegal after six." then "Everybody... except me."
+2. Proof: 4-5 named locals obeying it in increasingly unhinged ways, ONE short line each; each crazier than the last;
+   at least two with a huge exaggerated number (use a "badge" for those).
+3. Official seriousness: the mayor, a sign, a fine or a ceremony treats the rule as sacred (1-2 lines, deadpan).
+4. The narrator refuses or fails in a specific, visual, silly way; the town overreacts massively (shock, crowd, a number).
+5. Escalation into chaos: 3-4 very short lines, each one a new absurd consequence, faster and faster.
+6. Silent beat ("silence": true), then the dumbest possible resolution that somehow makes perfect sense.
+7. Last line 2-9 words, deadpan, introduces an even more absurd new rule or echoes the first line.
+Tone: never explain the joke, never wink; the narrator reports insanity like a weather forecast.""",
     "levels": """Power-scaling format (trending): everybody in town has a visible LEVEL of {level_topic}, shown on screen as a game badge.
 1. FIRST line states the rule: "In this town, everybody has a {level_topic} level." then "Everybody... except me." or "Mine is zero."
 2. Ranking montage, 4-6 named locals, ONE line each, every number MUCH bigger than the last and absurdly exaggerated,
@@ -146,7 +157,7 @@ def pick_models(key):
     return out
 
 
-STRUCTURE_WEIGHTS = {"underdog": 4, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5}
+STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 5}   # owner (14-dic): loves levels + absurd
 
 
 def generate(key, theme, used, models, brief="", structure=None):

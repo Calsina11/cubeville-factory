@@ -15,9 +15,11 @@ runs:
         # third-party lists on the runner image (packages.microsoft.com) sometimes answer 403 and make apt-get update exit 100:
         # drop them and never let one broken mirror kill the job; retry the install once.
         sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources || true
-        for i in 1 2 3; do sudo apt-get update -qq && break; echo "apt-get update failed ($i), retrying"; sleep 8; done || true
-        sudo apt-get install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null \
-          || { sleep 15; sudo apt-get update -qq || true; sudo apt-get install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null; }
+        APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 -o DPkg::Lock::Timeout=120"
+        # a hung mirror once stalled the assemble job >20 min (ci 49300478320, 14-dic): every apt call has a hard time limit
+        for i in 1 2 3; do sudo timeout 240 apt-get $APT update -qq && break; echo "apt-get update failed ($i), retrying"; sleep 8; done || true
+        sudo timeout 600 apt-get $APT install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null \
+          || { sleep 15; sudo timeout 240 apt-get $APT update -qq || true; sudo timeout 600 apt-get $APT install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null; }
     - name: Cache pip
       uses: actions/cache@v4
       with:

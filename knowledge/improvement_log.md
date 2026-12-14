@@ -97,3 +97,8 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 - Prompt: reglas "NEVER BORING" (cada frase añade algo nuevo, escalada, nunca dos frases tranquilas seguidas) y el número de la insignia debe ser el mismo que se dice.
 - Peticiones de `state/requests.json` pueden fijar `"structure"`. Para pruebas: `STORY_STRUCTURE=levels` y `STORY_SKIP_REQUESTS=1`.
 - Verificado: borrador local + ci-test 49235307411 (guion real de Gemini "kindness level", 63 s, 33–48 min por trozo, 0 errores).
+
+## 2026-12-14 (sesión: formato absurdo, petición de Bernat)
+- Esqueleto de guion **"absurd"** en la rotación (peso 5 de 19, igual que "levels"): regla ridícula contada con total seriedad, vecinos cada vez más desquiciados, caos en escalada, resolución tonta y una regla nueva aún más absurda como última frase. Usa insignias para los números exagerados.
+- Criterio de Bernat apuntado al principio de `quality_backlog.md` (enganche, números exagerados, absurdo, nada aburrido).
+- Verificado solo hasta guion + narración en ci-test 49254390057 (Gemini: "eye contact costs a holiday gift", 24 frases, 73,5 s); el render de ese run seguía en curso al cerrar.

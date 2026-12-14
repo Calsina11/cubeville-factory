@@ -76,3 +76,9 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 - **Instagram**: caption propio con máx. 5 hashtags específicos (límite de Instagram desde 19-dic-2025; mandábamos hasta 14) + línea "send this to a friend…" (`share_line`, la escribe Gemini por historia; los envíos pesan más que los likes en Reels). YouTube no cambia.
 - **Cron**: investigación (community #25067 + docs): el actor de un schedule es quien hizo el último push que tocó el cron o quien re-activó el workflow. Hecho: disable + enable de approve.yml y produce.yml vía API REST (03:41 UTC) para forzar el re-registro del schedule.
 - Hemeroteca: 9 fichas; cola: "shadow does your chores", "town shrinks 1 cm every day".
+
+## 2026-12-14 (05:40 UTC, ejecución programada)
+- **Figurantes paseando al fondo** (rama `walkers`, commit 5e6e231): sets con `strolls` (playa: arena mojada y=18,9; parque: detrás de la fuente y=23/25,5) → `director.py` coloca 0-2 paseantes por plano (o `"walkers": N` en el plano), ruta recta reservada con `W.add_path` ANTES de colocar al público, velocidad 2,1-2,9 m/s y sentido aleatorios, 35 % miran a cámara al pasar; entran en la auditoría como un personaje más. Local: auditoría 0 intersecciones en playa y parque; `stress_test.py 60 7` → 0 intersecciones, 0 cámaras comprometidas, 0 fallos (playa 1 paseante en 2 de 4 planos, parque 1-2 en 4 de 4). Coste: un personaje más en 2 sets.
+- **Guiones**: última frase = imagen física o número, nunca moraleja (rama `walkers`, f2a086c; solo texto del prompt).
+- Prueba CI: ci-test 49221891073 (tema forzado playa/parque, solo en la rama ci-test) quedó EN COLA: la tanda produce 49219335094 ocupa los 20 trabajos simultáneos del plan gratuito (1 write + 20 render). No mergeado aún.
+- Hemeroteca: 7 fichas; cola: "brr baskets". Aprobaciones: approve-now OK, nada nuevo (3 programados). Cron: sigue 0 ejecuciones "schedule"; la tanda de la mañana corre por workflow_dispatch.

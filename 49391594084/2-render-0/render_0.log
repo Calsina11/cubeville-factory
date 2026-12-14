@@ -1,0 +1,15 @@
+[render] s002 bedroom/low 49f in 378s
+[render] s005 bedroom/profile 52f in 400s
+[render] s007 street/wide 51f in 371s
+[render] s015 bedroom/ots 44f in 344s
+[render] s022 bedroom/closeup 68f in 536s
+[render] s025 street/closeup 37f in 344s
+[render] s026 city/wide 43f in 365s
+[render] s029 bedroom/closeup 58f in 467s
+[render] s035 bedroom/medium 37f in 285s
+[render] s037 bedroom/full 42f in 312s
+[render] s039 bedroom/medium 49f in 383s
+
+real	69m45.933s
+user	272m2.277s
+sys	0m45.838s

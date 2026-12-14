@@ -111,7 +111,7 @@ def set_park(sc, B, time="day", seed=0, opts=None):
     K.grass_tufts(B, rnd, -18, 18, -12, 12, 70); K.flowers(B, rnd, -17, -6, 1, 5, 10); K.flowers(B, rnd, 6, 12, -6, 0, 10)
     _sky_dressing(B, rnd, time)
     return dict(hero=(0, 0, 0.03), zone=[(-12, 12, 0.6, 12.0, 0.03)], lanes=[(0, 8.6, 0, -3.0)], wide=(0, 9, 2.5),
-                ambient=_amb(time, day=("leaves",)))
+                ambient=_amb(time, day=("leaves",)), strolls=[(23.0, -16, 16, 0.03), (25.5, -16, 16, 0.03)])      # walkers behind the fountain
 
 
 def set_bleachers(sc, B, time="sunset", seed=0, opts=None):
@@ -250,7 +250,8 @@ def set_beach(sc, B, time="day", seed=0, opts=None):
     K.clouds(B, rnd, time, n=10, y0=90, y1=200, z0=14, z1=55, spread=160)
     if night: K.stars(B, rnd)
     K.sun_disc(B, time)
-    return dict(hero=(0, 0, 0.0), zone=[(-12, 12, 0.6, 17.0, 0.0)], lanes=[(0, 16.0, 0, -3.0)], wide=(0, 10, 2.5), ambient=_amb(time, day=()))
+    return dict(hero=(0, 0, 0.0), zone=[(-12, 12, 0.6, 17.0, 0.0)], lanes=[(0, 16.0, 0, -3.0)], wide=(0, 10, 2.5), ambient=_amb(time, day=()),
+                strolls=[(18.9, -30, 30, 0.0)])      # people strolling along the wet sand
 
 
 def set_snow(sc, B, time="day", seed=0, opts=None):

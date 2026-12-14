@@ -1,0 +1,17 @@
+[render] s000 street/closeup 51f in 249s
+[render] s013 street/crowd 51f in 246s
+[render] s020 gym/closeup 37f in 177s
+[render] s029 park/medium 46f in 160s
+[render] s032 gym/low 47f in 227s
+[render] s036 park/closeup 53f in 211s
+[render] s038 park/closeup 36f in 146s
+[render] s039 stage/closeup 62f in 327s
+[render] s041 stage/closeup 38f in 215s
+[render] s042 bleachers/crowd 71f in 270s
+[render] s044 bleachers/medium 41f in 168s
+[render] s047 park/low 45f in 188s
+[render] s048 park/closeup 44f in 154s
+
+real	45m38.748s
+user	177m57.062s
+sys	0m50.555s

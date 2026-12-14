@@ -69,6 +69,7 @@ STRUCTURE "{structure_name}" (follow it, about 24-30 short lines, 210-250 words 
 HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
 SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, mogging, -maxxing, delulu, locked in, cooked), never forced.
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
+LAST LINE: a concrete physical image or a number, never a moral or an explanation (tone examples from other stories, do not copy: "My calves have calves." / "Forty chicken breasts. Meal prepped.").
 
 Already used rules (do NOT repeat or closely resemble): {used}
 NAMES: invent fresh, varied first names for the locals in every story (mix of cultures, some funny). Do NOT use any of these already used names: {names}

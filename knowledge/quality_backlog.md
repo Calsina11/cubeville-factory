@@ -124,3 +124,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Planos de grupo escalonados en profundidad (héroe delante-abajo, acompañantes detrás-arriba) en vez de en fila (render_techniques.md, 14-dic).
 - [ ] Insignias de número: en el ci-test 49376219087 la frase "three pots" mostró la insignia "1" y no se ven los hamsters: revisar cómo `story.py`/`captions.py` eligen el número y que el prop nombrado exista.
 - [ ] Cuando metrics.json tenga `reels_skip_rate`: objetivo < 30 % (fastlane, hooks.md); comparar por mood/estructura.
+
+## Nota 2026-12-14 22:40 (ejecución programada; lock de la sesión Fable activo → solo hemeroteca)
+- [ ] Voz y subtítulo en ≤0,5 s: medir el silencio inicial del audio final y que la 1ª palabra salga en el fotograma 0 (hooks.md, Virvid).
+- [ ] Apertura "micro-avance": 0,3-0,5 s del plano más loco del final antes del plano de la regla (sin desvelar el remate); titular gancho ≥2 s. A/B mirando reels_skip_rate (hooks.md, Opus/Bytecap).
+- [ ] Premisa VISIBLE en el plano 1: "nobody ever reacts" (premisa de ausencia) tuvo 40,8 % de salto frente a ~30 % del resto → regla en el prompt de story.py.
+- [ ] Estructura sorteable "plans" (Plan one/two/three con escalada + plano de grupo "todo el pueblo mira") (script_patterns.md, Fableclip).
+- [ ] Cámara en mano muy leve (Noise en un Empty padre) en close-ups/reacciones + golpe corto en sustos; coste de render 0 (render_techniques.md).

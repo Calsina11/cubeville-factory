@@ -166,3 +166,9 @@ Crítica de Bernat a los vídeos publicados: todos empiezan igual y en el mismo 
 - Métricas 19:40 UTC: los 4 vídeos de hoy tienen 0-3 vistas en YouTube y 84-148 en Instagram (our_results.md).
 - Hemeroteca: 10 fichas (música tin-tin: NPR/MacLeod, licencia incompetech, receta dramedy de Splice; composición 9:16 en profundidad; blocking vertical; Kokoro Apache-2.0; Upload-Post miniatura/portada y analíticas de retención; datos de fiestas TikTok) + 1 de resultados. Cola: "pink Christmas" (absurd).
 - Aprobaciones: approve-now 49375335960 y status-now 49375343202 OK; 12 vídeos programados. Cron: SIGUE 0 ejecuciones "schedule".
+
+## 2026-12-14 (21:37-22:45 UTC, ejecución programada; lock de la sesión "Fable" activo desde 21:00 → solo hemeroteca + aprobaciones, sin tocar código ni CI)
+- **CRON: ¡primera ejecución "schedule"!** approve.yml corrió por cron a las 20:04:44 UTC del 14-dic (success, rama main), la primera de la historia del repo (runs.json de status-now 49399534280: 1 de 40). Vigilar que siga (debería aparecer cada hora/franja programada); si vuelve a desaparecer, el ticket a Support sigue siendo la vía.
+- Aprobaciones: approve-now y status-now lanzados a las 21:39 UTC; approve escribió métricas (commit 0169009).
+- Métricas: primeras tasas de salto de Reels: 29,8-31,8 % en 3 vídeos y 40,8 % en "nobody ever reacts to anything" (ver our_results.md).
+- Hemeroteca: 7 fichas (voz ≤0,5 s y subtítulo desde el fotograma 0; gancho en 2-2,5 s + micro-avance + "visual reveal"; 7 tiempos de Fableclip con "Plan one/two"; virales GTA 6 13,9M y "everything almost happens" 8,0M; TikTok y etiquetas IA/spam; cámara en mano con Noise; tasas de salto propias). Cola: "everything almost happens" (absurd).

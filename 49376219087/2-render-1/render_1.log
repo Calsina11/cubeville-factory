@@ -1,0 +1,11 @@
+[render] s005 kitchen/closeup 53f in 218s
+[render] s008 office/closeup 53f in 217s
+[render] s010 street/closeup 58f in 247s
+[render] s011 bedroom/closeup 52f in 213s
+[render] s015 park/closeup 50f in 151s
+[render] s019 city/low 42f in 224s
+[render] s021 city/wide 48f in 238s
+
+real	25m8.479s
+user	98m21.760s
+sys	0m23.522s

@@ -1,0 +1,12 @@
+[render] s005 kitchen/medium 57f in 344s
+[render] s011 bleachers/crowd 53f in 288s
+[render] s017 gym/closeup 44f in 303s
+[render] s020 snow/medium 40f in 246s
+[render] s022 stage/wide 72f in 477s
+[render] s025 stage/low 39f in 258s
+[render] s031 stage/medium 62f in 467s
+[render] s033 stage/medium 47f in 347s
+
+real	45m30.669s
+user	178m25.461s
+sys	0m33.912s

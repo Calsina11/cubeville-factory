@@ -1,0 +1,1065 @@
+{
+ "rule": "Everybody walks a pet rock",
+ "names": [
+  "Midge",
+  "Viktor",
+  "Nadia",
+  "Brick"
+ ],
+ "headline": "THIS TOWN WALKS PET ROCKS",
+ "youtube_title": "In this town, everybody walks a pet rock \ud83e\udea8",
+ "description": "In this town, having zero pet rocks means zero aura. What would you name your pet rock?\n\n#shorts #inthistown #petrock #aura #underdog #storytime #funnyshorts #comedy #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#petrock",
+  "#aura",
+  "#underdog",
+  "#storytime",
+  "#funnyshorts",
+  "#comedy",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What are you naming your pet rock? \ud83d\udc47",
+ "share_line": "Send this to your friend who would lose a pet rock race \ud83e\udea8",
+ "tags": [
+  "in this town",
+  "pet rock",
+  "deadpan comedy",
+  "storytime shorts",
+  "aura",
+  "underdog story",
+  "youtube shorts",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, everybody walks a pet rock.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "PET",
+    "ROCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "deadpan, pause in middle",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My neighbor Midge carries her boulder in a silk picnic basket.",
+   "delivery": "dry, observant",
+   "emph": [
+    "MIDGE",
+    "BASKET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "basket",
+      "look": {
+       "shirt": "#E07A5F",
+       "pants": "#3D405B",
+       "hat_style": "hair",
+       "hat": "#D4A373",
+       "hair": "#D4A373",
+       "pattern": [
+        "dots",
+        "#E07A5F",
+        "#F4F1DE"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Coach Viktor hired a cat and a dog just to guard his pebble.",
+   "delivery": "deadpan, slightly incredulous",
+   "emph": [
+    "CAT",
+    "DOG"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "prop": "dog",
+      "look": {
+       "shirt": "#2A9D8F",
+       "pants": "#264653",
+       "hat_style": "cap",
+       "hat": "#E76F51",
+       "hair": "#4A3B32",
+       "pattern": [
+        "stripes",
+        "#2A9D8F",
+        "#FFFFFF"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none",
+      "prop": "rock"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "prop": "cat",
+      "look": {
+       "shirt": "#2A9D8F",
+       "pants": "#264653",
+       "hat_style": "cap",
+       "hat": "#E76F51",
+       "hair": "#4A3B32",
+       "pattern": [
+        "stripes",
+        "#2A9D8F",
+        "#FFFFFF"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "prop": "rock"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And Nadia bought a live fish to sing at her limestone's birthday cake.",
+   "delivery": "utterly deadpan, escalating",
+   "emph": [
+    "FISH",
+    "CAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "fish",
+      "look": {
+       "shirt": "#9B5DE5",
+       "pants": "#3A0CA3",
+       "hat_style": "party",
+       "hat": "#F15BB5",
+       "hair": "#1D1E2C",
+       "pattern": [
+        "stars",
+        "#9B5DE5",
+        "#FEE440"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "party",
+      "prop": "rock"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "music"
+     ]
+    },
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "cake",
+      "look": {
+       "shirt": "#9B5DE5",
+       "pants": "#3A0CA3",
+       "hat_style": "party",
+       "hat": "#F15BB5",
+       "hair": "#1D1E2C",
+       "pattern": [
+        "stars",
+        "#9B5DE5",
+        "#FEE440"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "grin",
+      "hats": "party",
+      "prop": "rock"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Twelve years. Never owned a pebble.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "TWELVE",
+    "PEBBLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "none",
+      "prop": "rock"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "YEARS",
+    "value": "12"
+   }
+  },
+  {
+   "text": "Zero aura on the morning school bus.",
+   "delivery": "flat, defeated",
+   "emph": [
+    "ZERO",
+    "AURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "cry"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "sit",
+      "expr": "smug",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "AURA",
+    "value": "0"
+   }
+  },
+  {
+   "text": "So I locked in and grabbed a gray chunk of alley granite.",
+   "delivery": "determined, building up",
+   "emph": [
+    "LOCKEDIN",
+    "GRANITE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "rock",
+      "action2": "nod",
+      "expr2": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I named him Brick and drew him a training chart.",
+   "delivery": "serious, focused",
+   "emph": [
+    "BRICK",
+    "TRAINING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "calm",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Five hundred laps around the gym with a boulder.",
+   "delivery": "intense, hyped",
+   "emph": [
+    "FIVEHUNDRED",
+    "BOULDER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "squeeze",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "LAPS",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Drag. Scrape. Breathe.",
+   "delivery": "rhythmic three-beat chant",
+   "emph": [
+    "DRAG",
+    "SCRAPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "squeeze",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "angry",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I walked him through blizzards and midnight supermarket aisles.",
+   "delivery": "fast, proud",
+   "emph": [
+    "BLIZZARDS",
+    "MIDNIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": [
+      "snow"
+     ]
+    },
+    {
+     "set": "supermarket",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none",
+      "prop": "rock"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I even taught him to stay stone-cold by the pool.",
+   "delivery": "deadpan, smug",
+   "emph": [
+    "STONECOLD",
+    "POOL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "calm",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "By winter, my rock had ten thousand aura points.",
+   "delivery": "proud, building excitement",
+   "emph": [
+    "TENTHOUSAND",
+    "AURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "smug",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "shock",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "AURA",
+    "value": "10,000"
+   }
+  },
+  {
+   "text": "Then came the Annual Town Rock Walk Championship.",
+   "delivery": "dramatic announcer tone",
+   "emph": [
+    "CHAMPIONSHIP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Four thousand people packed the bleachers to watch minerals sit still.",
+   "delivery": "deadpan, amused",
+   "emph": [
+    "FOURTHOUSAND",
+    "MINERALS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "grin",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "CROWD",
+    "value": "4,000"
+   }
+  },
+  {
+   "text": "Midge polished her basket while everyone laughed at my plain granite.",
+   "delivery": "tense, slight edge",
+   "emph": [
+    "LAUGHED",
+    "GRANITE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "random",
+      "prop": "basket"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The horn blew, and my boulder actually slid forward.",
+   "delivery": "excited, fast",
+   "emph": [
+    "ACTUALLY",
+    "FORWARD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "happy",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "low",
+     "move": "left",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every single person in the park froze in shock.",
+   "delivery": "quiet, intense",
+   "emph": [
+    "FROZE",
+    "SHOCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Twelve inches. First place.",
+   "delivery": "crisp, victorious",
+   "emph": [
+    "TWELVE",
+    "FIRST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "INCHES",
+    "value": "12"
+   }
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat, stunned",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "wink",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even Viktor's guard dog bowed to my champion pebble.",
+   "delivery": "smug and proud",
+   "emph": [
+    "GUARDDOG",
+    "BOWED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "rock"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "bow",
+      "expr": "shock",
+      "prop": "dog",
+      "look": {
+       "shirt": "#2A9D8F",
+       "pants": "#264653",
+       "hat_style": "cap",
+       "hat": "#E76F51",
+       "hair": "#4A3B32",
+       "pattern": [
+        "stripes",
+        "#2A9D8F",
+        "#FFFFFF"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none",
+      "prop": "rock"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then a squirrel zoomed past, and Viktor's dog chased it.",
+   "delivery": "sudden, surprised",
+   "emph": [
+    "SQUIRREL",
+    "CHASED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "sunset",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "point",
+      "expr": "shock",
+      "hats": "random",
+      "prop": "dog"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The whole town gasped because a pet actually moved.",
+   "delivery": "dry, deadpan",
+   "emph": [
+    "ACTUALLY",
+    "MOVED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "random",
+      "prop": "dog"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Next morning, everybody traded their pebbles for real dogs.",
+   "delivery": "matter-of-fact, flat",
+   "emph": [
+    "TRADED",
+    "DOGS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "dog"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Still walking a curbstone in the rain.",
+   "delivery": "completely flat, deadpan",
+   "emph": [
+    "CURBSTONE",
+    "RAIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "dog"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": [
+      "rain"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-14-1",
+ "theme": "everybody has a pet rock",
+ "model": "gemini-4-hydrogen"
+}

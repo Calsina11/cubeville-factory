@@ -1,0 +1,1462 @@
+{
+ "rule": "Everybody must sleep holding an open umbrella tied to a heavy lock",
+ "names": [
+  "Jax",
+  "Nora",
+  "Mayor Vance"
+ ],
+ "headline": "DO NOT UNTIE IT",
+ "youtube_title": "In this town, bedtime has one absurd rule \u2602\ufe0f",
+ "description": "Why does everyone sleep with an umbrella tied to their feet? The ending explains everything.\n\n#shorts #inthistown #animation #sleepmaxxing #relatable #storytime #mindblowing #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#animation",
+  "#sleepmaxxing",
+  "#relatable",
+  "#storytime",
+  "#mindblowing",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which sleep setup would you survive with: 50 polka dots or the 40-pound anchor? \ud83d\udc47",
+ "share_line": "Send this to your friend who floats away in their sleep \ud83d\ude34",
+ "tags": [
+  "animation",
+  "story",
+  "absurd",
+  "sleep",
+  "funny",
+  "shorts",
+  "in this town",
+  "storytime",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#3B82F6",
+    "pants": "#1E293B",
+    "hat_style": "none",
+    "hair": "#7C2D12",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "jax": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#EF4444",
+    "pants": "#334155",
+    "hat_style": "cap",
+    "hat": "#DC2626",
+    "hair": "#F59E0B",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "nora": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#EC4899",
+    "pants": "#475569",
+    "hat_style": "none",
+    "hair": "#1E1B4B",
+    "pattern": [
+     "dots",
+     "#EC4899",
+     "#FFFFFF"
+    ],
+    "logo": false
+   }
+  },
+  "mayor_vance": {
+   "kind": "person",
+   "look": {
+    "shirt": "#4C1D95",
+    "pants": "#0F172A",
+    "hat_style": "tophat",
+    "hat": "#1E1B4B",
+    "hair": "#9CA3AF",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "grandma": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#059669",
+    "pants": "#374151",
+    "hat_style": "none",
+    "hair": "#E5E7EB",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, when you turn ten, you must sleep holding an open umbrella tied to your ankle.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TEN",
+    "UMBRELLA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "neutral",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "You see, Jax holds a red umbrella, so he sleeps eight hours.",
+   "delivery": "explaining, relaxed",
+   "emph": [
+    "RED",
+    "EIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "happy",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#EF4444",
+       "pants": "#334155",
+       "hat_style": "cap",
+       "hat": "#DC2626",
+       "hair": "#F59E0B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SLEEP HRS",
+    "value": "8"
+   }
+  },
+  {
+   "text": "Nora's umbrella has fifty polka dots, so she sleeps twelve.",
+   "delivery": "impressed tone",
+   "emph": [
+    "FIFTY",
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#EC4899",
+       "pants": "#475569",
+       "hat_style": "none",
+       "hair": "#1E1B4B",
+       "pattern": [
+        "dots",
+        "#EC4899",
+        "#FFFFFF"
+       ],
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SLEEP HRS",
+    "value": "12"
+   }
+  },
+  {
+   "text": "And there's only one rule.",
+   "delivery": "serious whisper",
+   "emph": [
+    "ONERULE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "prop": "sign",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Never untie the heavy iron lock on the handle.",
+   "delivery": "strict, warning",
+   "emph": [
+    "NEVER",
+    "IRONLOCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "squeeze",
+      "prop": "rock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But here's the weird part.",
+   "delivery": "mysterious, lowered voice",
+   "emph": [
+    "WEIRDPART"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "shock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "pull",
+     "fx": [
+      "question"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "neutral",
+       "look": {
+        "shirt": "#EF4444",
+        "pants": "#334155",
+        "hat_style": "cap",
+        "hat": "#DC2626",
+        "hair": "#F59E0B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The locks are not for security.",
+   "delivery": "puzzled",
+   "emph": [
+    "NOT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "prop": "rock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They weigh twenty whole pounds.",
+   "delivery": "emphasizing weight",
+   "emph": [
+    "TWENTY",
+    "POUNDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "prop": "rock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "LOCK LBS",
+    "value": "20"
+   }
+  },
+  {
+   "text": "I got the worst setup.",
+   "delivery": "complaining, deadpan",
+   "emph": [
+    "WORST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "A tiny pink umbrella.",
+   "delivery": "disappointed",
+   "emph": [
+    "PINK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "squeeze",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Three torn holes.",
+   "delivery": "dry humor",
+   "emph": [
+    "THREEHOLES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "sad",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And a forty-pound iron lock.",
+   "delivery": "groaning under weight",
+   "emph": [
+    "FORTY",
+    "LOCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "prop": "rock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "LOCK LBS",
+    "value": "40"
+   }
+  },
+  {
+   "text": "Now everyone calls me Sink Weight.",
+   "delivery": "annoyed deadpan",
+   "emph": [
+    "SINKWEIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "laugh",
+       "look": {
+        "shirt": "#EF4444",
+        "pants": "#334155",
+        "hat_style": "cap",
+        "hat": "#DC2626",
+        "hair": "#F59E0B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Grandma always said: \"Heavy feet keep you from floating.\"",
+   "delivery": "quoting wisely",
+   "emph": [
+    "HEAVYFEET",
+    "FLOATING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "look": {
+       "shirt": "#059669",
+       "pants": "#374151",
+       "hat_style": "none",
+       "hair": "#E5E7EB",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "with": [
+      {
+       "action": "think",
+       "expr": "neutral",
+       "look": {
+        "shirt": "#3B82F6",
+        "pants": "#1E293B",
+        "hat_style": "none",
+        "hair": "#7C2D12",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then came Tuesday midnight.",
+   "delivery": "dramatic turn, tense",
+   "emph": [
+    "TUESDAYMIDNIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "shock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Town gravity completely shut off.",
+   "delivery": "shocked, fast",
+   "emph": [
+    "GRAVITY",
+    "SHUTOFF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "jump",
+      "expr": "scared",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#EF4444",
+       "pants": "#334155",
+       "hat_style": "cap",
+       "hat": "#DC2626",
+       "hair": "#F59E0B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Jax floated right into the ceiling lamp.",
+   "delivery": "deadpan observation",
+   "emph": [
+    "CEILINGLAMP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#EF4444",
+       "pants": "#334155",
+       "hat_style": "cap",
+       "hat": "#DC2626",
+       "hair": "#F59E0B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It failed.",
+   "delivery": "flat, short punchline",
+   "emph": [
+    "FAILED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "no",
+      "expr": "sad",
+      "look": {
+       "shirt": "#EF4444",
+       "pants": "#334155",
+       "hat_style": "cap",
+       "hat": "#DC2626",
+       "hair": "#F59E0B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nora drifted straight out her bedroom window.",
+   "delivery": "escalating panic",
+   "emph": [
+    "WINDOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "jump",
+      "expr": "scared",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#EC4899",
+       "pants": "#475569",
+       "hat_style": "none",
+       "hair": "#1E1B4B",
+       "pattern": [
+        "dots",
+        "#EC4899",
+        "#FFFFFF"
+       ],
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Vance tried sleep-maxxing with four umbrellas.",
+   "delivery": "mocking internet slang",
+   "emph": [
+    "SLEEPMAXXING",
+    "FOUR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "night",
+     "hero": {
+      "action": "jump",
+      "expr": "shock",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#4C1D95",
+       "pants": "#0F172A",
+       "hat_style": "tophat",
+       "hat": "#1E1B4B",
+       "hair": "#9CA3AF",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "UMBRELLAS",
+    "value": "4"
+   }
+  },
+  {
+   "text": "He floated away.",
+   "delivery": "flat punchline",
+   "emph": [
+    "FLOATEDAWAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "night",
+     "hero": {
+      "action": "wave",
+      "expr": "cry",
+      "look": {
+       "shirt": "#4C1D95",
+       "pants": "#0F172A",
+       "hat_style": "tophat",
+       "hat": "#1E1B4B",
+       "hair": "#9CA3AF",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "That's when I finally understood.",
+   "delivery": "epiphany moment",
+   "emph": [
+    "UNDERSTOOD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "nod",
+      "expr": "smug",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The umbrellas were not rain shields.",
+   "delivery": "reframe reveal",
+   "emph": [
+    "NOT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They were parachutes.",
+   "delivery": "confident reveal",
+   "emph": [
+    "PARACHUTES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "happy",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And my forty-pound lock was the only anchor.",
+   "delivery": "triumphant",
+   "emph": [
+    "ONLYANCHOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "rock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ANCHOR LBS",
+    "value": "40"
+   }
+  },
+  {
+   "text": "I clamped my lock around the iron radiator.",
+   "delivery": "action beat",
+   "emph": [
+    "CLAMPED",
+    "RADIATOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "stomp",
+      "expr": "squeeze",
+      "prop": "rock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Clank!",
+   "delivery": "loud sound word",
+   "emph": [
+    "CLANK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "prop": "rock",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Down, down, down.",
+   "delivery": "rhythmic cadence",
+   "emph": [
+    "DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sit",
+      "expr": "calm",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Silence.",
+   "delivery": "absolute deadpan pause",
+   "emph": [
+    "SILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I grabbed Jax by his left sock and pulled him back to Earth.",
+   "delivery": "heroic yet casual",
+   "emph": [
+    "LEFTSOCK",
+    "EARTH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#EF4444",
+        "pants": "#334155",
+        "hat_style": "cap",
+        "hat": "#DC2626",
+        "hair": "#F59E0B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town sleeps anchored to the floor.",
+   "delivery": "present tense coda, proud",
+   "emph": [
+    "ANCHORED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "happy",
+       "look": {
+        "shirt": "#EF4444",
+        "pants": "#334155",
+        "hat_style": "cap",
+        "hat": "#DC2626",
+        "hair": "#F59E0B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And my pink umbrella with three holes? Best ceiling fan in town.",
+   "delivery": "callback joke, deadpan wink",
+   "emph": [
+    "THREEHOLES",
+    "CEILINGFAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "spin",
+      "expr": "wink",
+      "prop": "umbrella",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "none",
+       "hair": "#7C2D12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "world",
+ "id": "2026-12-14-1",
+ "theme": "sleep",
+ "model": "gemini-3.6-flash"
+}

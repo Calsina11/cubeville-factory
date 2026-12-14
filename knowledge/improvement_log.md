@@ -82,3 +82,7 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 - **Guiones**: última frase = imagen física o número, nunca moraleja (rama `walkers`, f2a086c; solo texto del prompt).
 - Prueba CI: ci-test 49221891073 (tema forzado playa/parque, solo en la rama ci-test) quedó EN COLA: la tanda produce 49219335094 ocupa los 20 trabajos simultáneos del plan gratuito (1 write + 20 render). No mergeado aún.
 - Hemeroteca: 7 fichas; cola: "brr baskets". Aprobaciones: approve-now OK, nada nuevo (3 programados). Cron: sigue 0 ejecuciones "schedule"; la tanda de la mañana corre por workflow_dispatch.
+
+## 2026-12-14 (07:37 UTC, ejecución programada — turno ocupado por la sesión "historias de niveles")
+- Sin cambios de código (lock activo desde 07:15). Aprobaciones: approve-now y status-now lanzados (07:38). Tanda de la mañana 49219335094 OK (dispatch manual). Cron: `actions/runs?event=schedule` = 0; nueva pista: el último cambio de cron de produce.yml está atribuido a la cuenta ajena "bot" (email de commits automáticos) y el de approve.yml a "claude".
+- Hemeroteca: 9 fichas (trends Virlo 13-dic, fase del formato, trends/sonidos de diciembre, YPP 10M/90 d para seguir cobrando, cron/actor, horas de publicación con 3 estudios, denoise OIDN, anticipación/squash, sketch + callback). Cola: "second job", "exit song 2026", "baby faces".

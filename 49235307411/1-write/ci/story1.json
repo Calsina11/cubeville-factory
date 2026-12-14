@@ -1,0 +1,1041 @@
+{
+ "rule": "everybody has a visible kindness level",
+ "names": [
+  "Timmy",
+  "Nora",
+  "Rufus",
+  "Chloe",
+  "Mayor Gable",
+  "Grandma Mae"
+ ],
+ "headline": "MY KINDNESS LEVEL WAS NEGATIVE",
+ "youtube_title": "In this town everybody has a kindness level \ud83d\udc96",
+ "description": "Everyone in town had a high kindness level except me. Time to lock in.\n\n#shorts #inthistown #kindness #powerscaling #aurafarming #funny #storytime #animation #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#kindness",
+  "#powerscaling",
+  "#aurafarming",
+  "#funny",
+  "#storytime",
+  "#animation",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What kindness level do you think you have? \ud83d\udc47",
+ "share_line": "Send this to a friend who needs to farm some kindness aura \ud83d\udc96",
+ "tags": [
+  "in this town",
+  "storytime",
+  "funny shorts",
+  "power scaling",
+  "comedy",
+  "shorts",
+  "animation",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, everybody has a visible kindness level.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "VISIBLE",
+    "KINDNESS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "dramatic pause, serious",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My little brother Timmy? Fifty.",
+   "delivery": "quick list style",
+   "emph": [
+    "TIMMY",
+    "FIFTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "shirt": "#336699",
+       "pants": "#111111",
+       "hat_style": "cap",
+       "hat": "#ff0000",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "50"
+   }
+  },
+  {
+   "text": "My classmate Nora? Eight hundred.",
+   "delivery": "unimpressed, fast",
+   "emph": [
+    "NORA",
+    "EIGHTHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "grin",
+      "prop": "book",
+      "look": {
+       "shirt": "#ff99bb",
+       "pants": "#ffffff",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#eedd88",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "800"
+   }
+  },
+  {
+   "text": "Rufus the mailman? Forty thousand.",
+   "delivery": "escalating power scaling",
+   "emph": [
+    "RUFUS",
+    "FORTYTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "prop": "bag",
+      "look": {
+       "shirt": "#22aa55",
+       "pants": "#223344",
+       "hat_style": "cap",
+       "hat": "#22aa55",
+       "hair": "#553311",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "40,000"
+   }
+  },
+  {
+   "text": "Chloe at the smoothie shop? Two million.",
+   "delivery": "building excitement",
+   "emph": [
+    "CHLOE",
+    "TWOMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "wink",
+      "look": {
+       "shirt": "#ffcc00",
+       "pants": "#000000",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#aa3366",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "2,000,000"
+   }
+  },
+  {
+   "text": "Mayor Gable? Five hundred million.",
+   "delivery": "astounded escalation",
+   "emph": [
+    "MAYOR",
+    "FIVEHUNDREDMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "bow",
+      "expr": "smug",
+      "prop": "microphone",
+      "look": {
+       "shirt": "#111133",
+       "pants": "#111133",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#cccccc",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "500,000,000"
+   }
+  },
+  {
+   "text": "Grandma Mae? The scanner exploded at one billion.",
+   "delivery": "shocked, dramatic",
+   "emph": [
+    "GRANDMA",
+    "ONEBILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "laugh",
+      "expr": "happy",
+      "look": {
+       "shirt": "#cc3333",
+       "pants": "#ffffff",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#ffffff",
+       "pattern": [
+        "dots",
+        "#cc3333",
+        "#ffffff"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "1,000,000,000"
+   }
+  },
+  {
+   "text": "Then they scanned me.",
+   "delivery": "flat, ominous",
+   "emph": [
+    "SCANNED",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Negative five.",
+   "delivery": "whispering, humiliating",
+   "emph": [
+    "NEGATIVE",
+    "FIVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "-5"
+   }
+  },
+  {
+   "text": "The whole town pointed and laughed.",
+   "delivery": "tired, dramatic",
+   "emph": [
+    "POINTED",
+    "LAUGHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "point",
+      "expr": "laugh",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They said I had negative aura.",
+   "delivery": "annoyed",
+   "emph": [
+    "NEGATIVE",
+    "AURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "orbit",
+     "fx": [
+      "anger"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I locked in.",
+   "delivery": "determined, intense",
+   "emph": [
+    "LOCKED",
+    "IN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "nod",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Day one: I held the door for a passing breeze.",
+   "delivery": "proud, fast",
+   "emph": [
+    "DAYONE",
+    "BREEZE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "100"
+   }
+  },
+  {
+   "text": "Day two: I gave my cat a framed picture of himself.",
+   "delivery": "deadpan flex",
+   "emph": [
+    "DAYTWO",
+    "PICTURE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "12,000"
+   }
+  },
+  {
+   "text": "Day three: I aggressively complimented a fire hydrant.",
+   "delivery": "intense, confident",
+   "emph": [
+    "COMPLIMENTED",
+    "HYDRANT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "450,000"
+   }
+  },
+  {
+   "text": "Day four: I apologized to the sidewalk for stepping on it.",
+   "delivery": "exaggerated urgency",
+   "emph": [
+    "APOLOGIZED",
+    "SIDEWALK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "bow",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "8,000,000"
+   }
+  },
+  {
+   "text": "Day five: I tucked in a stray shopping cart.",
+   "delivery": "smug, peak grinding",
+   "emph": [
+    "TUCKEDIN",
+    "SHOPPINGCART"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "nod",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "90,000,000"
+   }
+  },
+  {
+   "text": "Friday was the final town scanner ceremony.",
+   "delivery": "building up tension",
+   "emph": [
+    "FRIDAY",
+    "CEREMONY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The whole stadium held its breath.",
+   "delivery": "hushed, serious",
+   "emph": [
+    "STADIUM",
+    "BREATH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The laser zipped across my forehead.",
+   "delivery": "dramatic narrative",
+   "emph": [
+    "LASER",
+    "ZIPPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "question"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "???"
+   }
+  },
+  {
+   "text": "The numbers started spinning out of control.",
+   "delivery": "rising excitement",
+   "emph": [
+    "SPINNING",
+    "CONTROL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nine hundred ninety-nine trillion.",
+   "delivery": "screaming triumph",
+   "emph": [
+    "NINEHUNDRED",
+    "TRILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "999,999,999"
+   }
+  },
+  {
+   "text": "The display literally overloaded.",
+   "delivery": "epic victory",
+   "emph": [
+    "DISPLAY",
+    "OVERLOADED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "KINDNESS",
+    "value": "ERROR"
+   }
+  },
+  {
+   "text": "The crowd wept tears of joy.",
+   "delivery": "dramatic excitement",
+   "emph": [
+    "TEARS",
+    "JOY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 7,
+      "action": "cry",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mayor Gable crowned me the Kindness King.",
+   "delivery": "smug, victorious",
+   "emph": [
+    "CROWNED",
+    "KING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "smug",
+      "prop": "crown"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then the technician checked the lens.",
+   "delivery": "flat pause",
+   "emph": [
+    "CHECKED",
+    "LENS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "calm",
+      "prop": "crown"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "think",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The scanner was set to Celsius.",
+   "delivery": "deadpan punchline",
+   "emph": [
+    "SETTO",
+    "CELSIUS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "levels",
+ "id": "2026-12-14-1",
+ "theme": "voices and sounds",
+ "model": "gemini-3.6-flash"
+}

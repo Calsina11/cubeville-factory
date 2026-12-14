@@ -1,0 +1,15 @@
+[render] s003 supermarket/medium 57f in 477s
+[render] s006 bus/medium 51f in 470s
+[render] s009 classroom/full 58f in 484s
+[render] s012 bedroom/medium 64f in 509s
+[render] s013 classroom/ots 54f in 454s
+[render] s026 gym/low 53f in 439s
+[render] s031 bleachers/closeup 47f in 370s
+[render] s033 park/medium 45f in 306s
+[render] s036 stage/low 56f in 507s
+[render] s039 bleachers/medium 41f in 303s
+[render] s042 park/low 50f in 340s
+
+real	77m39.336s
+user	302m43.992s
+sys	0m53.710s

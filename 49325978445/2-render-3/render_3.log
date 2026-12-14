@@ -1,0 +1,10 @@
+[render] s003 street/crowd 61f in 343s
+[render] s006 classroom/medium 62f in 400s
+[render] s014 bleachers/closeup 37f in 222s
+[render] s018 stage/low 37f in 250s
+[render] s020 stage/ots 45f in 273s
+[render] s022 street/closeup 47f in 285s
+
+real	29m32.235s
+user	115m38.605s
+sys	0m25.509s

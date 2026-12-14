@@ -1,6 +1,39 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49219335094-4",
+   "story_id": "2026-12-14-4",
+   "title": "In this town, everybody uses a clanker for everything 🤖",
+   "published": "2026-12-14T10:30:00",
+   "structure": null,
+   "fetched_at": "2026-12-14T17:40:03+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=6obXwaMeYIg"
+    },
+    "instagram": {
+     "views": 84,
+     "likes": 5,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 67,
+     "url": "https://www.instagram.com/reel/Dg7x3sdB9o4/"
+    }
+   },
+   "history": [
+    {
+     "t": "2026-12-14T17:40:03+00:00",
+     "youtube": 0,
+     "instagram": 84
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49219335094-1",
    "story_id": "2026-12-14-1",
    "title": "In this town, a stuffed monkey controls everyone 🐵",
@@ -39,22 +72,22 @@
    "title": "In this town, everybody is larping 👑",
    "published": "2026-12-13T16:30:00",
    "structure": null,
-   "fetched_at": "2026-12-14T13:45:01+00:00",
+   "fetched_at": "2026-12-14T17:40:01+00:00",
    "platforms": {
     "youtube": {
-     "views": 3,
+     "views": 5,
      "likes": 1,
      "comments": 0,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=pphpbOpquqU"
     },
     "instagram": {
-     "views": 393,
-     "likes": 10,
+     "views": 718,
+     "likes": 20,
      "comments": 0,
      "shares": 0,
      "saves": 1,
-     "reach": 321,
+     "reach": 584,
      "url": "https://www.instagram.com/reel/Dg52Q7RKN93/"
     }
    },
@@ -63,6 +96,11 @@
      "t": "2026-12-14T13:45:01+00:00",
      "youtube": 3,
      "instagram": 393
+    },
+    {
+     "t": "2026-12-14T17:40:01+00:00",
+     "youtube": 5,
+     "instagram": 718
     }
    ]
   },
@@ -72,22 +110,22 @@
    "title": "In this town, everybody sleeps with their eyes open 😳",
    "published": "2026-12-13T15:00:00",
    "structure": null,
-   "fetched_at": "2026-12-14T13:44:58+00:00",
+   "fetched_at": "2026-12-14T17:39:59+00:00",
    "platforms": {
     "youtube": {
-     "views": 5,
+     "views": 7,
      "likes": 2,
      "comments": 0,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=vbPXk5V7wYc"
     },
     "instagram": {
-     "views": 609,
-     "likes": 11,
+     "views": 1085,
+     "likes": 20,
      "comments": 0,
      "shares": 0,
      "saves": 0,
-     "reach": 492,
+     "reach": 910,
      "url": "https://www.instagram.com/reel/Dg5r-kiiM63/"
     }
    },
@@ -96,6 +134,11 @@
      "t": "2026-12-14T13:44:58+00:00",
      "youtube": 5,
      "instagram": 609
+    },
+    {
+     "t": "2026-12-14T17:39:59+00:00",
+     "youtube": 7,
+     "instagram": 1085
     }
    ]
   },
@@ -105,10 +148,10 @@
    "title": "In this town, everybody sprints while eating 🍔",
    "published": "2026-12-13T14:30:00",
    "structure": null,
-   "fetched_at": "2026-12-14T13:44:56+00:00",
+   "fetched_at": "2026-12-14T17:39:56+00:00",
    "platforms": {
     "youtube": {
-     "views": 7,
+     "views": 4,
      "likes": 2,
      "comments": 0,
      "favorites": 0,
@@ -119,14 +162,18 @@
     {
      "t": "2026-12-14T13:44:56+00:00",
      "youtube": 7
+    },
+    {
+     "t": "2026-12-14T17:39:56+00:00",
+     "youtube": 4
     }
    ]
   }
  ],
- "updated": "2026-12-14T15:40:10+00:00",
+ "updated": "2026-12-14T17:40:03+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "youtube": 15,
-  "instagram": 1072
+  "youtube": 16,
+  "instagram": 1957
  }
 }

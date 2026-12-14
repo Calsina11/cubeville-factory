@@ -1,0 +1,16 @@
+[render] s000 street/closeup 43f in 176s
+[render] s001 street/medium 44f in 156s
+[render] s006 kitchen/closeup 63f in 268s
+[render] s008 bedroom/closeup 54f in 222s
+[render] s009 supermarket/wide 50f in 199s
+[render] s016 classroom/ots 44f in 199s
+[render] s018 bedroom/closeup 56f in 240s
+[render] s019 bedroom/closeup 56f in 230s
+[render] s029 bus/closeup 38f in 177s
+[render] s030 stage/wide 42f in 187s
+[render] s032 bleachers/crowd 40f in 142s
+[render] s043 bleachers/medium 49f in 188s
+
+real	39m43.564s
+user	155m47.748s
+sys	0m34.195s

@@ -1,0 +1,10 @@
+[render] s002 park/closeup 54f in 189s
+[render] s009 bedroom/closeup 52f in 219s
+[render] s010 gym/closeup 45f in 198s
+[render] s012 classroom/full 64f in 253s
+[render] s015 stage/wide 40f in 180s
+[render] s019 stage/closeup 37f in 202s
+
+real	20m41.189s
+user	81m10.190s
+sys	0m17.504s

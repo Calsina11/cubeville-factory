@@ -74,6 +74,18 @@ def profile():
     return _profile
 
 
+def ig_caption(item, max_tags=5):
+    """Instagram caption: <= 5 targeted hashtags (Instagram's cap since 19-dic-2025, generic ones like #fyp/#viral
+    don't help) and a 'send this to…' line, because sends weigh more than likes in Reels ranking."""
+    import re
+    body = re.sub(r"\s*#\w+", "", item.get("description", "")).strip()
+    generic = {"#shorts", "#fyp", "#viral", "#funny", "#cartoon", "#animation", "#storytime"}
+    tags = [h for h in item.get("hashtags", []) if h.lower() not in generic and h.lower() != "#inthistown"]
+    tags = (tags[:max_tags - 1] + ["#inthistown"] + (["#animation", "#storytime"] if len(tags) < 2 else []))[:max_tags]
+    share = item.get("share_line") or "Send this to a friend who would survive in this town 👀"
+    return (item["title"].strip() + "\n\n" + body + "\n\n" + share + "\n\n" + " ".join(tags)).strip()[:2150]
+
+
 def upload(item, video, when, only=None):
     plats = [p for p in platforms() if (only is None or p in only)]
     if not plats: raise RuntimeError(f"none of {only} is connected in Upload-Post")
@@ -90,7 +102,7 @@ def upload(item, video, when, only=None):
     if item.get("first_comment"):
         data.append(("first_comment", item["first_comment"][:300]))
     if "instagram" in plats:
-        data += [("instagram_description", (item["title"] + "\n\n" + item["description"])[:2150]),
+        data += [("instagram_description", ig_caption(item)),
                  ("media_type", "REELS"), ("share_to_feed", "true"), ("is_ai_generated", "true")]
     for t in item.get("tags", [])[:10]:
         data.append(("tags[]", t))

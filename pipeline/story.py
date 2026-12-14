@@ -97,6 +97,7 @@ Return ONLY JSON:
   "description": "<hook sentence + 1 line that makes people comment, no hashtags here>",
   "hashtags": ["6-8 specific hashtags for THIS story's topic, lowercase, e.g. #larping #nonchalant #gymtok"],
   "first_comment": "<short question to the viewers that invites replies, e.g. 'Would you survive in this town? 👇'>",
+  "share_line": "<1 short line that makes people SEND the video to a friend, tied to this story, e.g. 'Send this to your friend who never stops eating 🍔'>",
   "tags": ["5-8 tags"],
   "festive": false,
   "mood": "<background music mood that fits THIS story: upbeat | silly | tense | epic | chill>",
@@ -229,6 +230,7 @@ def sanitize(st):
         hl = " ".join(hl.split()[:6])
     st["headline"] = hl
     st["first_comment"] = str(st.get("first_comment") or "Would you survive in this town? 👇")[:300]
+    st["share_line"] = str(st.get("share_line") or "")[:150] or None
     st["festive"] = bool(st.get("festive"))
     st["mood"] = st.get("mood") if st.get("mood") in ("upbeat", "silly", "tense", "epic", "chill") else None
     return st

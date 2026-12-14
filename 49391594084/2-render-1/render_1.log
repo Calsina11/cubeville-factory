@@ -1,0 +1,15 @@
+[render] s001 bedroom/closeup 48f in 286s
+[render] s012 shop/low 52f in 296s
+[render] s014 bedroom/closeup 50f in 304s
+[render] s016 bedroom/low 53f in 313s
+[render] s018 kitchen/medium 49f in 279s
+[render] s027 city/medium 43f in 309s
+[render] s033 bedroom/closeup 39f in 238s
+[render] s034 bedroom/closeup 37f in 228s
+[render] s038 bedroom/wide 60f in 336s
+[render] s041 city/wide 37f in 237s
+[render] s043 bedroom/closeup 62f in 390s
+
+real	53m36.256s
+user	210m18.852s
+sys	0m39.293s

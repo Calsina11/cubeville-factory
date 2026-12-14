@@ -89,3 +89,11 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 
 ## 2026-12-14 · Autoaprobación permanente
 - Bernat (chat 14/12 08:51): prioridad volumen, aceptar TODOS los vídeos hasta que diga lo contrario. state/autoapprove.json until 2099. Telegram sigue recibiendo cada vídeo (marcado "Autoaprobado"). Para desactivar: borrar ese archivo.
+
+
+## 2026-12-14 (sesión: historias de niveles, petición de Bernat)
+- Nuevo esqueleto de guion **"levels"** (power scaling) en la rotación de `story.py`, peso 5 de 15 (≈ 1 de cada 3 vídeos): "In this town, everybody has a <X> level", ranking de vecinos con números cada vez más exagerados (200X → 15.000 → 10 millones → el escáner explota), el narrador con nivel ridículo, subida, escaneo final y giro. 30 temas en `LEVEL_TOPICS` (espada, aura, rizz, guapura/looksmaxxing, mogging, XP, nonchalant, drip, suerte…).
+- Campo nuevo por frase `badge` {label, value}: insignia de videojuego en pantalla (etiqueta morada + número dorado gigante) que **cuenta hacia arriba** en 0,55 s, aterriza con rebote y suena un **ding**. Se dibuja en los subtítulos (`captions.badge_events`), coste de render 0. Sirve en cualquier formato cuando se dice un número sobre alguien.
+- Prompt: reglas "NEVER BORING" (cada frase añade algo nuevo, escalada, nunca dos frases tranquilas seguidas) y el número de la insignia debe ser el mismo que se dice.
+- Peticiones de `state/requests.json` pueden fijar `"structure"`. Para pruebas: `STORY_STRUCTURE=levels` y `STORY_SKIP_REQUESTS=1`.
+- Verificado: borrador local + ci-test 49235307411 (guion real de Gemini "kindness level", 63 s, 33–48 min por trozo, 0 errores).

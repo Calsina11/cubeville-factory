@@ -1,0 +1,14 @@
+[render] s002 street/closeup 54f in 198s
+[render] s015 street/full 37f in 113s
+[render] s016 street/closeup 38f in 139s
+[render] s017 bedroom/medium 43f in 183s
+[render] s021 street/ots 47f in 145s
+[render] s027 bleachers/crowd 59f in 211s
+[render] s029 stage/medium 42f in 203s
+[render] s035 stage/medium 68f in 341s
+[render] s036 stage/closeup 58f in 292s
+[render] s037 stage/closeup 37f in 185s
+
+real	33m31.232s
+user	130m56.119s
+sys	0m33.360s

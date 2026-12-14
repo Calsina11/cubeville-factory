@@ -1,0 +1,45 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 20.1 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+[long] scene hook: 89 words heard / 89 script (take 1)
+[long] scene money: 50 words heard / 50 script (take 1)
+[long] scene format: 64 words heard / 64 script (take 1)
+[long] scene noai: 60 words heard / 60 script (take 1)
+[long] scene need: 50 words heard / 50 script (take 1)
+[long] scene step1: 71 words heard / 71 script (take 1)
+[long] scene engine: 89 words heard / 89 script (take 1)
+[long] scene step2: 69 words heard / 69 script (take 1)
+[long] scene step3: 62 words heard / 62 script (take 1)
+[long] scene step4: 42 words heard / 42 script (take 1)
+[long] scene step5: 54 words heard / 54 script (take 1)
+[long] scene mistakes: 72 words heard / 72 script (take 1)
+[long] scene loop: 46 words heard / 46 script (take 1)
+[long] scene cta: 47 words heard / 47 script (take 1)
+[long] narration 317.9s, 865 words
+[long] frame 0/9535
+[long] frame 900/9535
+[long] frame 1800/9535
+[long] frame 2700/9535
+[long] frame 3600/9535
+[long] frame 4500/9535
+[long] frame 5400/9535
+[long] frame 6300/9535
+[long] frame 7200/9535
+[long] frame 8100/9535
+[long] frame 9000/9535
+[long] done out/long/longform.mp4

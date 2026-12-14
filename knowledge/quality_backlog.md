@@ -14,11 +14,11 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [x] Whoosh en el segundo 0 bajo el punch-in; coches cruzando la calle al fondo (carril reservado en colisiones).
 
 ## Pendiente (prioridad de arriba abajo)
-1. [ ] Guiones: más gracia, giros mejores; estudiar los vídeos virales del formato. Usar más los sets, acciones y fx nuevos (el prompt ya los ofrece).
+1. [ ] Guiones (14-dic: 4 estructuras rotativas underdog/loop/misterio/tierna, 'huss' opcional; vigilar en Telegram cuáles aprueba Bernat): más gracia, giros mejores; estudiar los vídeos virales del formato. Usar más los sets, acciones y fx nuevos (el prompt ya los ofrece).
 2. [x] Gancho sonoro: golpe grave al aterrizar el punch-in (0,36 s) — 14-dic. Pendiente: variar el whoosh/golpe por mood.
 3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).
 4. [ ] Interacción entre personajes: chocar la mano, entregar un objeto, sentarse/levantarse (hoy cada personaje actúa en su sitio).
-5. [ ] Transiciones de plano con movimiento (barrido rápido de cámara en los 3 últimos fotogramas) en momentos clave.
+5. [x] Transiciones whip-pan en 1-3 cambios de frase por vídeo (14-dic). Pendiente: variante vertical (tilt) y whip sincronizado con un golpe de la música.
 6. [ ] Más variantes por set (distribuciones alternativas de muebles por `set_seed`, no solo colores) y más sets: cafetería, hospital-no, cine, parque de atracciones, granja, espacio.
 7. [ ] Voz: seguir afinando la interpretación (campo `delivery`).
 8. [ ] Subir a 864×1536 o 1080p nativo si GitHub da runners más rápidos (hoy sería ≈ +44 % / +125 % de coste).
@@ -45,3 +45,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca 14-dic) El boom "huss" cayó un 98 % (204M → 2-5M reproducciones/semana): no basar más guiones en huss; mantener solo la frase "Huss. Huss. Huss." como guiño. Cuando salga un tema nuevo, sacar varias historias en 2-3 días (la copia ganó publicando 20 vídeos/semana).
 - [ ] (hemeroteca 14-dic) first_comment con catchphrase reutilizable del vídeo; variar la apertura a veces ("In this world…/In this city…").
 - [ ] (hemeroteca 14-dic) Preparar 2-3 cortes alternativos del mismo Short (otro primer plano/titular) para el A/B de YouTube en 2027.
+
+## Nota 2026-12-14 03:40 (ejecución programada)
+- [ ] CRON: sigue 0 ejecuciones "schedule" (14-dic 01:40 UTC), ni siquiera approve tras el cambio a 7,27,47. Hipótesis documentada: repos/cuentas nuevos con cron muy retrasado o descartado (community #201738, sin confirmación de GitHub). Respaldo activo: esta tarea empuja approve-now cada 2 h + await-approval de produce. Comprobar a las 05:17 y 13:17 UTC si produce aparece como "schedule"; si no, pedir a Bernat un commit desde la web (su usuario) y, como plan B, que la tarea programada empuje también a una rama `produce-now` (habría que crearla en produce.yml) a las horas de tanda.
+- [ ] Description builder: añadir 2-3 palabras de tema en texto plano (Instagram "Your Algorithm" por temas). Ver posting_and_growth.md.
+- [ ] Serie "Part 2" del mismo pueblo cuando un vídeo funcione (pico histórico del nicho: "Sad Story Part 3", 45M).
+- [ ] Vídeo de fin de año "A Random Day In…": 12 reglas del pueblo, una por mes (diciembre).

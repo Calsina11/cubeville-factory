@@ -29,6 +29,11 @@ KINDS = {
 }
 
 
+def whip_frames(fps):
+    """Frames each side of a whip-pan cut (~0.14 s). pipeline/assemble.py uses the same number for the smear."""
+    return max(3, round(fps * 0.14))
+
+
 def frame_h(dist, lens):
     return 2 * dist * 18.0 / lens
 
@@ -66,7 +71,7 @@ def _basis(az):
     return Vector((math.sin(az), -math.cos(az), 0.0)), Vector((math.cos(az), math.sin(az), 0.0))
 
 
-def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False, floor=0.0, swim=False):
+def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False, floor=0.0, swim=False, whip_in=0, whip_out=0):
     """Returns per-frame camera states [(pos, target, roll, lens)], f-stop and the focus point."""
     f_end = max(hero_track); f_mid = (1 + f_end) // 2
     H0 = Vector(hero_track[1][:3]); H1 = Vector(hero_track[f_end][:3]); Hm = Vector(hero_track[f_mid][:3])
@@ -160,6 +165,8 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
     amt = 0.55 if (indoor and kind == "wide") else 1.0
     n = max(1, frames - 1)
     shake = anchors.get("shake", 0.0)
+    WF = whip_frames(fps)
+    if frames < 2 * WF + 3: whip_in = whip_out = 0      # too short to whip both ends cleanly
 
     def make_states(move):
         states = []
@@ -184,6 +191,13 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
                 k = 1 - _back(min(1.0, t / 0.42), 1.9)
                 l -= vdir * dist * 0.55 * k; l.z -= 0.9 * k; roll = 0.09 * k * side_pref
                 l += vdir * dist * 0.03 * e
+            # whip-pan transition: the aim accelerates sideways off the subject in the last frames (whip_out) and the next
+            # shot arrives from the same direction, decelerating onto its subject (whip_in). Motion blur + the smear added
+            # in assemble turn it into one continuous swish across the cut. Only the aim moves, so it never hits anything.
+            if whip_out and f > frames - WF:
+                k = ((f - (frames - WF)) / WF) ** 2; tg += sidev * whip_out * dist * 1.15 * k
+            if whip_in and f <= WF:
+                k = (1 - (f - 1) / WF) ** 2; tg -= sidev * whip_in * dist * 1.15 * k
             amp = (0.05 if move == "shake" else 0.014) + 0.02 * shake
             dec = math.exp(-t * 1.6) if move == "shake" else 1.0
             nz = Vector((math.sin(t * 8.9 + 1) + math.sin(t * 21.8), math.sin(t * 12.7 + 2) + math.sin(t * 27.1), (math.sin(t * 7.0) + math.sin(t * 17.3 + 1)) * 0.7))

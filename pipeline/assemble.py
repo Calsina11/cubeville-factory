@@ -6,11 +6,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
 
 
+def _smear(src, dst, amt):
+    """Horizontal motion smear (box blur along x, up to ~9 % of the width) for whip-pan frames."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(src).convert("RGB"), dtype=np.float32)
+    r = max(1, int(a.shape[1] * 0.09 * amt))
+    p = np.pad(a, ((0, 0), (r + 1, r), (0, 0)), mode="edge")
+    c = np.cumsum(p, axis=1)
+    out = (c[:, 2 * r + 1:] - c[:, :-2 * r - 1]) / (2 * r + 1)
+    Image.fromarray(np.clip(out[:, :a.shape[1]], 0, 255).astype(np.uint8)).save(dst, quality=94)
+
+
 def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, workdir, seed=0):
     rnd = random.Random(seed)
     seq = os.path.join(workdir, "seq"); os.makedirs(seq, exist_ok=True)
     for f in glob.glob(os.path.join(seq, "*.jpg")): os.remove(f)
     k = 0; last = None
+    fps_i = int((shots[0].get("fps") if shots else 0) or 24); WF = max(3, round(fps_i * 0.14))   # = engine camera.whip_frames
     missing = [s["id"] for s in shots if not glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg"))]
     if len(missing) > max(2, len(shots) // 5):
         raise RuntimeError(f"too many missing shots: {missing}")
@@ -22,8 +35,14 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
             frames = [last] if last else nxt[:1]
             print(f"[assemble] WARNING shot {s['id']} missing, holding a frame")
         frames = (frames + [frames[-1]] * s["frames"])[: s["frames"]]
-        for fr in frames:
-            k += 1; os.symlink(os.path.abspath(fr), os.path.join(seq, f"{k:06d}.jpg"))
+        F = len(frames)
+        for i, fr in enumerate(frames):
+            k += 1; dst = os.path.join(seq, f"{k:06d}.jpg")
+            amt = 0.0     # whip-pan smear strength: ramps up into the cut and back down after it
+            if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
+            if s.get("whip_in") and i < WF: amt = max(amt, (1 - i / WF) ** 2)
+            if amt > 0.05: _smear(fr, dst, amt)
+            else: os.symlink(os.path.abspath(fr), dst)
         last = frames[-1]
     total = _dur(narration)
     # music with drop-outs on 'silence' lines
@@ -36,7 +55,9 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     wh = sfx_whoosh(os.path.join(workdir, "whoosh.wav"), seed); bo = sfx_boom(os.path.join(workdir, "boom.wav"))
     di = sfx_ding(os.path.join(workdir, "ding.wav"))
     cuts = [s["start"] for s in shots[1:]]
-    events = [(t, wh, 0.35) for t in cuts if rnd.random() < 0.35]
+    whip_t = [s["start"] for s in shots[1:] if s.get("whip_in")]
+    events = [(t, wh, 0.35) for t in cuts if t not in whip_t and rnd.random() < 0.35]
+    events += [(max(0.0, t - WF / fps_i), wh, 0.55) for t in whip_t]     # every whip-pan gets its swish
     events.append((0.0, wh, 0.5))      # sound hook: whoosh under the camera punch-in of the very first shot...
     events.append((0.36, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
     for seg in timeline:

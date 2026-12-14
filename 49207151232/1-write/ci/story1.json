@@ -1,0 +1,1032 @@
+{
+ "rule": "Every morning the mayor throws a giant plush frog and everyone freezes in its pose all day",
+ "names": [
+  "Priya",
+  "Mateo",
+  "Barnaby"
+ ],
+ "headline": "NOBODY CAN MOVE UNTIL BEDTIME",
+ "youtube_title": "In this town, a plush frog freezes everyone \ud83d\udc38",
+ "description": "In this town, one giant plush frog controls everybody except me. Comment what pose would ruin your whole Tuesday.\n\n#shorts #inthistown #copythemonkey #nonchalant #lockedin #plottwist #storytime #mystery #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#copythemonkey",
+  "#nonchalant",
+  "#lockedin",
+  "#plottwist",
+  "#storytime",
+  "#mystery",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What pose would you hate to get stuck in all day? \ud83d\udc47",
+ "tags": [
+  "in this town",
+  "copy the monkey",
+  "deadpan story",
+  "mystery short",
+  "absurd town",
+  "plot twist",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, every morning the mayor throws a giant plush frog, and everybody freezes in that exact pose all day.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "PLUSHFROG",
+    "FREEZES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze",
+      "prop": "gift",
+      "look": {
+       "shirt": "#2b3a67",
+       "pants": "#1e2433",
+       "hat_style": "none",
+       "hat": "#1e2433",
+       "hair": "#9aa0a6",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "idle"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "exclaim"
+     ]
+    },
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody moves a single muscle until bedtime.",
+   "delivery": "flat, eerie",
+   "emph": [
+    "NOBODY",
+    "BEDTIME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody except me.",
+   "delivery": "smug, deadpan",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug",
+      "action2": "point"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Miss Priya teaches fifth grade math completely upside down.",
+   "delivery": "calm, observational",
+   "emph": [
+    "PRIYA",
+    "UPSIDEDOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "fall",
+      "expr": "calm",
+      "prop": "book",
+      "look": {
+       "shirt": "#d94f70",
+       "pants": "#2d3142",
+       "hat_style": "hair",
+       "hat": "#1f1b24",
+       "hair": "#1f1b24",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 6,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Our bus driver, Mateo, stays locked in doing the splits down the aisle.",
+   "delivery": "amused, deadpan",
+   "emph": [
+    "LOCKEDIN",
+    "SPLITS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#3a6ea5",
+       "pants": "#222831",
+       "hat_style": "cap",
+       "hat": "#1d3557",
+       "hair": "#2b2118",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "idle"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And Barnaby stands in the supermarket frozen inside a display, hugging a cabbage.",
+   "delivery": "rising absurdity, dry",
+   "emph": [
+    "BARNABY",
+    "CABBAGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "ball",
+      "look": {
+       "shirt": "#52796f",
+       "pants": "#354f52",
+       "hat_style": "beanie",
+       "hat": "#e07a5f",
+       "hair": "#c9ada7",
+       "pattern": [
+        "knit",
+        "#52796f",
+        "#cad2c5"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Zero complaints.",
+   "delivery": "punchy, deadpan",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody acts completely nonchalant like this is normal.",
+   "delivery": "baffled, dry",
+   "emph": [
+    "NONCHALANT",
+    "NORMAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 7,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody ever asks why.",
+   "delivery": "quiet, suspicious",
+   "emph": [
+    "WHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "sad",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Only I wanted answers.",
+   "delivery": "determined, firm",
+   "emph": [
+    "ONLYI",
+    "ANSWERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "angry",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "For fourteen days, I hunted for clues around town.",
+   "delivery": "serious detective tone",
+   "emph": [
+    "FOURTEENDAYS",
+    "CLUES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "happy",
+      "prop": "flashlight"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": [
+      "question"
+     ]
+    },
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "sneak",
+      "expr": "squeeze",
+      "prop": "flashlight"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every statue stayed silent, even when I waved snacks at them.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "SILENT",
+    "SNACKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "grin",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So at five in the morning, I snuck behind city hall.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "FIVE",
+    "SNUCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "sneak",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor walked out carrying a giant green frog.",
+   "delivery": "tense, whispered",
+   "emph": [
+    "MAYOR",
+    "FROG"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "squeeze",
+      "prop": "gift",
+      "look": {
+       "shirt": "#2b3a67",
+       "pants": "#1e2433",
+       "hat_style": "none",
+       "hat": "#1e2433",
+       "hair": "#9aa0a6",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He whispered numbers into a tiny yellow notebook.",
+   "delivery": "curious, hushed",
+   "emph": [
+    "NUMBERS",
+    "NOTEBOOK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "book",
+      "look": {
+       "shirt": "#2b3a67",
+       "pants": "#1e2433",
+       "hat_style": "none",
+       "hat": "#1e2433",
+       "hair": "#9aa0a6",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I crept closer through the bushes to read it.",
+   "delivery": "stealthy, low",
+   "emph": [
+    "CLOSER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "night",
+     "hero": {
+      "action": "sneak",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My sneaker squeaked loud.",
+   "delivery": "sudden panic",
+   "emph": [
+    "SQUEAKED"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "park",
+     "time": "night",
+     "hero": {
+      "action": "stomp",
+      "expr": "shock",
+      "action2": "shock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I held my breath.",
+   "delivery": "silent beat",
+   "emph": [
+    "BREATH"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "park",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He turned away and tossed the frog high.",
+   "delivery": "relieved, fast",
+   "emph": [
+    "TOSSED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "sunset",
+     "hero": {
+      "action": "spin",
+      "expr": "squeeze",
+      "prop": "gift",
+      "look": {
+       "shirt": "#2b3a67",
+       "pants": "#1e2433",
+       "hat_style": "none",
+       "hat": "#1e2433",
+       "hair": "#9aa0a6",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "huss"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It landed flat on its back, and he froze.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "FLAT",
+    "FROZE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "sunset",
+     "hero": {
+      "action": "fall",
+      "expr": "calm",
+      "look": {
+       "shirt": "#2b3a67",
+       "pants": "#1e2433",
+       "hat_style": "none",
+       "hat": "#1e2433",
+       "hair": "#9aa0a6",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I peeked inside his open notebook.",
+   "delivery": "excited, building up",
+   "emph": [
+    "PEEKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "sneak",
+      "expr": "shock",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "There was no evil curse.",
+   "delivery": "surprised, flat",
+   "emph": [
+    "NO",
+    "CURSE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "neutral",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "No weird mind control.",
+   "delivery": "deadpan",
+   "emph": [
+    "MINDCONTROL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He accidentally ordered five hundred plush frogs online.",
+   "delivery": "deadpan, revealing",
+   "emph": [
+    "FIVEHUNDRED",
+    "ONLINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "phone",
+      "expr": "shock",
+      "prop": "phone",
+      "look": {
+       "shirt": "#2b3a67",
+       "pants": "#1e2433",
+       "hat_style": "none",
+       "hat": "#1e2433",
+       "hair": "#9aa0a6",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "facepalm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sweat",
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "His wife said he had to make them useful.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "WIFE",
+    "USEFUL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "cry",
+      "look": {
+       "shirt": "#2b3a67",
+       "pants": "#1e2433",
+       "hat_style": "none",
+       "hat": "#1e2433",
+       "hair": "#9aa0a6",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 1,
+      "action": "point",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": [
+      "anger"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So the whole town plays along to save his ego.",
+   "delivery": "warm, deadpan",
+   "emph": [
+    "PLAYSALONG",
+    "EGO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "clap",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I felt bad for him.",
+   "delivery": "sincere, calm",
+   "emph": [
+    "BAD"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "nod",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So tomorrow, I am throwing two frogs.",
+   "delivery": "smug and proud",
+   "emph": [
+    "TOMORROW",
+    "TWOFROGS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "wink",
+      "prop": "gift",
+      "action2": "laugh"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "confetti",
+      "sparkles"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "mystery",
+ "id": "2026-12-14-1",
+ "theme": "freeze in the toy's pose (Copy the Monkey)",
+ "model": "gemini-4-hydrogen"
+}

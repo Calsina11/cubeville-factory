@@ -15,7 +15,7 @@ def random_spec(rnd, i):
     CROWD = ["idle", "talk", "cheer", "clap", "laugh", "stare", "shock", "dance", "jump", "wave", "sit", "phone", "cry", "point", "nod", "lift", "scared", "stomp"]
     CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top", "profile", "high", "dutch"]
     MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane", "dive"]
-    PROPS = [None, None, "phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones", "balloon", "icecream", "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish",
+    PROPS = [None, None, "phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones", "balloon", "icecream", "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
              "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom"]
     only = [x for x in os.environ.get("CV_STRESS_SETS", "").split(",") if x]      # e.g. CV_STRESS_SETS=street,beach
     if only: SETS = only
@@ -23,7 +23,7 @@ def random_spec(rnd, i):
              set_seed=rnd.randint(0, 996), id=f"t{i:03d}", start=rnd.uniform(0, 60), hook=rnd.random() < 0.1,
              hero=dict(action=rnd.choice(ACTS), expr="happy", prop=rnd.choice(PROPS)),
              crowd=dict(count=rnd.choice([0, 0, 2, 4, 6, 10, 14]), action=rnd.choice(CROWD), expr="happy", prop=rnd.choice(PROPS + [None] * 20), hats=rnd.choice(["random", "party"])),
-             camera=rnd.choice(CAMS), move=rnd.choice(MOVES), fx=rnd.sample(["confetti", "snow", "hearts", "sweat", "exclaim", "sparkles", "music", "rain"], rnd.choice([0, 0, 1])))
+             camera=rnd.choice(CAMS), move=rnd.choice(MOVES), fx=rnd.sample(["confetti", "snow", "hearts", "sweat", "exclaim", "sparkles", "music", "rain", "giant"], rnd.choice([0, 0, 1])))
     if rnd.random() < 0.2: s["hero"]["action2"] = rnd.choice(["cheer", "shock", "laugh", "point", "talk"])
     if rnd.random() < 0.3: s["hero"]["expr2"] = rnd.choice(["laugh", "shock", "smug", "cry"])
     if rnd.random() < 0.5: s["speech"] = [[round(k * 0.35, 2), round(k * 0.35 + 0.28, 2)] for k in range(rnd.randint(1, 6))]

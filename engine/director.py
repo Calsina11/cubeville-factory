@@ -311,6 +311,7 @@ def build_shot(spec):
     if act == "pushup" and kind in ("top", "ots", "crowd", "full", "low"): kind = "medium"
     if kind == "ots" and not (ots_turn or A.get("audience_front")): kind = "medium"
     if comps and kind in ("crowd", "ots", "top"): kind = "medium"
+    if "giant" in (spec.get("fx") or []) and spec.get("set") not in INDOOR and kind not in ("wide", "low", "full", "crowd"): kind = "wide"      # the giant only fits in an open frame
     if kind == "high" and spec.get("set") in INDOOR: kind = "full"      # no room above the heads under a ceiling      # the line is about these characters: keep them on screen
     cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, group=group, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0),
@@ -415,6 +416,22 @@ def build_shot(spec):
     for fx in fxs:
         if fx in FX.FALLING: FX.fall(fx, frames, (H[0], H[1], hz), rnd, fps, t0=t0, ceiling=ceil, area=(9, 7) if not A.get("narrow") else (3.5, 8))
         elif fx in FX.FLOATING: FX.floaters(fx, frames, hero, rnd, fps)
+    if "giant" in fxs and spec.get("set") not in INDOOR:      # the town lives in a terrarium: a giant looks in through the glass behind the skyline
+        gl = dict(skin="#F6C27E", shirt="#E8553A", pants="#2F4A7A", hat="#2B1B12", hat_style="hair", hair="#5A3A1E")
+        G = make_char("giant", gl, (H[0] + 16, H[1] + 100, hz - 52), "happy", seed=3, size=22.0)
+        key_faces(G, AC.face_track("happy", 1, frames, fps, seed=77), 1, frames)
+        g = G["root"]; g.rotation_euler = (-0.2, 0, 0)
+        for f in range(1, frames + 1, 3):
+            t = (f - 1) / fps
+            g.location = (H[0] + 16 + math.sin(t * 0.9) * 3.0, H[1] + 100 - min(1.0, t / 1.2) * 8, hz - 52 + min(1.0, t / 1.2) * 14 + math.sin(t * 1.7) * 0.8)
+            g.keyframe_insert("location", frame=f)
+        gm = mat("#BFE9FF", rough=0.05)
+        try:
+            bs = gm.node_tree.nodes.get("Principled BSDF"); bs.inputs["Alpha"].default_value = 0.10
+        except Exception: pass
+        box("glass", (420, 0.6, 260), (H[0], H[1] + 66, hz + 120), None, material=gm)
+        for gx in (-170, -85, 85, 170): box("glassbar", (2.2, 1.4, 260), (H[0] + gx, H[1] + 65, hz + 120), "#DDE6EE")
+        box("glassrail", (420, 1.4, 2.2), (H[0], H[1] + 65, hz + 70), "#DDE6EE")
     for amb in A.get("ambient", []):
         if amb == "snow" and "snow" in fxs: continue
         FX.ambient(amb, frames, (H[0], H[1], hz), random.Random(spec.get("set_seed", seed)), fps, t0=t0, bounds=A.get("bounds"))

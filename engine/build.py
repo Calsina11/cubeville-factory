@@ -514,7 +514,7 @@ def setup_scene():
 # ---------------------------------------------------------------- hand / head props
 PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
               "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
-              "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish")
+              "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
@@ -655,6 +655,18 @@ def prop(kind, rig):
         r = empty("fish", (0, -0.3, 0.1), h)
         sphere("body", 0.3, (0, 0, 0.1), "#5AB0E8", r, scale=(1.7, 0.6, 0.9))
         box("tailf", (0.06, 0.32, 0.36), (0.58, 0, 0.1), "#3A6FE8", r, 0.03); sphere("eye", 0.05, (-0.32, -0.17, 0.18), "#111118", r)
+    elif kind in ("sardine", "bigfish", "shark"):      # the same fish at three story sizes: tiny / as big as a kid / a monster
+        k = {"sardine": 0.7, "bigfish": 3.0, "shark": 5.2}[kind]; col = "#8FA3B8" if kind != "bigfish" else "#F08A3C"
+        r = empty(kind, (0, -0.3, 0.1), h) if kind == "sardine" else empty(kind, (0.1 * k, 0.0, 4.55 + 0.27 * k), rig["root"])      # big ones are carried over the head (use with cheer), never in front of the face
+        sphere("body", 0.3, (0, 0, 0.1), col, r, scale=(1.7, 0.6, 0.9)); sphere("belly", 0.26, (0, 0, 0.03), "#F2F4F6", r, scale=(1.6, 0.56, 0.8))
+        box("tailf", (0.06, 0.32, 0.36), (0.58, 0, 0.1), "#5E7186" if kind != "bigfish" else "#C8601E", r, 0.03); sphere("eye", 0.05, (-0.32, -0.17, 0.18), "#111118", r)
+        if kind == "shark":
+            box("fin", (0.26, 0.05, 0.3), (0.02, 0, 0.42), "#5E7186", r, 0.03, rot=(0, -0.5, 0)); box("teeth", (0.2, 0.3, 0.04), (-0.42, 0, 0.0), "#FFFFFF", r)
+        r.scale = (k, k, k)
+    elif kind == "rod":
+        r = empty("rod", (0, -0.25, 0.0), h)
+        box("pole", (0.07, 0.07, 3.0), (0, 0, 1.2), "#8A5A33", r, 0.02); box("reel", (0.16, 0.2, 0.16), (0, -0.1, 0.25), "#3A3A48", r, 0.04)
+        box("line", (0.02, 0.02, 1.9), (0, -0.02, 1.75), "#F2F4F6", r); sphere("float", 0.11, (0, -0.02, 0.8), "#E8553A", r)
     else:
         return None
     if kind in ("rock", "cat", "dog"): r.scale = (1.25, 1.25, 1.25)     # story "pets" must read at a glance on a phone

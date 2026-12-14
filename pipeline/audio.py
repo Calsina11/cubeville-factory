@@ -336,49 +336,90 @@ def _env(n, a=0.002, d=0.2):
     return np.minimum(1, t / a) * np.exp(-t / d)
 
 
-def music(duration, out_wav, seed=0, bpm=104, silences=()):
+MOODS = ["upbeat", "silly", "tense", "epic", "chill"]
+# Each mood is a different groove so consecutive videos never share the same backing track
+# (YouTube "inauthentic content": templated, repetitive uploads lose monetization).
+STYLES = {
+    "upbeat": dict(bpm=(106, 118), scale=[0, 2, 4, 5, 7, 9, 11], mel=[0, 2, 4, 7, 9], kick=(0, 6, 10), snare=(4, 12), hat=2,
+                   bass=(0, 3, 8, 11), lead="pluck", swing=0.0, progs=[[0, 5, 3, 4], [0, 4, 5, 3], [3, 4, 0, 0]]),
+    "silly": dict(bpm=(118, 130), scale=[0, 2, 4, 5, 7, 9, 11], mel=[0, 4, 7, 9, 12], kick=(0, 8), snare=(4, 12), hat=2,
+                  bass=(0, 8), oompah=True, lead="marimba", swing=0.0, progs=[[0, 4, 0, 4], [0, 3, 4, 0], [0, 0, 3, 4]]),
+    "tense": dict(bpm=(84, 94), scale=[0, 2, 3, 5, 7, 8, 10], mel=[0, 3, 5, 7, 10], kick=(0, 10), snare=(8,), hat=4,
+                  bass=(0, 6, 8, 14), lead="pizz", swing=0.0, progs=[[0, 0, 5, 4], [0, 5, 0, 6], [0, 3, 5, 4]]),
+    "epic": dict(bpm=(94, 104), scale=[0, 2, 3, 5, 7, 8, 10], mel=[0, 3, 7, 10, 12], kick=(0, 3, 8, 11), snare=(4, 12), hat=2,
+                 bass=(0, 2, 4, 6, 8, 10, 12, 14), lead="square", swing=0.0, pad=True, progs=[[0, 5, 2, 6], [0, 6, 5, 4], [5, 6, 0, 0]]),
+    "chill": dict(bpm=(86, 96), scale=[0, 2, 4, 5, 7, 9, 11], mel=[0, 2, 4, 7, 9, 11], kick=(0, 7, 10), snare=(4, 12), hat=2,
+                  bass=(0, 7, 10), lead="keys", swing=0.12, pad=True, progs=[[1, 4, 0, 5], [3, 2, 1, 4], [0, 5, 3, 4]]),
+}
+
+
+def _lead(kind, f, L, rnd):
+    ts = np.arange(L) / SR
+    if kind == "marimba":
+        return (np.sin(2 * np.pi * f * ts) + 0.25 * np.sin(2 * np.pi * f * 3.98 * ts) * np.exp(-ts * 40)) * _env(L, 0.001, 0.07)
+    if kind == "pizz":
+        return (np.sin(2 * np.pi * f * ts) + 0.5 * np.sin(4 * np.pi * f * ts) + 0.2 * np.sin(6 * np.pi * f * ts)) * _env(L, 0.001, 0.05) * 0.8
+    if kind == "square":
+        sq = np.tanh(4 * np.sin(2 * np.pi * f * ts)) * 0.45 + 0.3 * np.tanh(4 * np.sin(2 * np.pi * f * 1.005 * ts))
+        return sq * _env(L, 0.005, 0.22) * 0.55
+    if kind == "keys":
+        return (np.sin(2 * np.pi * f * ts) + 0.6 * np.sin(2 * np.pi * f * 1.003 * ts) + 0.15 * np.sin(4 * np.pi * f * ts)) * _env(L, 0.004, 0.35) * 0.6
+    return (np.sin(2 * np.pi * f * ts) + 0.35 * np.sin(4 * np.pi * f * ts)) * _env(L, 0.002, 0.12)
+
+
+def music(duration, out_wav, seed=0, bpm=None, silences=(), mood=None):
     rnd = np.random.default_rng(seed)
+    mood = mood if mood in STYLES else MOODS[int(rnd.integers(0, len(MOODS)))]
+    st = STYLES[mood]
+    bpm = bpm or int(rnd.integers(st["bpm"][0], st["bpm"][1] + 1))
     beat = 60 / bpm; n = int((duration + 1) * SR)
     mix = np.zeros((n, 2))
-    keys = [0, 2, 5, 7, 9]  # major pentatonic
-    root = 220 * 2 ** (rnd.integers(-3, 3) / 12)
-    prog = [0, 5, 3, 4][:]  # degrees for bass (I - vi-ish - IV - V feel)
-    scale = [0, 2, 4, 5, 7, 9, 11]
+    scale = st["scale"]; keys = st["mel"]
+    root = 220 * 2 ** (rnd.integers(-4, 4) / 12)
+    prog = st["progs"][int(rnd.integers(0, len(st["progs"])))]
     def add(sig, start, pan=0.0, gain=1.0):
         i = int(start * SR); j = min(n, i + len(sig))
-        if i >= n: return
+        if i >= n or j <= i: return
         s = sig[: j - i] * gain
         mix[i:j, 0] += s * (1 - max(0, pan)); mix[i:j, 1] += s * (1 + min(0, pan))
-    t = 0.0; step = 0
+    def note(deg, octv=0):
+        return root * 2 ** (octv + (scale[deg % 7] + 12 * (deg // 7)) / 12)
     kick_len = int(0.35 * SR); tt = np.arange(kick_len) / SR
-    kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tt * 30)) * tt) * _env(kick_len, 0.001, 0.12)
+    kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tt * 30)) * tt) * _env(kick_len, 0.001, 0.16 if mood == "epic" else 0.12)
     snare_len = int(0.25 * SR)
     snare = (rnd.standard_normal(snare_len) * 0.6 + np.sin(2 * np.pi * 190 * np.arange(snare_len) / SR) * 0.4) * _env(snare_len, 0.001, 0.07)
+    if mood in ("chill", "tense"):   # rim/clap-like, softer
+        snare = rnd.standard_normal(snare_len) * _env(snare_len, 0.001, 0.03) * 0.7
     hat_len = int(0.06 * SR); hat = rnd.standard_normal(hat_len) * _env(hat_len, 0.0005, 0.015)
     hat = np.diff(np.concatenate([[0], hat]))  # crude highpass
-    while t < duration + 0.5:
+    # a short motif repeated with variation sounds composed, not random
+    motif = [(p, int(rnd.integers(0, len(keys)))) for p in sorted(rnd.choice(16, size=int(rnd.integers(4, 7)), replace=False))]
+    t0 = 0.0; step = 0
+    while t0 < duration + 0.5:
         bar = step // 16; pos = step % 16
+        t = t0 + (beat / 4 * st["swing"] if pos % 2 else 0.0)
         deg = prog[bar % 4]
-        # drums
-        if pos in (0, 6, 10): add(kick, t, gain=0.9)
-        if pos in (4, 12): add(snare, t, gain=0.45)
-        if pos % 2 == 0: add(hat, t, pan=0.3, gain=0.25 if pos % 4 else 0.35)
-        # bass on 8ths
-        if pos % 4 in (0, 3):
-            f = root / 2 * 2 ** (scale[deg % 7] / 12)
-            L = int(beat * 0.45 * SR); ts = np.arange(L) / SR
+        if pos in st["kick"]: add(kick, t, gain=0.95 if mood == "epic" else 0.9)
+        if pos in st["snare"]: add(snare, t, gain=0.45)
+        if pos % st["hat"] == 0: add(hat, t, pan=0.3, gain=0.25 if pos % 4 else 0.35)
+        if pos in st["bass"]:
+            f = note(deg, -1) * (1.5 if st.get("oompah") and pos == 8 else 1.0)
+            L = int(beat * (0.3 if mood in ("silly", "tense") else 0.45) * SR); ts = np.arange(L) / SR
             bass = np.tanh(2.2 * np.sin(2 * np.pi * f * ts)) * _env(L, 0.004, 0.18)
             add(bass, t, gain=0.32)
-        # pluck melody
-        if pos in (0, 3, 6, 8, 11, 14) and rnd.random() < 0.85:
-            f = root * 2 * 2 ** (keys[rnd.integers(0, 5)] / 12 + scale[deg % 7] / 12 * 0)
-            L = int(0.35 * SR); ts = np.arange(L) / SR
-            pl = (np.sin(2 * np.pi * f * ts) + 0.35 * np.sin(4 * np.pi * f * ts)) * _env(L, 0.002, 0.12)
-            add(pl, t, pan=rnd.uniform(-0.4, 0.4), gain=0.16)
-        step += 1; t += beat / 4
+        if st.get("pad") and pos == 0:   # soft chord bed, one per bar
+            L = int(beat * 4 * SR); ts = np.arange(L) / SR
+            ch = sum(np.sin(2 * np.pi * note(deg + k) * ts) for k in (0, 2, 4)) / 3
+            add(ch * np.minimum(1, ts / 0.3) * np.exp(-ts * 0.6), t, gain=0.09)
+        for mp, mk in motif:
+            if mp == pos and (bar % 4 != 3 or rnd.random() < 0.5):
+                k = keys[(mk + (bar % 2) * (1 if rnd.random() < 0.3 else 0)) % len(keys)]
+                f = root * 2 * 2 ** ((k + scale[deg % 7]) / 12)
+                add(_lead(st["lead"], f, int(0.35 * SR), rnd), t, pan=rnd.uniform(-0.4, 0.4), gain=0.24 if st["lead"] in ("marimba", "pizz") else 0.16)
+        step += 1; t0 += beat / 4
     # drop-outs (silence moments)
     for a, b in silences:
-        i, j = int(a * SR), int(b * SR)
+        i, j = int(max(0, a) * SR), int(b * SR)
         fade = int(0.08 * SR)
         mix[i:j] *= 0.0
         if j + fade < n: mix[j:j + fade] *= np.linspace(0, 1, fade)[:, None]
@@ -386,6 +427,15 @@ def music(duration, out_wav, seed=0, bpm=104, silences=()):
     mix = mix[: int(duration * SR)]
     _write(out_wav, mix)
     return out_wav
+
+
+def sfx_punch(out_wav):
+    """Low thump + click for the moment the opening punch-in lands (sound hook at ~0.4 s)."""
+    L = int(0.32 * SR); t = np.arange(L) / SR
+    body = np.sin(2 * np.pi * (48 + 110 * np.exp(-t * 35)) * t) * np.exp(-t * 11)
+    click = np.random.default_rng(1).standard_normal(L) * np.exp(-t * 400) * 0.35
+    sig = np.tanh(1.6 * (body + click)) * 0.8
+    _write(out_wav, np.stack([sig, sig], 1)); return out_wav
 
 
 def sfx_whoosh(out_wav, seed=0):

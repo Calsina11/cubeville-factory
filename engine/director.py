@@ -299,7 +299,8 @@ def build_shot(spec):
                        base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight,
                        t_off=float(spec.get("act_t", 0.0)) if act in AC.ONE_SHOT else 0.0, **kw)
     key_faces(hero, AC.face_track(hs.get("expr", "happy"), 1, frames, fps, seed=seed, expr2=hs.get("expr2"), speech=speech,
-                                  talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk")), 1, frames)
+                                  talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk"),
+                                  glance=0.0 if act in ("sleep", "cry") else (0.45 if hs.get("expr", "happy") in ("smug", "neutral", "angry", "shock", "scared") else 0.2)), 1, frames)
     pr = hs.get("prop")
     if act == "lift" and not pr: barbell(hero)
     elif pr in PROP_KINDS: prop(pr, hero)
@@ -329,7 +330,7 @@ def build_shot(spec):
         AC.animate(r, c["action"], 1, frames, fps, seed=seed * 31 + i, vary=1.0, t0=t0, delay=delay if dur > 1.0 else delay * 0.4, mirror=rnd.random() < 0.5,
                    look=look, look_w=0.85 if c["action"] not in ("phone", "cry", "facepalm") else 0.2, base=c["pos"], base_yaw=c["yaw"],
                    var=rnd.randint(0, 11), seated=c["seat"], seat_h=c["seat"] or 1.35, tight=True)
-        key_faces(r, AC.face_track(expr, 1, frames, fps, seed=seed * 7 + i, talk=c["action"] == "talk"), 1, frames)
+        key_faces(r, AC.face_track(expr, 1, frames, fps, seed=seed * 7 + i, talk=c["action"] == "talk", glance=0.0 if glance else 0.5), 1, frames)
         if cs.get("prop") in PROP_KINDS and c["action"] not in ("clap", "phone", "facepalm", "cry", "think", "lift") \
                 and not (c["seat"] and cs["prop"] in AC.PROP_PAD): prop(cs["prop"], r)     # no umbrellas / signs for people sitting in rows
         elif c["action"] == "phone": prop("phone", r)

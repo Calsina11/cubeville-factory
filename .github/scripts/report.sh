@@ -13,7 +13,7 @@ for t in 1 2 3 4 5 6 7 8; do
   mkdir -p "$D/rep/$GITHUB_RUN_ID/$JOB"
   for f in "$@"; do [ -e "$f" ] && cp -r "$f" "$D/rep/$GITHUB_RUN_ID/$JOB/"; done
   cd "$D/rep"
-  git config user.name "cubeville-bot"; git config user.email "bot@users.noreply.github.com"
+  git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   echo "$GITHUB_SHA $(date -u)" > "$GITHUB_RUN_ID/RUN.txt"
   git add -A && git commit -qm "ci $GITHUB_RUN_ID $JOB" >/dev/null
   if git push -q origin ci-results 2>/dev/null; then echo "reported $JOB"; exit 0; fi

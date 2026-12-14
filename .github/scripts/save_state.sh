@@ -17,7 +17,7 @@ for t in 1 2 3 4 5 6 7 8; do
     if [ -d "$ROOT/$p" ]; then mkdir -p "$D/rep/$p"; cp -r "$ROOT/$p/." "$D/rep/$p/"; else cp "$ROOT/$p" "$D/rep/$p"; fi
   done
   cd "$D/rep"
-  git config user.name "cubeville-bot"; git config user.email "bot@users.noreply.github.com"
+  git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   git add state
   if git diff --cached --quiet; then echo "state unchanged"; exit 0; fi
   git commit -qm "$MSG"

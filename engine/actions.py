@@ -544,15 +544,28 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
 
 
 # ---------------------------------------------------------------- faces: blinks + speech
-def face_track(expr, f0, f1, fps=24, seed=0, expr2=None, switch_f=None, speech=None, talk=False, blink=True):
-    """{frame: face_name}. speech = [(t_start, t_end)] word timings (seconds from shot start) for lip flaps."""
+def face_track(expr, f0, f1, fps=24, seed=0, expr2=None, switch_f=None, speech=None, talk=False, blink=True, glance=0.0):
+    """{frame: face_name}. speech = [(t_start, t_end)] word timings (seconds from shot start) for lip flaps.
+    glance = probability of a sideways eye dart (side-eye, 0.35-0.9 s) in this shot; a second one on long shots."""
+    import textures as T
     rnd = random.Random(seed * 13 + 5)
     n = f1 - f0 + 1
     base = [expr] * n
     if expr2:
         s = (switch_f if switch_f is not None else f0 + n // 2) - f0
         for i in range(max(1, s), n): base[i] = expr2
-    out = list(base)
+    look = [""] * n
+    if glance and n >= int(1.2 * fps):
+        grng = random.Random(seed * 29 + 11)
+        darts = 1 + (n > 5 * fps and grng.random() < 0.5)
+        for k in range(darts):
+            if grng.random() >= glance: continue
+            L = grng.randint(int(0.35 * fps), int(0.9 * fps))
+            a = grng.randint(int(0.25 * fps) + k * n // 2, max(int(0.25 * fps) + k * n // 2, (k + 1) * n // darts - L - 2))
+            side = grng.choice(("_lookl", "_lookr"))
+            for j in range(a, min(n, a + L)): look[j] = side
+    base_l = [b + l if l and T.can_glance(b) else b for b, l in zip(base, look)]
+    out = list(base_l)
     if speech or talk:
         opens = [False] * n
         if speech:
@@ -570,7 +583,7 @@ def face_track(expr, f0, f1, fps=24, seed=0, expr2=None, switch_f=None, speech=N
                 op = rnd.randint(2, 4)
                 for j in range(i, min(n, i + op)): opens[j] = True
                 i += op + rnd.randint(1, 4)
-        out = [b + "_talk" if o else b for b, o in zip(base, opens)]
+        out = [b + "_talk" if o else b for b, o in zip(base_l, opens)]
     if blink:
         i = rnd.randint(int(0.3 * fps), int(1.6 * fps))
         while i < n - 1:

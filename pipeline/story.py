@@ -105,6 +105,8 @@ BADGES: optional on-screen game badge for a line that reveals someone's level, s
 count-up and a ding). Use it whenever a number about a person is said; in the "text" the number stays written as words, and the badge value must be
 EXACTLY that same number in digits (text "two million" -> "2,000,000"; "nine hundred ninety-nine trillion" -> "999T").
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
+CALLBACK: plant ONE concrete, visible thing early (an object, a name or a number in lines 2-5) and bring it back in one of the
+last 3 lines with a new meaning; viewers love the payoff and it rewards watching to the end.
 LAST LINE: a concrete physical image or a number, never a moral or an explanation (tone examples from other stories, do not copy: "My calves have calves." / "Forty chicken breasts. Meal prepped.").
 
 Already used rules (do NOT repeat or closely resemble): {used}

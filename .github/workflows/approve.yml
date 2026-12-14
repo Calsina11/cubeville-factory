@@ -30,6 +30,12 @@ jobs:
         run: |
           set -o pipefail
           python pipeline/approve.py 2>&1 | tee /tmp/job.log
+      - name: Collect views (Upload-Post analytics -> knowledge/metrics.json)
+        if: always()
+        continue-on-error: true
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+        run: python pipeline/metrics.py
       - name: Report failure
         if: failure()
         env:
@@ -39,4 +45,4 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: .github/scripts/save_state.sh "approvals"
+        run: .github/scripts/save_state.sh "approvals + metrics" state knowledge/metrics.json

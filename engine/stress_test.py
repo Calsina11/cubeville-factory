@@ -15,7 +15,7 @@ def random_spec(rnd, i):
     CROWD = ["idle", "talk", "cheer", "clap", "laugh", "stare", "shock", "dance", "jump", "wave", "sit", "phone", "cry", "point", "nod", "lift", "scared", "stomp"]
     CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top"]
     MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
-    PROPS = [None, None, "phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones", "balloon", "icecream",
+    PROPS = [None, None, "phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones", "balloon", "icecream", "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish",
              "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom"]
     only = [x for x in os.environ.get("CV_STRESS_SETS", "").split(",") if x]      # e.g. CV_STRESS_SETS=street,beach
     if only: SETS = only

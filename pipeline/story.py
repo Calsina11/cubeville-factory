@@ -21,7 +21,8 @@ EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "
 CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top"]
 MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
-         "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom"]
+         "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
+         "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger"]
 USED_NAMES = []
 # Story skeletons, rotated per story: one fixed template for every video reads as "templated storylines" (YouTube
@@ -119,6 +120,8 @@ VISUALS: every line has 1-2 "shots". Use ONLY these values:
 - hero.expr / crowd.expr: {exprs}
 - camera: {cams}   move: {moves}
 - hero.prop / crowd.prop (optional): {props}
+  If the story is about an object or a pet (pet rock, letter to Santa, gift basket, cake, cat...), the hero HOLDS the matching prop in every
+  shot where it is mentioned, so viewers SEE it. Never build a story around an object that is not in this list or in the sets.
 - fx (optional list): {fx}
 - crowd.count 0-14 (0 = hero alone), crowd.hats: "party" | "random" | "none"
 The hero is the narrator by default. When a line shows another townsperson, set hero.look to describe them:

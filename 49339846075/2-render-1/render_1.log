@@ -1,0 +1,13 @@
+[render] s001 city/medium 38f in 224s
+[render] s002 street/closeup 40f in 273s
+[render] s008 shop/closeup 44f in 280s
+[render] s012 bedroom/closeup 49f in 318s
+[render] s015 supermarket/profile 71f in 428s
+[render] s018 bus/wide 39f in 249s
+[render] s023 stage/low 62f in 385s
+[render] s030 stage/wide 58f in 391s
+[render] s032 stage/closeup 48f in 366s
+
+real	48m34.034s
+user	190m30.683s
+sys	0m35.492s

@@ -1,0 +1,15 @@
+[render] s002 street/medium 64f in 218s
+[render] s006 classroom/low 51f in 202s
+[render] s016 bedroom/closeup 51f in 200s
+[render] s019 street/medium 52f in 171s
+[render] s021 street/low 43f in 146s
+[render] s023 stage/full 40f in 186s
+[render] s026 stage/medium 41f in 211s
+[render] s031 stage/top 37f in 177s
+[render] s033 stage/ots 62f in 303s
+[render] s036 office/medium 47f in 203s
+[render] s038 kitchen/full 67f in 274s
+
+real	38m11.547s
+user	149m18.473s
+sys	0m38.042s

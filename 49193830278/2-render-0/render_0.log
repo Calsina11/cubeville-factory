@@ -1,0 +1,17 @@
+[render] s004 bedroom/closeup 39f in 321s
+[render] s009 gym/low 37f in 328s
+[render] s010 gym/closeup 36f in 327s
+[render] s013 beach/wide 45f in 266s
+[render] s015 beach/closeup 39f in 278s
+[render] s022 office/low 67f in 556s
+[render] s023 snow/wide 44f in 316s
+[render] s029 stage/full 43f in 412s
+[render] s031 stage/medium 39f in 393s
+[render] s032 stage/closeup 40f in 429s
+[render] s034 stage/medium 45f in 433s
+[render] s042 stage/medium 44f in 459s
+[render] s048 street/medium 51f in 385s
+
+real	81m44.143s
+user	318m8.065s
+sys	0m59.002s

@@ -1,0 +1,16 @@
+[render] s005 park/wide 60f in 185s
+[render] s007 park/full 49f in 137s
+[render] s009 park/crowd 50f in 151s
+[render] s014 street/closeup 63f in 214s
+[render] s020 park/wide 54f in 155s
+[render] s021 park/full 55f in 156s
+[render] s026 gym/medium 40f in 172s
+[render] s029 bleachers/crowd 71f in 233s
+[render] s032 beach/medium 44f in 137s
+[render] s034 beach/closeup 52f in 166s
+[render] s043 bleachers/closeup 47f in 179s
+[render] s046 park/wide 42f in 127s
+
+real	33m32.748s
+user	130m41.839s
+sys	0m43.472s

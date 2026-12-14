@@ -1,0 +1,1082 @@
+{
+ "rule": "Every time someone says your name, you earn one dollar",
+ "names": [
+  "Skrungle",
+  "Wait",
+  "Sorry",
+  "Mayor Okay"
+ ],
+ "headline": "SAY MY NAME, GET 1",
+ "youtube_title": "In this town, every time someone says your name you get $1 \ud83d\udcb8",
+ "description": "In this town, your name is literally your bank account, and mine was cursed from day one. How much money would YOUR first name make in this town?\n\n#shorts #inthistown #storytime #viraldance #skrungle #aurafarming #youtubeshorts #funnyshorts #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#storytime",
+  "#viraldance",
+  "#skrungle",
+  "#aurafarming",
+  "#youtubeshorts",
+  "#funnyshorts",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "How much would your name make in this town? \ud83d\udc47",
+ "share_line": "Send this to your friend with the hardest name to pronounce \ud83d\ude02",
+ "tags": [
+  "in this town",
+  "storytime shorts",
+  "funny animation",
+  "name equals money",
+  "viral dance",
+  "deadpan narrator",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "upbeat",
+ "lines": [
+  {
+   "text": "In this town, everybody earns one dollar every time someone says their name.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ONEDOLLAR",
+    "NAME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "prop": "money"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "flat, defeated pause",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "smug",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My classmate Wait makes four thousand dollars before second period.",
+   "delivery": "casual, slightly annoyed",
+   "emph": [
+    "WAIT",
+    "FOURTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "wave",
+      "expr": "grin",
+      "prop": "book",
+      "look": {
+       "shirt": "#3B82F6",
+       "pants": "#1E293B",
+       "hat_style": "cap",
+       "hat": "#EF4444",
+       "hair": "#3B2F2F",
+       "pattern": [
+        "stripes",
+        "#3B82F6",
+        "#FFFFFF"
+       ],
+       "logo": false
+      },
+      "action2": "cheer",
+      "expr2": "happy"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "talk",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DOLLARS",
+    "value": "4,000"
+   }
+  },
+  {
+   "text": "Our barista Sorry pulls fifty thousand dollars every morning rush.",
+   "delivery": "faster, escalating disbelief",
+   "emph": [
+    "SORRY",
+    "FIFTYTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "spin",
+      "expr": "happy",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#10B981",
+       "pants": "#111827",
+       "hat_style": "beanie",
+       "hat": "#F59E0B",
+       "hair": "#1F2937",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "jump",
+      "expr2": "laugh"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "sparkles",
+      "money_rain"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DOLLARS",
+    "value": "50,000"
+   }
+  },
+  {
+   "text": "And Mayor Okay makes ten million dollars because nobody stops saying okay.",
+   "delivery": "amazed, deadpan disbelief",
+   "emph": [
+    "MAYOROKAY",
+    "TENMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#8B5CF6",
+       "pants": "#1F2937",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#D1D5DB",
+       "pattern": [
+        "dots",
+        "#8B5CF6",
+        "#FBBF24"
+       ],
+       "logo": false
+      },
+      "expr2": "wink"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "nod",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain",
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DOLLARS",
+    "value": "10,000,000"
+   }
+  },
+  {
+   "text": "My name is Skrungle.",
+   "delivery": "flat, unimpressed",
+   "emph": [
+    "SKRUNGLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Fourteen years. Three dollars.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "THREEDOLLARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "cry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DOLLARS",
+    "value": "3"
+   }
+  },
+  {
+   "text": "Even substitute teachers just skip my row and point.",
+   "delivery": "dry, bitter",
+   "emph": [
+    "SKIP",
+    "POINT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "angry",
+      "expr2": "sad"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "point",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "right",
+     "fx": [
+      "anger"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "First, I wore a giant neon shirt with my name.",
+   "delivery": "determined, hopeful",
+   "emph": [
+    "NEONSHIRT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "sign",
+      "expr2": "grin"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Strangers squinted, panicked, and called me buddy.",
+   "delivery": "deadpan disappointment",
+   "emph": [
+    "PANICKED",
+    "BUDDY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "squeeze",
+      "prop": "sign"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "shock",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "shake",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Next, I handed out free pizza with Skrungle on every box.",
+   "delivery": "building up hope",
+   "emph": [
+    "FREEPIZZA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They ate the slices and yelled thanks, kid.",
+   "delivery": "flat, irritated",
+   "emph": [
+    "THANKSKID"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "anger"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then I paid a kid two dollars to yell it.",
+   "delivery": "desperate confession",
+   "emph": [
+    "PAID",
+    "TWODOLLARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "sunset",
+     "hero": {
+      "action": "talk",
+      "expr": "calm",
+      "prop": "money"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "nod",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He took my cash, sneezed, and yelled Skrunk.",
+   "delivery": "furious deadpan",
+   "emph": [
+    "SKRUNK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "sunset",
+     "hero": {
+      "action": "stomp",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Down to one dollar, I finally locked in.",
+   "delivery": "low, serious focus",
+   "emph": [
+    "ONEDOLLAR",
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "action2": "nod",
+      "expr2": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DOLLARS",
+    "value": "1"
+   }
+  },
+  {
+   "text": "If they wouldn't say my name, I'd make it a dance.",
+   "delivery": "smug revelation",
+   "emph": [
+    "DANCE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "sparkles",
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Skrungle. Skrungle. Skrungle.",
+   "delivery": "rhythmic 3-beat chant",
+   "emph": [
+    "SKRUNGLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "dance",
+      "expr": "squeeze",
+      "action2": "spin",
+      "expr2": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "right",
+     "fx": [
+      "music"
+     ]
+    },
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "dance",
+      "expr": "grin",
+      "prop": "headphones",
+      "action2": "jump",
+      "expr2": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four weeks straight, perfecting the dumbest ankle wobble on earth.",
+   "delivery": "intense training montage",
+   "emph": [
+    "FOURWEEKS",
+    "WOBBLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "dance",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Friday night. The Town Talent Show.",
+   "delivery": "dramatic announcer tone",
+   "emph": [
+    "TALENTSHOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "microphone"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mayor Okay sat front row, aura farming in a shiny crown.",
+   "delivery": "dry, observant",
+   "emph": [
+    "AURAFARMING",
+    "CROWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "night",
+     "hero": {
+      "action": "clap",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#8B5CF6",
+       "pants": "#1F2937",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#D1D5DB",
+       "pattern": [
+        "dots",
+        "#8B5CF6",
+        "#FBBF24"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I hit the stage, dropped the beat, and yelled, Do the Skrungle.",
+   "delivery": "excited, building up",
+   "emph": [
+    "DOTHESKRUNGLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "happy",
+      "prop": "microphone",
+      "action2": "jump",
+      "expr2": "laugh"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One kid in the bleachers copied my terrible wobble.",
+   "delivery": "surprised, hopeful",
+   "emph": [
+    "COPIED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "expr2": "grin"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "dance",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ten seconds later, the whole town was screaming my name.",
+   "delivery": "hyped, triumphant",
+   "emph": [
+    "WHOLETOWN",
+    "SCREAMING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "microphone"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "confetti",
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "On buses, in supermarkets, even underwater at the pool.",
+   "delivery": "rapid, unstoppable energy",
+   "emph": [
+    "BUSES",
+    "UNDERWATER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "indoor",
+     "hero": {
+      "action": "dance",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "dance",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "music"
+     ]
+    },
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "swim",
+      "expr": "laugh"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Five hundred million dollars in one night.",
+   "delivery": "punched, victorious",
+   "emph": [
+    "FIVEHUNDREDMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "money_rain",
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DOLLARS",
+    "value": "500,000,000"
+   }
+  },
+  {
+   "text": "My phone literally melted from the bank alerts.",
+   "delivery": "deadpan, stunned",
+   "emph": [
+    "MELTED"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "phone"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even my substitute teacher finally learned how to spell it.",
+   "delivery": "smug and proud",
+   "emph": [
+    "FINALLY",
+    "SPELLIT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "bow",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "action2": "idle",
+      "expr2": "wink"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town replaced the word okay with Skrungle.",
+   "delivery": "matter-of-fact, amused",
+   "emph": [
+    "REPLACED",
+    "SKRUNGLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "right",
+     "fx": [
+      "money_rain",
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One billion dollars. Gold-plated pizza boxes.",
+   "delivery": "flat deadpan finale",
+   "emph": [
+    "ONEBILLION",
+    "PIZZABOXES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "calm",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [
+      "money_rain",
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DOLLARS",
+    "value": "1,000,000,000"
+   }
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-14-1",
+ "theme": "every time someone says your name you get 1 euro",
+ "model": "gemini-4-hydrogen"
+}

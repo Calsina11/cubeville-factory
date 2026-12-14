@@ -32,7 +32,8 @@ def main():
     item = {"status": "pending", "run_id": run_id, "idx": idx, "story_id": story.get("id"),
                        "title": story["youtube_title"], "description": story.get("description", ""),
                        "tags": story.get("tags", []), "hashtags": story.get("hashtags", []),
-                       "first_comment": story.get("first_comment", ""), "share_line": story.get("share_line"), "message_id": msg["message_id"], "caption": cap,
+                       "first_comment": story.get("first_comment", ""), "share_line": story.get("share_line"),
+                       "structure": story.get("structure"), "mood": story.get("mood"), "message_id": msg["message_id"], "caption": cap,
                        "created": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z"}
     os.makedirs(QDIR, exist_ok=True)
     json.dump(item, open(os.path.join(QDIR, f"{run_id}-{idx}.json"), "w"), indent=1)

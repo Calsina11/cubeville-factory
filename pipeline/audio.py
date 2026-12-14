@@ -367,8 +367,113 @@ def _lead(kind, f, L, rnd):
     return (np.sin(2 * np.pi * f * ts) + 0.35 * np.sin(4 * np.pi * f * ts)) * _env(L, 0.002, 0.12)
 
 
+def _bell(f, L, decay=0.55):
+    """Glockenspiel / music-box tone: inharmonic partials (1, 2.76, 5.40, 8.93) with fast-dying overtones."""
+    ts = np.arange(L) / SR
+    sig = np.sin(2 * np.pi * f * ts) * np.exp(-ts / decay)
+    for ratio, amp, d in ((2.76, 0.42, 0.16), (5.40, 0.22, 0.06), (8.93, 0.10, 0.025)):
+        if f * ratio < SR / 2 - 500:
+            sig += amp * np.sin(2 * np.pi * f * ratio * ts) * np.exp(-ts / d)
+    return sig * np.minimum(1, ts / 0.0015)
+
+
+def _pizz(f, L):
+    ts = np.arange(L) / SR
+    return (np.sin(2 * np.pi * f * ts) + 0.45 * np.sin(4 * np.pi * f * ts) + 0.18 * np.sin(6 * np.pi * f * ts)) * _env(L, 0.002, 0.085)
+
+
+def _flute(f, L, rnd):
+    ts = np.arange(L) / SR
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * ts)
+    breath = rnd.standard_normal(L) * 0.03
+    sig = np.sin(2 * np.pi * f * vib * ts) + 0.12 * np.sin(4 * np.pi * f * ts) + breath
+    return sig * np.minimum(1, ts / 0.02) * np.exp(-ts / 0.16)
+
+
+def _music_whimsy(duration, seed, bpm=None, silences=()):
+    """'tin-tin-tin' carousel music (the vibe of the viral block-town shorts, composed from scratch, royalty-free):
+    staccato glockenspiel melody (from the first beat: the hook needs music) over an oom-pah pizzicato bass, woodblock on 2 and 4, a flute answer that enters
+    after 4 bars, sections A A' B A with a new layer every 4 bars (library/render_techniques.md, 14-dic: pizzicato +
+    mallets, ~90-110 BPM, space between notes, loopable)."""
+    rnd = np.random.default_rng(seed + 7)
+    bpm = bpm or int(rnd.integers(96, 113))
+    beat = 60 / bpm; e8 = beat / 2
+    n = int((duration + 1) * SR); mix = np.zeros((n, 2))
+    scale = [0, 2, 4, 5, 7, 9, 11]
+    root = 261.63 * 2 ** (int(rnd.integers(-3, 5)) / 12)          # C4 +- a few semitones
+    progs = [[0, 3, 4, 0], [0, 5, 3, 4], [0, 4, 5, 3], [0, 3, 0, 4]]
+    prog = progs[int(rnd.integers(0, len(progs)))]
+    def add(sig, start, pan=0.0, gain=1.0):
+        i = int(start * SR); j = min(n, i + len(sig))
+        if i >= n or j <= i: return
+        s = sig[: j - i] * gain
+        mix[i:j, 0] += s * (1 - max(0, pan)); mix[i:j, 1] += s * (1 + min(0, pan))
+    def deg2f(deg, octv=0):
+        return root * 2 ** (octv + (scale[deg % 7] + 12 * (deg // 7)) / 12)
+    # --- compose a 2-bar motif (16 eighth-note slots): chord tones on beats, steps in between, rests for air
+    def motif(chord, rng, density=0.62):
+        out, cur = [], chord + 2 * int(rng.integers(0, 3))
+        for s in range(16):
+            strong = s % 4 == 0
+            if not strong and rng.random() > density: out.append(None); continue
+            if strong:
+                cur = chord + 2 * int(rng.integers(0, 3)) + (7 if rng.random() < 0.25 else 0)
+            else:
+                cur += int(rng.choice([-1, 1, 1, 2, -2]))
+            out.append(cur)
+        out[-1] = None; out[-2] = None if rng.random() < 0.5 else out[-2]   # breathe at the end of the phrase
+        return out
+    mrng = np.random.default_rng(seed + 11)
+    A = motif(0, mrng); B = motif(2, mrng, 0.5)        # played transposed along the progression
+    A2 = list(A); A2[12] = 0; A2[13:] = [None] * 3                   # answer phrase resolves on the tonic
+    phrases = [A, A2, B, A2]                                         # 8 bars = 4 two-bar phrases
+    wb_len = int(0.05 * SR); tw = np.arange(wb_len) / SR
+    woodblock = np.sin(2 * np.pi * 1750 * tw) * np.exp(-tw * 90) + 0.4 * np.sin(2 * np.pi * 2600 * tw) * np.exp(-tw * 140)
+    sh_len = int(0.05 * SR); shaker = np.diff(np.concatenate([[0], rnd.standard_normal(sh_len)])) * _env(sh_len, 0.004, 0.012)
+    t0, slot = 0.0, 0
+    while t0 < duration + 0.5:
+        bar = slot // 8; pos = slot % 8                              # 8 eighths per bar
+        chord = prog[bar % 4]; section = (bar // 4) % 4              # new layer every 4 bars
+        swing = e8 * 0.08 if pos % 2 else 0.0
+        t = t0 + swing
+        # oom-pah: low pizz root on 1, fifth on 3; light high chord stab on 2 and 4
+        if pos in (0, 4):
+            add(_pizz(deg2f(chord + (4 if pos == 4 else 0), -2), int(beat * 0.6 * SR)), t, pan=-0.1, gain=0.5)
+        if pos in (2, 6):
+            for k in (0, 2, 4):
+                add(_pizz(deg2f(chord + k, -1), int(beat * 0.4 * SR)), t, pan=0.15, gain=0.11)
+            add(woodblock, t, pan=0.35, gain=0.16 if section else 0.1)
+        add(shaker, t, pan=-0.3, gain=(0.07 if pos % 2 else 0.1) * (1.0 if section else 0.6))
+        if bar % 4 == 3 and pos == 7:                               # 'tin' pickup into the next phrase
+            add(_bell(deg2f(4, 2), int(0.4 * SR), 0.2), t, pan=0.25, gain=0.12)
+        # glockenspiel melody (2-bar phrases)
+        ph = phrases[(bar // 2) % 4]; note = ph[(bar % 2) * 8 + pos]
+        if note is not None:
+            octv = 1 if section != 2 else 2
+            add(_bell(deg2f(note + chord, octv), int(0.9 * SR)), t, pan=rnd.uniform(-0.2, 0.2), gain=0.26)
+            if section == 3 and pos % 2 == 0:                       # octave sparkle on the last section
+                add(_bell(deg2f(note, octv + 1), int(0.5 * SR), 0.25), t, pan=0.3, gain=0.07)
+        # flute answers in the gaps of the melody from bar 4 on
+        if bar >= 4 and section in (1, 3) and note is None and pos % 2 == 0 and rnd.random() < 0.55:
+            add(_flute(deg2f(chord + 2 * int(rnd.integers(0, 3)), 1), int(e8 * 1.6 * SR), rnd), t, pan=-0.25, gain=0.12)
+        slot += 1; t0 += e8
+    return mix, n
+
+
 def music(duration, out_wav, seed=0, bpm=None, silences=(), mood=None):
     rnd = np.random.default_rng(seed)
+    if mood not in STYLES and mood != "whimsy":     # no mood given: the 'tin-tin' carousel is the house sound (2 in 7)
+        mood = (MOODS + ["whimsy", "whimsy"])[int(rnd.integers(0, len(MOODS) + 2))]
+    if mood == "whimsy":
+        mix, n = _music_whimsy(duration, seed, bpm, silences)
+        for a, b in silences:
+            i, j = int(max(0, a) * SR), int(b * SR)
+            fade = int(0.08 * SR)
+            mix[i:j] *= 0.0
+            if j + fade < n: mix[j:j + fade] *= np.linspace(0, 1, fade)[:, None]
+        mix /= max(1e-6, np.abs(mix).max()) / 0.8
+        _write(out_wav, mix[: int(duration * SR)])
+        return out_wav
     mood = mood if mood in STYLES else MOODS[int(rnd.integers(0, len(MOODS)))]
     st = STYLES[mood]
     bpm = bpm or int(rnd.integers(st["bpm"][0], st["bpm"][1] + 1))

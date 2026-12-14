@@ -51,3 +51,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Description builder: añadir 2-3 palabras de tema en texto plano (Instagram "Your Algorithm" por temas). Ver posting_and_growth.md.
 - [ ] Serie "Part 2" del mismo pueblo cuando un vídeo funcione (pico histórico del nicho: "Sad Story Part 3", 45M).
 - [ ] Vídeo de fin de año "A Random Day In…": 12 reglas del pueblo, una por mes (diciembre).
+
+## Nota 2026-12-14 05:10 (ejecución programada)
+- [x] Golpe (zoom+sacudida+thump) en la palabra clave de cada frase (assemble.py). Pendiente: variante más fuerte para el remate final y para "silence".
+- [x] Instagram: ≤5 hashtags + share_line. Pendiente: comprobar en Upload-Post que el primer Reel con caption nuevo publica bien.
+- [ ] CRON: disable+enable de approve/produce vía API a las 03:41 UTC → aun así 0 ejecuciones "schedule" en los huecos 03:47, 04:07, 04:27, 04:47 y 05:07. Siguiente comprobación: produce 05:17 UTC. Si sigue en 0, lo único que queda sin probar es que Bernat edite la línea cron desde la web de GitHub con su usuario (los commits de las tareas salen con autor "claude", otra cuenta de GitHub) — se le ha pedido.
+- [ ] (hemeroteca 14-dic) Solicitar YPP antes del 1-feb-2027 (después el umbral de Shorts sube a 20M vistas/90 días).
+- [ ] (hemeroteca 14-dic) Medir cortes/s y pausas entre frases frente al consenso (corte cada 1-2 s, pausas < 0,08 s, ~3,5 palabras/s).

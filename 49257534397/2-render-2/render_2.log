@@ -1,0 +1,15 @@
+[render] s002 street/wide 54f in 277s
+[render] s006 street/medium 59f in 310s
+[render] s017 street/wide 68f in 343s
+[render] s018 street/wide 48f in 242s
+[render] s024 street/wide 46f in 247s
+[render] s026 street/crowd 42f in 236s
+[render] s029 street/medium 43f in 237s
+[render] s031 street/medium 42f in 223s
+[render] s034 street/wide 38f in 195s
+[render] s035 street/medium 38f in 211s
+[render] s039 street/wide 50f in 266s
+
+real	46m27.038s
+user	181m26.617s
+sys	0m46.504s

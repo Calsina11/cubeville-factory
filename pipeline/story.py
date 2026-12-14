@@ -54,7 +54,21 @@ STRUCTURES = {
 4. The narrator decides to give it to somebody else instead (a small kind plan, 3-4 lines, still funny).
 5. The moment: silent beat ("silence": true), the town notices.
 6. Warm twist: the whole town does it for the narrator (or a funny reversal of who needed it); last line 2-9 words, still deadpan.""",
+    "levels": """Power-scaling format (trending): everybody in town has a visible LEVEL of {level_topic}, shown on screen as a game badge.
+1. FIRST line states the rule: "In this town, everybody has a {level_topic} level." then "Everybody... except me." or "Mine is zero."
+2. Ranking montage, 4-6 named locals, ONE line each, every number MUCH bigger than the last and absurdly exaggerated,
+   e.g. "My little brother? Two hundred X." / "The mailman? Fifteen thousand." / "The mayor? Ten million." / "Grandma? Nobody knows. The scanner exploded."
+   Each of these lines MUST have a "badge" (see below) with the number in digits.
+3. The narrator's own level, tiny and humiliating (badge "1" or "0.5" or "-3"), the town laughs.
+4. Grind / glow-up: 4-6 very short lines, each one makes the narrator's number jump (badges growing: 10, 500, 90K...), funny specific methods.
+5. The big test: the whole town watches the scanner (silent beat line, "silence": true, badge value "???").
+6. Reveal: the narrator's number is the biggest ever (badge like "999,999,999" or "INFINITY" or "ERROR"), crowd shock, confetti/sparkles.
+7. Final twist, last line 2-9 words, deadpan (e.g. the scanner was upside down, or now everybody wants to be level zero).""",
 }
+# What the "levels" structure measures. Exaggerated numbers + power scaling = high retention (Dec-2026 trend).
+LEVEL_TOPICS = ["sword", "aura", "rizz", "handsome (looksmaxxing)", "mogging", "experience (XP)", "nonchalant", "drip", "luck", "speed",
+                "IQ", "cooking", "gaming", "strength", "sleep", "chill", "main character energy", "dance", "kindness", "loud",
+                "homework", "patience", "spicy food", "fame", "lazy", "snack", "football", "singing", "flex", "villain"]
 THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "weather", "holidays and Christmas", "pets",
           "music and dancing", "video games", "family", "first jobs", "gym and fitness", "manners and politeness", "birthdays",
           "shopping", "homework", "talent shows", "time and clocks", "gravity and physics", "colors", "voices and sounds",
@@ -67,7 +81,11 @@ Write ONE new story, theme hint: "{theme}".{brief} Audience: English-speaking te
 STRUCTURE "{structure_name}" (follow it, about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated):
 {structure}
 HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
+NEVER BORING: every single line adds something new (a number, a reveal, a reaction, a joke, a new place). No two calm lines in a row,
+no filler, no explanations. Escalate: each example bigger and crazier than the last. Big exaggerated numbers are good.
 SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, mogging, -maxxing, delulu, locked in, cooked), never forced.
+BADGES: optional on-screen game badge for a line that reveals someone's level, score or count (shown big above the character with a
+count-up and a ding). Use it whenever a number about a person is said; in the "text" the number stays written as words.
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
 
 Already used rules (do NOT repeat or closely resemble): {used}
@@ -103,6 +121,7 @@ Return ONLY JSON:
   "mood": "<background music mood that fits THIS story: upbeat | silly | tense | epic | chill>",
   "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
              "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
+             "badge": null or {{"label": "<1-2 WORDS, what is measured, e.g. SWORD LVL, AURA, RIZZ>", "value": "<digits, e.g. 200X, 15,000, 10M, 999,999,999, INFINITY, ???>"}},
              "shots": [{{"set": "...", "time": "...", "hero": {{"action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}},
                         "crowd": {{"count": 0, "action": "...", "expr": "...", "hats": "random"}}, "camera": "...", "move": "...", "fx": []}}]}}]}}
 """
@@ -126,9 +145,18 @@ def pick_models(key):
     return out
 
 
-def generate(key, theme, used, models, brief=""):
-    sname = random.choices(list(STRUCTURES), weights=[4, 3, 2, 1])[0]
-    prompt = PROMPT.format(structure_name=sname, structure=STRUCTURES[sname], names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
+STRUCTURE_WEIGHTS = {"underdog": 4, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5}
+
+
+def generate(key, theme, used, models, brief="", structure=None):
+    sname = structure if structure in STRUCTURES else os.environ.get("STORY_STRUCTURE") if os.environ.get("STORY_STRUCTURE") in STRUCTURES else \
+        random.choices(list(STRUCTURE_WEIGHTS), weights=list(STRUCTURE_WEIGHTS.values()))[0]
+    stext = STRUCTURES[sname]
+    if sname == "levels":
+        topic = random.choice(LEVEL_TOPICS)
+        stext = stext.replace("has a {level_topic}", ("has an " if topic[0] in "aeiouAEIOU" else "has a ") + topic).replace("{level_topic}", topic)
+        theme = f"{topic} level"
+    prompt = PROMPT.format(structure_name=sname, structure=stext, names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
                                                "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
@@ -203,9 +231,15 @@ def sanitize(st):
             shots.append({"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                           "move": _pick(s.get("move"), MOVES, "push"), "fx": fx})
         emph = [re.sub(r"[^A-Za-z0-9]", "", str(e)).upper() for e in (ln.get("emph") or [])][:2]
-        lines.append({"text": text, "delivery": str(ln.get("delivery") or "")[:60], "emph": [e for e in emph if e], "silence": bool(ln.get("silence")),
-                      "pause_after": 0.9 if ln.get("silence") else min(0.6, max(0.0, float(ln.get("pause_after") or 0))),
-                      "shots": shots})
+        line = {"text": text, "delivery": str(ln.get("delivery") or "")[:60], "emph": [e for e in emph if e], "silence": bool(ln.get("silence")),
+                "pause_after": 0.9 if ln.get("silence") else min(0.6, max(0.0, float(ln.get("pause_after") or 0))),
+                "shots": shots}
+        b = ln.get("badge")
+        if isinstance(b, dict) and b.get("value") not in (None, ""):
+            val = re.sub(r"[^A-Z0-9.,+?\-∞ ]", "", str(b["value"]).upper()).strip()[:13]
+            lab = re.sub(r"[^A-Z0-9 ]", "", str(b.get("label") or "LEVEL").upper()).strip()[:14] or "LEVEL"
+            if val: line["badge"] = {"label": lab, "value": val}
+        lines.append(line)
     if len(lines) < 8: raise ValueError("story too short")
     st["lines"] = lines
     st["youtube_title"] = str(st.get("youtube_title") or ("In this town, " + st.get("rule", "")))[:95]
@@ -243,19 +277,20 @@ def main():
     USED_NAMES[:] = hist.get("names", [])
     models = pick_models(key); print("[story] models:", models)
     today = datetime.date.today().isoformat()
-    themes = [(t, "") for t in random.sample(THEMES, n)]
-    if datetime.date.today().month == 12 and n > 2: themes[-1] = ("holidays and Christmas", "")
+    themes = [(t, "", None) for t in random.sample(THEMES, n)]
+    if datetime.date.today().month == 12 and n > 2: themes[-1] = ("holidays and Christmas", "", None)
     # owner requests (state/requests.json) go first
     reqf = os.path.join(ROOT, "state", "requests.json")
     req = json.load(open(reqf)) if os.path.exists(reqf) else {"queue": [], "done": []}
     take = req["queue"][:n]
+    if os.environ.get("STORY_SKIP_REQUESTS"): take = []
     for k, r in enumerate(take):
-        themes[k] = (r["theme"], r.get("brief", ""))
+        themes[k] = (r["theme"], r.get("brief", ""), r.get("structure"))
     made = 0
-    for i, (theme, brief) in enumerate(themes):
+    for i, (theme, brief, structure) in enumerate(themes):
         for attempt in range(3):
             try:
-                st, model = generate(key, theme, hist["rules"], models, brief)
+                st, model = generate(key, theme, hist["rules"], models, brief, structure)
                 st = sanitize(st)
                 st["id"] = f"{today}-{i + 1}"; st["theme"] = theme; st["model"] = model
                 json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)

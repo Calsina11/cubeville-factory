@@ -1,0 +1,460 @@
+{
+ "id": "sample-levels",
+ "rule": "everybody has a sword level",
+ "headline": "MY SWORD LEVEL IS ONE",
+ "youtube_title": "In this town, everybody has a sword level \u2694\ufe0f",
+ "description": "In this town everybody has a sword level. Mine was one.\n\n#shorts #inthistown #powerscaling #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#powerscaling",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "tags": [
+  "in this town",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "mood": "epic",
+ "lines": [
+  {
+   "text": "In this town, everybody has a sword level.",
+   "delivery": "deadpan",
+   "emph": [
+    "SWORD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My little brother? Two hundred X.",
+   "delivery": "deadpan",
+   "emph": [
+    "TWO",
+    "HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "look": {
+       "shirt": "#3BB273",
+       "pants": "#2E2E3A",
+       "hat": "#E8553A",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "200X"
+   }
+  },
+  {
+   "text": "The mailman? Fifteen thousand.",
+   "delivery": "deadpan",
+   "emph": [
+    "FIFTEEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "smug",
+      "prop": "bag",
+      "look": {
+       "shirt": "#3A6FE8",
+       "pants": "#2E2E3A",
+       "hat_style": "cap",
+       "hat": "#3A6FE8",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "15,000"
+   }
+  },
+  {
+   "text": "The mayor? Ten million.",
+   "delivery": "deadpan",
+   "emph": [
+    "MILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "bow",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#8E5AC8",
+       "pants": "#2E2E3A",
+       "hat_style": "none",
+       "hat": "#E8553A",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 12,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "10,000,000"
+   }
+  },
+  {
+   "text": "Grandma? The scanner exploded.",
+   "delivery": "deadpan",
+   "emph": [
+    "EXPLODED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "calm",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#F4A7C0",
+       "pants": "#2E2E3A",
+       "hat": "#E8553A",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "ERROR"
+   }
+  },
+  {
+   "text": "Me? Level one.",
+   "delivery": "deadpan",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "1"
+   }
+  },
+  {
+   "text": "So I trained.",
+   "delivery": "deadpan",
+   "emph": [
+    "TRAINED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "lift",
+      "expr": "angry",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "40"
+   }
+  },
+  {
+   "text": "Push ups in the snow.",
+   "delivery": "deadpan",
+   "emph": [
+    "SNOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "pushup",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "900"
+   }
+  },
+  {
+   "text": "Laps at midnight.",
+   "delivery": "deadpan",
+   "emph": [
+    "MIDNIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "night",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "25,000"
+   }
+  },
+  {
+   "text": "Then came the scan.",
+   "delivery": "deadpan",
+   "emph": [
+    "SCAN"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "???"
+   }
+  },
+  {
+   "text": "Nine hundred ninety nine million.",
+   "delivery": "deadpan",
+   "emph": [
+    "MILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SWORD LVL",
+    "value": "999,999,999"
+   }
+  },
+  {
+   "text": "Turns out I don't even own a sword.",
+   "delivery": "deadpan",
+   "emph": [
+    "SWORD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug",
+      "prop": "broom"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "first_comment": "Would you survive in this town? \ud83d\udc47",
+ "share_line": null,
+ "festive": false
+}

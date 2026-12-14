@@ -104,6 +104,8 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     events.append((0.36, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
     pu2 = os.path.join(workdir, "punch.wav")
     events += [(t, pu2, 0.32) for t in hits]     # soft thump under every impact punch (key word)
+    from captions import badge_land_times
+    events += [(t, di, 0.42) for t in badge_land_times(story, timeline)]     # level-up ding when a badge number lands
     for seg in timeline:
         if seg.get("silence"):
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))

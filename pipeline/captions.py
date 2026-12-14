@@ -13,6 +13,50 @@ def _clean(word):
     return re.sub(r"[\"“”]", "", word)
 
 
+BADGE_Y = 505          # between the headline (top) and the character's head
+COUNT_T = 0.55         # seconds the number spends counting up before it lands
+
+
+def _parse_num(v):
+    """'200X' -> (200.0, 'X', 0 decimals, commas?)  '10,000,000' -> (10000000, '', 0, True)  '1.5M' -> (1.5, 'M', 1, False)."""
+    m = re.fullmatch(r"(-?[\d,]*\.?\d+)\s*([A-Z+]*)", v)
+    if not m: return None
+    num = m.group(1)
+    dec = len(num.split(".")[1]) if "." in num else 0
+    return float(num.replace(",", "")), m.group(2), dec, "," in num
+
+
+def _fmt(x, dec, commas):
+    return f"{x:,.{dec}f}" if commas else f"{x:.{dec}f}"
+
+
+def badge_events(b, t0, t1):
+    """Game-style level badge: label tag + big gold number that counts up from 0, lands with a bounce and stays for the line."""
+    ev = []; cx = W // 2
+    end = max(t1, t0 + 1.0)
+    ev.append(f"Dialogue: 3,{_ts(t0)},{_ts(end)},BadgeL,,0,0,0,,{{\\pos({cx},{BADGE_Y - 104})\\fad(80,120)\\fscx40\\fscy40\\t(0,140,\\fscx108\\fscy108)\\t(140,220,\\fscx100\\fscy100)}}{b['label']}")
+    p = _parse_num(b["value"]); land = t0
+    if p and abs(p[0]) >= 2:
+        n, suf, dec, commas = p; steps = 9; land = t0 + COUNT_T
+        for k in range(steps):
+            a = t0 + COUNT_T * k / steps; z = t0 + COUNT_T * (k + 1) / steps
+            u = (k + 1) / (steps + 1); val = n * (1 - (1 - u) ** 3)          # ease-out: fast start, slows before landing
+            ev.append(f"Dialogue: 3,{_ts(a)},{_ts(z)},BadgeV,,0,0,0,,{{\\pos({cx},{BADGE_Y})\\fscx90\\fscy90}}{_fmt(val, dec, commas)}{suf}")
+    ev.append(f"Dialogue: 4,{_ts(land)},{_ts(end)},BadgeV,,0,0,0,,{{\\pos({cx},{BADGE_Y})\\fad(0,120)\\fscx70\\fscy70\\t(0,110,\\fscx128\\fscy128)\\t(110,240,\\fscx100\\fscy100)}}{b['value']}")
+    return ev
+
+
+def badge_land_times(story, timeline):
+    """When each badge number lands (for the level-up ding)."""
+    out = []
+    for seg in timeline:
+        b = story["lines"][seg["i"]].get("badge") if seg["i"] < len(story["lines"]) else None
+        if not b: continue
+        p = _parse_num(b["value"])
+        out.append(seg["start"] + (COUNT_T if p and abs(p[0]) >= 2 else 0.0))
+    return out
+
+
 def build_ass(timeline, story, out_path, font="Luckiest Guy", y=1330):
     emph = {}
     for i, line in enumerate(story["lines"]):
@@ -29,6 +73,8 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Word,{font},118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,9,4,5,40,40,0,1
 Style: Emph,{font},140,&H003BD4FF,&H003BD4FF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,10,5,5,40,40,0,1
 Style: Head,{font},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,8,4,8,70,70,170,1
+Style: BadgeL,{font},60,&H00FFFFFF,&H00FFFFFF,&H00B8338E,&H00B8338E,0,0,0,0,100,100,3,0,3,14,0,5,40,40,0,1
+Style: BadgeV,{font},150,&H003BD4FF,&H003BD4FF,&H00000000,&H96000000,0,0,0,0,100,100,3,0,1,11,7,5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -44,6 +90,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         txt = l1 + (r"\N{\c&H3BD4FF&}" + l2 if l2 else "")
         end = timeline[-1]["end"] if timeline else 60
         ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end + 1)},Head,,0,0,0,,{{\\fad(120,0)\\fscx60\\fscy60\\t(0,180,\\fscx105\\fscy105)\\t(180,260,\\fscx100\\fscy100)}}{txt}")
+    for seg in timeline:
+        b = story["lines"][seg["i"]].get("badge") if seg["i"] < len(story["lines"]) else None
+        if b: ev += badge_events(b, seg["start"], seg["end"])
     for seg in timeline:
         ws = seg["words"]
         for k, w in enumerate(ws):

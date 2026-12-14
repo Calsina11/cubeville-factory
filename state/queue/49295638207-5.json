@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49295638207",
  "idx": "5",
  "story_id": "2026-12-14-5",
@@ -38,5 +38,17 @@
  "share_line": "Send this to your friend who never skips a workout \ud83d\udcaa",
  "message_id": 15,
  "caption": "\ud83c\udfac <b>In this town, everybody parties every night except me \ud83c\udfc0</b>\nRegla: Everybody goes out partying every night, except me.\n\u23f1 75s \u00b7 #5",
- "created": "2026-12-14T15:24:33Z"
+ "created": "2026-12-14T15:24:33Z",
+ "scheduled": "2026-12-14T18:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49295638207-5",
+  "job_id": "b3bb3a3904864af2857bcb52d5ea646b",
+  "post_id": null,
+  "success": true
+ }
 }

@@ -1,6 +1,39 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49219335094-1",
+   "story_id": "2026-12-14-1",
+   "title": "In this town, a stuffed monkey controls everyone 🐵",
+   "published": "2026-12-14T09:00:00",
+   "structure": null,
+   "fetched_at": "2026-12-14T15:33:34+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=aqfuXK0MdPE"
+    },
+    "instagram": {
+     "views": 70,
+     "likes": 3,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 39,
+     "url": "https://www.instagram.com/reel/Dg7nlYvgGxX/"
+    }
+   },
+   "history": [
+    {
+     "t": "2026-12-14T15:33:34+00:00",
+     "youtube": 0,
+     "instagram": 70
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49146444114-1",
    "story_id": "2026-12-13-1",
    "title": "In this town, everybody is larping 👑",
@@ -90,10 +123,10 @@
    ]
   }
  ],
- "updated": "2026-12-14T13:45:01+00:00",
+ "updated": "2026-12-14T15:33:34+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
   "youtube": 15,
-  "instagram": 1002
+  "instagram": 1072
  }
 }

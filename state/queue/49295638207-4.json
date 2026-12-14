@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49295638207",
  "idx": "4",
  "story_id": "2026-12-14-4",
@@ -36,5 +36,17 @@
  "share_line": "Send this to your friend who acts eighty years old before coffee \u2615",
  "message_id": 13,
  "caption": "\ud83c\udfac <b>In this town, your age changes every morning \ud83c\udf82</b>\nRegla: Everybody wakes up a random age every single morning\n\u23f1 75s \u00b7 #4",
- "created": "2026-12-14T15:23:09Z"
+ "created": "2026-12-14T15:23:09Z",
+ "scheduled": "2026-12-14T19:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49295638207-4",
+  "job_id": "302b959805d046f18a97f404e9eaea67",
+  "post_id": null,
+  "success": true
+ }
 }

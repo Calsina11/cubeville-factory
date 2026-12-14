@@ -1,96 +1,96 @@
 {
-  "queue": [
-    {
-      "theme": "every time someone says your name you get 1 euro",
-      "brief": "In this town, every time someone says your name, you earn one dollar (show the money with a 'badge' each time a total is said). The richest person in town, the mayor, is called 'Okay': everybody says his name all day without noticing, so he has millions. The narrator has a strange, hard name nobody ever says (invent a funny one), so he has almost nothing; 3 short examples of locals with lucky names. The narrator tries to get people to say his name (2-3 escalating attempts that fail). Then he does ONE clever thing that makes his name a trend (a dance, a catchphrase, a sneeze sound...) and suddenly the whole town is saying it: his counter explodes, bigger than the mayor's. Flat deadpan last line. Original characters and wording; do not copy any existing video.",
-      "structure": "underdog"
-    },
-    {
-      "theme": "everybody sells a course",
-      "brief": "Satire: in this town everybody sells an online course, even the baby sells 'How to crawl in 30 days'. Everybody except me. The narrator finally makes a course... twist (e.g. a course on how to NOT sell courses that everyone buys). No real people or brands."
-    },
-    {
-      "theme": "money and aura",
-      "brief": "In this town money doesn't exist: everybody pays with aura points (gain aura for cool moves, lose aura for cringe). Everybody has millions of aura except me. Funny ways to farm aura, a big day, twist."
-    },
-    {
-      "theme": "your age changes every day",
-      "brief": "Premise seen in copies of the format (TikTok @jexario, Nov 2026, per genzdecoded.com 17-nov-2026). In this town everybody wakes up with a random age each day; everybody adapts, except me. Three examples (grandma at the skatepark, baby as the boss, last one absurd). Twist that calls back the first line. Original characters."
-    },
-    {
-      "theme": "huss huss huss (everybody goes out except me)",
-      "brief": "Trending Nov-Dec 2026 meme in our exact format (TikTok @larpniverse, 13-nov-2026). 'Huss' = hard breathing while grinding. Rule: in this town everybody goes out partying every night, everybody except me: I stay training alone going 'huss, huss, huss' (basketball, running, studying). Montage of effort, locals laughing at me. Flat last line twist (e.g. six months later the whole town is hussing behind me, or I become the main character). Own original characters, no copying the original video."
-    },
-    {
-      "theme": "everybody's shadow does their chores",
-      "brief": "Magic-rule hook seen in Block Town examples (storytoonai.com/block-town, checked 6-dic-2026). In this town your shadow does your chores; the narrator's shadow is lazy and goes to the beach instead. Twist: the shadow becomes more popular than him. Good candidate for a Part 2."
-    },
-    {
-      "theme": "countdown: the town shrinks 1 cm every day",
-      "brief": "December 2026 trend of countdown and scale gags in 'In This Town' (tryclico.com timeline, 2-dic-2026). Daily countdown, everyone gets smaller; narrator tries everything to stay tall. Twist ending loops to the first line."
-    },
-    {
-      "theme": "brr baskets",
-      "brief": "December 2026 TikTok trend 'brr basket' (que.es 1-dic-2026: #burrbasket 39,500 videos, winter gift baskets). Rule: in this town, when it gets cold everybody must give a 'brr basket' to the person they like least, and the baskets keep getting more absurd (a basket of ice cubes, a snowman in a basket, a basket containing a smaller basket). Everybody except me. Twist at the end. No brands."
-    },
-    {
-      "theme": "everybody has a second job",
-      "brief": "December 2026 TikTok trend 'But I'm also…' (Epidemic Sound, 11-dec-2026). In this town everybody has a secret second job: the dentist is also the DJ, the grandma is also a wrestler, even the baby is also the mayor. Everybody except me. Three escalating reveals, third absurd. The narrator finally finds a second job... twist with a concrete image. Flat last line. Original characters, no brands."
-    },
-    {
-      "theme": "everybody leaves 2026 with an exit song",
-      "brief": "Year-end trend 'My 2026 exit song' (Virlo, Fresh +5400% week of 7-13 dec 2026). In this town, on the last day of the year everybody walks out of 2026 with their own exit song playing behind them (neighbours, the mayor, the dog). Everybody except me: my song never starts. Three attempts, third absurd. Twist: total silence (music cuts) and then something tiny and funny plays. Post before 31-dec. No real songs or lyrics."
-    },
-    {
-      "theme": "nobody loses their baby face",
-      "brief": "TikTok trend 'Losing our baby faces together' (Virlo, Fresh, peak 8-dec-2026). In this town nobody ever loses their baby face: 80-year-old bankers, firefighters and the mayor all have chubby baby faces. Everybody except me: I woke up with a full adult beard at age 10 (keep it light, no real people). Funny consequences, big day, concrete final image."
-    },
-    {
-      "theme": "aura battles",
-      "brief": "In this town, every argument is settled with an aura battle: neighbours form a circle in the street and two people pose, stare and 'aura farm' while level badges show their aura going up (exaggerated numbers). Everybody has huge aura except me (aura -500). Escalating battles (grandma vs mailman, baby vs mayor), then the narrator's battle against the town champion, won with something absurd and tiny. Final line: a new absurd rule. No real people or brands.",
-      "structure": "levels"
-    },
-    {
-      "theme": "letters to Santa are read out loud",
-      "brief": "In this town, every letter to Santa is read out loud in the town square on December 20th. One simple rule, logical consequences: everybody writes very carefully (the baker asks for 'world peace and maybe a new oven'), the kid next door asks for a list that escalates item by item, the grandma's letter is just 'same as last year'. The narrator wrote his letter as a joke ('Dear Santa, I'm a size… big pizza') and only realises the rule when the mayor starts reading. Deadpan reaction of the crowd, then a twist: Santa actually delivers the giant pizza and the whole town wants one next year. Last line = a concrete image. Original characters and wording; no real songs or brands.",
-      "structure": "absurd"
-    },
-    {
-      "theme": "christmas list of things you already have",
-      "brief": "December 2026 trend 'Things I'd want for Christmas (if I didn't already have them)' (unum.la, Dec-2026). In this town everybody's letter to Santa can only ask for things they ALREADY have (the hero holds the 'letter' prop; locals show their wish next to them: a cat owner asks for a cat, the baker asks for a cake). Three examples, the third absurd. Everybody except me: I have nothing, so... twist with a concrete image. Flat last line. Original characters, no brands.",
-      "structure": "absurd"
-    }
-  ],
-  "done": [
-    {
-      "theme": "larping (pretending to be something you are not)",
-      "brief": "Internet slang 'larping' = being a poser, faking a lifestyle (rich, gym bro, genius, influencer). Rule: in this town everybody larps as something they are not; everybody except me, I'm painfully real. Funny examples of locals larping (fake millionaire renting a cardboard sports car, gym larper who never lifts, etc.). Twist at the end: the narrator was larping too, or the whole town flips to being real.",
-      "used": "2026-12-13"
-    },
-    {
-      "theme": "freeze in the toy's pose (Copy the Monkey)",
-      "brief": "December 2026 TikTok trend 'Copy the Monkey' (newengen.com, 11-dic-2026): someone tosses a stuffed toy and everyone must freeze in the exact pose it lands in. Rule: in this town, every morning the mayor throws a giant plush toy and the whole town freezes in the pose it lands in, all day (teacher upside down, bus driver doing the splits). Everybody except me. Escalating absurd poses; twist at the end (e.g. it lands on me / I throw it). No real songs, no brands, original toy.",
-      "used": "2026-12-14"
-    },
-    {
-      "theme": "Christmas came in November",
-      "brief": "Seasonal (Dec 2026, holiday-kickoff trend): in this town everybody starts Christmas the day after Halloween, by law: lights on in November, carols at the gym, snowmen at the beach. Everybody except me: I'm still in Halloween. Use the snow set + festive. Twist at the end. No real songs or brands.",
-      "used": "2026-12-14"
-    },
-    {
-      "theme": "nonchalant vs chalant",
-      "brief": "Slang 'nonchalant' = acting unbothered and too cool to react. Rule: in this town everybody is nonchalant, nobody reacts to anything (fires, birthdays, aliens). Everybody except me: I'm chalant (I care too much, I react to everything). Twist at the end.",
-      "used": "2026-12-14"
-    },
-    {
-      "theme": "clankers (robots everywhere)",
-      "brief": "Slang 'clanker' = insult for robots/AI (top searched Gen Alpha term 2026). Rule: in this town everybody has a robot that does everything for them (cooks, walks, even talks to their friends). Everybody except me. Funny robot fails, people calling them clankers. Twist at the end (e.g. the narrator turns out to be the only robot, or the robots replace the owners). Light comedy, no real brands.",
-      "used": "2026-12-14"
-    },
-    {
-      "theme": "everybody is a day trader",
-      "brief": "Satire: in this town everybody is a day trader. They read candle charts on toast, shout 'buy the dip' at the bakery, set stop losses on their homework. Everybody except me. Comedy only, no real platforms, no real financial advice.",
-      "used": "2026-12-14"
-    }
-  ]
+ "queue": [
+  {
+   "theme": "everybody's shadow does their chores",
+   "brief": "Magic-rule hook seen in Block Town examples (storytoonai.com/block-town, checked 6-dic-2026). In this town your shadow does your chores; the narrator's shadow is lazy and goes to the beach instead. Twist: the shadow becomes more popular than him. Good candidate for a Part 2."
+  },
+  {
+   "theme": "countdown: the town shrinks 1 cm every day",
+   "brief": "December 2026 trend of countdown and scale gags in 'In This Town' (tryclico.com timeline, 2-dic-2026). Daily countdown, everyone gets smaller; narrator tries everything to stay tall. Twist ending loops to the first line."
+  },
+  {
+   "theme": "brr baskets",
+   "brief": "December 2026 TikTok trend 'brr basket' (que.es 1-dic-2026: #burrbasket 39,500 videos, winter gift baskets). Rule: in this town, when it gets cold everybody must give a 'brr basket' to the person they like least, and the baskets keep getting more absurd (a basket of ice cubes, a snowman in a basket, a basket containing a smaller basket). Everybody except me. Twist at the end. No brands."
+  },
+  {
+   "theme": "everybody has a second job",
+   "brief": "December 2026 TikTok trend 'But I'm also…' (Epidemic Sound, 11-dec-2026). In this town everybody has a secret second job: the dentist is also the DJ, the grandma is also a wrestler, even the baby is also the mayor. Everybody except me. Three escalating reveals, third absurd. The narrator finally finds a second job... twist with a concrete image. Flat last line. Original characters, no brands."
+  },
+  {
+   "theme": "everybody leaves 2026 with an exit song",
+   "brief": "Year-end trend 'My 2026 exit song' (Virlo, Fresh +5400% week of 7-13 dec 2026). In this town, on the last day of the year everybody walks out of 2026 with their own exit song playing behind them (neighbours, the mayor, the dog). Everybody except me: my song never starts. Three attempts, third absurd. Twist: total silence (music cuts) and then something tiny and funny plays. Post before 31-dec. No real songs or lyrics."
+  },
+  {
+   "theme": "nobody loses their baby face",
+   "brief": "TikTok trend 'Losing our baby faces together' (Virlo, Fresh, peak 8-dec-2026). In this town nobody ever loses their baby face: 80-year-old bankers, firefighters and the mayor all have chubby baby faces. Everybody except me: I woke up with a full adult beard at age 10 (keep it light, no real people). Funny consequences, big day, concrete final image."
+  },
+  {
+   "theme": "aura battles",
+   "brief": "In this town, every argument is settled with an aura battle: neighbours form a circle in the street and two people pose, stare and 'aura farm' while level badges show their aura going up (exaggerated numbers). Everybody has huge aura except me (aura -500). Escalating battles (grandma vs mailman, baby vs mayor), then the narrator's battle against the town champion, won with something absurd and tiny. Final line: a new absurd rule. No real people or brands.",
+   "structure": "levels"
+  },
+  {
+   "theme": "letters to Santa are read out loud",
+   "brief": "In this town, every letter to Santa is read out loud in the town square on December 20th. One simple rule, logical consequences: everybody writes very carefully (the baker asks for 'world peace and maybe a new oven'), the kid next door asks for a list that escalates item by item, the grandma's letter is just 'same as last year'. The narrator wrote his letter as a joke ('Dear Santa, I'm a size… big pizza') and only realises the rule when the mayor starts reading. Deadpan reaction of the crowd, then a twist: Santa actually delivers the giant pizza and the whole town wants one next year. Last line = a concrete image. Original characters and wording; no real songs or brands.",
+   "structure": "absurd"
+  }
+ ],
+ "done": [
+  {
+   "theme": "larping (pretending to be something you are not)",
+   "brief": "Internet slang 'larping' = being a poser, faking a lifestyle (rich, gym bro, genius, influencer). Rule: in this town everybody larps as something they are not; everybody except me, I'm painfully real. Funny examples of locals larping (fake millionaire renting a cardboard sports car, gym larper who never lifts, etc.). Twist at the end: the narrator was larping too, or the whole town flips to being real.",
+   "used": "2026-12-13"
+  },
+  {
+   "theme": "freeze in the toy's pose (Copy the Monkey)",
+   "brief": "December 2026 TikTok trend 'Copy the Monkey' (newengen.com, 11-dic-2026): someone tosses a stuffed toy and everyone must freeze in the exact pose it lands in. Rule: in this town, every morning the mayor throws a giant plush toy and the whole town freezes in the pose it lands in, all day (teacher upside down, bus driver doing the splits). Everybody except me. Escalating absurd poses; twist at the end (e.g. it lands on me / I throw it). No real songs, no brands, original toy.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "Christmas came in November",
+   "brief": "Seasonal (Dec 2026, holiday-kickoff trend): in this town everybody starts Christmas the day after Halloween, by law: lights on in November, carols at the gym, snowmen at the beach. Everybody except me: I'm still in Halloween. Use the snow set + festive. Twist at the end. No real songs or brands.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "nonchalant vs chalant",
+   "brief": "Slang 'nonchalant' = acting unbothered and too cool to react. Rule: in this town everybody is nonchalant, nobody reacts to anything (fires, birthdays, aliens). Everybody except me: I'm chalant (I care too much, I react to everything). Twist at the end.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "clankers (robots everywhere)",
+   "brief": "Slang 'clanker' = insult for robots/AI (top searched Gen Alpha term 2026). Rule: in this town everybody has a robot that does everything for them (cooks, walks, even talks to their friends). Everybody except me. Funny robot fails, people calling them clankers. Twist at the end (e.g. the narrator turns out to be the only robot, or the robots replace the owners). Light comedy, no real brands.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "everybody is a day trader",
+   "brief": "Satire: in this town everybody is a day trader. They read candle charts on toast, shout 'buy the dip' at the bakery, set stop losses on their homework. Everybody except me. Comedy only, no real platforms, no real financial advice.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "every time someone says your name you get 1 euro",
+   "brief": "In this town, every time someone says your name, you earn one dollar (show the money with a 'badge' each time a total is said). The richest person in town, the mayor, is called 'Okay': everybody says his name all day without noticing, so he has millions. The narrator has a strange, hard name nobody ever says (invent a funny one), so he has almost nothing; 3 short examples of locals with lucky names. The narrator tries to get people to say his name (2-3 escalating attempts that fail). Then he does ONE clever thing that makes his name a trend (a dance, a catchphrase, a sneeze sound...) and suddenly the whole town is saying it: his counter explodes, bigger than the mayor's. Flat deadpan last line. Original characters and wording; do not copy any existing video.",
+   "structure": "underdog",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "everybody sells a course",
+   "brief": "Satire: in this town everybody sells an online course, even the baby sells 'How to crawl in 30 days'. Everybody except me. The narrator finally makes a course... twist (e.g. a course on how to NOT sell courses that everyone buys). No real people or brands.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "money and aura",
+   "brief": "In this town money doesn't exist: everybody pays with aura points (gain aura for cool moves, lose aura for cringe). Everybody has millions of aura except me. Funny ways to farm aura, a big day, twist.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "your age changes every day",
+   "brief": "Premise seen in copies of the format (TikTok @jexario, Nov 2026, per genzdecoded.com 17-nov-2026). In this town everybody wakes up with a random age each day; everybody adapts, except me. Three examples (grandma at the skatepark, baby as the boss, last one absurd). Twist that calls back the first line. Original characters.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "huss huss huss (everybody goes out except me)",
+   "brief": "Trending Nov-Dec 2026 meme in our exact format (TikTok @larpniverse, 13-nov-2026). 'Huss' = hard breathing while grinding. Rule: in this town everybody goes out partying every night, everybody except me: I stay training alone going 'huss, huss, huss' (basketball, running, studying). Montage of effort, locals laughing at me. Flat last line twist (e.g. six months later the whole town is hussing behind me, or I become the main character). Own original characters, no copying the original video.",
+   "used": "2026-12-14"
+  }
+ ]
 }

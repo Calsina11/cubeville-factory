@@ -1,0 +1,16 @@
+[render] s001 snow/medium 53f in 217s
+[render] s006 supermarket/medium 58f in 251s
+[render] s007 classroom/medium 56f in 242s
+[render] s011 kitchen/ots 45f in 187s
+[render] s019 snow/low 49f in 188s
+[render] s025 bleachers/medium 37f in 138s
+[render] s026 stage/low 46f in 202s
+[render] s029 classroom/medium 52f in 226s
+[render] s034 street/crowd 48f in 193s
+[render] s036 snow/medium 38f in 156s
+[render] s037 snow/closeup 39f in 160s
+[render] s043 street/medium 52f in 199s
+
+real	39m19.069s
+user	153m16.408s
+sys	0m44.414s

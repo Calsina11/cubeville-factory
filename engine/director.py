@@ -264,6 +264,7 @@ def build_shot(spec):
     if act == "pushup" and kind in ("top", "ots", "crowd", "full", "low"): kind = "medium"
     if kind == "ots" and not (ots_turn or A.get("audience_front")): kind = "medium"
     cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
+                  whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))
     cam_pos = CAM.positions(cp)
     cam_at = lambda f: cam_pos[min(len(cam_pos), max(1, f)) - 1]
@@ -364,7 +365,7 @@ def main():
         import traceback
         print(f"[director] ERROR building {spec.get('id', '?')}, falling back to a plain shot:\n{traceback.format_exc()}", flush=True)
         if "--audit" in sys.argv: raise
-        plain = {k: spec[k] for k in ("set", "time", "frames", "fps", "seed", "set_seed", "hero_look", "hero_seed", "id", "start", "festive") if k in spec}
+        plain = {k: spec[k] for k in ("set", "time", "frames", "fps", "seed", "set_seed", "hero_look", "hero_seed", "id", "start", "festive", "whip_in", "whip_out") if k in spec}
         plain.update(hero={"action": "idle", "expr": (spec.get("hero") or {}).get("expr", "happy")}, crowd={"count": 0}, camera="medium", move="push")
         try:
             sc, ctx = build_shot(plain)

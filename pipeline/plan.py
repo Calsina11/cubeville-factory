@@ -54,6 +54,7 @@ def plan_shots(story, timeline, seed=0):
             acts = [(x.get("hero") or {}).get("action") for x in specs]
             if n > 1 and acts[0] in TRAVEL and len(set(acts)) == 1 and len({x.get("set") for x in specs}) == 1:
                 s["part"] = [k, n]      # one continuous walk / run filmed from n angles: each shot covers its slice of the path
+            s["_line"] = seg["i"]; s["_sil"] = bool(seg.get("silence"))
             shots.append(s); t += d
     # hook: never open on a slow wide establishing shot (retention cliff); vary the opening look every story
     if shots:
@@ -63,6 +64,16 @@ def plan_shots(story, timeline, seed=0):
         if intro[0] == "top": shots[0]["camera"] = "top"
         if (shots[0].get("hero") or {}).get("action") in TRAVEL: shots[0]["camera"] = "medium"
         shots[0]["hook"] = True     # engine: fast punch-in + character pop on the very first frames
+    # whip-pan transitions on a few line changes (not into the hook, not around a dramatic silence, never the final
+    # punchline, which lands harder on a clean cut). Same direction on both sides of the cut -> one continuous swish.
+    whips = [j for j in range(2, len(shots) - 1) if shots[j]["_line"] != shots[j - 1]["_line"]
+             and not (shots[j]["_sil"] or shots[j - 1]["_sil"]) and min(shots[j]["dur"], shots[j - 1]["dur"]) >= 0.6]
+    rnd.shuffle(whips); used = []
+    for j in whips:
+        if len(used) >= max(1, min(3, len(shots) // 9)): break
+        if any(abs(j - u) < 4 for u in used): continue
+        d = rnd.choice((-1, 1)); shots[j - 1]["whip_out"] = d; shots[j]["whip_in"] = d; used.append(j)
+    for s in shots: s.pop("_line", None); s.pop("_sil", None)
     # the narrator wears a different outfit in every story
     import sys, os
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine"))

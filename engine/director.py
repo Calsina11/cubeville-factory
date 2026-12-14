@@ -231,7 +231,8 @@ def build_shot(spec):
         strolls = list(A.get("strolls", [])); rnd.shuffle(strolls)
         for (wy, wx0, wx1, wz) in strolls * 2:
             if len(walkers) >= n_walk: break
-            sp = rnd.uniform(2.1, 2.9); L = sp * dur; d = rnd.choice((-1, 1))
+            sp = min(rnd.uniform(2.1, 2.9), (wx1 - wx0 - 0.5) / max(dur, 0.1)); L = sp * dur; d = rnd.choice((-1, 1))
+            if sp < 1.3: continue      # stroll too short for this shot: nobody would walk that slowly
             for _ in range(8):
                 mid = rnd.uniform(max(wx0 + L / 2, -9.0), min(wx1 - L / 2, 9.0)) if wx1 - wx0 > L + 1 else (wx0 + wx1) / 2
                 a, b = (mid - d * L / 2, wy), (mid + d * L / 2, wy)

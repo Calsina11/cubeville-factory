@@ -1,0 +1,887 @@
+{
+ "rule": "Everybody's shadow does their chores",
+ "names": [
+  "Jax",
+  "Harper",
+  "Mayor Vance"
+ ],
+ "headline": "MY SHADOW IS FAMOUS",
+ "youtube_title": "In this town, your shadow does your chores \ud83d\udd76\ufe0f",
+ "description": "Imagine your own shadow becoming more popular than you. Which shadow chore would you delegate first?\n\n#shorts #inthistown #storytime #animation #absurd #chores #aurafarming #relatable #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#storytime",
+  "#animation",
+  "#absurd",
+  "#chores",
+  "#aurafarming",
+  "#relatable",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What would you make your shadow do: clean thirty-two dishes or rake the whole lawn? \ud83d\udc47",
+ "share_line": "Send this to your lazy friend whose shadow is definitely doing all the work \ud83d\udd76\ufe0f",
+ "tags": [
+  "in this town",
+  "storytoon",
+  "animated story",
+  "relatable humor",
+  "shadow chores",
+  "viral shorts",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, everybody's shadow does their chores.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODYSSHADOW",
+    "CHORES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "huss",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Jax's shadow swept seven driveways before breakfast.",
+   "delivery": "impressed, matter-of-fact",
+   "emph": [
+    "SEVEN",
+    "DRIVEWAYS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "happy",
+      "prop": "broom",
+      "look": {
+       "shirt": "#FF5733",
+       "pants": "#1B263B",
+       "hat_style": "cap",
+       "hat": "#000000",
+       "hair": "#4A2E1A",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIVEWAYS",
+    "value": "7"
+   }
+  },
+  {
+   "text": "Harper's shadow washed nine dirty cars in three minutes.",
+   "delivery": "fast-paced, building up",
+   "emph": [
+    "NINE",
+    "CARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "huss",
+      "expr": "grin",
+      "look": {
+       "shirt": "#2ECC71",
+       "pants": "#34495E",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#F1C40F",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 1,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "CARS WASHED",
+    "value": "9"
+   }
+  },
+  {
+   "text": "Mayor Vance's shadow folded four million shirts while wearing neon sunglasses.",
+   "delivery": "absurd, dramatic",
+   "emph": [
+    "FOURMILLION",
+    "SUNGLASSES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "dance",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#8E44AD",
+       "pants": "#2C3E50",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#7F8C8D",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SHIRTS FOLDED",
+    "value": "4,000,000"
+   }
+  },
+  {
+   "text": "My shadow is completely broken.",
+   "delivery": "deadpan, tired",
+   "emph": [
+    "COMPLETELY",
+    "BROKEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "While other shadows do yard work, mine detachment-maxes and sleeps till noon.",
+   "delivery": "sarcastic, dry",
+   "emph": [
+    "DETACHMENTMAXES",
+    "SLEEPS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "pull",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It literally gets zero chores done.",
+   "delivery": "disappointed",
+   "emph": [
+    "ZERO",
+    "CHORES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "CHORES DONE",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Last Tuesday, I handed my shadow a broom.",
+   "delivery": "explanatory, setup",
+   "emph": [
+    "HANDED",
+    "BROOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "prop": "broom"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It dropped the broom and walked straight to the beach.",
+   "delivery": "annoyed",
+   "emph": [
+    "DROPPED",
+    "BEACH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I had to scrub thirty-two dirty dishes myself.",
+   "delivery": "complaining, annoyed",
+   "emph": [
+    "THIRTYTWO",
+    "MYSELF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DISHES SCRUBBE",
+    "value": "32"
+   }
+  },
+  {
+   "text": "Meanwhile, my shadow was sipping ice cream in the sand.",
+   "delivery": "disbelieving",
+   "emph": [
+    "ICECREAM",
+    "SAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "icecream"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then the town council passed a strict new law.",
+   "delivery": "tense, escalating",
+   "emph": [
+    "TOWNCOUNCIL",
+    "NEWLAW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "angry",
+      "prop": "sign"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every shadow must complete fifty chores every single day.",
+   "delivery": "serious, fast",
+   "emph": [
+    "FIFTYCHORES",
+    "EVERYDAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "huss",
+      "expr": "squeeze",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DAILY TARGET",
+    "value": "50"
+   }
+  },
+  {
+   "text": "If your shadow slacks off, you get banished to the smelly dump.",
+   "delivery": "dramatic threat",
+   "emph": [
+    "SLACKSOFF",
+    "BANISHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "scared",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "point",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The panic was unreal.",
+   "delivery": "whispering, intense",
+   "emph": [
+    "PANIC",
+    "UNREAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I dragged my shadow outside to rake the entire park.",
+   "delivery": "determined, building peak",
+   "emph": [
+    "DRAGGED",
+    "RAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "pushup",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I ordered it to start working immediately.",
+   "delivery": "commanding, strict",
+   "emph": [
+    "ORDERED",
+    "IMMEDIATELY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My shadow put on neon sunglasses and did a nonchalant backflip.",
+   "delivery": "shocked, incredulous",
+   "emph": [
+    "NEONSUNGLASSES",
+    "BACKFLIP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "spin",
+      "expr": "smug",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The entire crowd went wild.",
+   "delivery": "amazed, shifting tone",
+   "emph": [
+    "CROWD",
+    "WILD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "bow",
+      "expr": "grin",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "They gave my shadow ninety aura points for peak main character energy.",
+   "delivery": "hyped, incredulous",
+   "emph": [
+    "NINETY",
+    "AURAPOINTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "smug",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "AURA POINTS",
+    "value": "90"
+   }
+  },
+  {
+   "text": "Now my shadow has two million followers on social media.",
+   "delivery": "proud but defeated",
+   "emph": [
+    "TWOMILLION",
+    "FOLLOWERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "phone",
+      "expr": "grin",
+      "prop": "phone"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "phone",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "FOLLOWERS",
+    "value": "2,000,000"
+   }
+  },
+  {
+   "text": "It even wears those neon sunglasses everywhere it goes.",
+   "delivery": "amused, callback payoff",
+   "emph": [
+    "NEONSUNGLASSES",
+    "EVERYWHERE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "smug",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "People line up for six blocks just to sign its fan club.",
+   "delivery": "fast, dramatic",
+   "emph": [
+    "SIXBLOCKS",
+    "FANCLUB"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "huss",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "FAN QUEUE",
+    "value": "6 BLOCKS"
+   }
+  },
+  {
+   "text": "In this town, I do all the chores... while my shadow runs the world.",
+   "delivery": "deadpan, perfect loop echo",
+   "emph": [
+    "IDO",
+    "ALLTHECHORES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "happy",
+      "prop": "broom"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "loop",
+ "id": "2026-12-14-1",
+ "theme": "everybody's shadow does their chores",
+ "model": "gemini-3.6-flash"
+}

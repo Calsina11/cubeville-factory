@@ -48,6 +48,7 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 **Coste de render**
 - Local (2 núcleos, s/fotograma, mismo plano): classroom 6,6 → 7,2 · stage 5,0 → 6,8 · street 5,1 → 5,7 · bedroom noche 6,3 → 6,5 · gym 6,9 → 7,5 · park wide 3,0 → 4,6 (v1 540p → v2 720p).
 - CI (runners de GitHub): historia de 76 s a 720p/24 fps = 30,5 · 30,6 · 44,7 min por trozo (v1: 40 min). Con 30 fps (run final 49166304130, 2.294 fotogramas): 38 · 51 · 59 · 55 min por trozo, sin errores (el reparto de runners rápidos/lentos de GitHub pesa más que el motor).
+- Run de verificación de lo que quedó en `main` (49173941942, 2.298 fotogramas a 30 fps): 55 · 78 · 60 · 55 min por trozo, 0 errores. El de 78 min tocó un runner lento (8 s/fotograma). Si se quiere recortar un 20 %: `"fps": 24` en `config.json`, sin tocar nada más.
 - La clave es Fast GI (ver `library/render_techniques.md`): paga el 78 % más de píxeles y los 30 fps. El arranque de cada plano baja de 8–26 s a 5–9 s.
 - Render a 720×1280 y **30 fps** (`config.json` → `fps`): cadencia limpia en pantallas de 60 Hz.
 

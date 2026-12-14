@@ -1,0 +1,921 @@
+{
+ "rule": "You have to give a holiday gift to anybody you look at",
+ "names": [
+  "Otis",
+  "Nadia",
+  "Jasper",
+  "Ms. Sterling",
+  "Bruno",
+  "Tessa",
+  "Mayor Vance",
+  "Coach Ortiz"
+ ],
+ "headline": "EYE CONTACT COSTS A GIFT",
+ "youtube_title": "In this town, eye contact costs a holiday gift \ud83c\udf81",
+ "description": "Making eye contact in this town will instantly bankrupt you before December ends.\nHow long would you survive without looking at anybody?\n\n#shorts #inthistown #christmas #holidays #comedy #absurd #storytime #gift #winter #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#christmas",
+  "#holidays",
+  "#comedy",
+  "#absurd",
+  "#storytime",
+  "#gift",
+  "#winter",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "How many gifts would you owe after five minutes here? \ud83d\udc47",
+ "share_line": "Send this to your friend who never brings gifts \ud83c\udf81",
+ "tags": [
+  "in this town",
+  "holiday comedy",
+  "christmas story",
+  "absurd humor",
+  "youtube shorts",
+  "winter comedy",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": true,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, you have to give a holiday gift to anybody you look at.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "HOLIDAY",
+    "GIFT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "prop": "gift"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "point",
+      "expr": "shock",
+      "hats": "random",
+      "prop": "gift"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody does it. Except me.",
+   "delivery": "calm and flat",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "bow",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "gift"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Otis looked at a bus mirror and gave the driver forty gift boxes.",
+   "delivery": "dry, reporting news",
+   "emph": [
+    "FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "shock",
+      "prop": "gift",
+      "look": {
+       "shirt": "#1d4ed8",
+       "pants": "#1e293b",
+       "hat_style": "beanie",
+       "hat": "#dc2626",
+       "hair": "#451a03",
+       "pattern": [
+        "knit",
+        "#1d4ed8",
+        "#f8fafc"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "GIFTS GIVEN",
+    "value": "40"
+   }
+  },
+  {
+   "text": "Nadia wears sunglasses in the supermarket just to protect her wallet.",
+   "delivery": "deadpan, slightly bored",
+   "emph": [
+    "SUNGLASSES",
+    "WALLET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "sneak",
+      "expr": "calm",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#0f766e",
+       "pants": "#0f172a",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#1c1917",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "prop": "gift"
+     },
+     "camera": "closeup",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Jasper blinked at Ms. Sterling and owed two hundred thousand pencils.",
+   "delivery": "serious, fast paced",
+   "emph": [
+    "TWOHUNDREDTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "scared",
+      "prop": "book",
+      "look": {
+       "shirt": "#ca8a04",
+       "pants": "#334155",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#78350f",
+       "pattern": [
+        "stripes",
+        "#ca8a04",
+        "#fef08a"
+       ],
+       "logo": false
+      },
+      "expr2": "cry"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "point",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "PENCILS OWED",
+    "value": "200,000"
+   }
+  },
+  {
+   "text": "Bruno glanced across the gym and wrapped nine million dumbbells.",
+   "delivery": "deadpan, building up",
+   "emph": [
+    "NINEMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "cry",
+      "prop": "gift",
+      "look": {
+       "shirt": "#b91c1c",
+       "pants": "#18181b",
+       "hat_style": "cap",
+       "hat": "#15803d",
+       "hair": "#292524",
+       "pattern": null,
+       "logo": false
+      },
+      "expr2": "scared"
+     },
+     "crowd": {
+      "count": 7,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "shake",
+     "fx": [
+      "sweat",
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "WRAPPED",
+    "value": "9,000,000"
+   }
+  },
+  {
+   "text": "Even in the kitchen, Tessa stares at the floor while eating.",
+   "delivery": "flat, weather forecast",
+   "emph": [
+    "FLOOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "squeeze",
+      "prop": "pizza",
+      "look": {
+       "shirt": "#7e22ce",
+       "pants": "#1e293b",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#d97706",
+       "pattern": [
+        "dots",
+        "#7e22ce",
+        "#f3e8ff"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none",
+      "prop": "gift"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Vance guards the rule like sacred law from his office.",
+   "delivery": "serious and official",
+   "emph": [
+    "SACRED",
+    "LAW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "angry",
+      "prop": "sign",
+      "look": {
+       "shirt": "#1e293b",
+       "pants": "#0f172a",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#94a3b8",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every street has a sign counting how many ribbons you owe.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "RIBBONS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "prop": "sign"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "random",
+      "prop": "gift"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Forget one bow, and the gift shop bans you forever.",
+   "delivery": "quietly dramatic",
+   "emph": [
+    "BANS",
+    "FOREVER"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "calm",
+      "prop": "gift"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "no",
+      "expr": "angry",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "anger"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Yesterday, I walked into the snow plaza with zero presents.",
+   "delivery": "calm, slightly smug",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "random",
+      "prop": "gift"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I looked Mayor Vance right in the eyes and waved.",
+   "delivery": "casual and fearless",
+   "emph": [
+    "WAVED"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "wink"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nobody in the plaza moved.",
+   "delivery": "deadpan, stunned silence",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The crowd gasped so hard it shook the bleachers.",
+   "delivery": "excited, picking up speed",
+   "emph": [
+    "SHOOK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "shock",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [
+      "exclaim",
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sirens blasted, and my gift debt hit fifty million.",
+   "delivery": "shocked, fast delivery",
+   "emph": [
+    "FIFTYMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "action2": "shrug",
+      "expr2": "smug"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "point",
+      "expr": "angry",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "GIFT DEBT",
+    "value": "50,000,000"
+   }
+  },
+  {
+   "text": "Our classroom instantly became an emergency wrapping bunker.",
+   "delivery": "urgent, rapid fire",
+   "emph": [
+    "EMERGENCY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none",
+      "prop": "gift"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "People started gift-maxxing by wrapping empty air to survive.",
+   "delivery": "fast, deadpan chaos",
+   "emph": [
+    "GIFTMAXXING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "huss",
+      "expr": "scared",
+      "hats": "random",
+      "prop": "gift"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Coach Ortiz saw a shiny trophy and started gifting himself.",
+   "delivery": "breathless, absurd",
+   "emph": [
+    "HIMSELF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "bow",
+      "expr": "scared",
+      "prop": "trophy",
+      "look": {
+       "shirt": "#15803d",
+       "pants": "#1e293b",
+       "hat_style": "cap",
+       "hat": "#dc2626",
+       "hair": "#0f172a",
+       "pattern": [
+        "knit",
+        "#15803d",
+        "#dc2626"
+       ],
+       "logo": false
+      },
+      "action2": "stomp"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none",
+      "prop": "gift"
+     },
+     "camera": "closeup",
+     "move": "orbit",
+     "fx": [
+      "sweat",
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The whole town was sweating, panicking, and completely cooked.",
+   "delivery": "dramatic and punchy",
+   "emph": [
+    "COMPLETELY",
+    "COOKED"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cry",
+      "expr": "cry",
+      "hats": "random",
+      "prop": "gift"
+     },
+     "camera": "crowd",
+     "move": "shake",
+     "fx": [
+      "sweat",
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I handed one tiny box to Mayor Vance.",
+   "delivery": "calm, matter-of-fact",
+   "emph": [
+    "TINY",
+    "BOX"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "gift"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I told him everybody in town had to share it.",
+   "delivery": "smug and proud",
+   "emph": [
+    "SHARE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "calm",
+      "prop": "gift"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": [
+      "sparkles",
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He thought about it, nodded, and canceled my debt.",
+   "delivery": "relieved, totally deadpan",
+   "emph": [
+    "CANCELED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "prop": "gift",
+      "look": {
+       "shirt": "#1e293b",
+       "pants": "#0f172a",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#94a3b8",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "nod",
+      "expr2": "happy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "nod",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles",
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now everybody just passes one box around all December.",
+   "delivery": "chill, matter-of-fact",
+   "emph": [
+    "ONE",
+    "BOX"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "party",
+      "prop": "gift"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "confetti",
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Also, you have to gift-wrap your shoes now.",
+   "delivery": "flat, deadpan finish",
+   "emph": [
+    "SHOES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "gift"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "facepalm",
+      "expr": "sad",
+      "hats": "random",
+      "prop": "gift"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "absurd",
+ "id": "2026-12-14-1",
+ "theme": "holidays and Christmas",
+ "model": "gemini-4-hydrogen"
+}

@@ -1,0 +1,16 @@
+[render] s005 supermarket/closeup 59f in 236s
+[render] s008 classroom/closeup 56f in 241s
+[render] s010 gym/closeup 51f in 231s
+[render] s014 office/closeup 49f in 206s
+[render] s017 shop/medium 47f in 182s
+[render] s018 shop/closeup 48f in 207s
+[render] s021 snow/closeup 41f in 183s
+[render] s024 bleachers/wide 37f in 112s
+[render] s030 supermarket/medium 53f in 211s
+[render] s031 supermarket/closeup 52f in 221s
+[render] s040 snow/closeup 39f in 180s
+[render] s044 snow/low 41f in 153s
+
+real	39m22.542s
+user	153m56.422s
+sys	0m38.996s

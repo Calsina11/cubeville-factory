@@ -1,0 +1,16 @@
+[render] s000 street/medium 43f in 232s
+[render] s003 bedroom/medium 59f in 333s
+[render] s006 kitchen/medium 39f in 229s
+[render] s011 gym/closeup 44f in 284s
+[render] s019 park/ots 47f in 266s
+[render] s021 bus/closeup 38f in 269s
+[render] s025 stage/crowd 45f in 230s
+[render] s027 street/closeup 39f in 214s
+[render] s030 stage/closeup 44f in 306s
+[render] s035 stage/closeup 43f in 318s
+[render] s039 stage/medium 38f in 270s
+[render] s044 stage/closeup 54f in 419s
+
+real	56m10.078s
+user	220m16.709s
+sys	0m44.429s

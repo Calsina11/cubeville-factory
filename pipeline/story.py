@@ -24,6 +24,37 @@ PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", 
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger"]
 USED_NAMES = []
+# Story skeletons, rotated per story: one fixed template for every video reads as "templated storylines" (YouTube
+# inauthentic-content policy, Jul-2026) and the 'huss' sound is fading (Virlo, 13-dic-2026). See knowledge/library.
+STRUCTURES = {
+    "underdog": """1. Rule: "In this town, everybody <does X>." then "Everybody... except me." (hook in the FIRST line)
+2. Proof: exactly 3 examples of named locals living the rule, one line each; the third is the most absurd.
+3. The narrator's problem with a concrete number ("Twelve years. Zero ...").
+4. The plan + a grind montage with a 3-beat chant line (e.g. "Huss. Huss. Huss." or one invented for this story).
+5. The big day (an event, contest or moment everyone watches).
+6. The win: short line with a number, then a silent beat ("silence": true on that line).
+7. A callback line to an earlier joke.
+8. Final twist where the whole town flips (last line 2-9 words, deadpan).""",
+    "loop": """1. Rule in the FIRST line: "In this town, everybody <does X>." then "Everybody... except me."
+2. Proof: exactly 3 examples, named locals, the third one absurd.
+3. Why the narrator is different, with one concrete number.
+4. Escalation: the rule gets stricter, 3-4 lines, each bigger than the last.
+5. The narrator is forced to try it once; it goes wrong in a specific, visual way (silent beat line, "silence": true).
+6. Twist: the town realises the narrator was right OR the narrator secretly loves it.
+7. LAST line: echo the first line almost word for word but flipped, so the video loops seamlessly back to the start.""",
+    "mystery": """1. Rule in the FIRST line, stated as a creepy-funny fact: "In this town, nobody <does X>." / "everybody <does X>... at 3 a.m."
+2. Everybody follows it without explaining why: 3 named locals, the third absurd.
+3. The narrator is the only one who asks why; one concrete number (days, attempts, clues).
+4. Investigation: 4-5 short lines, sneaking, clues, a close call (silent beat line, "silence": true).
+5. Reveal of the real reason: harmless and absurd.
+6. Final twist (2-9 words) that recasts the narrator.""",
+    "heartfelt": """1. Rule in the FIRST line: "In this town, everybody gets <a thing> on their birthday / every year." then "Everybody... except me."
+2. Proof: 3 named locals enjoying it, the third absurd and funny.
+3. The narrator's quiet sadness with a concrete number ("Eleven birthdays. Zero ...").
+4. The narrator decides to give it to somebody else instead (a small kind plan, 3-4 lines, still funny).
+5. The moment: silent beat ("silence": true), the town notices.
+6. Warm twist: the whole town does it for the narrator (or a funny reversal of who needed it); last line 2-9 words, still deadpan.""",
+}
 THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "weather", "holidays and Christmas", "pets",
           "music and dancing", "video games", "family", "first jobs", "gym and fitness", "manners and politeness", "birthdays",
           "shopping", "homework", "talent shows", "time and clocks", "gravity and physics", "colors", "voices and sounds",
@@ -33,15 +64,8 @@ THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "w
 PROMPT = """You write viral YouTube Shorts in the "In this town" format: a deadpan kid narrator describes a town with one absurd rule, and how HE is the exception.
 Write ONE new story, theme hint: "{theme}".{brief} Audience: English-speaking teens/young adults. Family-friendly: no violence, romance, real people, real brands, politics, religion, drugs or the word "Roblox".
 
-STRUCTURE (follow it, about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated):
-1. Rule: "In this town, everybody <does X>." then "Everybody... except me." (hook in the FIRST line)
-2. Proof: 3-5 punchy absurd examples of townspeople living the rule (named locals, one line each, often ending in a one-word punchline).
-3. The narrator's problem with a concrete number ("Twelve years. Zero ...").
-4. The plan + the grind montage, including the exact line "Huss. Huss. Huss." once.
-5. The big day (an event, contest or moment everyone watches).
-6. The win: short line with a number, then a silent beat ("silence": true on that line).
-7. A callback line to an earlier joke.
-8. Final twist where the whole town flips (last line 2-9 words, deadpan).
+STRUCTURE "{structure_name}" (follow it, about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated):
+{structure}
 HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
 SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, mogging, -maxxing, delulu, locked in, cooked), never forced.
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
@@ -102,7 +126,8 @@ def pick_models(key):
 
 
 def generate(key, theme, used, models, brief=""):
-    prompt = PROMPT.format(names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
+    sname = random.choices(list(STRUCTURES), weights=[4, 3, 2, 1])[0]
+    prompt = PROMPT.format(structure_name=sname, structure=STRUCTURES[sname], names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
                                                "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
@@ -115,7 +140,9 @@ def generate(key, theme, used, models, brief=""):
                 r = _req(f"{API}/models/{m}:generateContent", body, key)
                 txt = r["candidates"][0]["content"]["parts"][0]["text"]
                 txt = re.sub(r"^```(json)?|```$", "", txt.strip())
-                return json.loads(txt), m
+                out = json.loads(txt)
+                if isinstance(out, dict): out["structure"] = sname
+                return out, m
             except urllib.error.HTTPError as e:
                 last = f"{m}: HTTP {e.code} {e.read()[:300]}"
                 if e.code in (404, 400): break

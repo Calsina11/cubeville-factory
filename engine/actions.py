@@ -588,7 +588,8 @@ def face_track(expr, f0, f1, fps=24, seed=0, expr2=None, switch_f=None, speech=N
         i = rnd.randint(int(0.3 * fps), int(1.6 * fps))
         while i < n - 1:
             for j in range(i, min(n, i + 3)): out[j] = base[j] + "_blink"
-            i += rnd.randint(int(1.3 * fps), int(3.2 * fps)) if rnd.random() > 0.2 else 7   # sometimes a double blink
+            if expr in ("scared", "shock"): i += rnd.randint(int(3.0 * fps), int(5.0 * fps))   # fear = fixed stare, few blinks
+            else: i += rnd.randint(int(1.3 * fps), int(3.2 * fps)) if rnd.random() > 0.2 else 7   # sometimes a double blink
     if expr2:
         s = (switch_f if switch_f is not None else f0 + n // 2) - f0     # blink on the change of expression
         for j in range(max(0, s - 2), min(n, s + 1)): out[j] = base[max(0, s - 2)] + "_blink"

@@ -1,0 +1,987 @@
+{
+ "rule": "Everybody acts completely nonchalant",
+ "names": [
+  "Mateo",
+  "Priya",
+  "Kenji",
+  "Nadia"
+ ],
+ "headline": "I WAS TOO CHALANT",
+ "youtube_title": "In this town, reacting is basically illegal \ud83d\ude10",
+ "description": "Imagine living in a town where nobody smiles, gasps, or cares about anything. What is the most nonchalant thing you have ever seen someone do?\n\n#shorts #inthistown #nonchalant #chalant #aura #storytime #comedy #relatable #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#nonchalant",
+  "#chalant",
+  "#aura",
+  "#storytime",
+  "#comedy",
+  "#relatable",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Could you survive a day without reacting? \ud83d\udc47",
+ "tags": [
+  "nonchalant",
+  "chalant",
+  "in this town",
+  "comedy short",
+  "storytime",
+  "aura",
+  "shorts",
+  "animation",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, everybody acts completely nonchalant.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODY",
+    "NONCHALANT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody reacts to anything. Ever.",
+   "delivery": "flat and serious",
+   "emph": [
+    "NOBODY",
+    "EVER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "prop": "balloon"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me. I am way too chalant.",
+   "delivery": "confessing a secret, energetic",
+   "emph": [
+    "ME",
+    "CHALANT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "action2": "jump",
+      "expr2": "laugh"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My neighbor Mateo's kitchen caught fire, and he just sipped coffee. Unbothered.",
+   "delivery": "dry, amused",
+   "emph": [
+    "FIRE",
+    "UNBOTHERED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "calm",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#b84a39",
+       "pants": "#2d3142",
+       "hat_style": "hair",
+       "hat": "#222222",
+       "hair": "#2b1d0e",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Priya won the town lottery, shrugged, and went to sleep. Casual.",
+   "delivery": "deadpan, fast",
+   "emph": [
+    "LOTTERY",
+    "CASUAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral",
+      "prop": "money",
+      "look": {
+       "shirt": "#6c5ce7",
+       "pants": "#2d3436",
+       "hat_style": "hair",
+       "hat": "#111111",
+       "hair": "#1b1412",
+       "pattern": [
+        "dots",
+        "#6c5ce7",
+        "#ffeaa7"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "money_rain"
+     ]
+    },
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm",
+      "look": {
+       "shirt": "#6c5ce7",
+       "pants": "#2d3436",
+       "hat_style": "hair",
+       "hat": "#111111",
+       "hair": "#1b1412",
+       "pattern": [
+        "dots",
+        "#6c5ce7",
+        "#ffeaa7"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even when aliens landed at the supermarket, Kenji kept picking avocados. Routine.",
+   "delivery": "deadpan, bewildered",
+   "emph": [
+    "ALIENS",
+    "ROUTINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "bag",
+      "look": {
+       "shirt": "#00b894",
+       "pants": "#636e72",
+       "hat_style": "beanie",
+       "hat": "#2d3436",
+       "hair": "#1a1a1a",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And auntie Nadia saw a giant shark at the pool and yawned. Classic.",
+   "delivery": "matter-of-fact, punchy",
+   "emph": [
+    "SHARK",
+    "CLASSIC"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#e17055",
+       "pants": "#0984e3",
+       "hat_style": "cap",
+       "hat": "#fdcb6e",
+       "hair": "#3b2314",
+       "pattern": [
+        "stripes",
+        "#e17055",
+        "#ffffff"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Meanwhile, I cheer for stray puppies and cry at happy commercials.",
+   "delivery": "embarrassed, dramatic",
+   "emph": [
+    "CHEER",
+    "CRY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "hearts"
+     ]
+    },
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "cry",
+      "expr": "cry",
+      "prop": "phone"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Twelve years. Zero chill. They called me the town clown.",
+   "delivery": "sad and dramatic",
+   "emph": [
+    "TWELVE",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I was cooked. I had to lock in.",
+   "delivery": "serious, determined",
+   "emph": [
+    "COOKED",
+    "LOCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "sunset",
+     "hero": {
+      "action": "think",
+      "expr": "squeeze",
+      "action2": "nod",
+      "expr2": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I started practicing my stone-cold face every single morning.",
+   "delivery": "focused, building up",
+   "emph": [
+    "PRACTICING",
+    "STONECOLD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "calm",
+      "expr2": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "No smiling. No blinking. Zero feelings.",
+   "delivery": "clipped, intense",
+   "emph": [
+    "BLINKING",
+    "FEELINGS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "delivery": "fierce, rhythmic grunt",
+   "emph": [
+    "HUSS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "At the gym, I lifted heavy weights without sweating once.",
+   "delivery": "proud, deadpan",
+   "emph": [
+    "LIFTED",
+    "SWEATING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "lift",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "In the snow, I wore sunglasses and stared at nothing.",
+   "delivery": "cool and calm",
+   "emph": [
+    "SNOW",
+    "SUNGLASSES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "On the bus, my ice cream fell. I didn't flinch.",
+   "delivery": "steady, unbothered",
+   "emph": [
+    "FELL",
+    "FLINCH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "sunset",
+     "hero": {
+      "action": "sit",
+      "expr": "calm",
+      "prop": "icecream"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Soon, it was the Annual Nonchalant Championship.",
+   "delivery": "epic, announcing",
+   "emph": [
+    "ANNUAL",
+    "CHAMPIONSHIP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "microphone"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The whole town packed the bleachers to watch me fail.",
+   "delivery": "tense, building up",
+   "emph": [
+    "PACKED",
+    "FAIL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "smug",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The judges blasted music, threw confetti, and dropped free pizza.",
+   "delivery": "fast, chaotic",
+   "emph": [
+    "CONFETTI",
+    "PIZZA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "confetti",
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I just stood there, arms crossed, totally unimpressed.",
+   "delivery": "smug and calm",
+   "emph": [
+    "STOOD",
+    "UNIMPRESSED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Score: one hundred. First place.",
+   "delivery": "deadpan, victorious",
+   "emph": [
+    "HUNDRED",
+    "FIRST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "clap",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Even Kenji dropped his supermarket avocados to look.",
+   "delivery": "surprised, whispering",
+   "emph": [
+    "KENJI",
+    "AVOCADOS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "look": {
+       "shirt": "#00b894",
+       "pants": "#636e72",
+       "hat_style": "beanie",
+       "hat": "#2d3436",
+       "hair": "#1a1a1a",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then Mateo clapped. Priya gasped. Nadia started cheering.",
+   "delivery": "excited, speeding up",
+   "emph": [
+    "CLAPPED",
+    "CHEERING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "night",
+     "hero": {
+      "action": "clap",
+      "expr": "happy",
+      "look": {
+       "shirt": "#b84a39",
+       "pants": "#2d3142",
+       "hat_style": "hair",
+       "hat": "#222222",
+       "hair": "#2b1d0e",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    },
+    {
+     "set": "bleachers",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "look": {
+       "shirt": "#e17055",
+       "pants": "#0984e3",
+       "hat_style": "cap",
+       "hat": "#fdcb6e",
+       "hair": "#3b2314",
+       "pattern": [
+        "stripes",
+        "#e17055",
+        "#ffffff"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Watching me act cool somehow broke the entire town.",
+   "delivery": "amused, deadpan",
+   "emph": [
+    "COOL",
+    "BROKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "jump",
+      "expr": "laugh",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "hearts",
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now everybody here reacts to everything. Except me.",
+   "delivery": "ultra deadpan, smug",
+   "emph": [
+    "EVERYTHING",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-14-1",
+ "theme": "nonchalant vs chalant",
+ "model": "gemini-4-hydrogen"
+}

@@ -1,0 +1,10 @@
+[render] s001 park/medium 48f in 327s
+[render] s005 street/full 63f in 375s
+[render] s007 classroom/closeup 44f in 368s
+[render] s011 gym/low 60f in 482s
+[render] s013 bleachers/medium 36f in 242s
+[render] s016 stage/medium 40f in 381s
+
+real	36m14.992s
+user	141m39.393s
+sys	0m29.045s

@@ -56,3 +56,11 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 - `story.py`: vocabulario nuevo (15 sets, 35 acciones, `action2`, `expr2`, fx y props nuevos), horas del día libres en interiores.
 - `plan.py`: `start` (continuidad), `hook`, `speech`, `act_t`, `part`, ángulos extra más variados (plano de reacción del público).
 - `director.py`: si un plano falla por una combinación imprevista se rueda una versión sencilla en vez de perderlo.
+
+## 2026-12-14 (madrugada, ejecución programada)
+- Música: antes TODOS los vídeos llevaban exactamente la misma pista (assemble usaba seed=0 y el mismo groove a 104 bpm) → riesgo de "contenido repetitivo/plantilla" en YouTube. Ahora 5 estilos (`upbeat`, `silly`, `tense`, `epic`, `chill`) con bpm, escala, batería, bajo (oom-pah en silly), timbre del lead (pluck, marimba, pizzicato, square, keys), pad y swing propios; progresión y motivo melódico repetido elegidos por semilla de la historia. Gemini elige `mood` por historia (story.py).
+- Gancho sonoro: golpe grave + clic (`sfx_punch`) a 0,36 s, cuando aterriza el punch-in del primer plano (además del whoosh).
+- Remate: la música se corta ~0,5 s antes de la última frase y vuelve después (silencio cómico), si esa línea no es ya un silencio.
+- approve.yml: cron `7,27,47 * * * *` (cada 20 min, fuera de :00/:10) en vez de `*/10`, que no se ha disparado nunca (0 ejecuciones "schedule" a 13-dic 23:38 UTC).
+- Prueba: ci-test 49180401804 OK (historia de 79 s, mood "epic", render 39-80 min por trozo por runners lentos; no afecta al cambio, que es solo de audio).
+

@@ -15,7 +15,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 
 ## Pendiente (prioridad de arriba abajo)
 1. [ ] Guiones: más gracia, giros mejores; estudiar los vídeos virales del formato. Usar más los sets, acciones y fx nuevos (el prompt ya los ofrece).
-2. [ ] Gancho sonoro más trabajado (golpe grave al aterrizar el punch-in, a 0,4 s).
+2. [x] Gancho sonoro: golpe grave al aterrizar el punch-in (0,36 s) — 14-dic. Pendiente: variar el whoosh/golpe por mood.
 3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).
 4. [ ] Interacción entre personajes: chocar la mano, entregar un objeto, sentarse/levantarse (hoy cada personaje actúa en su sitio).
 5. [ ] Transiciones de plano con movimiento (barrido rápido de cámara en los 3 últimos fotogramas) en momentos clave.
@@ -38,3 +38,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca 13-dic) Montaje: sin último fotograma estático; último plano con encuadre del primero; música se corta 0,5-1 s antes del remate; SFX al final de la palabra. Fuentes en script_patterns.md / hooks.md.
 - [ ] (hemeroteca 13-dic) Cámara: sacudida con dos senos + rampa 8-12 fotogramas, en posición o empty padre si hay restricción de seguimiento (render_techniques.md).
 - [ ] (hemeroteca 13-dic) Probar duración ~60 s: 13 de 14 virales del formato duran 62-92 s (viral_examples.md); vigilar tiempo de render.
+
+## Nota 2026-12-14 (ejecución programada)
+- [x] Música distinta por vídeo (5 moods + semilla por historia) y corte de música antes del remate.
+- [ ] CRON: approve.yml pasado a "7,27,47 * * * *". Próxima ejecución: comprobar `gh api repos/Calsina11/cubeville-factory/actions/runs?event=schedule` → si aparece approve (cada 20 min) o produce (05:17 UTC), resuelto. Si a las 06:00 UTC sigue en 0, la causa es el registro del schedule: pedir a Bernat un commit cualquiera en main desde la web de GitHub (su usuario).
+- [ ] (hemeroteca 14-dic) El boom "huss" cayó un 98 % (204M → 2-5M reproducciones/semana): no basar más guiones en huss; mantener solo la frase "Huss. Huss. Huss." como guiño. Cuando salga un tema nuevo, sacar varias historias en 2-3 días (la copia ganó publicando 20 vídeos/semana).
+- [ ] (hemeroteca 14-dic) first_comment con catchphrase reutilizable del vídeo; variar la apertura a veces ("In this world…/In this city…").
+- [ ] (hemeroteca 14-dic) Preparar 2-3 cortes alternativos del mismo Short (otro primer plano/titular) para el A/B de YouTube en 2027.

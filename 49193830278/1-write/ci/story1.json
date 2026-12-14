@@ -1,0 +1,1047 @@
+{
+ "rule": "Everybody is completely nonchalant",
+ "names": [
+  "Priya",
+  "Mateo",
+  "Kenji"
+ ],
+ "headline": "I'M THE ONLY ONE WHO CARES",
+ "youtube_title": "In this town, nobody is allowed to care \ud83d\ude36",
+ "description": "Everybody here acts way too cool to react to anything, except me. Would you last five minutes without smiling?\n\n#shorts #inthistown #nonchalant #chalant #aurafarming #storytime #comedyshorts #relatable #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#nonchalant",
+  "#chalant",
+  "#aurafarming",
+  "#storytime",
+  "#comedyshorts",
+  "#relatable",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Be honest, are you nonchalant or chalant? \ud83d\udc47",
+ "tags": [
+  "nonchalant",
+  "chalant",
+  "in this town",
+  "storytime",
+  "comedy",
+  "aura",
+  "shorts",
+  "animation",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, everybody is completely nonchalant.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "COMPLETELY",
+    "NONCHALANT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "deadpan, slight pause",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "shock",
+      "action2": "wave",
+      "expr2": "grin"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I am the most chalant kid alive.",
+   "delivery": "proud yet stressed",
+   "emph": [
+    "CHALANT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "happy",
+      "prop": "headphones",
+      "action2": "spin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I care about everything, and it gets exhausting.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "EVERYTHING",
+    "EXHAUSTING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "squeeze",
+      "expr2": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In the kitchen, Priya drops a whole hot pizza.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "PRIYA",
+    "PIZZA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "pizza",
+      "look": {
+       "shirt": "#e63946",
+       "pants": "#1d3557",
+       "hat_style": "hair",
+       "hat": "#111111",
+       "hair": "#2b2d42",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "stare"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "She just shrugs and sips her coffee.",
+   "delivery": "disbelieving deadpan",
+   "emph": [
+    "SHRUGS",
+    "COFFEE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#e63946",
+       "pants": "#1d3557",
+       "hat_style": "hair",
+       "hat": "#111111",
+       "hair": "#2b2d42",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "drink",
+      "expr2": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "At the gym, Mateo wins the city trophy.",
+   "delivery": "building up",
+   "emph": [
+    "MATEO",
+    "TROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "calm",
+      "prop": "trophy",
+      "look": {
+       "shirt": "#2a9d8f",
+       "pants": "#264653",
+       "hat_style": "cap",
+       "hat": "#e9c46a",
+       "hair": "#3d2b1f",
+       "pattern": [
+        "stripes",
+        "#2a9d8f",
+        "#ffffff"
+       ],
+       "logo": false
+      },
+      "action2": "idle"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He does not even blink. Zero emotion. Pure aura.",
+   "delivery": "deadpan, clipped",
+   "emph": [
+    "ZERO",
+    "AURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "prop": "trophy",
+      "look": {
+       "shirt": "#2a9d8f",
+       "pants": "#264653",
+       "hat_style": "cap",
+       "hat": "#e9c46a",
+       "hair": "#3d2b1f",
+       "pattern": [
+        "stripes",
+        "#2a9d8f",
+        "#ffffff"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "nod",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Yesterday, a sudden blizzard hit Kenji at the beach.",
+   "delivery": "shocked, incredulous",
+   "emph": [
+    "BLIZZARD",
+    "BEACH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "icecream",
+      "look": {
+       "shirt": "#457b9d",
+       "pants": "#f1faee",
+       "hat_style": "beanie",
+       "hat": "#f4a261",
+       "hair": "#1b1b1b",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He just ate his ice cream like nothing happened.",
+   "delivery": "deadpan, stunned",
+   "emph": [
+    "ICECREAM",
+    "NOTHING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "calm",
+      "prop": "icecream",
+      "look": {
+       "shirt": "#457b9d",
+       "pants": "#f1faee",
+       "hat_style": "beanie",
+       "hat": "#f4a261",
+       "hair": "#1b1b1b",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "phone",
+      "expr2": "wink"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Meanwhile, my heart rate hits two hundred at the supermarket.",
+   "delivery": "frantic, fast",
+   "emph": [
+    "TWOHUNDRED",
+    "SUPERMARKET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "bag",
+      "action2": "jump",
+      "expr2": "happy"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sweat",
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I gasp at sunsets.",
+   "delivery": "soft, dramatic",
+   "emph": [
+    "GASP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "point",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "crane",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I literally clap when the bus arrives on time.",
+   "delivery": "embarrassed, honest",
+   "emph": [
+    "CLAP",
+    "BUS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "indoor",
+     "hero": {
+      "action": "clap",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then the mayor banned reacting in public.",
+   "delivery": "serious, ominous",
+   "emph": [
+    "BANNED",
+    "REACTING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "angry",
+      "prop": "sign",
+      "look": {
+       "shirt": "#333333",
+       "pants": "#111111",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#8d99ae",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "point"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "nod",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "anger"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "No smiling at birthdays. No shivering in the snow.",
+   "delivery": "strict, rhythmic",
+   "emph": [
+    "BIRTHDAYS",
+    "SNOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "balloon"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even clapping at concerts became strictly illegal.",
+   "delivery": "intense, escalating",
+   "emph": [
+    "CLAPPING",
+    "ILLEGAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "microphone"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Show one ounce of excitement, and you pay a fine.",
+   "delivery": "grave, warning",
+   "emph": [
+    "ONEOUNCE",
+    "FINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "prop": "money"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "point",
+      "expr": "smug",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "They forced me onto a stage during a surprise party.",
+   "delivery": "tense, nervous",
+   "emph": [
+    "STAGE",
+    "SURPRISE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "party"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Confetti rained down. Someone handed me a gift.",
+   "delivery": "whispering, holding back",
+   "emph": [
+    "CONFETTI",
+    "GIFT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "squeeze",
+      "prop": "gift"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "calm",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I tried to lock in. Hands still. Face totally blank.",
+   "delivery": "strained, tight voice",
+   "emph": [
+    "LOCKIN",
+    "BLANK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "squeeze",
+      "prop": "gift",
+      "expr2": "neutral"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "squeeze",
+      "prop": "gift",
+      "action2": "spin",
+      "expr2": "shock"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "calm",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat",
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then I screamed, jumped, and fell off the stage.",
+   "delivery": "chaotic, fast",
+   "emph": [
+    "SCREAMED",
+    "FELL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "jump",
+      "expr": "shock",
+      "expr2": "scared"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [
+      "confetti",
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Completely cooked.",
+   "delivery": "deadpan punchline",
+   "emph": [
+    "COOKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "facepalm",
+      "expr": "cry"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "top",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I stood up and waited for the mayor to fine me.",
+   "delivery": "resigned, nervous",
+   "emph": [
+    "WAITED",
+    "FINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Instead, Priya gasped. Then Mateo started cheering.",
+   "delivery": "surprised, warming up",
+   "emph": [
+    "GASPED",
+    "CHEERING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "happy",
+      "look": {
+       "shirt": "#e63946",
+       "pants": "#1d3557",
+       "hat_style": "hair",
+       "hat": "#111111",
+       "hair": "#2b2d42",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    },
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "look": {
+       "shirt": "#2a9d8f",
+       "pants": "#264653",
+       "hat_style": "cap",
+       "hat": "#e9c46a",
+       "hair": "#3d2b1f",
+       "pattern": [
+        "stripes",
+        "#2a9d8f",
+        "#ffffff"
+       ],
+       "logo": false
+      },
+      "action2": "jump"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "clap",
+      "expr": "laugh",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Turns out, acting unbothered every single day is miserable.",
+   "delivery": "realizing, upbeat",
+   "emph": [
+    "UNBOTHERED",
+    "MISERABLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "action2": "laugh"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": [
+      "hearts",
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everyone was secretly waiting for someone to care first.",
+   "delivery": "warm, triumphant",
+   "emph": [
+    "WAITING",
+    "CARE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "sparkles",
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now in this town, everybody is completely chalant.",
+   "delivery": "deadpan, smug loop",
+   "emph": [
+    "EVERYBODY",
+    "CHALANT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "expr2": "wink"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "loop",
+ "id": "2026-12-14-1",
+ "theme": "nonchalant vs chalant",
+ "model": "gemini-4-hydrogen"
+}

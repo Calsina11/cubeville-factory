@@ -108,6 +108,33 @@ def _impact_at(t, hits, dur=0.32, final=None):
     return None
 
 
+SFX_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx")
+
+
+def world_sounds(shots, fps):
+    """Real (CC0) recordings placed by rule from what is on screen: rain under rain, a crowd under a cheering or panicking
+    crowd, a pop when somebody appears, a splash in the water, a rumble for the giant. The synth whooshes/thumps are the
+    punctuation of the edit; these give the world a sound. Returns (time, file, gain, max_seconds)."""
+    f = lambda n: os.path.join(SFX_DIR, n + ".ogg")
+    if not os.path.exists(f("pop")): return []
+    out = []; last = {}
+    def add(name, t, gain, dur=None, gap=0.0):
+        if t - last.get(name, -99) < gap: return
+        last[name] = t; out.append((max(0.0, t), f(name), gain, dur))
+    for s in shots:
+        t = float(s.get("start", 0)); d = float(s.get("dur") or (s.get("frames") or 0) / float(fps or 30)); fx = s.get("fx") or []
+        crowd = s.get("crowd") or {}; hero = s.get("hero") or {}; n = crowd.get("count") or 0
+        if "rain" in fx: add("rain_light", t, 0.30, d)
+        if "giant" in fx: add("thunder", t, 0.45, min(d, 3.5), gap=3.0)
+        if n >= 5 and (crowd.get("action") in ("cheer", "clap", "jump", "dance") or "confetti" in fx): add("crowd_cheer", t, 0.22, min(d, 4.5), gap=5.0)
+        elif n >= 5 and crowd.get("expr") in ("scared", "shock") and (s.get("move") == "shake" or crowd.get("action") in ("run", "scared")):
+            add("crowd_panic", t, 0.20, min(d, 4.0), gap=5.0)
+        if hero.get("action") == "swim": add("splash", t, 0.35, min(d, 2.0), gap=4.0)
+        if s.get("with") and s.get("with_in", True):
+            for j in range(min(2, len(s["with"]))): add("pop", t + 0.1 + 0.2 * j, 0.5)      # same instants as the pop-in animation
+    return out
+
+
 def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, workdir, seed=0):
     rnd = random.Random(seed)
     seq = os.path.join(workdir, "seq"); os.makedirs(seq, exist_ok=True)
@@ -171,14 +198,18 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     for seg in timeline:
         if seg.get("silence"):
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))
+    events = [(t, p, g, None) for t, p, g in events]
+    events += world_sounds(shots, fps_i)
     fps = str(int((shots[0].get("fps") if shots else 0) or 24))
     inputs = ["-framerate", fps, "-i", os.path.join(seq, "%06d.jpg"), "-i", narration, "-i", mus]
-    for t, p, g in events: inputs += ["-i", p]
+    for t, p, g, d in events: inputs += ["-i", p]
     af = ["[1:a]volume=1.0,asplit=2[nar][key]", "[2:a]volume=0.32[mus0]",
           "[mus0][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=250[mus]"]
     mixl = "[nar][mus]"
-    for i, (t, p, g) in enumerate(events):
-        ms = int(t * 1000); af.append(f"[{3 + i}:a]adelay={ms}|{ms},volume={g}[e{i}]"); mixl += f"[e{i}]"
+    for i, (t, p, g, d) in enumerate(events):
+        ms = int(t * 1000)
+        cut = f"atrim=0:{d:.2f},afade=t=out:st={max(0.0, d - 0.25):.2f}:d=0.25," if d else ""      # world sounds last as long as their shot
+        af.append(f"[{3 + i}:a]aresample=44100,aformat=channel_layouts=stereo,{cut}adelay={ms}|{ms},volume={g}[e{i}]"); mixl += f"[e{i}]"
     af.append(f"{mixl}amix=inputs={2 + len(events)}:normalize=0:dropout_transition=0,alimiter=limit=0.95,"
               f"loudnorm=I=-14:TP=-1.0:LRA=11[aout]")
     ass = ass_path.replace(":", r"\:")

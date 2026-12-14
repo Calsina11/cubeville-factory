@@ -80,6 +80,22 @@ small and believable. No piles of millions. One idea per line. Never explain the
 5. The big test: the whole town watches the scanner (silent beat line, "silence": true, badge value "???").
 6. Reveal: the narrator's number is the biggest ever (badge matching the spoken number, or "INFINITY" / "ERROR"), crowd shock, confetti/sparkles.
 7. Final twist, last line 2-9 words, deadpan (e.g. the scanner was upside down, or now everybody wants to be level zero).""",
+    "world": """The 12-part 'one law' story (the shape shared by block-world shorts with 3.5-26 M views; see knowledge/library/reference_world_story.md).
+Keep ALL parts, each one short. Design part 9 (the reframe) FIRST, then plant its clues in parts 3, 4 and 6.
+1. Premise, ONE sentence with a picture in it: the law of this town, ideally with a trigger in time ("when you turn ten", "every first snow").
+2. How it works: start with "You see," then 2-3 tiny concrete funny examples of named locals, in parallel sentences ("Bram's ... so he ... / Pip's ... so she ...").
+3. The one rule or limit, short enough to fit on a sign ("And there's only one rule."), or a plain "Nobody knows why."
+4. The odd detail nobody explains ("But here's the weird part."): the seed of the twist.
+5. The narrator got the WORST version: three small specifics, one of which is exactly the tool the ending needs.
+6. The cost: a mocking nickname ("Now everyone calls me <X>.") + what a parent or grandparent always says (one plain line, not understood yet).
+7. The turn, one short sentence ("Then came ...", "Until ..."). From here: past tense.
+8. Everyone else fails: the strong ones try one after another (three tries), each fails for a stated reason, in fragments ("It failed.").
+9. The reframe: the narrator understands what the law REALLY meant - the thing everybody mocked is the tool. It re-explains the premise, it never adds new magic.
+10. The act: short physical beats, a first try that falls short, then harder; one sound word as its own sentence ("Crack!") or a triple ("Up, up, up."); then a silent crowd ("silence": true).
+11. Nobody is punished: the one who mocked is helped and becomes a friend.
+(Never use these worlds, they belong to other channels: fire/water kingdoms, a sea that pulls back, an undersea kingdom behind a line, a stone giving
+animal powers, ghost pets, zombies and a radio tower, powers from stars, a headless horseman, keys that open one door. Never the names Nell, Bram, Pip, Mia, Kai, Leo, Rex.)
+12. Coda in present tense ("Now ..."), 2 lines: the new normal, and a callback joke of 4-12 words that turns an early detail upside down.""",
 }
 # What the "levels" structure measures. Exaggerated numbers + power scaling = high retention (Dec-2026 trend).
 LEVEL_TOPICS = ["sword", "aura", "rizz", "handsome (looksmaxxing)", "mogging", "experience (XP)", "nonchalant", "drip", "luck", "speed",
@@ -107,6 +123,11 @@ BADGES: optional on-screen game badge for a line that reveals someone's level, s
 count-up and a ding). Use it whenever a number about a person is said; in the "text" the number stays written as words, and the badge value must be
 EXACTLY that same number in digits (text "two million" -> "2,000,000"; "nine hundred ninety-nine trillion" -> "999T").
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
+RHYTHM (measured on shorts with 3.5-26 M views): half of the sentences have 5-7 words, at least a quarter have 4 words or fewer, and only ONE
+may be long (up to 20 words). Build with parallel pairs or triples ("A does this. B does that."), start some sentences with And / But / Then,
+use round big numbers and repeat them, everyday words a seven-year-old knows, no adverb piles, no abstract nouns, no moral said out loud.
+The narrator states impossible things as plain facts and undercuts them with something small and domestic. Every odd detail of the first
+third must come back in the last third - if a detail does not come back, cut it. The last line should make the viewer smile, not gasp.
 CALLBACK: plant ONE concrete, visible thing early (an object, a name or a number in lines 2-5) and bring it back in one of the
 last 3 lines with a new meaning; viewers love the payoff and it rewards watching to the end.
 LAST LINE: a concrete physical image or a number, never a moral or an explanation (tone examples from other stories, do not copy: "My calves have calves." / "Forty chicken breasts. Meal prepped.").
@@ -190,7 +211,7 @@ def pick_models(key):
     return [m for m in out if m != "gemini-2.5-flash"] + lite[:2] + (["gemini-2.5-flash"] if "gemini-2.5-flash" in out and not lite else [])
 
 
-STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3}   # owner (14-dic): loves levels + absurd
+STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3, "world": 4}   # owner (14-dic): loves levels + absurd
 
 
 BATCH_MAX = {"levels": 2, "absurd": 2}     # owner's favourites may appear twice per batch, never back to back

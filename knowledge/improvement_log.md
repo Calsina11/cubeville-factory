@@ -166,3 +166,8 @@ Crítica de Bernat a los vídeos publicados: todos empiezan igual y en el mismo 
 - Métricas 19:40 UTC: los 4 vídeos de hoy tienen 0-3 vistas en YouTube y 84-148 en Instagram (our_results.md).
 - Hemeroteca: 10 fichas (música tin-tin: NPR/MacLeod, licencia incompetech, receta dramedy de Splice; composición 9:16 en profundidad; blocking vertical; Kokoro Apache-2.0; Upload-Post miniatura/portada y analíticas de retención; datos de fiestas TikTok) + 1 de resultados. Cola: "pink Christmas" (absurd).
 - Aprobaciones: approve-now 49375335960 y status-now 49375343202 OK; 12 vídeos programados. Cron: SIGUE 0 ejecuciones "schedule".
+
+## 2026-12-14 (21:00-22:30 UTC, sesión con Bernat: aprender de dos tutoriales y su skill)
+- Vistos por el navegador del ordenador de Bernat (transcripción por subtítulos + fotogramas): xYR6AItHfFI y OtbLL6OBNE4; leído entero el zip `blocky-3d-story-video`. Resumen y decisiones en `knowledge/library/reference_world_story.md`.
+- `story.py`: estructura nueva **world** (12 partes, peso 4) y bloque RHYTHM en el prompt (longitud de frases, paralelismos, plantar y recoger).
+- `assemble.py`: `world_sounds()` con 10 sonidos CC0 reales en `assets/sfx/` (lluvia, multitud, pop, splash, trueno). No se puede oír la mezcla desde la sesión: pedir a Bernat que escuche.

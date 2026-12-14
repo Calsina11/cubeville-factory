@@ -165,7 +165,10 @@ def pick_models(key):
         print("[story] list models failed:", e); names = []
     out = [m for m in PREFERRED if m in names] or [m for m in names if "flash" in m and "image" not in m and "tts" not in m
                                                     and "lite" not in m][:3] or PREFERRED
-    return out
+    # last resort (14-dic: every flash model failed at once, 2.5-flash is retired): the flash-lite models have their own
+    # quota, so a story still gets written when the main models are exhausted
+    lite = sorted([m for m in names if "flash-lite" in m and not any(x in m for x in ("image", "tts", "audio", "live"))], reverse=True)
+    return [m for m in out if m != "gemini-2.5-flash"] + lite[:2] + (["gemini-2.5-flash"] if "gemini-2.5-flash" in out and not lite else [])
 
 
 STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3}   # owner (14-dic): loves levels + absurd
@@ -209,7 +212,7 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
         prompt += "\nVARIETY: the FIRST shot of line 1 must NOT use these sets (recent videos opened there): " + ", ".join(avoid_open) + "\n"
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 1.05}}
-    last = None
+    last = None; errs = []
     for m in models:
         for attempt in range(3):
             try:
@@ -222,11 +225,13 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                     if sname == "levels": out["level_topic"] = topic
                 return out, m
             except urllib.error.HTTPError as e:
-                last = f"{m}: HTTP {e.code} {e.read()[:300]}"
-                if e.code in (404, 400): break
+                last = f"{m}: HTTP {e.code} {e.read()[:300]}"; errs.append(last[:220])
+                if e.code in (404, 400, 403): break
+                if e.code == 429 and attempt >= 1: break      # quota: move on to the next model instead of waiting
                 time.sleep(4 * (attempt + 1))
             except Exception as e:
-                last = f"{m}: {e}"; time.sleep(3)
+                last = f"{m}: {e}"; errs.append(last[:220]); time.sleep(3)
+    print("[story] every model failed:\n  " + "\n  ".join(errs), flush=True)
     raise RuntimeError(f"Gemini failed: {last}")
 
 

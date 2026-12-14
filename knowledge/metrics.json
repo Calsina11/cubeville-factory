@@ -1,6 +1,41 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49295638207-3",
+   "story_id": "2026-12-14-3",
+   "title": "In this town you pay for everything with aura points ✨",
+   "published": "2026-12-14T16:30:00",
+   "structure": null,
+   "fetched_at": "2026-12-14T23:40:25+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=Ps5Dj4QV3eM"
+    },
+    "instagram": {
+     "views": 145,
+     "likes": 1,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 118,
+     "reels_skip_rate": 25.4,
+     "url": "https://www.instagram.com/reel/Dg8bKP7h3iN/"
+    }
+   },
+   "mood": null,
+   "history": [
+    {
+     "t": "2026-12-14T23:40:25+00:00",
+     "youtube": 0,
+     "instagram": 145
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49219335094-3",
    "story_id": "2026-12-14-3",
    "title": "In this town, nobody ever reacts to anything 😐",
@@ -41,22 +76,23 @@
    "title": "In this town, Christmas starts in November 🎄",
    "published": "2026-12-14T13:30:00",
    "structure": null,
-   "fetched_at": "2026-12-14T19:40:15+00:00",
+   "fetched_at": "2026-12-14T23:40:19+00:00",
    "platforms": {
     "youtube": {
-     "views": 0,
-     "likes": 0,
+     "views": 6,
+     "likes": 1,
      "comments": 1,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=Q_IVHN--0b4"
     },
     "instagram": {
-     "views": 93,
-     "likes": 0,
+     "views": 108,
+     "likes": 1,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 88,
+     "reach": 100,
+     "reels_skip_rate": 36.4,
      "url": "https://www.instagram.com/reel/Dg8Gd2KRXKP/"
     }
    },
@@ -65,8 +101,14 @@
      "t": "2026-12-14T19:40:15+00:00",
      "youtube": 0,
      "instagram": 93
+    },
+    {
+     "t": "2026-12-14T23:40:19+00:00",
+     "youtube": 6,
+     "instagram": 108
     }
-   ]
+   ],
+   "mood": null
   },
   {
    "request_id": "cubeville-49219335094-5",
@@ -74,22 +116,23 @@
    "title": "In this town, everybody is a day trader at 6 AM 📈",
    "published": "2026-12-14T12:00:00",
    "structure": null,
-   "fetched_at": "2026-12-14T19:40:17+00:00",
+   "fetched_at": "2026-12-14T23:40:21+00:00",
    "platforms": {
     "youtube": {
-     "views": 0,
+     "views": 2,
      "likes": 0,
      "comments": 1,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=5K0h4djPkds"
     },
     "instagram": {
-     "views": 88,
-     "likes": 3,
+     "views": 116,
+     "likes": 4,
      "comments": 1,
      "shares": 0,
      "saves": 1,
-     "reach": 54,
+     "reach": 82,
+     "reels_skip_rate": 34.0,
      "url": "https://www.instagram.com/reel/Dg78K-qA2fd/"
     }
    },
@@ -98,8 +141,14 @@
      "t": "2026-12-14T19:40:17+00:00",
      "youtube": 0,
      "instagram": 88
+    },
+    {
+     "t": "2026-12-14T23:40:21+00:00",
+     "youtube": 2,
+     "instagram": 116
     }
-   ]
+   ],
+   "mood": null
   },
   {
    "request_id": "cubeville-49219335094-4",
@@ -147,22 +196,23 @@
    "title": "In this town, a stuffed monkey controls everyone 🐵",
    "published": "2026-12-14T09:00:00",
    "structure": null,
-   "fetched_at": "2026-12-14T19:40:13+00:00",
+   "fetched_at": "2026-12-14T23:40:16+00:00",
    "platforms": {
     "youtube": {
-     "views": 3,
+     "views": 4,
      "likes": 0,
      "comments": 1,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=aqfuXK0MdPE"
     },
     "instagram": {
-     "views": 148,
+     "views": 149,
      "likes": 3,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 119,
+     "reach": 120,
+     "reels_skip_rate": 23.8,
      "url": "https://www.instagram.com/reel/Dg7nlYvgGxX/"
     }
    },
@@ -176,8 +226,14 @@
      "t": "2026-12-14T19:40:13+00:00",
      "youtube": 3,
      "instagram": 148
+    },
+    {
+     "t": "2026-12-14T23:40:16+00:00",
+     "youtube": 4,
+     "instagram": 149
     }
-   ]
+   ],
+   "mood": null
   },
   {
    "request_id": "cubeville-49146444114-1",
@@ -302,10 +358,10 @@
    "mood": null
   }
  ],
- "updated": "2026-12-14T21:39:59+00:00",
+ "updated": "2026-12-14T23:40:26+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "youtube": 35,
-  "instagram": 2377
+  "youtube": 44,
+  "instagram": 2566
  }
 }

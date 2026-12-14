@@ -1,0 +1,15 @@
+[render] s002 street/closeup 64f in 363s
+[render] s004 office/closeup 62f in 423s
+[render] s008 shop/medium 40f in 240s
+[render] s010 kitchen/closeup 57f in 356s
+[render] s013 classroom/medium 58f in 380s
+[render] s018 supermarket/closeup 56f in 385s
+[render] s020 supermarket/medium 38f in 241s
+[render] s034 street/wide 60f in 325s
+[render] s039 office/closeup 43f in 276s
+[render] s041 street/closeup 48f in 272s
+[render] s042 office/closeup 49f in 304s
+
+real	59m24.454s
+user	233m1.961s
+sys	0m45.701s

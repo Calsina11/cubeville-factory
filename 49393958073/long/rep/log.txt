@@ -1,0 +1,50 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[tts] gemini model: gemini-3.8-flash-tts | available: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+[tts] heard: A Roblox -style animation short hit 18 million views this year. One studio making me says it gets millions of views a day, and it is hiring animators. I don't have animators, I can't animate, I didn't touch a single frame of these. Claude wrote the code that builds every one of them in 3D, and now it makes 10 new videos a day while I sleep. In the next five minutes, I'll show you the whole system. The free guide is in the link below.
+[tts] aligned 81/85 words
+[tts] gemini single-call OK: 27.6s audio, 86 words heard / 85 script
+[tts] heard: But first, the honest money math, because most videos lie about it. Shorts typically pay 3 to 10 cents per thousand views, so 100 million views is roughly 3 to 10 thousand dollars. That means one video will not change your life. A machine that makes 10 a day might.
+[tts] aligned 43/50 words
+[tts] gemini single-call OK: 17.0s audio, 50 words heard / 50 script
+[tts] heard: And every one of these videos uses the same format. A town with one absurd rule, never monotone. A deadpan kid tells the story. And the twist is always the same. He is the exception. Short sentences. A new shot on almost every line. And big numbers flying on screen. That is what keeps people watching to the end.
+[tts] aligned 56/64 words
+[tts] gemini single-call OK: 20.5s audio, 59 words heard / 64 script
+[tts] heard: Here is the part most people get wrong. There is no AI video generator in this. Those give you different characters in every clip, and you pay for every second. Instead, Claude writes code. The code builds a real 3D town, places the characters, moves the camera, and renders every frame. Same characters in every video. $0 per video. $0 per video.
+[tts] aligned 58/60 words
+[tts] gemini single-call OK: 22.4s audio, 62 words heard / 60 script
+[tts] heard: Here is everything you need. Clawed to build a factory and keep improving it. A free GitHub account to store the code and render the videos. A free AI key for the daily scripts in the voice. And a posting tool to schedule the uploads. That's it. No editing software. Clawed to build the factory and keep improving it. A free GitHub account to store the code and render the videos. A free AI key for the daily scripts in the voice. And a posting tool to schedule the uploads. That's it. No editing software.
+[tts] aligned 48/50 words
+[tts] gemini single-call OK: 32.1s audio, 95 words heard / 50 script
+[tts] heard: Step 1. Tell Claude what you want in plain words. Clear and energetic. No long pauses. My first message was basically this. Build me a factory that makes in this town shorts, in 3D with code. Claude came back with a plan. A story writer, a 3D engine, a voice with captions, an editor, and a schedule. Then it wrote all of it. You don't need to understand the code. You need to say what looks wrong.
+[tts] aligned 70/71 words
+[tts] gemini single-call OK: 27.6s audio, 77 words heard / 71 script
+[tts] heard: Step 2. The Story Formula The rule goes in the very first line. No intro. Then three quick examples. Each one crazier than the last. Then the narrator's problem. With a number. Then the grind. A training montage. Then one silent beat while the whole town watches. The reveal. And a deadpan last line. Claude turned that into rules. And an AI writes fresh scripts from them every day.
+[tts] aligned 68/69 words
+[tts] gemini single-call OK: 29.6s audio, 69 words heard / 69 script
+[tts] heard: Step 3. Show what the line says. This was our biggest mistake. One line said, the mayor sent his robot to marry his wife. And the video showed the mayor. Alone. No robot, no wife. So now every story gets a cast. And every shot has to show who the line is about. If you fix only one thing, fix this one.
+[tts] aligned 61/62 words
+[tts] gemini single-call OK: 20.9s audio, 62 words heard / 62 script
+[tts] heard: Step 4. The Edit. One word on screen at a time. A whoosh on every camera whip. A ding when a number lands. The music drops out right before the punchline. And every video opens differently. Like this dive into the city.
+[tts] aligned 41/42 words
+[tts] gemini single-call OK: 16.0s audio, 42 words heard / 42 script
+[tts] heard: Step 5. Put it on autopilot. The whole factory lives in a GitHub repository. Twice a day, GitHub's free servers write five stories, record the voice, and render the frames on four machines at once. Each finished video lands on my phone. I tap approve and it gets scheduled. I never open an editor.
+[tts] aligned 53/54 words
+[tts] gemini single-call OK: 17.4s audio, 54 words heard / 54 script
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] heard: And it keeps getting better. Every two hours, quad reviews, the latest videos, checks the retention numbers, and fixes one thing. When I said the intros felt repetitive, it built a whole new city. The lesson, don't ask the AI for an opinion. Make it measure.
+[tts] aligned 45/46 words
+[tts] gemini single-call OK: 15.1s audio, 46 words heard / 46 script
+[tts] heard: So that's the system, one prompt, one formula, one engine, zero animators. The free guide with the prompts, the story formula, and the full checklist is in the link below. And if you want to see how the 3D engine works inside, subscribe. That's the next video.
+[tts] aligned 47/47 words
+[tts] gemini single-call OK: 15.9s audio, 47 words heard / 47 script
+[long] narration 215.6s, 700 words
+[long] frame 0/6469
+[long] frame 900/6469
+[long] frame 1800/6469
+[long] frame 2700/6469
+[long] frame 3600/6469
+[long] frame 4500/6469
+[long] frame 5400/6469
+[long] frame 6300/6469
+[long] done out/long/longform.mp4

@@ -211,7 +211,7 @@ def pick_models(key):
     return [m for m in out if m != "gemini-2.5-flash"] + lite[:2] + (["gemini-2.5-flash"] if "gemini-2.5-flash" in out and not lite else [])
 
 
-STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3, "world": 4}   # owner (14-dic): loves levels + absurd
+STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3, "world": 2}   # owner (14-dic): loves levels + absurd
 
 
 BATCH_MAX = {"levels": 2, "absurd": 2}     # owner's favourites may appear twice per batch, never back to back

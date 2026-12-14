@@ -124,3 +124,8 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Planos de grupo escalonados en profundidad (héroe delante-abajo, acompañantes detrás-arriba) en vez de en fila (render_techniques.md, 14-dic).
 - [ ] Insignias de número: en el ci-test 49376219087 la frase "three pots" mostró la insignia "1" y no se ven los hamsters: revisar cómo `story.py`/`captions.py` eligen el número y que el prop nombrado exista.
 - [ ] Cuando metrics.json tenga `reels_skip_rate`: objetivo < 30 % (fastlane, hooks.md); comparar por mood/estructura.
+
+## Nota 2026-12-14 23:30 — pendientes tras la sesión de tutoriales
+- `bedroom` de noche cuesta ~7,8 s/fotograma en CI (un trozo llegó a 72 min): bajar luces/rebotes o limitar planos nocturnos de interior por historia.
+- Vídeo largo (`longform/`): regenerar con voz Gemini cuando haya cuota (una llamada por escena, espaciadas), publicar solo con el enlace real de la guía en la descripción.
+- Decidir con Bernat: Shorts de ~2 min (formato de los canales grandes) y emoji al final del título.

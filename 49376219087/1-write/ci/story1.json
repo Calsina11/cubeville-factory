@@ -1,0 +1,584 @@
+{
+ "rule": "In this town, every single day at exactly five in the afternoon the whole town shakes.",
+ "names": [
+  "Bram",
+  "Nesta",
+  "Jem",
+  "Kip"
+ ],
+ "headline": "THE FIVE O'CLOCK EARTHQUAKE",
+ "youtube_title": "In this town, the ground shakes every day \ud83e\udee8",
+ "description": "I found out why our town shakes every single day at five o'clock. Wait until the end!\n\n#shorts #inthistown #mystery #shaking #giant #terrarium #storytime #secret #curious #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#mystery",
+  "#shaking",
+  "#giant",
+  "#terrarium",
+  "#storytime",
+  "#secret",
+  "#curious",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What would you do at five o'clock: hide under the table or look at the sky? \ud83d\udc47",
+ "share_line": "Send this to a friend who is terrified of earthquakes \ud83e\udee8",
+ "tags": [
+  "mystery",
+  "terrarium",
+  "story",
+  "giant",
+  "funny",
+  "animation",
+  "shorts",
+  "in this town",
+  "storytime",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "bram": {
+   "kind": "person",
+   "look": {
+    "shirt": "#4466aa",
+    "pants": "#222222",
+    "hat_style": "cap",
+    "hat": "#333333",
+    "hair": "#553311",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "nesta": {
+   "kind": "person",
+   "look": {
+    "shirt": "#cc4444",
+    "pants": "#444444",
+    "hat_style": "none",
+    "hair": "#222222",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "jem": {
+   "kind": "person",
+   "look": {
+    "shirt": "#44aa66",
+    "pants": "#555555",
+    "hat_style": "beanie",
+    "hat": "#226644",
+    "hair": "#ddaa44",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody dives under their tables at exactly five PM when the ground starts to SHAKE.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIVE",
+    "SHAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "scared",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Bram hides under four tables stacked on top of each other.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FOURTABLES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "shock",
+      "look": {
+       "shirt": "#4466aa",
+       "pants": "#222222",
+       "hat_style": "cap",
+       "hat": "#333333",
+       "hair": "#553311",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "TABLES",
+    "value": "4"
+   }
+  },
+  {
+   "text": "Nesta dives into her kitchen sink with three pots on her head.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "SINK",
+    "THREEPOTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "scared",
+      "prop": "box",
+      "look": {
+       "shirt": "#cc4444",
+       "pants": "#444444",
+       "hat_style": "none",
+       "hair": "#222222",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "POTS",
+    "value": "3"
+   }
+  },
+  {
+   "text": "And Jem crawls inside a desk drawer with nine frightened hamsters.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "DESKDRAWER",
+    "NINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "shock",
+      "look": {
+       "shirt": "#44aa66",
+       "pants": "#555555",
+       "hat_style": "beanie",
+       "hat": "#226644",
+       "hair": "#ddaa44",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "action2": "idle"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "scared",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "HAMSTERS",
+    "value": "9"
+   }
+  },
+  {
+   "text": "Nobody questions why the ground never shakes outside our town lines.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "NEVERSHAKES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "action2": "shrug"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I spent one thousand days investigating the strange tremor.",
+   "delivery": "smug and proud",
+   "emph": [
+    "ONETHOUSANDDAYS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "smug",
+      "prop": "book",
+      "action2": "point"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DAYS",
+    "value": "1,000"
+   }
+  },
+  {
+   "text": "I walked past forty streets to reach the absolute edge of town.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "FORTYSTREETS",
+    "EDGEOFTOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "flashlight"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "STREETS",
+    "value": "40"
+   }
+  },
+  {
+   "text": "I kept sneaking forward with total silence.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "TOTALSILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "sneak",
+      "expr": "neutral",
+      "prop": "flashlight"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then my forehead smacked right into an invisible glass wall.",
+   "delivery": "shocked",
+   "emph": [
+    "GLASSWALL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I looked up and saw a giant kid staring down at us.",
+   "delivery": "excited, building up",
+   "emph": [
+    "GIANTKID"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "shock",
+      "action2": "stare"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "scared",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "giant"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Our whole town is just an ant farm on his bedroom desk.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ANTFARM",
+    "BEDROOMDESK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "action2": "idle"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [
+      "giant"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The five o'clock earthquake is just him walking over to check on us.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "WALKINGOVER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "giant"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I waved hello.",
+   "delivery": "smug and proud",
+   "emph": [
+    "WAVEDHELLO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "action2": "idle"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He waved back.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "WAVEDBACK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "happy",
+      "action2": "idle"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "giant"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four thousand hamsters.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FOURTHOUSANDHAMSTERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "HAMSTERS",
+    "value": "4,000"
+   }
+  }
+ ],
+ "structure": "mystery",
+ "id": "2026-12-14-1",
+ "theme": "every day at the same hour the whole town shakes (the town is inside a terrarium)",
+ "model": "gemini-flash-lite-latest"
+}

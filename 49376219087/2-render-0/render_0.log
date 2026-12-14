@@ -1,0 +1,11 @@
+[render] s004 kitchen/closeup 47f in 197s
+[render] s006 kitchen/medium 52f in 203s
+[render] s007 office/full 53f in 198s
+[render] s014 street/medium 51f in 187s
+[render] s018 street/closeup 48f in 193s
+[render] s026 city/low 39f in 217s
+[render] s027 city/wide 66f in 253s
+
+real	24m8.512s
+user	94m38.793s
+sys	0m21.073s

@@ -105,3 +105,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] YouTube 3-7 vistas vs Instagram 400-600: pedir a Bernat "Shown in feed" y "viewed vs swiped away" en Studio (posting_and_growth.md). No borrar ni resubir.
 - [ ] Prueba de proceso para apelaciones: guardar guion + plan de cada vídeo publicado (state/ o release) por si YouTube marca "inauthentic".
 - [ ] Descartado: transición "wipe the lens"/mano que tapa la cámara (hand-cover ya saturado, render_techniques.md).
+
+- [ ] (17:40 UTC 14-dic, hemeroteca) Riesgo "prompt-to-upload" (vidIQ dic-2026: Shorts con misma estructura, estilo de voz y b-roll no monetizan): variar voz Kokoro (2-3 voces/velocidades) y paleta/música según estructura; comprobar licencia comercial de Kokoro con fuente.
+- [ ] Shorts Series (nov-2026): agrupar los vídeos en una serie "Cubeville" y fijar miniatura con el fotograma del gancho (mirar si Upload-Post permite thumbnail en Shorts).
+- [ ] Corte corto 30-40 s del mismo guion (OpusClip: 15-45 s retienen mejor; fuente débil) para comparar con métricas propias cuando haya "% medio visto".
+- [ ] Variante de guion "rasgo opuesto salva el día" (note.com 15-nov): la excepción del héroe es la solución en el clímax.
+- [ ] CRON: pedir a Bernat ticket a GitHub Support (community #202602, mismo síntoma, sin respuesta de staff).

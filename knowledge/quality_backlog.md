@@ -117,3 +117,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Corte corto 30-40 s del mismo guion (OpusClip: 15-45 s retienen mejor; fuente débil) para comparar con métricas propias cuando haya "% medio visto".
 - [ ] Variante de guion "rasgo opuesto salva el día" (note.com 15-nov): la excepción del héroe es la solución en el clímax.
 - [ ] CRON: pedir a Bernat ticket a GitHub Support (community #202602, mismo síntoma, sin respuesta de staff).
+
+## Nota 2026-12-14 21:50 (ejecución programada)
+- [x] Música "tin-tin-tin" de Bernat: mood `whimsy` (carrusel propio). Pendiente: preguntarle si le gusta (muestra en la sesión) y, si sí, subir su peso; acorde final sostenido tras el remate.
+- [ ] Portada de Reels con `thumb_offset` (ms) = fotograma del gancho con titular (Upload-Post lo acepta; sin probar). Miniatura de YouTube con el endpoint aparte, solo tras verificar el canal por teléfono (403 si no).
+- [ ] Planos de grupo escalonados en profundidad (héroe delante-abajo, acompañantes detrás-arriba) en vez de en fila (render_techniques.md, 14-dic).
+- [ ] Insignias de número: en el ci-test 49376219087 la frase "three pots" mostró la insignia "1" y no se ven los hamsters: revisar cómo `story.py`/`captions.py` eligen el número y que el prop nombrado exista.
+- [ ] Cuando metrics.json tenga `reels_skip_rate`: objetivo < 30 % (fastlane, hooks.md); comparar por mood/estructura.

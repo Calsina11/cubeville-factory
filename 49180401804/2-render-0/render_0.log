@@ -1,0 +1,16 @@
+[render] s003 kitchen/medium 51f in 403s
+[render] s006 classroom/closeup 59f in 542s
+[render] s011 bedroom/closeup 52f in 439s
+[render] s019 gym/low 36f in 313s
+[render] s021 gym/closeup 45f in 383s
+[render] s023 snow/medium 40f in 295s
+[render] s025 classroom/medium 41f in 331s
+[render] s027 park/closeup 44f in 298s
+[render] s028 park/closeup 46f in 355s
+[render] s030 bleachers/wide 72f in 461s
+[render] s034 bleachers/closeup 48f in 400s
+[render] s035 park/medium 53f in 339s
+
+real	75m57.896s
+user	296m5.915s
+sys	0m53.410s

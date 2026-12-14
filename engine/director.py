@@ -30,6 +30,7 @@ HAIRS = ["#2B1B12", "#5A3A1E", "#E0B43A", "#1E1E22", "#B5541E", "#D9D9D9"]
 PATTERNS = [None, None, "stripes", "dots", "stars", "checker"]
 HERO = dict(skin="#F6C27E", shirt="#2F5BD3", pants="#2F4A7A", hat="#2F5BD3", hat_style="beanie", pattern=("stars", "#2F5BD3", "#FFD43B"), logo=False)
 TALKY = ("talk", "idle", "point", "shrug", "wave", "think", "nod", "no", "stare", "walk")
+KINDS = {"person": (1.0, ()), "kid": (0.66, ()), "elder": (0.93, ("glasses",)), "robot": (1.0, ())}     # size, extras
 NARROW_OK = ("idle", "sit", "clap", "phone", "nod", "think", "eat", "drink", "cry", "facepalm", "wave", "stare")
 
 
@@ -42,7 +43,7 @@ def npc_look(rnd, hats="random", festive=False):
                 pattern=(pk, shirt, accent) if pk else None, sleeves=rnd.choice(("long", "long", "short")))
 
 
-def make_char(name, look, loc, expr, seed=0, size=1.0, extras=()):
+def make_char(name, look, loc, expr, seed=0, size=1.0, extras=(), kind="person"):
     pat = None
     if look.get("pattern"):
         k, base, acc = look["pattern"]
@@ -50,7 +51,7 @@ def make_char(name, look, loc, expr, seed=0, size=1.0, extras=()):
     logo = T.save(T.chest_logo("cubeville"), "logo_cubeville") if look.get("logo") else None
     return character(name, loc=loc, skin=look["skin"], shirt=look["shirt"], pants=look["pants"], hat=look.get("hat", "#E8553A"),
                      hat_style=look.get("hat_style", "hair"), hair=look.get("hair", "#2B1B12"), pattern=pat, logo=logo, expr=expr,
-                     sleeves=look.get("sleeves", "long"), variant=seed, size=size, extras=extras)
+                     sleeves=look.get("sleeves", "long"), variant=seed, size=size, extras=extras, kind="robot" if kind == "robot" else "person")
 
 
 def barbell(rig):
@@ -192,7 +193,8 @@ def build_shot(spec):
                 and not travel and act not in ("sleep", "swim", "fall", "pushup"))
     if ots_turn: hero_yaw = math.pi      # over-the-shoulder: the hero turns to face the crowd behind him, the camera looks past his back
     if act in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall"): act2 = None
-    foot = hero_foot(False); hero_tight = False
+    has_with = bool(spec.get("with")) and not travel
+    has_tight = has_with and act not in ("fall", "spin", "dance"); foot = hero_foot(has_tight); hero_tight = has_tight      # sharing the frame with other characters: arms go up-forward, not sideways
     if not travel and act not in ("sleep", "swim"):
         if seated: foot = (foot[0], 1.0, 0.9)
         elif not W.free(H[0], H[1], hz, hero_yaw, foot):
@@ -205,11 +207,38 @@ def build_shot(spec):
         W.add("hero", H[0], H[1], hz, hero_yaw, foot)
 
     look_d = dict(HERO); look_d.update(spec.get("hero_look") or {}); look_d.update(hs.get("look", {}) or {})
-    custom_look = bool(hs.get("look"))
+    custom_look = bool(hs.get("look")) or hs.get("kind") in ("robot", "kid", "elder")
+    hkind = hs.get("kind") if hs.get("kind") in KINDS else "person"
+    if hkind == "elder": look_d["hair"] = "#D9D9D9"
     import zlib
     hseed = int(spec.get("hero_seed", 1)) if not custom_look else zlib.crc32(json.dumps(hs.get("look"), sort_keys=True).encode()) % 97   # other townspeople get their own hair / shoes
-    hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed)
+    hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=KINDS[hkind][1], kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
+    head_drop = (1 - KINDS[hkind][0]) * CAM.HEAD       # a kid's face is lower: the camera and everybody's eyes follow
+
+    # ---------------- companions: the other characters this line talks about stand next to the hero ("with")
+    comps = []
+    if not travel and act not in ("sleep", "swim", "pushup", "fall") and not ots_turn:
+        slots = [(sx * dx, dy) for (dx, dy) in ((3.5, 0.5), (4.2, 0.4), (4.9, 0.6), (3.6, -1.0), (5.6, 0.9), (4.6, -1.8), (4.0, 1.8), (6.4, 0.6), (5.2, 2.4)) for sx in (-1, 1)]
+        first = rnd.choice((-1, 1))
+        for j, w in enumerate([x for x in (spec.get("with") or []) if isinstance(x, dict)][:2]):
+            wa = w.get("action") if w.get("action") in AC.POSES and w.get("action") not in AC.TRAVEL + ("sleep", "swim", "pushup", "fall", "sit", "study", "spin") else "idle"
+            wp = w.get("prop") if w.get("prop") in PROP_KINDS else None
+            wk = w.get("kind") if w.get("kind") in KINDS else "person"
+            ft = tuple(v * max(0.75, KINDS[wk][0]) for v in AC.footprint(wa, tight=True, prop=wp)); want = first if j == 0 else -first
+            for (dx, dy, turn) in [(q[0], q[1], t_) for t_ in (0.4, 0.0) for q in sorted(slots, key=lambda q: (q[0] * want < 0, slots.index(q)))]:
+                x, y = H[0] + dx, H[1] + dy
+                yaw = max(-turn, min(turn, face_yaw((x, y), (H[0], H[1]))))
+                if W.free(x, y, hz, yaw, ft, pad=0.12):
+                    W.add(f"with{j}", x, y, hz, yaw, ft); comps.append(dict(pos=(x, y, hz), yaw=yaw, action=wa, prop=wp, kind=wk, spec=w)); break
+            else:
+                info["notes"].append(f"no room for companion {j}")
+    info["with"] = len(comps)
+    group = None
+    if comps:
+        xs = [H[0]] + [c["pos"][0] for c in comps]; ys = [H[1]] + [c["pos"][1] for c in comps]
+        cx = (min(xs) + max(xs)) / 2
+        group = (cx - H[0], (sum(ys) / len(ys) - H[1]) * 0.5, (max(xs) - min(xs)) + 5.4)
 
     # predicted hero track (for camera + crowd look-at) before anything is baked
     def hero_at(f):
@@ -218,7 +247,7 @@ def build_shot(spec):
             return (a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, hz if act != "swim" else kw["water_z"] + 0.3 - CAM.HEAD)
         if act == "sleep": return (A["bed"]["pos"][0] + 3.9, A["bed"]["pos"][1], A["bed"]["pos"][2] + 0.5 - CAM.HEAD)
         if act == "pushup": return (H[0] + math.sin(hero_yaw) * 2.4, H[1] - math.cos(hero_yaw) * 2.4, hz + 1.5 - CAM.HEAD)
-        return H
+        return (H[0], H[1], H[2] - head_drop)
     pred = {f: hero_at(f) + (0.0,) for f in range(1, frames + 1)}
     hero_head = lambda f: (pred[f][0], pred[f][1], pred[f][2] + CAM.HEAD)
 
@@ -281,15 +310,25 @@ def build_shot(spec):
     if act == "swim" and kind != "wide": kind = "top"
     if act == "pushup" and kind in ("top", "ots", "crowd", "full", "low"): kind = "medium"
     if kind == "ots" and not (ots_turn or A.get("audience_front")): kind = "medium"
-    cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
+    if comps and kind in ("crowd", "ots", "top"): kind = "medium"
+    if kind == "high" and spec.get("set") in INDOOR: kind = "full"      # no room above the heads under a ceiling      # the line is about these characters: keep them on screen
+    cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, group=group, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))
     cam_pos = CAM.positions(cp)
     cam_at = lambda f: cam_pos[min(len(cam_pos), max(1, f)) - 1]
+    if comps:      # group shot: nobody from the crowd may stand between the lens and the people the line is about
+        gx, gy = H[0] + group[0], H[1] + group[1]
+        for c in crowd:
+            for cpos in (cam_pos[0], cam_pos[-1]):
+                dx, dy = gx - cpos[0], gy - cpos[1]; L = math.hypot(dx, dy) or 1.0
+                px, py = c["pos"][0] - cpos[0], c["pos"][1] - cpos[1]
+                al = (px * dx + py * dy) / L; perp = abs(px * dy - py * dx) / L
+                if 0 < al < L - 1.6 and perp < 1.1 + 0.2 * al: c["hidden"] = True
     info["camera"] = (cp["kind"], cp["move"], round(cp["cost"], 1))
 
     # ---------------- hero animation
-    hero_look_w = 0.0 if act in ("sleep", "swim", "pushup", "study") else (0.9 if cp["kind"] not in ("ots", "crowd") else 0.5)
+    hero_look_w = 0.0 if act in ("sleep", "swim", "pushup", "study") else (0.9 if cp["kind"] not in ("ots", "crowd", "profile") else 0.5)
     hero_look = cam_at
     if cp["kind"] == "ots" and crowd_pts:      # he looks at the people he is facing
         cc = (sum(p[0] for p in crowd_pts) / len(crowd_pts), sum(p[1] for p in crowd_pts) / len(crowd_pts), crowd_pts[0][2] + CAM.HEAD)
@@ -305,9 +344,31 @@ def build_shot(spec):
     if act == "lift" and not pr: barbell(hero)
     elif pr in PROP_KINDS: prop(pr, hero)
 
-    # ---------------- crowd animation
     chars = {"hero": hero["root"]}; allow_map = {"hero": allow}
+    # ---------------- companions animation (they pop in one after another, look at the hero and at the camera)
+    for j, c in enumerate(comps):
+        w = c["spec"]; lk = dict(HERO); lk.update(npc_look(random.Random(seed * 3 + j + 7), "random", False)); lk.update(w.get("look") or {})
+        if w.get("narrator"): lk = dict(HERO); lk.update(spec.get("hero_look") or {})
+        if c["kind"] == "elder": lk["hair"] = "#D9D9D9"
+        import zlib as _z
+        r = make_char(f"with{j}", lk, c["pos"], w.get("expr", "happy"),
+                      seed=int(spec.get("hero_seed", 1)) if w.get("narrator") else _z.crc32(json.dumps(w.get("look") or j, sort_keys=True).encode()) % 97,
+                      size=KINDS[c["kind"]][0], extras=KINDS[c["kind"]][1], kind=c["kind"])
+        r["root"].rotation_euler.z = c["yaw"]
+        sw_f = rnd.randint(frames // 3, max(frames // 3 + 1, 2 * frames // 3))
+        def wlook(f, sw_f=sw_f, j=j):
+            if (f < sw_f) == (j % 2 == 0): return cam_at(f)
+            hx, hy, hzz = track[min(frames, max(1, f))][:3]; return (hx, hy, hzz + CAM.HEAD - head_drop)
+        AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.6, t0=t0, look=wlook, look_w=0.85, base=c["pos"], base_yaw=c["yaw"], tight=True,
+                   var=rnd.randint(0, 11), delay=0.15 * (j + 1) if c["action"] in AC.ONE_SHOT else 0.0,
+                   appear=(0.1 + 0.2 * j) if spec.get("with_in", True) and frames > 14 else None)
+        key_faces(r, AC.face_track(w.get("expr", "happy"), 1, frames, fps, seed=seed * 5 + j, expr2=w.get("expr2"), talk=c["action"] == "talk"), 1, frames)
+        if c["prop"]: prop(c["prop"], r)
+        chars[f"with{j}"] = r["root"]; allow_map[f"with{j}"] = set()
+
+    # ---------------- crowd animation
     for i, c in enumerate(crowd):
+        if c.get("hidden"): continue
         lk = npc_look(rnd, cs.get("hats", "random"), festive)
         expr = cs.get("expr", "happy")
         if cs.get("mixed_expr") or rnd.random() < 0.25:

@@ -1,0 +1,605 @@
+{
+ "id": "sample-robots",
+ "rule": "everybody has a robot for everything",
+ "headline": "MY ROBOT DOES NOTHING",
+ "youtube_title": "In this town, everybody has a robot \ud83e\udd16",
+ "description": "In this town everybody has a robot for everything. Except me.\n\n#shorts #inthistown #robots #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#robots",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "tags": [
+  "in this town",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "mood": "silly",
+ "cast": {
+  "mayor": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2E2E3A",
+    "pants": "#2E2E3A",
+    "hat_style": "tophat",
+    "hat": "#E8553A",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "wife": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#FFFFFF",
+    "hat_style": "veil",
+    "hair": "#5A3A1E",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "bolt": {
+   "kind": "robot",
+   "look": {
+    "shirt": "#3A6FE8",
+    "pattern": null,
+    "logo": false,
+    "hat_style": "hair"
+   }
+  },
+  "rusty": {
+   "kind": "robot",
+   "look": {
+    "shirt": "#E8553A",
+    "pattern": null,
+    "logo": false,
+    "hat_style": "hair"
+   }
+  },
+  "grandma": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#F4A7C0",
+    "pants": "#6B6B6B",
+    "pattern": null,
+    "logo": false,
+    "hat_style": "hair"
+   }
+  },
+  "timmy": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#3BB273",
+    "hat_style": "cap",
+    "hat": "#FFD43B",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody has a robot for everything.",
+   "delivery": "deadpan",
+   "emph": [
+    "ROBOT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "deadpan",
+   "emph": [
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Timmy's robot does his homework.",
+   "delivery": "deadpan",
+   "emph": [
+    "HOMEWORK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "look": {
+       "shirt": "#3BB273",
+       "hat_style": "cap",
+       "hat": "#FFD43B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "think",
+       "expr": "neutral",
+       "prop": "book",
+       "look": {
+        "shirt": "#3A6FE8",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Grandma's robot chews her food.",
+   "delivery": "deadpan",
+   "emph": [
+    "CHEWS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "nod",
+      "expr": "calm",
+      "look": {
+       "shirt": "#F4A7C0",
+       "pants": "#6B6B6B",
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "eat",
+       "expr": "happy",
+       "prop": "burger",
+       "look": {
+        "shirt": "#E8553A",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor even sent his robot to marry his wife.",
+   "delivery": "deadpan",
+   "emph": [
+    "MARRY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug",
+      "look": {
+       "shirt": "#2E2E3A",
+       "pants": "#2E2E3A",
+       "hat_style": "tophat",
+       "hat": "#E8553A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "wave",
+       "expr": "happy",
+       "prop": "flower",
+       "look": {
+        "shirt": "#3A6FE8",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      },
+      {
+       "action": "shock",
+       "expr": "shock",
+       "look": {
+        "shirt": "#FFFFFF",
+        "pants": "#FFFFFF",
+        "hat_style": "veil",
+        "hair": "#5A3A1E",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She said yes. To the robot.",
+   "delivery": "deadpan",
+   "emph": [
+    "YES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "laugh",
+      "expr": "laugh",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#FFFFFF",
+       "hat_style": "veil",
+       "hair": "#5A3A1E",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "hearts"
+     ],
+     "with": [
+      {
+       "action": "bow",
+       "expr": "happy",
+       "prop": "flower",
+       "look": {
+        "shirt": "#3A6FE8",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      },
+      {
+       "action": "facepalm",
+       "expr": "sad",
+       "look": {
+        "shirt": "#2E2E3A",
+        "pants": "#2E2E3A",
+        "hat_style": "tophat",
+        "hat": "#E8553A",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Me? I carry my own groceries.",
+   "delivery": "deadpan",
+   "emph": [
+    "GROCERIES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "sad",
+      "prop": "bag"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "People stare.",
+   "delivery": "deadpan",
+   "emph": [
+    "STARE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I built my own.",
+   "delivery": "deadpan",
+   "emph": [
+    "BUILT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "neutral",
+       "look": {
+        "shirt": "#E8553A",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It does nothing.",
+   "delivery": "deadpan",
+   "emph": [
+    "NOTHING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "zzz"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "calm",
+       "look": {
+        "shirt": "#E8553A",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town wants one.",
+   "delivery": "deadpan",
+   "emph": [
+    "WANTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "calm",
+       "look": {
+        "shirt": "#E8553A",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A robot that does nothing. Genius.",
+   "delivery": "deadpan",
+   "emph": [
+    "GENIUS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "nod",
+       "expr": "calm",
+       "look": {
+        "shirt": "#E8553A",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "first_comment": "Would you survive in this town? \ud83d\udc47",
+ "share_line": null,
+ "festive": false
+}

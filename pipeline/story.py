@@ -10,7 +10,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city"]
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office")
 SEAT_SETS = ("classroom", "bedroom", "bus", "office")
 TIMES = ["day", "sunset", "night", "indoor"]
@@ -18,7 +18,9 @@ ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lif
            "shock", "sit", "study", "sleep", "fall", "spin", "wave", "stare", "laugh", "phone",
            "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim"]
 EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "neutral", "smug", "cry", "scared", "wink"]
-CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top"]
+CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top", "profile", "high", "dutch"]
+HATS = ("hair", "cap", "beanie", "party", "none", "tophat", "veil", "chef")
+CHAR_KINDS = ("person", "kid", "elder", "robot")
 MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
@@ -114,7 +116,7 @@ NAMES: invent fresh, varied first names for the locals in every story (mix of cu
 
 VISUALS: every line has 1-2 "shots". Use ONLY these values:
 - set: {sets}
-  time: {times}  (outdoor sets street/bleachers/park/stage/beach/snow/pool: day, sunset or night; indoor sets: "indoor" = daytime, or "sunset" / "night")
+  time: {times}  (outdoor sets street/bleachers/park/stage/beach/snow/pool/city: day, sunset or night; indoor sets: "indoor" = daytime, or "sunset" / "night")
   Use MANY different sets in one story (5-8), pick the place that fits each line (kitchen for food, bus for commuting, office for jobs, pool/beach for summer, snow for winter and Christmas, supermarket for shopping...).
 - hero.action / crowd.action: {actions}
   (sit/study only in classroom, bedroom, bus or office; sleep only in bedroom; lift and pushup fit the gym; swim only in pool; walk/run/sneak move the character through the set)
@@ -126,9 +128,21 @@ VISUALS: every line has 1-2 "shots". Use ONLY these values:
   shot where it is mentioned, so viewers SEE it. Never build a story around an object that is not in this list or in the sets.
 - fx (optional list): {fx}
 - crowd.count 0-14 (0 = hero alone), crowd.hats: "party" | "random" | "none"
-The hero is the narrator by default. When a line shows another townsperson, set hero.look to describe them:
-  {{"shirt": "#hex", "pants": "#hex", "hat_style": "hair|cap|beanie|party|none", "hat": "#hex", "hair": "#hex", "pattern": null or ["stripes|dots|stars|checker|knit", "#base", "#accent"], "logo": false}}
-Vary cameras a lot (closeup reactions, low angle for the win, crowd shots for the town). Match expressions to the line.
+  "city" = the whole town's main square with the town hall (good for the mayor, town announcements, big reveals).
+SHOW WHAT THE LINE SAYS (most important visual rule): whoever and whatever a line mentions must be ON SCREEN in that line's shot, in a
+place that fits. If the line is "the mayor sends his robot to marry his wife", the shot shows the mayor, the robot and the wife, not the
+mayor alone. Never show a character alone on a random set while the narration talks about other people or things.
+CAST: list every recurring or mentioned character once in "cast" (key = short lowercase id) so they look the same in every shot:
+  "cast": {{"mayor": {{"kind": "person", "look": {{"shirt": "#hex", "pants": "#hex", "hat_style": "hair|cap|beanie|party|none|tophat|veil|chef", "hat": "#hex", "hair": "#hex",
+            "pattern": null or ["stripes|dots|stars|checker|knit", "#base", "#accent"]}}}}, "helper": {{"kind": "robot", "look": {{"shirt": "#hex accent colour"}}}}}}
+  kind: person | kid (small child) | elder (grandma/grandpa) | robot (any robot, machine helper, AI, "clanker").
+  hat_style tophat = mayor/rich/boss, veil = bride, chef = cook.
+- hero.who: the cast id of the character the camera is on (omit it or use "narrator" for the narrator).
+- with: 0-2 extra characters standing next to the hero in this shot: [{{"who": "<cast id or 'narrator'>", "action": "...", "expr": "...", "prop": null}}].
+  Use "with" whenever a line involves two or three specific characters (someone and their robot, a couple, the narrator next to the person he talks about).
+Vary cameras a lot: closeup for reactions, low for the win, crowd for the town, profile (side view) for walking or two characters, high (from above)
+to show a place and the people in it, dutch (tilted) for tension or chaos, wide to show a new place. Never use the same camera in two lines in a row.
+Match expressions to the line. Do not start every story on the same set: line 1's set must fit THIS rule.
 
 Return ONLY JSON:
 {{"rule": "<the absurd rule, short>",
@@ -142,10 +156,11 @@ Return ONLY JSON:
   "tags": ["5-8 tags"],
   "festive": false,
   "mood": "<background music mood that fits THIS story: upbeat | silly | tense | epic | chill>",
+  "cast": {{"<id>": {{"kind": "person", "look": {{}}}}}},
   "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
              "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
              "badge": null or {{"label": "<1-2 WORDS, what is measured, e.g. SWORD LVL, AURA, RIZZ>", "value": "<digits, e.g. 200X, 15,000, 10M, 999,999,999, INFINITY, ???>"}},
-             "shots": [{{"set": "...", "time": "...", "hero": {{"action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}},
+             "shots": [{{"set": "...", "time": "...", "hero": {{"who": "narrator", "action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}}, "with": [],
                         "crowd": {{"count": 0, "action": "...", "expr": "...", "hats": "random"}}, "camera": "...", "move": "...", "fx": []}}]}}]}}
 """
 
@@ -241,8 +256,27 @@ def _pick(v, allowed, default):
     return v if v in allowed else default
 
 
+def _look(d):
+    """Clean a character look dict (colours, hat, pattern)."""
+    lk = {k: v for k, v in (d or {}).items() if k in ("shirt", "pants", "hat_style", "hat", "hair", "pattern", "logo")}
+    for k in ("shirt", "pants", "hat", "hair"):
+        if k in lk and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(lk[k])): lk.pop(k)
+    if lk.get("hat_style") not in HATS: lk.pop("hat_style", None)
+    p = lk.get("pattern")
+    if not (isinstance(p, list) and len(p) == 3 and p[0] in ("stripes", "dots", "stars", "checker", "knit")
+            and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(x)) for x in p[1:])): lk["pattern"] = None
+    lk["logo"] = False
+    lk.setdefault("hat_style", "hair")
+    return lk
+
+
 def sanitize(st):
     """Force every value into the engine's vocabulary so a creative model can't break a render."""
+    cast = {}
+    for k, v in (st.get("cast") or {}).items() if isinstance(st.get("cast"), dict) else []:
+        if isinstance(v, dict) and len(cast) < 12:
+            cast[str(k).strip().lower()[:24]] = {"kind": _pick(v.get("kind"), list(CHAR_KINDS), "person"), "look": _look(v.get("look") if isinstance(v.get("look"), dict) else {})}
+    st["cast"] = cast
     lines = []
     for ln in st.get("lines", []):
         text = str(ln.get("text", "")).strip()
@@ -258,17 +292,25 @@ def sanitize(st):
             c = s.get("crowd") if isinstance(s.get("crowd"), dict) else {}
             hero = {"action": _pick(h.get("action"), ACTIONS, "talk"), "expr": _pick(h.get("expr"), EXPRS, "happy")}
             if h.get("prop") in PROPS: hero["prop"] = h["prop"]
-            if isinstance(h.get("look"), dict):
-                lk = {k: v for k, v in h["look"].items() if k in ("shirt", "pants", "hat_style", "hat", "hair", "pattern", "logo")}
-                for k in ("shirt", "pants", "hat", "hair"):
-                    if k in lk and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(lk[k])): lk.pop(k)
-                if lk.get("hat_style") not in ("hair", "cap", "beanie", "party", "none"): lk.pop("hat_style", None)
-                p = lk.get("pattern")
-                if not (isinstance(p, list) and len(p) == 3 and p[0] in ("stripes", "dots", "stars", "checker", "knit")
-                        and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(x)) for x in p[1:])): lk["pattern"] = None
-                lk["logo"] = False
-                lk.setdefault("hat_style", "hair")
-                hero["look"] = lk
+            who = str(h.get("who") or "").strip().lower()
+            if who in cast: hero["look"] = dict(cast[who]["look"]); hero["kind"] = cast[who]["kind"]
+            elif isinstance(h.get("look"), dict): hero["look"] = _look(h["look"])
+            withs = []
+            for wv in (s.get("with") or [])[:2] if isinstance(s.get("with"), list) else []:
+                if not isinstance(wv, dict): continue
+                wid = str(wv.get("who") or "").strip().lower()
+                if wid == who and who: continue
+                wa = _pick(wv.get("action"), ACTIONS, "idle")
+                if wa in ("walk", "run", "sneak", "swim", "sit", "study", "sleep", "pushup", "fall", "spin"): wa = "idle"
+                one = {"action": wa, "expr": _pick(wv.get("expr"), EXPRS, "happy")}
+                if wv.get("prop") in PROPS: one["prop"] = wv["prop"]
+                if wid in cast: one["look"] = dict(cast[wid]["look"]); one["kind"] = cast[wid]["kind"]
+                elif wid in ("narrator", "me", "hero"):
+                    if not who or who in ("narrator", "me", "hero"): continue
+                    one["narrator"] = True
+                elif isinstance(wv.get("look"), dict): one["look"] = _look(wv["look"])
+                else: continue
+                withs.append(one)
             if hero["action"] in ("sit", "study") and set_ not in SEAT_SETS: hero["action"] = "talk" if hero["action"] == "sit" else "think"
             if hero["action"] == "sleep" and set_ != "bedroom": hero["action"] = "idle"
             if hero["action"] == "lift" and set_ != "gym": hero["action"] = "cheer"
@@ -284,8 +326,10 @@ def sanitize(st):
             if crowd["action"] in ("sleep", "walk", "run", "fall", "spin", "sneak", "swim", "pushup", "study"): crowd["action"] = "cheer" if crowd["action"] == "spin" else "idle"
             if c.get("prop") in PROPS: crowd["prop"] = c["prop"]
             fx = [f for f in (s.get("fx") or []) if f in FX][:2]
-            shots.append({"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
-                          "move": _pick(s.get("move"), MOVES, "push"), "fx": fx})
+            shot = {"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
+                    "move": _pick(s.get("move"), MOVES, "push"), "fx": fx}
+            if withs and hero["action"] not in ("walk", "run", "sneak", "swim", "sleep", "pushup", "fall"): shot["with"] = withs
+            shots.append(shot)
         emph = [re.sub(r"[^A-Za-z0-9]", "", str(e)).upper() for e in (ln.get("emph") or [])][:2]
         line = {"text": text, "delivery": str(ln.get("delivery") or "")[:60], "emph": [e for e in emph if e], "silence": bool(ln.get("silence")),
                 "pause_after": 0.9 if ln.get("silence") else min(0.6, max(0.0, float(ln.get("pause_after") or 0))),

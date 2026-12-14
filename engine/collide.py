@@ -88,7 +88,7 @@ class World:
         """Does the straight segment p->q (3D) pass through an obstacle or a character? (camera line of sight)"""
         boxes = [(o[0], o[1], o[2], o[3], o[4], o[5], o[6]) for o in self.obs if o[6] not in skip and o[5] - o[4] >= tall_only]
         for (cr, z0, z1, name) in self.chars:
-            if name in skip or ("npc" in skip and name.startswith("npc")): continue
+            if name in skip or ("npc" in skip and name.startswith("npc")) or ("with" in skip and name.startswith("with")): continue
             xs = [c[0] for c in cr]; ys = [c[1] for c in cr]
             boxes.append((min(xs) + 0.5, max(xs) - 0.5, min(ys), max(ys), z0, z1 - 0.2, name))
         for b in boxes:

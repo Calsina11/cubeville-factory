@@ -450,7 +450,7 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
     yaw0 = root.rotation_euler.z if base_yaw is None else base_yaw
     sw = switch if switch is not None else c.dur * 0.5
     dt = 0.06
-    seat_over = kw.get("seated"); pop = kw.get("pop"); tight = kw.get("tight")
+    seat_over = kw.get("seated"); pop = kw.get("pop"); tight = kw.get("tight"); appear = kw.get("appear")
     beats = [w[0] for w in (kw.get("speech") or [])]      # narrator: tiny head nods on the words he is saying
 
     def pose_at(t):
@@ -530,7 +530,10 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
         # --- write
         if mirror: aL, aR = aR, aL; lL, lR = lR, lL
         root.location = (x, y, z); root.rotation_euler = (p["pitch"], 0.0, yaw)
-        sz = rig.get("size", 1.0); k = sz / math.sqrt(max(0.5, p["sq"])); root.scale = (k, k, p["sq"] * sz)
+        sz = rig.get("size", 1.0)
+        if appear is not None:         # pops into the scene (0 before `appear` seconds, then scales up with an overshoot)
+            sz *= max(0.001, back((t - appear) / 0.22, 2.2)) if t >= appear else 0.001
+        k = sz / math.sqrt(max(0.5, p["sq"])); root.scale = (k, k, p["sq"] * sz)
         hips.location = (0, 0, (p["seat"] + 0.25 + (p["hz"] if seat_over is not None else 0.0)) if "seat" in p else HIPS_Z + hz)
         torso.rotation_euler = (lean, p["roll"] * m, p["twist"] * m)
         rig["armL"].rotation_euler = (-aL[0], aL[1], aL[2]); rig["armR"].rotation_euler = (-aR[0], -aR[1], -aR[2])

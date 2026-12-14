@@ -9,12 +9,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def random_spec(rnd, i):
     sys.path.insert(0, HERE)
-    SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop", "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office"]
+    SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop", "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city"]
     ACTS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm", "shock", "sit", "study", "sleep", "fall",
             "spin", "wave", "stare", "laugh", "phone", "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim"]
     CROWD = ["idle", "talk", "cheer", "clap", "laugh", "stare", "shock", "dance", "jump", "wave", "sit", "phone", "cry", "point", "nod", "lift", "scared", "stomp"]
-    CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top"]
-    MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
+    CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top", "profile", "high", "dutch"]
+    MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane", "dive"]
     PROPS = [None, None, "phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones", "balloon", "icecream", "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish",
              "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom"]
     only = [x for x in os.environ.get("CV_STRESS_SETS", "").split(",") if x]      # e.g. CV_STRESS_SETS=street,beach
@@ -31,6 +31,11 @@ def random_spec(rnd, i):
     if rnd.random() < 0.3: s["hero"]["look"] = {"shirt": "#F4A7C0", "pants": "#3A3A48", "hat_style": rnd.choice(["hair", "cap", "beanie", "party", "none"]), "pattern": None, "logo": False}
     if rnd.random() < 0.2: s["festive"] = True
     if rnd.random() < 0.15: s["crowd"]["look_at"] = "camera"
+    if rnd.random() < 0.4:
+        s["with"] = [dict(kind=rnd.choice(["person", "kid", "elder", "robot"]), action=rnd.choice(CROWD), expr="happy", prop=rnd.choice(PROPS),
+                          look={"shirt": "#3A6FE8", "hat_style": rnd.choice(["hair", "tophat", "veil", "chef", "cap"])}) for _ in range(rnd.choice([1, 2]))]
+        if rnd.random() < 0.3: s["with"][0] = dict(narrator=True, action="idle", expr="happy")
+    if rnd.random() < 0.25: s["hero"]["kind"] = rnd.choice(["kid", "elder", "robot"])
     return s
 
 

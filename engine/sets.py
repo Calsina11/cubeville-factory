@@ -44,12 +44,15 @@ def set_street(sc, B, time="day", seed=0, opts=None):
     for y in (5.5, 13.5): B.box((400, 0.25, 0.14), (0, y, 0.02), "#A9A398", 0, solid=False)
     walls = ["#F4E3C1", "#CFE8F7", "#F7D6E0", "#D9F2D0", "#FFE7A8", "#E5D9F7", "#FFD9B8"]
     roofs = ["#C8553D", "#3A6FE8", "#8E5AC8", "#3BB273", "#E0912F", "#4A4E69"]
-    x = -31.0; i = seed
-    while x < 31:
+    HS = 2.1                                      # life-size houses (door ~5 units next to 4.7-unit people)
+    x = -52.0; i = seed
+    while x < 52:
         w = rnd.uniform(5.2, 7.0); h = rnd.choice((4.2, 4.8, 6.4, 7.4))
-        K.house(B, (x + w / 2, 21.2, 0), w=w, d=5.5, h=h, wall=walls[i % 7], roof=roofs[(i * 2 + 1) % 6], night=night and i % 2 == 0, rnd=rnd,
-                shop=PAL[i % 6] if rnd.random() < 0.4 else None)
-        x += w + rnd.uniform(0.6, 1.6); i += 1
+        K.house(B, (x + w * HS / 2, 24.2, 0), w=w, d=5.5, h=h, wall=walls[i % 7], roof=roofs[(i * 2 + 1) % 6], night=night and i % 2 == 0, rnd=rnd,
+                shop=PAL[i % 6] if rnd.random() < 0.4 else None, s=HS)
+        x += w * HS + rnd.uniform(1.2, 3.0); i += 1
+    for k in range(5): K.tower(B, (-64 + k * 32 + rnd.uniform(-5, 5), 62 + rnd.uniform(0, 18), 0), w=rnd.uniform(11, 15), d=12, h=rnd.uniform(26, 44),
+                               wall=("#C9D3E0", "#E3D5C3", "#BFD3C9")[k % 3], night=night, rnd=rnd)
     for k, tx in enumerate((-27, -19, -11.5, 11.5, 19, 27)):      # no tree in |x| < 10: room for passers-by
         K.tree(B, (tx + rnd.uniform(-1, 1), 16.4, 0), rnd.uniform(0.9, 1.2), rnd=rnd)
     for tx in (-13.5, -4.6, 4.6, 13.5): K.lamp_post(B, (tx, 13.75, 0), night=night, light=abs(tx) < 6)      # at the kerb
@@ -64,7 +67,7 @@ def set_street(sc, B, time="day", seed=0, opts=None):
     for bx in (-12.5, -8.5, 8.5, 12.5, 16.5): K.bush(B, (bx, -2.6, 0), rnd.uniform(0.9, 1.3), flowers=PAL[int(bx) % 6])
     K.flowers(B, rnd, -14, -6, -6, -3.4, 14); K.flowers(B, rnd, 6, 14, -6, -3.4, 14); K.grass_tufts(B, rnd, -16, 16, -12, -2, 40)
     K.flowers(B, rnd, -4.5, 4.5, -9, 0.0, 26)
-    for hx_, hw in ((-15, PAL[2]), (15, PAL[0])): K.house(B, (hx_, -17, 0), w=7, d=6, h=4.6, wall=walls[(seed + 3) % 7], roof=roofs[seed % 6], rz=math.pi, night=night, rnd=rnd)
+    for hx_, hw in ((-15, PAL[2]), (15, PAL[0])): K.house(B, (hx_ * 1.3, -24, 0), w=7, d=6, h=4.6, wall=walls[(seed + 3) % 7], roof=roofs[seed % 6], rz=math.pi, night=night, rnd=rnd, s=2.0)
     _sky_dressing(B, rnd, time)
     z = 0.06
     return dict(hero=(0, 2.8, z), zone=[(-11, 11, 3.2, 16.5, z)], lanes=[(0, 14.8, 0, 0.8)], wide=(0, 9, 2.5), ambient=_amb(time), traffic=traffic,
@@ -274,12 +277,12 @@ def set_snow(sc, B, time="day", seed=0, opts=None):
     if night: K.point((0, 11.5, 5), "#FFD9A0", 2500, 1.5)
     for k in range(7): K.gift(B, (-3.4 + k * 1.15 + rnd.uniform(-0.2, 0.2), 11.4 + rnd.uniform(-0.5, 0.3), 0), rnd.uniform(0.7, 1.2), PAL[k % 6], ("#FFD43B", "#FFFFFF")[k % 2])
     walls = ["#C8553D", "#F4E3C1", "#7FA7D9", "#E5D9F7", "#D9B38C"]
-    x = -30.0; i = seed
-    while x < 30:
+    x = -46.0; i = seed
+    while x < 46:
         w = rnd.uniform(5.5, 7.0)
-        K.house(B, (x + w / 2, 25, 0), w=w, d=5.5, h=rnd.choice((4.4, 5.2, 6.6)), wall=walls[i % 5], roof="#8A4B3A", night=True, rnd=rnd, snow=True)
-        K.string_lights(B, x + 0.4, x + w - 0.4, 22.1, 4.3, n=9, night=True)
-        x += w + rnd.uniform(0.8, 1.8); i += 1
+        K.house(B, (x + w, 31, 0), w=w, d=5.5, h=rnd.choice((4.4, 5.2, 6.6)), wall=walls[i % 5], roof="#8A4B3A", night=True, rnd=rnd, snow=True, s=2.0)
+        K.string_lights(B, x + 0.8, x + 2 * w - 0.8, 25.2, 8.4, n=12, night=True)
+        x += 2 * w + rnd.uniform(1.2, 2.6); i += 1
     for (tx, ty, s) in ((-8, 9, 1.3), (8.5, 11, 1.4), (-13, 15, 1.6), (13.5, 17, 1.5), (-17, 6, 1.2), (17, 5, 1.3), (-10.5, 20, 1.3), (10, 21, 1.3), (-22, 13, 1.7), (22, 12, 1.6)):
         K.tree(B, (tx, ty, 0), s, "pine", rnd=rnd, snow=True)
     K.snowman(B, (-5.6, 5.6, 0)); K.snowman(B, (6.4, 3.2, 0))
@@ -708,11 +711,86 @@ def set_office(sc, B, time="indoor", seed=0, opts=None):
     return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, lanes=[(0, 1.6, 0, -6.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
 
 
+
+def set_city(sc, B, time="day", seed=0, opts=None):
+    """The whole town seen from its main square: a long avenue (the camera can dive in along it from the sky), life-size houses
+    in blocks, the town hall with its clock tower, apartment towers, a river with a bridge, hills. Hero stands in the square."""
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    B.box((900, 900, 0.4), (0, 60, -0.2), tex_mat("noise", "#86CC74", "#79C168", scale=5), 0, solid=False)
+    road = tex_mat("noise", "#5D6168", "#565A61", scale=0.4, rough=0.8); pav = tex_mat("tiles", "#D6D1C8", "#CBC5BB", scale=1.5, c3="#B9B3A8")
+    plaza = tex_mat("tiles", "#E6D9C2", "#DCCDB3", scale=2.0, c3="#C7B899")
+    B.cyl(16, 0.1, (0, 3, 0.0), plaza, n=32, solid=False); B.cyl(16.6, 0.06, (0, 3, 0.0), "#A9A398", n=32, solid=False)
+    B.box((10, 150, 0.08), (0, -88, 0.0), road, 0, solid=False)                                   # the avenue the camera flies along
+    for sx in (-1, 1): B.box((3.4, 150, 0.12), (sx * 6.7, -88, 0.0), pav, 0, solid=False)
+    for k in range(24): B.box((0.3, 2.6, 0.02), (0, -18 - k * 6, 0.05), "#F2F2F2", 0, solid=False)
+    B.box((260, 9, 0.08), (0, 24.5, 0.0), road, 0, solid=False); B.box((260, 3, 0.12), (0, 18.6, 0.0), pav, 0, solid=False)   # street behind the square
+    for sx in (-1, 1): B.box((9, 300, 0.08), (sx * 62, 0, 0.0), road, 0, solid=False)
+    B.box((300, 9, 0.08), (0, -52, 0.0), road, 0, solid=False)
+    # river + bridge
+    B.box((900, 13, 0.1), (0, -96, 0.02), tex_mat("water", "#3FA9DD", "#63CBE8", scale=2.5, emit=0.12 if not night else 0.03), 0, solid=False)
+    B.box((18, 15, 0.5), (0, -96, 0.25), "#B8B2A8", 0.07, solid=False)
+    for sx in (-1, 1): B.box((0.6, 15, 1.6), (sx * 8.6, -96, 1.0), "#CFCAC2", 0.07, solid=False)
+    # fountain + statue in the square (behind the hero)
+    B.cyl(4.2, 0.9, (0, 11, 0.45), "#B8B2A8", n=20, tag="fountain"); B.cyl(3.8, 0.1, (0, 11, 0.92), tex_mat("water", "#6FC3EA", "#9ADDF7", emit=0.25), n=20, solid=False)
+    B.box((1.4, 1.4, 3.0), (0, 11, 1.9), "#CFCAC2", 0.07, solid=False)
+    B.box((1.0, 0.6, 1.3), (0, 11, 4.0), mat("#C9A227", rough=0.3, metal=0.9), 0.07, solid=False); B.box((1.0, 0.9, 0.9), (0, 11, 5.1), mat("#C9A227", rough=0.3, metal=0.9), 0.14, solid=False)
+    K.town_hall(B, (0, 40, 0), night=night)
+    walls = ["#F4E3C1", "#CFE8F7", "#F7D6E0", "#D9F2D0", "#FFE7A8", "#E5D9F7", "#FFD9B8", "#EAD2C0"]
+    roofs = ["#C8553D", "#3A6FE8", "#8E5AC8", "#3BB273", "#E0912F", "#4A4E69"]
+    i = seed
+    def row(x0, x1, y, rz, depth_dir=1):
+        nonlocal i
+        x = x0
+        while x < x1:
+            w = rnd.uniform(5.4, 7.2); s_ = rnd.uniform(1.9, 2.3)
+            if x + w * s_ > x1 + 3: break
+            K.house(B, (x + w * s_ / 2, y, 0), w=w, d=5.5, h=rnd.choice((4.4, 5.0, 6.4, 7.4)), wall=walls[i % 8], roof=roofs[(i * 2 + 1) % 6], rz=rz,
+                    night=night and i % 2 == 0, rnd=rnd, shop=PAL[i % 6] if rnd.random() < 0.3 else None, s=s_)
+            x += w * s_ + rnd.uniform(1.5, 4.0); i += 1
+    def col(x, y0, y1, rz):
+        nonlocal i
+        y = y0
+        while y < y1:
+            w = rnd.uniform(5.4, 7.0); s_ = rnd.uniform(1.9, 2.3)
+            if y + w * s_ > y1 + 3: break
+            K.house(B, (x, y + w * s_ / 2, 0), w=w, d=5.5, h=rnd.choice((4.4, 5.0, 6.4, 7.4)), wall=walls[i % 8], roof=roofs[(i * 2 + 1) % 6], rz=rz,
+                    night=night and i % 3 == 0, rnd=rnd, s=s_)
+            y += w * s_ + rnd.uniform(1.5, 4.0); i += 1
+    for sx in (-1, 1):
+        col(sx * 15.5, -90, -58, -sx * math.pi / 2); col(sx * 15.5, -46, -14, -sx * math.pi / 2)        # both sides of the avenue, facing it
+        col(sx * 34, -90, -58, sx * math.pi / 2); col(sx * 34, -46, -10, sx * math.pi / 2); col(sx * 51, -46, 12, -sx * math.pi / 2)
+        row(sx * 40 - 18, sx * 40 + 18, 36, 0.0)                                                      # next to the town hall
+        col(sx * 78, -80, 60, sx * math.pi / 2 * -1)
+    row(-50, 50, 64, 0.0); row(-80, 80, 92, 0.0); row(-70, 70, -122, math.pi); row(-90, 90, -150, math.pi)
+    for k in range(9):
+        a = rnd.uniform(0, 1)
+        K.tower(B, (-112 + k * 28 + rnd.uniform(-5, 5), 118 + a * 30, 0), w=rnd.uniform(11, 16), d=12, h=rnd.uniform(30, 58), wall=("#C9D3E0", "#E3D5C3", "#BFD3C9")[k % 3], night=night, rnd=rnd)
+    for sx in (-1, 1):
+        for k in range(3): K.tower(B, (sx * (98 + k * 17), -30 + k * 34, 0), w=13, d=13, h=rnd.uniform(26, 46), wall=("#D7CFE6", "#C9D3E0")[k % 2], rz=-sx * math.pi / 2, night=night, rnd=rnd)
+    for sx in (-1, 1):                              # street furniture around the square (kept clear of the camera's approach)
+        for ty in (-34, -48, -62, -76, -112, -126): K.tree(B, (sx * 9.6, ty + rnd.uniform(-1, 1), 0), rnd.uniform(1.2, 1.6), rnd=rnd)
+        for ty in (-30, -55, -80): K.lamp_post(B, (sx * 5.6, ty, 0), night=night, light=False)
+        K.lamp_post(B, (sx * 12.5, 9.0, 0), night=night); K.bench(B, (sx * 10.5, 2.0, 0), rz=-sx * math.pi / 2)
+        K.tree(B, (sx * 14, 15, 0), 1.5, rnd=rnd); K.bush(B, (sx * 13.2, -5.5, 0), 1.3, flowers=PAL[(seed + (sx > 0)) % 6])
+        K.car(B, (sx * 3.0, -60 - sx * 14, 0), PAL[(seed + 2 + (sx > 0)) % 6], rz=sx * math.pi / 2, night=night)
+        K.car(B, (sx * 22, 24.5 + sx * 2, 0), PAL[(seed + 4 + (sx > 0)) % 6], rz=0 if sx > 0 else math.pi, night=night)
+        for k in range(6): K.tree(B, (sx * (22 + k * 9) + rnd.uniform(-2, 2), -104 + rnd.uniform(-2, 2), 0), rnd.uniform(1.2, 1.7), ("round", "pine")[k % 2], rnd=rnd)
+    K.bunting(B, -12, 0, 16.5, 7.5, sag=1.2); K.bunting(B, 0, 12, 16.5, 7.5, sag=1.2)
+    K.flowers(B, rnd, -12, -6, -3, 9, 18); K.flowers(B, rnd, 6, 12, -3, 9, 18)
+    K.hills(B, rnd, y=210, n=9); K.mountains(B, rnd, y=300, n=7)
+    K.clouds(B, rnd, time, n=14, y0=60, y1=260, z0=45, z1=90, spread=200)
+    if night: K.stars(B, rnd)
+    K.sun_disc(B, time)
+    return dict(hero=(0, 0, 0.1), zone=[(-11, 11, 0.8, 6.5, 0.1), (-12, 12, 13.5, 17.0, 0.1)], lanes=[(0, 6.0, 0, -6.0)], wide=(0, 14, 5.0),
+                ambient=_amb(time), strolls=[(18.6, -14, 14, 0.12)], dive=True)
+
+
 SETS = {
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
-    "pool": set_pool, "office": set_office,
+    "pool": set_pool, "office": set_office, "city": set_city,
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool")
+OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city")

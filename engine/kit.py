@@ -128,11 +128,12 @@ def mountains(B, rnd, y=120, n=6, color="#7C8FB8"):
 
 
 # ---------------------------------------------------------------- outdoor pieces
-def house(B, loc, w=6, d=5, h=4.5, wall="#F4E3C1", roof="#C8553D", rz=0.0, night=False, rnd=None, snow=False, shop=None):
+def house(B, loc, w=6, d=5, h=4.5, wall="#F4E3C1", roof="#C8553D", rz=0.0, night=False, rnd=None, snow=False, shop=None, s=1.0):
+    """s scales the whole house (s ~ 2.1 = life-size next to a 4.7-tall character: 5-unit doors, 9-15 unit facades)."""
     rnd = rnd or random.Random(int(loc[0] * 7 + loc[1]))
     glass = mat("#FFE28A", emit=3.0) if night else mat("#A8DDF5", rough=0.12)
     trim = shade(wall, 0.78)
-    with B.at(loc, rz=rz):
+    with B.at(loc, rz=rz, scale=s):
         B.box((w, d, h), (0, 0, h / 2), tex_mat("bricks", wall, shade(wall, 0.93), scale=0.9, axis="y", c3=shade(wall, 0.85)), 0.07, tag="house")
         B.box((w + 0.3, d + 0.3, 0.35), (0, 0, 0.17), trim, 0.03, solid=False)
         rc = "#F4F8FF" if snow else roof
@@ -522,3 +523,44 @@ def crate(B, loc, s=1.0, color=WOOD, fill=None, rnd=None):
     if fill:
         rnd = rnd or random.Random(int(x * 3 + y))
         for k in range(8): B.sphere(0.2 * s, (x + rnd.uniform(-0.45, 0.45) * s, y + rnd.uniform(-0.3, 0.3) * s, z + 0.82 * s), fill, solid=False, n=8)
+
+
+def tower(B, loc, w=12, d=12, h=40, wall="#C9D3E0", rz=0.0, night=False, rnd=None):
+    """Apartment / office block with rows of windows (city backdrop)."""
+    rnd = rnd or random.Random(int(loc[0] * 3 + loc[1] * 5))
+    lit = mat("#FFE28A", emit=3.0); glass = mat("#9CCBEA", rough=0.15) if not night else mat("#2A3A66", rough=0.2)
+    with B.at(loc, rz=rz):
+        B.box((w, d, h), (0, 0, h / 2), mat(wall, rough=0.8), 0.14, tag="tower")
+        B.box((w + 0.8, d + 0.8, 0.8), (0, 0, h + 0.4), shade(wall, 0.8), 0.07, solid=False)
+        B.box((w * 0.3, d * 0.3, 2.4), (w * 0.2, 0, h + 1.9), shade(wall, 0.7), 0.07, solid=False)
+        nx = max(2, int(w / 3.2)); nz = max(2, int((h - 5) / 4.2))
+        for face, (ax, sgn) in enumerate((("y", -1), ("x", -1), ("x", 1))):
+            for i in range(nx):
+                for j in range(nz):
+                    u = -w / 2 + (i + 0.5) * w / nx if ax == "y" else -d / 2 + (i + 0.5) * d / nx
+                    z = 5.0 + j * (h - 6.5) / max(1, nz - 1) if nz > 1 else h / 2
+                    m = lit if (night and rnd.random() < 0.55) else glass
+                    if ax == "y": B.box((w / nx * 0.62, 0.2, 2.3), (u, sgn * d / 2, z), m, 0, solid=False)
+                    else: B.box((0.2, d / nx * 0.62, 2.3), (sgn * w / 2, u, z), m, 0, solid=False)
+        B.box((3.0, 0.3, 4.6), (0, -d / 2, 2.3), shade(wall, 0.6), 0.03, solid=False)
+
+
+def town_hall(B, loc, night=False, color="#F2E6CF", roof="#3F6FB5"):
+    """Town hall with columns, steps and a clock tower (the landmark of the main square)."""
+    x, y, z = loc
+    with B.at(loc):
+        B.box((30, 12, 13), (0, 0, 6.5), tex_mat("bricks", color, shade(color, 0.94), scale=1.6, axis="y", c3=shade(color, 0.86)), 0.14, tag="hall")
+        for k in range(3): B.box((32 - k * 1.5, 3.0 - k * 0.8, 0.5), (0, -7.2 + k * 0.4, 0.25 + k * 0.5), "#D9D3C7", 0.03, solid=False)
+        B.box((32, 14, 1.2), (0, 0, 13.6), shade(color, 0.85), 0.07, solid=False)
+        B.cyl(9.0, 1.2, (0, -5.6, 15.4), mat(roof, rough=0.6), r2=0.0, n=3, rot=(math.pi / 2, 0, math.pi / 6), solid=False)
+        for k in range(6): B.cyl(0.7, 10.5, (-12.5 + k * 5, -6.6, 6.8), "#FFFFFF", n=12, solid=False)
+        B.box((4.4, 0.4, 7.0), (0, -6.05, 4.5), "#7A4B2A", 0.07, solid=False); B.box((0.2, 0.5, 7.0), (0, -6.1, 4.5), "#5A3A1E", 0, solid=False)
+        glass = mat("#FFE28A", emit=3.0) if night else mat("#A8DDF5", rough=0.12)
+        for sx in (-11, -6.5, 6.5, 11):
+            for zz in (4.2, 9.4): B.box((2.4, 0.3, 3.0), (sx, -6.05, zz), "#FFFFFF", 0.03, solid=False); B.box((2.0, 0.34, 2.6), (sx, -6.07, zz), glass, 0, solid=False)
+        B.box((7, 7, 14), (0, 1, 21), tex_mat("bricks", color, shade(color, 0.94), scale=1.6, axis="y"), 0.14, solid=False)
+        B.cyl(2.4, 0.4, (0, -2.6, 23.5), "#FFFFFF", rot=(math.pi / 2, 0, 0), n=20, solid=False); B.cyl(2.7, 0.3, (0, -2.5, 23.5), "#2E2E3A", rot=(math.pi / 2, 0, 0), n=20, solid=False)
+        B.box((0.2, 0.2, 1.8), (0, -2.9, 24.3), "#2E2E3A", 0, solid=False); B.box((1.3, 0.2, 0.2), (0.55, -2.9, 23.5), "#2E2E3A", 0, solid=False)
+        B.cyl(5.6, 6.0, (0, 1, 31), mat(roof, rough=0.6), r2=0.0, n=4, rot=(0, 0, math.pi / 4), solid=False)
+        B.box((0.2, 0.2, 4), (0, 1, 36), "#8E95A3", 0, solid=False); B.box((2.4, 0.1, 1.4), (1.3, 1, 37.2), "#E8553A", 0, solid=False)
+        B.block(-16, 16, -9, 6, 0, 14, "hall")

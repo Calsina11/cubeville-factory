@@ -359,14 +359,18 @@ FACE_Y = -HEAD[1] / 2 - 0.008
 
 def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants="#2F4A7A", hat="#E8553A", hat_style="cap",
               hair="#5A3A1E", pattern=None, logo=None, expr="happy", shoes=None, sleeves="long", hair_style=None, variant=0,
-              size=1.0, extras=()):
+              size=1.0, extras=(), kind="person"):
     """Cubeville townsperson, ~4.7 units tall: chunky rounded head with a drawn 2D face, block body, mitten hands, shoes.
     Returns the rig dict: empties to animate + 'faces' {name: plane} (created lazily by face_plane)."""
     root = empty(name, loc)
     hips = empty(name + "_hips", (0, 0, 1.6), root)
     torso = empty(name + "_torso", (0, 0, 0), hips)          # leans / twists without dragging the legs
-    shirt_m = pattern_mat(pattern) if pattern else mat(shirt, rough=0.7)
-    skin_m = mat(skin, rough=0.55); pants_m = mat(pants, rough=0.75)
+    robot = kind == "robot"
+    if robot:      # the town's helper robots: brushed metal body in the look's shirt colour as accent, screen face, antenna
+        pattern = None; logo = None; hat_style = "none"; sleeves = "long"
+        skin = "#C9CED6"; pants = "#8E95A3"; shoes = "#3A3F4A"
+    shirt_m = pattern_mat(pattern) if pattern else mat(shirt, rough=0.7 if not robot else 0.35, metal=0.0 if not robot else 0.6)
+    skin_m = mat(skin, rough=0.55 if not robot else 0.3, metal=0.0 if not robot else 0.85); pants_m = mat(pants, rough=0.75 if not robot else 0.35, metal=0.0 if not robot else 0.7)
     shoes = shoes or ("#F4F4F4", "#2E2E3A", "#E8553A", "#3A6FE8", "#5A3A1E")[variant % 5]
     box(name + "_body", (1.7, 0.86, 1.68), (0, 0, 0.83), None, torso, 0.1, shirt_m)
     box(name + "_belt", (1.72, 0.88, 0.2), (0, 0, 0.06), None, torso, 0.05, pants_m)
@@ -385,6 +389,21 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         box(name + "_beanie", (W + 0.1, D + 0.1, 0.64), (0, 0, 1.36), None, neck, 0.26, hat_m)
         box(name + "_cuff", (W + 0.16, D + 0.16, 0.22), (0, 0, 1.12), None, neck, 0.08, mat(shade(hat, 0.8), rough=0.8))
         sphere(name + "_pom", 0.2, (0, 0, 1.78), mat(shade(hat, 1.3), rough=0.9), neck)
+    elif hat_style == "tophat":      # mayors, magicians, rich people
+        box(name + "_hair", (W + 0.06, D + 0.06, 0.3), (0, 0.03, 1.3), None, neck, 0.13, hair_m)
+        cyl(name + "_hbrim", 0.98, 0.1, (0, 0, 1.5), mat("#23232C", rough=0.5), neck)
+        cyl(name + "_htop", 0.62, 1.05, (0, 0, 2.05), mat("#23232C", rough=0.5), neck)
+        cyl(name + "_hband", 0.64, 0.2, (0, 0, 1.68), hat_m, neck)
+    elif hat_style == "veil":        # brides
+        box(name + "_hair", (W + 0.07, D + 0.07, 0.36), (0, 0.03, 1.3), None, neck, 0.15, hair_m)
+        box(name + "_hairb", (W + 0.1, 0.34, 1.2), (0, D / 2 - 0.1, 0.75), None, neck, 0.12, hair_m)
+        box(name + "_veil", (W + 0.3, 0.12, 2.3), (0, D / 2 + 0.16, 0.35), None, neck, 0.05, mat("#FFFFFF", rough=0.9))
+        box(name + "_veilt", (W + 0.2, 0.7, 0.14), (0, 0.3, 1.52), None, neck, 0.05, mat("#FFFFFF", rough=0.9))
+        for sx in (-1, 1): box(name + f"_veils{sx}", (0.12, 0.9, 1.9), (sx * (W / 2 + 0.1), 0.25, 0.55), None, neck, 0.05, mat("#FFFFFF", rough=0.9))
+        for k in range(3): sphere(name + f"_fl{k}", 0.16, (-0.4 + k * 0.4, -0.2, 1.56), ("#F4A7C0", "#FFD43B", "#F4A7C0")[k], neck)
+    elif hat_style == "chef":
+        box(name + "_hair", (W + 0.06, D + 0.06, 0.3), (0, 0.03, 1.3), None, neck, 0.13, hair_m)
+        cyl(name + "_chb", 0.66, 0.5, (0, 0, 1.68), "#FFFFFF", neck); sphere(name + "_cht", 0.78, (0, 0, 2.3), "#FFFFFF", neck, scale=(1, 1, 0.75))
     elif hat_style == "party":
         box(name + "_hair", (W + 0.06, D + 0.06, 0.3), (0, 0.03, 1.3), None, neck, 0.13, hair_m)
         cyl(name + "_cone", 0.46, 1.0, (0, 0, 1.9), pattern_mat(pattern) if pattern else hat_m, neck, r2=0.0)
@@ -443,8 +462,17 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         box(name + "_pack", (1.25, 0.46, 1.25), (0, 0.66, 0.9), None, torso, 0.14, mat(hat, rough=0.8))
         box(name + "_packp", (0.8, 0.14, 0.5), (0, 0.92, 0.65), None, torso, 0.06, mat(shade(hat, 0.75), rough=0.8))
         for sx in (-0.5, 0.5): box(name + f"_strap{sx}", (0.2, 0.9, 0.12), (sx, 0.0, 1.7), None, torso, 0.04, mat(shade(hat, 0.75), rough=0.8))
+    face_y = FACE_Y
+    if robot:
+        box(name + "_screen", (1.24, 0.06, 1.02), (0, -D / 2 - 0.01, 0.66), None, neck, 0.04, mat("#BFF3FF", rough=0.2, emit=1.3)); face_y = -D / 2 - 0.05
+        box(name + "_ant", (0.08, 0.08, 0.6), (0, 0, 1.6), "#8E95A3", neck); sphere(name + "_antb", 0.16, (0, 0, 1.95), mat("#FF4D4D", emit=3.0), neck)
+        for sx in (-1, 1):
+            cyl(name + f"_ear{sx}", 0.24, 0.16, (sx * (W / 2 + 0.06), 0, 0.7), mat("#8E95A3", rough=0.3, metal=0.8), neck, rot=(0, math.pi / 2, 0), n=12)
+            cyl(name + f"_bolt{sx}", 0.2, 0.1, (sx * 0.5, -0.45, 1.35), mat("#FFD43B", emit=0.8), torso, rot=(math.pi / 2, 0, 0), n=10)
+        box(name + "_panel", (0.9, 0.06, 0.5), (0, -0.44, 0.7), None, torso, 0.03, mat("#23232C", rough=0.3))
+        for k in range(3): box(name + f"_led{k}", (0.16, 0.08, 0.16), (-0.28 + k * 0.28, -0.46, 0.7), None, torso, 0.03, mat(("#7CE38B", "#FFD43B", "#FF6B6B")[k], emit=2.0))
     root.scale = (size, size, size)
-    rig = dict(root=root, hips=hips, torso=torso, neck=neck, size=size, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"], footL=legs["footL"], footR=legs["footR"],
+    rig = dict(face_y=face_y, root=root, hips=hips, torso=torso, neck=neck, size=size, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"], footL=legs["footL"], footR=legs["footR"],
                faces={}, handL=arms["handL"], handR=arms["handR"], name=name, expr=expr)
     face_plane(rig, expr).hide_render = False
     return rig
@@ -456,7 +484,7 @@ def face_plane(rig, face_name):
     if face_name not in rig["faces"]:
         p = os.path.join(T.OUT, f"face_{face_name}.png")
         if not os.path.exists(p): T.save(T.face_variant(face_name), f"face_{face_name}")
-        f = plane(f"{rig['name']}_face_{face_name}", 1.2, 1.2, (0, FACE_Y, 0.64), decal_mat(os.path.abspath(p)), rig["neck"])
+        f = plane(f"{rig['name']}_face_{face_name}", 1.2, 1.2, (0, rig.get("face_y", FACE_Y), 0.64), decal_mat(os.path.abspath(p)), rig["neck"])
         f.hide_render = True; f.hide_viewport = True
         rig["faces"][face_name] = f
     return rig["faces"][face_name]

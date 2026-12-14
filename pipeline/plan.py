@@ -9,7 +9,7 @@ except Exception:
 MAX_SHOT = 2.4   # seconds; longer segments get split into extra angles (fast cutting like the trend)
 
 ALT_CAM = {"closeup": "medium", "medium": "closeup", "full": "closeup", "wide": "medium", "low": "closeup",
-           "crowd": "closeup", "ots": "crowd", "top": "medium"}
+           "crowd": "closeup", "ots": "crowd", "top": "medium", "profile": "closeup", "high": "medium", "dutch": "closeup"}
 MOVES = ["push", "pull", "left", "right", "orbit", "push", "crane"]
 TRAVEL = ("walk", "run", "sneak", "swim")
 
@@ -28,7 +28,8 @@ def plan_shots(story, timeline, seed=0):
             crowd_n = int((base.get("crowd") or {}).get("count", 0) or 0)
             alt = ALT_CAM.get(base.get("camera", "medium"), "medium")
             # 1st extra angle: the classic alternate; later ones: a reaction shot of the crowd (if there is one), a low hero angle, a full shot
-            seq = [alt, "crowd" if crowd_n >= 3 else "low", "full" if alt != "full" else "medium"]
+            seq = [alt, "crowd" if crowd_n >= 3 else "low", rnd.choice(("profile", "high", "dutch")), "full" if alt != "full" else "medium"]
+            if base.get("with"): seq = ["profile" if base.get("camera") != "profile" and base.get("set") != "stage" else "low", "low", "full"]; base["with_in"] = False   # same people, new angle: no second pop-in
             base["camera"] = seq[extra % len(seq)]; extra += 1
             base["move"] = rnd.choice(MOVES)
             specs.append(base)
@@ -57,13 +58,41 @@ def plan_shots(story, timeline, seed=0):
             s["_line"] = seg["i"]; s["_sil"] = bool(seg.get("silence"))
             shots.append(s); t += d
     # hook: never open on a slow wide establishing shot (retention cliff); vary the opening look every story
+    # variety: the writer tends to repeat medium/closeup; never let three shots in a row share the same framing
+    for j in range(2, len(shots)):
+        if shots[j].get("camera") == shots[j - 1].get("camera") == shots[j - 2].get("camera") and not shots[j].get("with") \
+                and (shots[j].get("hero") or {}).get("action") not in TRAVEL + ("swim", "sleep", "pushup"):
+            shots[j]["camera"] = rnd.choice([c for c in ("profile", "high", "dutch", "low", "full") if c != shots[j]["camera"]])
+    opening = "punch"
     if shots:
+        opening = rnd.choice(("dive", "dive", "dive", "punch", "punch", "walk"))
+        if _os.environ.get("CV_OPENING") in ("dive", "punch", "walk"): opening = _os.environ["CV_OPENING"]      # tests
+        h0 = shots[0].get("hero") or {}
+        if h0.get("action") in ("sit", "study", "sleep", "swim", "pushup") or shots[0].get("with"): opening = "punch"
+    if shots and opening == "dive":
+        # fly in from the sky over the whole town and land on the narrator in the main square
+        s0 = shots[0]
+        s0["set"] = "city"; s0["time"] = s0.get("time") if s0.get("time") in ("day", "sunset", "night") else "day"
+        s0["camera"] = rnd.choice(("medium", "medium", "low", "full")); s0["move"] = "dive"
+        if h0.get("action") in TRAVEL: h0["action"] = "talk"
+        c0 = s0.setdefault("crowd", {}); c0["count"] = max(6, int(c0.get("count", 0) or 0)); c0.setdefault("action", "idle"); c0.setdefault("expr", "happy")
+        s0.pop("whip_in", None)
+        k = 1
+        while k < len(shots) and shots[k].get("_line") == s0.get("_line") and shots[k].get("set") != "city":      # the rest of line 1 stays in the square
+            shots[k]["set"] = "city"; shots[k]["time"] = s0["time"]; k += 1
+    elif shots and opening == "walk":
+        # the narrator walks up to the camera through the place while he states the rule
+        s0 = shots[0]; s0["camera"] = rnd.choice(("medium", "profile", "full")); s0["move"] = "pull"
+        if not s0.get("with"): s0["hero"] = dict(h0, action="walk"); s0["hero"].pop("action2", None)
+        s0["hook"] = True
+    elif shots:
         intro = rnd.choice([("closeup", "push"), ("closeup", "orbit"), ("low", "push"), ("low", "orbit"),
                             ("medium", "left"), ("medium", "right"), ("top", "pull"), ("closeup", "shake")])
         shots[0]["camera"], shots[0]["move"] = intro
         if intro[0] == "top": shots[0]["camera"] = "top"
         if (shots[0].get("hero") or {}).get("action") in TRAVEL: shots[0]["camera"] = "medium"
         shots[0]["hook"] = True     # engine: fast punch-in + character pop on the very first frames
+    if shots: shots[0]["opening"] = opening
     # whip-pan transitions on a few line changes (not into the hook, not around a dramatic silence, never the final
     # punchline, which lands harder on a clean cut). Same direction on both sides of the cut -> one continuous swish.
     whips = [j for j in range(2, len(shots) - 1) if shots[j]["_line"] != shots[j - 1]["_line"]

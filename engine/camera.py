@@ -26,6 +26,9 @@ KINDS = {
     "full":    (13.5, 26, 0.46, 4.0, 3.0, 0.5),
     "low":     (5.8, 22, 0.38, 2.8, 0.9, 0.5),
     "top":     (7.5, 24, 0.50, 4.0, 11.0, 0.6),
+    "profile": (10.0, 28, 0.44, 2.8, 3.3, 0.0),     # side view (the set is seen lengthwise)
+    "high":    (13.0, 24, 0.52, 5.6, 9.5, 0.6),     # high three-quarter angle looking down: shows the floor and the people around
+    "dutch":   (8.6, 26, 0.44, 2.8, 2.4, 0.5),      # tilted, slightly low: tension / comedy beats
 }
 
 
@@ -57,7 +60,7 @@ class Solver:
         if p.z < getattr(self, "floor", 0.0) + 0.5: c += 10
         for (cx, cy, cz) in self.crowd:
             d = math.hypot(p.x - cx, p.y - cy)
-            if d < near and cz - 0.5 < p.z < cz + 5.6: c += 8 * (near - d) / near * 2.3
+            if d < near and cz - 0.5 < p.z < cz + 6.6: c += 8 * (near - d) / near * 2.3
         hx, hy, hz = self.hero
         dh_ = math.hypot(p.x - hx, p.y - hy)
         if dh_ < 2.5 and hz - 0.5 < p.z < hz + 6.0: c += 8 * (2.6 - dh_)
@@ -71,8 +74,10 @@ def _basis(az):
     return Vector((math.sin(az), -math.cos(az), 0.0)), Vector((math.cos(az), math.sin(az), 0.0))
 
 
-def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False, floor=0.0, swim=False, whip_in=0, whip_out=0):
-    """Returns per-frame camera states [(pos, target, roll, lens)], f-stop and the focus point."""
+def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False, floor=0.0, swim=False, whip_in=0, whip_out=0,
+         group=None):
+    """group = (dx, dy, width): the hero has companions; frame the whole group (centre offset from the hero, width to fit)."""
+    # Returns per-frame camera states [(pos, target, roll, lens)], f-stop and the focus point.
     f_end = max(hero_track); f_mid = (1 + f_end) // 2
     H0 = Vector(hero_track[1][:3]); H1 = Vector(hero_track[f_end][:3]); Hm = Vector(hero_track[f_mid][:3])
     S = Solver(world, anchors, tuple(H1), crowd_pts); S.floor = floor
@@ -90,16 +95,28 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
     cands = []      # (pos, target, lens, fstop)
 
     if kind in KINDS:
+        if group and kind == "closeup": kind = "medium"
         dist, lens, v, fs, h, spread = KINDS[kind]
+        min_d = 0.0
+        if group:
+            subj = subj + Vector((group[0], group[1], 0)); head = subj + Vector((0, 0, HEAD))
+            min_d = group[2] * (16 / 9) * lens / 36.0 * (1.0 if kind != "profile" else 0.6)
+            dist = max(dist, min_d); fs = max(fs, 4.0)
+            if kind != "profile": spread *= 0.3          # people side by side: stay frontal so nobody hides anybody
+            v += 0.07                                    # a group is framed a little lower: less empty floor
+            if move in ("left", "right", "orbit"): move = "push"
         if narrow: spread *= 0.35
         if indoor and kind == "top": h, dist = min(h, (S.bounds[4] if S.bounds else 7.5) - 3.95 + 3.4), 5.5
         if head_down and kind in ("closeup", "medium", "full"): h = 2.3; dist += 1.2   # face is tilted down (studying, phone): look up at it
         if swim: h, dist = 6.5, 6.5
-        a0 = rnd.uniform(0.12, spread) * side_pref
+        a0 = rnd.uniform(0.12, spread) * side_pref if spread > 0 else 0.0
+        azs = (a0, -a0, a0 * 0.4, 0.0, -a0 * 0.4)
+        if kind == "profile": p0 = rnd.uniform(1.0, 1.3) * side_pref; azs = (p0, -p0, p0 * 0.8, -p0 * 0.8, p0 * 0.6, -p0 * 0.6)
+        if narrow and kind == "profile": azs = (0.3 * side_pref, -0.3 * side_pref, 0.0)
         for ds in (1.0, 0.82, 0.66, 0.5):
-            for az in (a0, -a0, a0 * 0.4, 0.0, -a0 * 0.4):
-                for dh in ((0.0, 1.2, 2.4) if kind != "low" else (0.0, 0.5, 1.8)):
-                    d = dist * ds; out, _ = _basis(az)
+            for az in azs:
+                for dh in ((0.0, 1.2, 2.4, 3.8) if kind != "low" else (0.0, 0.5, 1.8)):
+                    d = max(dist * ds, min_d); out, _ = _basis(az)
                     horiz = math.sqrt(max(d * d - max(0.0, h + dh - HEAD) ** 2, (d * 0.45) ** 2)) if kind == "top" else d
                     pos = Vector((subj.x, subj.y, subj.z)) + out * horiz + Vector((0, 0, h + dh))
                     tgt = head - Vector((0, 0, (0.5 - v) * frame_h(d, lens)))
@@ -147,10 +164,10 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
     chest = tuple(subj + Vector((0, 0, 2.5)))
     sight = [tuple(head), chest] if kind not in ("crowd", "wide") else ([tuple(crowd_c + Vector((0, 0, 3.6)))] if kind == "crowd" else [tuple(head)])
     if kind == "wide" and front_aud: sight.append(tuple(subj + Vector((0, 0, 0.4))))     # see the whole performer over the audience
-    skip = ("hero", "npc") if kind == "crowd" else ("hero",)
+    skip = ("hero", "npc", "with") if kind == "crowd" else ("hero", "with")
     best = None; best_c = 1e9
     for (pos, tgt, lens, fs) in cands:
-        c = S.cost(pos, sight, skip=skip, near=4.4 if kind == "crowd" else (5.0 if kind == "wide" else 2.3))
+        c = S.cost(pos, sight, skip=skip, near=3.4 if (group and kind in KINDS) else 4.4 if kind == "crowd" else (5.0 if kind == "wide" else 2.3))
         if travel: c += S.cost(pos + (H0 - H1) * 0.85, [tuple(H0 + Vector((0, 0, HEAD)))]) * 0.5
         if c < best_c: best, best_c = (pos, tgt, lens, fs), c
         if c == 0: break
@@ -187,6 +204,12 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
                 l += Vector((0, 0, 1.0)) * (1.6 * amt * (0.5 - e)) + sidev * 1.0 * amt * (e - 0.5) * side_pref + vdir * dist * 0.08 * e
             elif move == "shake":
                 l += vdir * dist * 0.1 * _back(min(1.0, t / 0.25))
+            if kind == "dutch": roll += 0.13 * side_pref
+            if move == "dive":      # opening: drop out of the sky along the avenue and land on the framing (fast at first, soft landing)
+                T = max(0.5, min(1.35, (frames / fps) * 0.8))
+                k = (1 - min(1.0, t / T)) ** 3
+                l = l + (Vector((pos.x * 0.3 + side_pref * 2.0, pos.y - 84.0, pos.z + 52.0)) - pos) * k
+                roll += 0.12 * k * side_pref
             if hook:      # punch-in: start far and low, land with a small overshoot in ~0.4 s, then keep creeping in
                 k = 1 - _back(min(1.0, t / 0.42), 1.9)
                 l -= vdir * dist * 0.55 * k; l.z -= 0.9 * k; roll = 0.09 * k * side_pref
@@ -207,6 +230,7 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
             states.append((l, tg, roll, ln))
         return states
 
+    if move == "dive" and not anchors.get("dive"): move = "push"
     for mv in (move, "push", "static"):          # a sideways move that would brush a wall / shelf falls back to a safer one
         states = make_states(mv)
         if not any(world.point_inside(tuple(st[0]), 0.4, min_h=4.0) for st in states): move = mv; break

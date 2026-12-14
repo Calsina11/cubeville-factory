@@ -1,0 +1,15 @@
+[render] s003 office/full 61f in 370s
+[render] s006 park/closeup 44f in 246s
+[render] s009 kitchen/medium 58f in 339s
+[render] s011 bedroom/closeup 54f in 343s
+[render] s012 bedroom/closeup 60f in 373s
+[render] s021 bedroom/medium 41f in 248s
+[render] s024 bedroom/closeup 48f in 309s
+[render] s026 gym/low 58f in 371s
+[render] s030 stage/medium 38f in 281s
+[render] s031 stage/medium 64f in 482s
+[render] s036 street/low 49f in 273s
+
+real	60m36.615s
+user	237m54.867s
+sys	0m44.548s

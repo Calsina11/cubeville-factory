@@ -73,6 +73,16 @@ def plan_shots(story, timeline, seed=0):
         if len(used) >= max(1, min(3, len(shots) // 9)): break
         if any(abs(j - u) < 4 for u in used): continue
         d = rnd.choice((-1, 1)); shots[j - 1]["whip_out"] = d; shots[j]["whip_in"] = d; used.append(j)
+    # zoom-through transitions (14-dic): 1-2 other line changes get a punch-in zoom with radial blur through the cut
+    # (assemble.py, render cost 0). Never next to a whip, the hook, a silence or the final punchline.
+    zooms = [j for j in range(3, len(shots) - 2) if shots[j]["_line"] != shots[j - 1]["_line"]
+             and not (shots[j]["_sil"] or shots[j - 1]["_sil"]) and min(shots[j]["dur"], shots[j - 1]["dur"]) >= 0.7
+             and all(abs(j - u) >= 3 for u in used)]
+    rnd.shuffle(zooms); zused = []
+    for j in zooms:
+        if len(zused) >= max(1, min(2, len(shots) // 14)): break
+        if any(abs(j - u) < 5 for u in zused): continue
+        shots[j - 1]["zoom_out"] = 1; shots[j]["zoom_in"] = 1; zused.append(j)
     for s in shots: s.pop("_line", None); s.pop("_sil", None)
     # the narrator wears a different outfit in every story
     import sys, os

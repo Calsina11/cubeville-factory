@@ -105,6 +105,8 @@ BADGES: optional on-screen game badge for a line that reveals someone's level, s
 count-up and a ding). Use it whenever a number about a person is said; in the "text" the number stays written as words, and the badge value must be
 EXACTLY that same number in digits (text "two million" -> "2,000,000"; "nine hundred ninety-nine trillion" -> "999T").
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
+CALLBACK: plant ONE concrete, visible thing early (an object, a name or a number in lines 2-5) and bring it back in one of the
+last 3 lines with a new meaning; viewers love the payoff and it rewards watching to the end.
 LAST LINE: a concrete physical image or a number, never a moral or an explanation (tone examples from other stories, do not copy: "My calves have calves." / "Forty chicken breasts. Meal prepped.").
 
 Already used rules (do NOT repeat or closely resemble): {used}
@@ -163,27 +165,54 @@ def pick_models(key):
         print("[story] list models failed:", e); names = []
     out = [m for m in PREFERRED if m in names] or [m for m in names if "flash" in m and "image" not in m and "tts" not in m
                                                     and "lite" not in m][:3] or PREFERRED
-    return out
+    # last resort (14-dic: every flash model failed at once, 2.5-flash is retired): the flash-lite models have their own
+    # quota, so a story still gets written when the main models are exhausted
+    lite = sorted([m for m in names if "flash-lite" in m and not any(x in m for x in ("image", "tts", "audio", "live"))], reverse=True)
+    return [m for m in out if m != "gemini-2.5-flash"] + lite[:2] + (["gemini-2.5-flash"] if "gemini-2.5-flash" in out and not lite else [])
 
 
 STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3}   # owner (14-dic): loves levels + absurd
 
 
-def generate(key, theme, used, models, brief="", structure=None):
+BATCH_MAX = {"levels": 2, "absurd": 2}     # owner's favourites may appear twice per batch, never back to back
+
+
+def plan_structures(n, forced, recent):
+    """Structure per story of a batch: weighted, but no repeat inside the batch (while there are structures left) and
+    never the same as the last published story. Same template five times in a row = "templated storylines" risk."""
+    out = []; left = {s: BATCH_MAX.get(s, 1) for s in STRUCTURE_WEIGHTS}
+    prev = recent[-1] if recent else None
+    for k in range(n):
+        if forced[k] in STRUCTURES: out.append(forced[k]); left[forced[k]] = left.get(forced[k], 1) - 1; prev = forced[k]; continue
+        cand = {s: w for s, w in STRUCTURE_WEIGHTS.items() if s != prev and left.get(s, 0) > 0} or \
+               {s: w for s, w in STRUCTURE_WEIGHTS.items() if s != prev}
+        sname = random.choices(list(cand), weights=list(cand.values()))[0]
+        out.append(sname); left[sname] = left.get(sname, 1) - 1; prev = sname
+    return out
+
+
+def opener_set(st):
+    try: return st["lines"][0]["shots"][0]["set"]
+    except Exception: return None
+
+
+def generate(key, theme, used, models, brief="", structure=None, recent_topics=(), avoid_open=()):
     sname = structure if structure in STRUCTURES else os.environ.get("STORY_STRUCTURE") if os.environ.get("STORY_STRUCTURE") in STRUCTURES else \
         random.choices(list(STRUCTURE_WEIGHTS), weights=list(STRUCTURE_WEIGHTS.values()))[0]
     stext = STRUCTURES[sname]
     if sname == "levels":
-        topic = random.choice(LEVEL_TOPICS)
+        topic = random.choice([t for t in LEVEL_TOPICS if t not in recent_topics] or LEVEL_TOPICS)
         stext = stext.replace("has a {level_topic}", ("has an " if topic[0] in "aeiouAEIOU" else "has a ") + topic).replace("{level_topic}", topic)
         theme = f"{topic} level"
     prompt = PROMPT.format(structure_name=sname, structure=stext, names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
                                                "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
+    if avoid_open:   # the last videos opened here: a new first frame keeps the feed from looking templated
+        prompt += "\nVARIETY: the FIRST shot of line 1 must NOT use these sets (recent videos opened there): " + ", ".join(avoid_open) + "\n"
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 1.05}}
-    last = None
+    last = None; errs = []
     for m in models:
         for attempt in range(3):
             try:
@@ -191,14 +220,18 @@ def generate(key, theme, used, models, brief="", structure=None):
                 txt = r["candidates"][0]["content"]["parts"][0]["text"]
                 txt = re.sub(r"^```(json)?|```$", "", txt.strip())
                 out = json.loads(txt)
-                if isinstance(out, dict): out["structure"] = sname
+                if isinstance(out, dict):
+                    out["structure"] = sname
+                    if sname == "levels": out["level_topic"] = topic
                 return out, m
             except urllib.error.HTTPError as e:
-                last = f"{m}: HTTP {e.code} {e.read()[:300]}"
-                if e.code in (404, 400): break
+                last = f"{m}: HTTP {e.code} {e.read()[:300]}"; errs.append(last[:220])
+                if e.code in (404, 400, 403): break
+                if e.code == 429 and attempt >= 1: break      # quota: move on to the next model instead of waiting
                 time.sleep(4 * (attempt + 1))
             except Exception as e:
-                last = f"{m}: {e}"; time.sleep(3)
+                last = f"{m}: {e}"; errs.append(last[:220]); time.sleep(3)
+    print("[story] every model failed:\n  " + "\n  ".join(errs), flush=True)
     raise RuntimeError(f"Gemini failed: {last}")
 
 
@@ -307,12 +340,20 @@ def main():
     if os.environ.get("STORY_SKIP_REQUESTS"): take = []
     for k, r in enumerate(take):
         themes[k] = (r["theme"], r.get("brief", ""), r.get("structure"))
+    if not os.environ.get("STORY_STRUCTURE") in STRUCTURES:
+        plan = plan_structures(n, [t[2] for t in themes], hist.get("structures", []))
+        themes = [(t[0], t[1], plan[k]) for k, t in enumerate(themes)]
+        print("[story] structures:", plan)
     made = 0
     for i, (theme, brief, structure) in enumerate(themes):
         for attempt in range(3):
             try:
-                st, model = generate(key, theme, hist["rules"], models, brief, structure)
+                st, model = generate(key, theme, hist["rules"], models, brief, structure,
+                                     recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])))
                 st = sanitize(st)
+                hist.setdefault("structures", []).append(st.get("structure"))
+                if st.get("level_topic"): hist.setdefault("level_topics", []).append(st["level_topic"])
+                if opener_set(st): hist.setdefault("openers", []).append(opener_set(st))
                 st["id"] = f"{today}-{i + 1}"; st["theme"] = theme; st["model"] = model
                 json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)
                 hist["rules"].append(st.get("rule", "")); made += 1
@@ -327,6 +368,7 @@ def main():
         req["done"] = (req.get("done", []) + [dict(r, used=today) for r in take])[-100:]
         json.dump(req, open(reqf, "w"), indent=1, ensure_ascii=False)
     hist["rules"] = hist["rules"][-300:]; hist["names"] = hist.get("names", [])[-200:]
+    for k in ("structures", "level_topics", "openers"): hist[k] = hist.get(k, [])[-50:]
     os.makedirs(os.path.dirname(HISTORY), exist_ok=True); json.dump(hist, open(HISTORY, "w"), indent=1)
     if made == 0: raise SystemExit("no stories generated")
 

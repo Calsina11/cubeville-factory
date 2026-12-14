@@ -27,6 +27,36 @@ def _impact(src, dst, z, dx, dy):
     im.resize((w, h), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch)).save(dst, quality=94)
 
 
+def _zoomblur(src, dst, z, blur):
+    """Zoom-through transition frame: centre zoom z (>= 1) plus a radial zoom blur (average of copies scaled up to
+    z * (1 + 0.12 * blur)), so the punch-in reads as speed, not as a crop."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(src).convert("RGB"); w, h = im.size
+    n = 1 if blur < 0.05 else 8
+    acc = None
+    for k in range(n):
+        zz = z * (1 + 0.12 * blur * k / max(1, n - 1))
+        cw, ch = w / zz, h / zz
+        a = np.asarray(im.resize((w, h), Image.BILINEAR if n > 1 else Image.BICUBIC,
+                                 box=((w - cw) / 2, (h - ch) / 2, (w + cw) / 2, (h + ch) / 2)), dtype=np.float32)
+        acc = a if acc is None else acc + a
+    Image.fromarray(np.clip(acc / n, 0, 255).astype(np.uint8)).save(dst, quality=94)
+
+
+def zoom_at(i, F, s, ZF):
+    """(zoom, blur) for frame i of F in shot s on a zoom-through cut, or None. Out: ease-in 1 -> 1.45 over the
+    last ZF frames; in: starts at 1.45 and eases out to 1 over the first ZF+2 frames (fast-in, soft landing)."""
+    if s.get("zoom_out") and i >= F - ZF:
+        p = (i - (F - ZF) + 1) / ZF
+        return 1 + 0.45 * p ** 2.2, p ** 1.5
+    ZI = ZF + 2
+    if s.get("zoom_in") and i < ZI:
+        p = 1 - i / ZI
+        return 1 + 0.45 * p ** 2.4, p ** 1.8
+    return None
+
+
 def impact_times(story, timeline, gap=1.4, t_min=0.8):
     """One 'hit' per line on its first emphasised word (the yellow caption word): t of the word start.
     Skips the first 0.8 s (the hook punch-in already hits there) and keeps hits >= 1.4 s apart."""
@@ -87,6 +117,7 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     fin = final_hit_time(story, timeline) if timeline else None
     if fin is not None: hits = [h for h in hits if abs(h - fin) > 0.9]      # the punchline slam replaces a nearby normal hit
     fps_i = int((shots[0].get("fps") if shots else 0) or 24); WF = max(3, round(fps_i * 0.14))   # = engine camera.whip_frames
+    ZF = max(3, round(fps_i * 0.17))      # zoom-through: frames before the cut (after it: ZF + 2)
     missing = [s["id"] for s in shots if not glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg"))]
     if len(missing) > max(2, len(shots) // 5):
         raise RuntimeError(f"too many missing shots: {missing}")
@@ -104,8 +135,10 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
             amt = 0.0     # whip-pan smear strength: ramps up into the cut and back down after it
             if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
             if s.get("whip_in") and i < WF: amt = max(amt, (1 - i / WF) ** 2)
-            hit = _impact_at((k - 1) / fps_i, hits, final=fin) if amt <= 0.05 else None
+            zm = zoom_at(i, F, s, ZF) if amt <= 0.05 else None
+            hit = _impact_at((k - 1) / fps_i, hits, final=fin) if amt <= 0.05 and not zm else None
             if amt > 0.05: _smear(fr, dst, amt)
+            elif zm and zm[0] > 1.003: _zoomblur(fr, dst, *zm)
             elif hit: _impact(fr, dst, *hit)
             else: os.symlink(os.path.abspath(fr), dst)
         last = frames[-1]
@@ -123,6 +156,10 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     whip_t = [s["start"] for s in shots[1:] if s.get("whip_in")]
     events = [(t, wh, 0.35) for t in cuts if t not in whip_t and rnd.random() < 0.35]
     events += [(max(0.0, t - WF / fps_i), wh, 0.55) for t in whip_t]     # every whip-pan gets its swish
+    zoom_t = [s["start"] for s in shots[1:] if s.get("zoom_in")]
+    events = [e for e in events if e[0] not in zoom_t]
+    events += [(max(0.0, t - ZF / fps_i), wh, 0.6) for t in zoom_t]      # zoom-through: swish into the cut...
+    events += [(t, os.path.join(workdir, "punch.wav"), 0.45) for t in zoom_t]   # ...and a soft thump as it lands
     events.append((0.0, wh, 0.5))      # sound hook: whoosh under the camera punch-in of the very first shot...
     events.append((0.36, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
     pu2 = os.path.join(workdir, "punch.wav")

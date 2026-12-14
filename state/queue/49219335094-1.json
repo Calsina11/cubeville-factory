@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49219335094",
  "idx": "1",
  "story_id": "2026-12-14-1",
@@ -34,5 +34,17 @@
  "share_line": "Send this to your friend who has zero aura when freezing \ud83d\udc12",
  "message_id": 12,
  "caption": "\ud83c\udfac <b>In this town, a stuffed monkey controls everyone \ud83d\udc35</b>\nRegla: Every morning the mayor throws a plush monkey and everyone freezes in its pose\n\u23f1 88s \u00b7 #1",
- "created": "2026-12-14T07:18:53Z"
+ "created": "2026-12-14T07:18:53Z",
+ "scheduled": "2026-12-14T09:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:14 (sin acceso a Telegram)",
+ "upload_response": {
+  "request_id": "cubeville-49219335094-1",
+  "job_id": "77c239090f1b4e40967172c492b5d544",
+  "post_id": null,
+  "success": true
+ }
 }

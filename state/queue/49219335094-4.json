@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49219335094",
  "idx": "4",
  "story_id": "2026-12-14-4",
@@ -35,5 +35,17 @@
  "share_line": "Send this to a friend who is too lazy to walk their own dog \ud83d\udc36",
  "message_id": 10,
  "caption": "\ud83c\udfac <b>In this town, everybody uses a clanker for everything \ud83e\udd16</b>\nRegla: Everybody has a clanker robot to live their life for them\n\u23f1 76s \u00b7 #4",
- "created": "2026-12-14T07:18:09Z"
+ "created": "2026-12-14T07:18:09Z",
+ "scheduled": "2026-12-14T10:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:14 (sin acceso a Telegram)",
+ "upload_response": {
+  "request_id": "cubeville-49219335094-4",
+  "job_id": "9256dfbd33504a7da524d5237acfe4ea",
+  "post_id": null,
+  "success": true
+ }
 }

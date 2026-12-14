@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49219335094",
  "idx": "5",
  "story_id": "2026-12-14-5",
@@ -37,5 +37,17 @@
  "share_line": "Send this to your friend who treats every snack like a stock.",
  "message_id": 11,
  "caption": "\ud83c\udfac <b>In this town, everybody is a day trader at 6 AM \ud83d\udcc8</b>\nRegla: Everybody is a day trader at six in the morning\n\u23f1 79s \u00b7 #5",
- "created": "2026-12-14T07:18:35Z"
+ "created": "2026-12-14T07:18:35Z",
+ "scheduled": "2026-12-14T12:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:14 (sin acceso a Telegram)",
+ "upload_response": {
+  "request_id": "cubeville-49219335094-5",
+  "job_id": "4a6951e08b504103a89ab9f363beeb6b",
+  "post_id": null,
+  "success": true
+ }
 }

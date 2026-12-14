@@ -1,0 +1,15 @@
+[render] s003 street/wide 47f in 227s
+[render] s006 street/closeup 46f in 233s
+[render] s013 kitchen/medium 72f in 442s
+[render] s014 beach/wide 36f in 163s
+[render] s017 kitchen/medium 40f in 239s
+[render] s024 street/low 48f in 233s
+[render] s025 street/closeup 48f in 276s
+[render] s033 park/crowd 54f in 320s
+[render] s036 street/closeup 47f in 241s
+[render] s042 kitchen/medium 60f in 358s
+[render] s043 kitchen/closeup 61f in 386s
+
+real	51m58.041s
+user	203m34.422s
+sys	0m42.497s

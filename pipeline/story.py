@@ -132,7 +132,7 @@ Return ONLY JSON:
   "youtube_title": "<max 70 chars, starts with 'In this town', may end with one emoji>",
   "description": "<hook sentence + 1 line that makes people comment, no hashtags here>",
   "hashtags": ["6-8 specific hashtags for THIS story's topic, lowercase, e.g. #larping #nonchalant #gymtok"],
-  "first_comment": "<short question to the viewers that invites replies, e.g. 'Would you survive in this town? 👇'>",
+  "first_comment": "<a 'Which…' or 'What…' question with 2-3 CONCRETE options taken from THIS story, so replying takes one word, e.g. 'Which neighbour are you: the 200X guy or the one at 15,000? 👇' or 'What rule would break you first: no talking or no sitting? 👇'. Never a yes/no question, never 'comment below'>",
   "share_line": "<1 short line that makes people SEND the video to a friend, tied to this story, e.g. 'Send this to your friend who never stops eating 🍔'>",
   "tags": ["5-8 tags"],
   "festive": false,

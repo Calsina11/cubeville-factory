@@ -104,3 +104,11 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 - Verificado solo hasta guion + narración en ci-test 49254390057 (Gemini: "eye contact costs a holiday gift", 24 frases, 73,5 s); el render de ese run seguía en curso al cerrar.
 - 2026-12-14 11:20 · Bernat: el primer guion "absurd" (regalos por mirar) era demasiado exagerado. Ajuste: una sola regla simple, chistes que se deducen de ella, frases de máx. 10 palabras, como mucho UN número enorme por historia; peso 5 → 3. Los números exagerados en cadena quedan solo para "levels", donde son el formato.
 - 2026-12-14 11:25 · Bernat pide temas de dinero: 6 temas "money: …" añadidos a THEMES; la petición "cada vez que dicen tu nombre ganas 1 dólar" pasa a ser la primera de la cola con sus detalles (alcalde rico llamado "Okay", narrador con nombre raro, lo pone de moda al final).
+
+## 2026-12-14 (09:40-11:00 UTC, ejecución programada)
+- **Rama `walkers` mergeada** (paseantes en playa/parque + última frase física): revisado el vídeo del ci-test 49221891073 (83 s), sin atravesar nada.
+- **Paseantes en la calle**, el set más usado (`sets.py`): farolas y semáforo al bordillo (y=13,75), árboles de la acera del fondo fuera de |x|<10, `strolls` y=16,2 delante de las tiendas. `director.py`: la velocidad del paseante se limita a lo que cabe en el tramo (y se descarta si saldría < 1,3 m/s). `stress_test.py` acepta `CV_STRESS_SETS=street` y cuenta paseantes. Auditoría: calle 24 planos → 0 intersecciones, 22 paseantes en 19 planos; 120 planos de todos los sets → 0 intersecciones, 0 cámaras comprometidas.
+- **Golpe final del remate** (`assemble.py` `final_hit_time`): en la palabra clave de la última frase, zoom 13 % + sacudida 13 px que se apaga en 0,55 s, con boom y thump dentro del hueco de la música. Coste de render 0.
+- Prueba: ci-test 49257534397 (tema forzado en la calle, "pet rock", estructura underdog, 71,5 s), trozos de 32-48 min, montaje OK; fotogramas revisados. Mergeado a main.
+- Hemeroteca: 6 fichas (originalidad Shorts 1-oct-2026, "flattening" a 30 días, recopilaciones largas, aura battles, Blender 5.3 sin mejoras para CPU, variante terror). Cola: "aura battles" (levels).
+- Aprobaciones: autoaprobación activa; 8 vídeos programados. Cron: 0 ejecuciones "schedule".

@@ -68,7 +68,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 ## Nota 2026-12-14 07:20 (ejecución programada)
 - [ ] **SIGUIENTE EJECUCIÓN, LO PRIMERO**: revisar ci-test 49221891073 (rama ci-test = `walkers` + tema de prueba playa/parque). Si OK y los fotogramas de playa/parque muestran paseantes sin atravesar nada → merge de la rama `walkers` (NO de ci-test, que lleva un tema de prueba en requests.json) a main. Si sigue en cola o falló por runners, relanzar `git push -f origin walkers:ci-test` cuando no haya tanda en marcha.
 - [ ] CI vs tandas: el plan gratuito da 20 trabajos simultáneos y una tanda usa 21 (write + 5×4 render) → un ci-test lanzado durante una tanda espera ~1 h. Lanzar ci-test fuera de 05:17-07:30 y 13:17-15:30 UTC, o bajar la tanda a 4 trozos por historia cuando haya ci-test.
-- [ ] Paseantes en la calle (el set más usado): la acera del fondo no deja 4,1 m libres (farolas y=14,2, árboles y=16,4, toldos de tienda a 2,75 m en y=17,55; el personaje mide 3,8 m con brazos). Opción: rehacer esa acera (farolas al bordillo y=13,2, árboles entre casas) y abrir `strolls` y=15,5 con |x|<7. También piscina y supermercado (pasillo del fondo).
+- [x] (14-dic 11:00, hecho: farolas y semáforo al bordillo y=13,75, árboles fuera de |x|<10, `strolls` y=16,2 con |x|<7,5; pendiente piscina y supermercado) Paseantes en la calle (el set más usado): la acera del fondo no deja 4,1 m libres (farolas y=14,2, árboles y=16,4, toldos de tienda a 2,75 m en y=17,55; el personaje mide 3,8 m con brazos). Opción: rehacer esa acera (farolas al bordillo y=13,2, árboles entre casas) y abrir `strolls` y=15,5 con |x|<7. También piscina y supermercado (pasillo del fondo).
 - [ ] (hemeroteca 14-dic) Vídeo de fin de año "every month has a rule" ANTES del 20-dic (trend "A random day in…", ventana navideña 1-20 dic).
 - [ ] (hemeroteca 14-dic) Transición "wait, let me wipe the lens" (mano/paño tapa la cámara = corte), trend de diciembre (que.es).
 - [ ] (hemeroteca 14-dic) Reels decide en ~1,4 s y >50 % sin sonido: comprobar que el gancho se entiende en mudo (subtítulo desde 0,0 s).
@@ -79,3 +79,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca) story.py: callback obligatorio (objeto concreto en la frase 2 que vuelve en la última) — script_patterns.md.
 - [ ] (hemeroteca) produce.yml: `git config user.email` → `41898282+github-actions[bot]@users.noreply.github.com` (bot@users.noreply.github.com es una cuenta real ajena, "bot"; posible causa del cron muerto junto con "claude").
 - [ ] (hemeroteca) Programación de subidas: 17-20 h Madrid, preferencia jue-sáb; reservar los mejores para 19-20 y 26-27 dic (posting_and_growth.md).
+
+## Nota 2026-12-14 11:00 (ejecución programada)
+- [x] Golpe final del remate (zoom 13 %, sacudida 13 px, 0,55 s, boom + thump en el hueco de la música). Pendiente: variante para "silence".
+- [ ] PROPS DE HISTORIA: en el ci-test 49257534397 (mascotas-piedra) no aparece ninguna piedra: el guion pide objetos que el motor no tiene. Añadir props genéricos frecuentes (piedra con correa, mascota, caja, cartel con número) y que story.py solo ofrezca/elija props existentes en las frases clave.
+- [ ] (hemeroteca 14-dic) Recopilación larga semanal "Cubeville Stories Compilation #N" concatenando Shorts ya hechos (coste de render 0) cuando haya 30-40 publicados (canal TeamDeam: 281K vistas en 18 días con una de 22 min).
+- [ ] (hemeroteca 14-dic) repost.py: re-montar con cambios reales (otro titular/primer plano/música), nunca re-subir el mismo archivo (originalidad Shorts 1-oct-2026).
+- [ ] CRON: sigue 0 ejecuciones "schedule" a las 09:40 UTC. La tanda de las 13:17 UTC hay que lanzarla por workflow_dispatch (la ejecución de las 13:37 UTC de esta tarea).

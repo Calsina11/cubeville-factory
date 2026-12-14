@@ -1,0 +1,16 @@
+[render] s002 street/closeup 54f in 320s
+[render] s007 kitchen/closeup 39f in 259s
+[render] s018 supermarket/closeup 50f in 340s
+[render] s024 snow/medium 45f in 264s
+[render] s026 stage/closeup 44f in 345s
+[render] s028 street/medium 39f in 211s
+[render] s036 stage/wide 38f in 264s
+[render] s038 stage/top 43f in 263s
+[render] s040 stage/closeup 38f in 291s
+[render] s043 stage/crowd 54f in 331s
+[render] s045 street/low 44f in 234s
+[render] s046 street/closeup 45f in 283s
+
+real	56m46.495s
+user	222m18.167s
+sys	0m47.207s

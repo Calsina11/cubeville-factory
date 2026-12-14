@@ -67,3 +67,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca 14-dic) Vídeo de fin de año "every month has a rule" ANTES del 20-dic (trend "A random day in…", ventana navideña 1-20 dic).
 - [ ] (hemeroteca 14-dic) Transición "wait, let me wipe the lens" (mano/paño tapa la cámara = corte), trend de diciembre (que.es).
 - [ ] (hemeroteca 14-dic) Reels decide en ~1,4 s y >50 % sin sonido: comprobar que el gancho se entiende en mudo (subtítulo desde 0,0 s).
+
+## Nota 2026-12-14 07:50 (ejecución programada, turno ocupado → solo hemeroteca)
+- [ ] (hemeroteca) `render_settings`: probar `denoising_prefilter='ACCURATE'` en interior con caras y medir coste; no activar semilla animada sin comparar 4 fotogramas (render_techniques.md, "Denoise en animación").
+- [ ] (hemeroteca) actions.py: anticipación (agacharse 3-4 fot.), squash & stretch del bloque en despegue/aterrizaje y desfase de 2-3 fot. brazos/cabeza (render_techniques.md).
+- [ ] (hemeroteca) story.py: callback obligatorio (objeto concreto en la frase 2 que vuelve en la última) — script_patterns.md.
+- [ ] (hemeroteca) produce.yml: `git config user.email` → `41898282+github-actions[bot]@users.noreply.github.com` (bot@users.noreply.github.com es una cuenta real ajena, "bot"; posible causa del cron muerto junto con "claude").
+- [ ] (hemeroteca) Programación de subidas: 17-20 h Madrid, preferencia jue-sáb; reservar los mejores para 19-20 y 26-27 dic (posting_and_growth.md).

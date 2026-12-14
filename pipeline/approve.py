@@ -169,10 +169,41 @@ def main():
                     reply_markup={"inline_keyboard": [[{"text": "✅ Reintentar", "callback_data": f"ok|{key}"},
                                                        {"text": "❌ Descartar", "callback_data": f"no|{key}"}]]})
             print("[approve] error", e)
+    autoapprove(st, q)
     for it in q["items"].values():
         json.dump(it, open(os.path.join(QDIR, f"{it['run_id']}-{it['idx']}.json"), "w"), indent=1)
     tg.save_state(st)
     print(f"[approve] processed {len(ups)} updates")
+
+
+def autoapprove(st, q):
+    """Bernat can authorise in chat to publish pending videos without Telegram: state/autoapprove.json
+    {"until": "<UTC ISO>", "by": "..."} -> every PENDING item is scheduled as if ✅ was tapped, until that time."""
+    import datetime as dt
+    p = os.path.join(ROOT, "state", "autoapprove.json")
+    if not os.path.exists(p): return
+    cfg = json.load(open(p))
+    until = dt.datetime.fromisoformat(cfg["until"].replace("Z", "+00:00"))
+    if dt.datetime.now(dt.timezone.utc) > until: return
+    chat = tg.chat_id(st)
+    for key, item in q["items"].items():
+        if item["status"] != "pending": continue
+        try:
+            video = fetch_video(item["run_id"], item["idx"])
+            when = next_slot(q)
+            res = upload(item, video, when)
+            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=platforms(),
+                        auto_approved=cfg.get("by", "chat"),
+                        upload_response={k: res.get(k) for k in ("request_id", "job_id", "post_id", "success")})
+            local = when.astimezone(ZoneInfo("Europe/Madrid"))
+            note = f"\n\n✅ <b>Autoaprobado</b> (lo autorizaste en el chat) · programado {local:%d/%m %H:%M} (hora España)"
+            try:
+                if item.get("message_id"): tg.edit_caption(chat, item["message_id"], item["caption"] + note)
+            except Exception as e:
+                print("[auto] caption edit failed", e)
+            print(f"[auto] scheduled {key} at {when}")
+        except Exception as e:
+            item["status"] = "error"; item["error"] = str(e)[:500]; print("[auto] error", key, e)
 
 
 def loop(minutes):

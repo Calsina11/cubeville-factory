@@ -1,0 +1,1013 @@
+{
+ "rule": "Everybody has a visible dance level badge on screen",
+ "names": [
+  "Milo",
+  "Officer Vance",
+  "Chef Leo",
+  "Mayor Flynn",
+  "Grandma Yumi"
+ ],
+ "headline": "MY DANCE LEVEL WAS ZERO",
+ "youtube_title": "In this town, everybody has a dance level \ud83d\udd7a",
+ "description": "I went from level zero to breaking the master scanner. Who has the highest level in your friend group?\n\n#shorts #inthistown #indancetown #dancelevel #auramaxxing #lockedin #powerscaling #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#indancetown",
+  "#dancelevel",
+  "#auramaxxing",
+  "#lockedin",
+  "#powerscaling",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which dance level character are you: Officer Vance at 12,000 or Mayor Flynn at 900 Billion? \ud83d\udc47",
+ "share_line": "Send this to a friend who claims they have level infinity dance moves \ud83d\udc83",
+ "tags": [
+  "dance level",
+  "in this town",
+  "power scaling",
+  "viral shorts",
+  "deadpan humor",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "upbeat",
+ "cast": {
+  "milo": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#FF5733",
+    "pants": "#3357FF",
+    "hat_style": "cap",
+    "hat": "#FFFF33",
+    "hair": "#4A2E2B",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "vance": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1B3B6F",
+    "pants": "#1B3B6F",
+    "hat_style": "cap",
+    "hat": "#1B3B6F",
+    "hair": "#000000",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "leo": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#333333",
+    "hat_style": "chef",
+    "hat": "#FFFFFF",
+    "hair": "#663300",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "flynn": {
+   "kind": "person",
+   "look": {
+    "shirt": "#330066",
+    "pants": "#330066",
+    "hat_style": "tophat",
+    "hat": "#1A0033",
+    "hair": "#CCCCCC",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "yumi": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#993366",
+    "pants": "#666666",
+    "hat_style": "none",
+    "hat": "#000000",
+    "hair": "#FFFFFF",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody has a dance level.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "DANCELEVEL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mine was zero.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "0"
+   }
+  },
+  {
+   "text": "My little cousin Milo? Level fifty.",
+   "delivery": "deadpan explanation",
+   "emph": [
+    "FIFTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "happy",
+      "look": {
+       "shirt": "#FF5733",
+       "pants": "#3357FF",
+       "hat_style": "cap",
+       "hat": "#FFFF33",
+       "hair": "#4A2E2B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "clap",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "music"
+     ],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "50"
+   }
+  },
+  {
+   "text": "Officer Vance? Twelve thousand.",
+   "delivery": "building up excitement",
+   "emph": [
+    "TWELVETHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "spin",
+      "expr": "smug",
+      "look": {
+       "shirt": "#1B3B6F",
+       "pants": "#1B3B6F",
+       "hat_style": "cap",
+       "hat": "#1B3B6F",
+       "hair": "#000000",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "12,000"
+   }
+  },
+  {
+   "text": "Chef Leo? Eight hundred million.",
+   "delivery": "astonished",
+   "emph": [
+    "EIGHTHUNDREDMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "grin",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#333333",
+       "hat_style": "chef",
+       "hat": "#FFFFFF",
+       "hair": "#663300",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "800,000,000"
+   }
+  },
+  {
+   "text": "Mayor Flynn? Nine hundred billion.",
+   "delivery": "shocked emphasis",
+   "emph": [
+    "NINEHUNDREDBILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "smug",
+      "prop": "microphone",
+      "look": {
+       "shirt": "#330066",
+       "pants": "#330066",
+       "hat_style": "tophat",
+       "hat": "#1A0033",
+       "hair": "#CCCCCC",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "900,000,000,0"
+   }
+  },
+  {
+   "text": "Grandma Yumi? Nobody knows. The scanner exploded.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "EXPLODED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "grin",
+      "look": {
+       "shirt": "#993366",
+       "pants": "#666666",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#FFFFFF",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "pull",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "ERROR"
+   }
+  },
+  {
+   "text": "The town scanner displayed my zero on the big screen.",
+   "delivery": "humiliated tone",
+   "emph": [
+    "BIGSCREEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "point",
+      "expr": "laugh",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Everyone pointed and laughed.",
+   "delivery": "sad deadpan",
+   "emph": [
+    "LAUGHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I was completely cooked.",
+   "delivery": "dramatic confession",
+   "emph": [
+    "COOKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I locked in.",
+   "delivery": "determined, energetic",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "nod",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Day one: breakdancing in the kitchen.",
+   "delivery": "fast pace narration",
+   "emph": [
+    "BREAKDANCING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "spin",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": [
+      "music"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Day two: moonwalking through the supermarket.",
+   "delivery": "escalating excitement",
+   "emph": [
+    "MOONWALKING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "95,000"
+   }
+  },
+  {
+   "text": "Day three: hitting the robot in the gym for ten hours.",
+   "delivery": "proud and fast",
+   "emph": [
+    "TENHOURS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "dance",
+      "expr": "wink"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "4,000,000"
+   }
+  },
+  {
+   "text": "Day four: backflipping on top of a moving bus.",
+   "delivery": "intense building voice",
+   "emph": [
+    "BACKFLIPPING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "750,000,000"
+   }
+  },
+  {
+   "text": "Day five: aura maxing with salsa in the snow.",
+   "delivery": "smug and confident",
+   "emph": [
+    "AURAMAXING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "spin",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles",
+      "snow"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "999,000,000,0"
+   }
+  },
+  {
+   "text": "The annual city dance contest arrived.",
+   "delivery": "dramatic intro to climax",
+   "emph": [
+    "CONTEST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I stepped up onto the main stage.",
+   "delivery": "cool under pressure",
+   "emph": [
+    "MAINSTAGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Flynn aimed the grand scanner right at me.",
+   "delivery": "tense narration",
+   "emph": [
+    "GRANDSCANNER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "point",
+       "expr": "angry",
+       "look": {
+        "shirt": "#330066",
+        "pants": "#330066",
+        "hat_style": "tophat",
+        "hat": "#1A0033",
+        "hair": "#CCCCCC",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Silence.",
+   "delivery": "dead silent beat",
+   "emph": [
+    "SILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "???"
+   }
+  },
+  {
+   "text": "The scanner smoked and buzzed.",
+   "delivery": "whispered tension",
+   "emph": [
+    "SMOKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "look": {
+       "shirt": "#330066",
+       "pants": "#330066",
+       "hat_style": "tophat",
+       "hat": "#1A0033",
+       "hair": "#CCCCCC",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "???"
+   }
+  },
+  {
+   "text": "My level jumped to infinity.",
+   "delivery": "triumphant shout",
+   "emph": [
+    "INFINITY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DANCE LVL",
+    "value": "INFINITY"
+   }
+  },
+  {
+   "text": "The entire town stared in disbelief.",
+   "delivery": "amazed tone",
+   "emph": [
+    "DISBELIEF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Golden sparkles rained down.",
+   "delivery": "excited revelation",
+   "emph": [
+    "SPARKLES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "confetti",
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I was officially the supreme dancer.",
+   "delivery": "proud and deadpan",
+   "emph": [
+    "SUPREMEDANCER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "bow",
+      "expr": "smug",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My battery pack exploded two minutes later.",
+   "delivery": "ultra deadpan punchline",
+   "emph": [
+    "EXPLODED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "facepalm",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "levels",
+ "id": "2026-12-14-1",
+ "theme": "talent shows",
+ "model": "gemini-3.6-flash"
+}

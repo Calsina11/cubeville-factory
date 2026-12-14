@@ -1,0 +1,11 @@
+[render] s001 classroom/medium 57f in 374s
+[render] s009 street/profile 57f in 292s
+[render] s013 street/wide 51f in 276s
+[render] s017 street/medium 49f in 272s
+[render] s020 city/closeup 41f in 326s
+[render] s022 city/medium 48f in 378s
+[render] s024 city/closeup 53f in 422s
+
+real	38m59.519s
+user	152m47.975s
+sys	0m29.773s

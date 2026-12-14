@@ -1,0 +1,9 @@
+[render] s000 city/full 48f in 304s
+[render] s004 bedroom/medium 67f in 455s
+[render] s008 bedroom/medium 52f in 336s
+[render] s017 stage/closeup 43f in 346s
+[render] s021 street/medium 46f in 312s
+
+real	29m12.265s
+user	114m28.215s
+sys	0m21.104s

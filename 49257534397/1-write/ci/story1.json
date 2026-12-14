@@ -1,0 +1,864 @@
+{
+ "rule": "everybody walks a pet rock down main street",
+ "names": [
+  "Jax",
+  "Callum",
+  "Gretchen"
+ ],
+ "headline": "NOBODY WALKS NORMAL PETS HERE",
+ "youtube_title": "In this town everybody walks a pet rock \ud83e\udea8",
+ "description": "In this town everybody walks a pet rock down Main Street. What level is your pet rock?\n\n#shorts #inthistown #inthistownpetrockmainstreetshortsviralnonchalantaura #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#inthistownpetrockmainstreetshortsviralnonchalantaura",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What level would your pet rock be? \ud83d\udc47",
+ "share_line": "Send this to a friend who would try to walk a boulder on a rope \ud83e\udea8",
+ "tags": [
+  "in this town",
+  "pet rock",
+  "main street",
+  "funny shorts",
+  "comedy story",
+  "narrator",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "silly",
+ "lines": [
+  {
+   "text": "In this town, everybody walks their pet rock down Main Street.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODY",
+    "MAINSTREET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Jax walks his level ten pebble on a pink silk ribbon.",
+   "delivery": "deadpan narration",
+   "emph": [
+    "LEVELTEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "look": {
+       "shirt": "#1e90ff",
+       "pants": "#333333",
+       "hat_style": "cap",
+       "hat": "#ff69b4",
+       "hair": "#4a2e12",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ROCK LVL",
+    "value": "10"
+   }
+  },
+  {
+   "text": "Callum drags a level five hundred boulder with a heavy tractor chain.",
+   "delivery": "deadpan escalation",
+   "emph": [
+    "FIVEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#ff4500",
+       "pants": "#111111",
+       "hat_style": "beanie",
+       "hat": "#222222",
+       "hair": "#111111",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 5,
+      "action": "point",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ROCK LVL",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Gretchen walks a level nine thousand meteor that melts the crosswalk.",
+   "delivery": "deadpan, absolute absurdity",
+   "emph": [
+    "NINETHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#9370db",
+       "pants": "#222222",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#ff007f",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 7,
+      "action": "scared",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ROCK LVL",
+    "value": "9,000"
+   }
+  },
+  {
+   "text": "Twelve years. Zero rocks.",
+   "delivery": "dramatic countdown tone",
+   "emph": [
+    "TWELVEYEARS",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My pockets were empty and my town aura was totally cooked.",
+   "delivery": "deadpan sorrow",
+   "emph": [
+    "COOKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "cry"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I needed a pet rock to mog the entire block.",
+   "delivery": "determined, building up",
+   "emph": [
+    "MOG"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "nod",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I found a sharp piece of black obsidian right by the sewer grate.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "BLACKOBSIDIAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "sneak",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I tied my sneaker lace to it and locked in.",
+   "delivery": "determined, focused",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The grind on Main Street was relentless.",
+   "delivery": "intense, fast-paced",
+   "emph": [
+    "RELENTLESS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Drag. Drag. Drag.",
+   "delivery": "rhythmic chant, intense",
+   "emph": [
+    "DRAG",
+    "DRAG"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I pulled my rock past the hardware store.",
+   "delivery": "rapid montage narration",
+   "emph": [
+    "HARDWARESTORE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I scraped it down the far pavement in the pouring rain.",
+   "delivery": "dramatic, gritty",
+   "emph": [
+    "POURINGRAIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "run",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I trained its non-existent brain for ninety days straight.",
+   "delivery": "smug, proud",
+   "emph": [
+    "NINETYDAYS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then came the Annual Main Street Pet Rock Championship.",
+   "delivery": "epic event hype",
+   "emph": [
+    "CHAMPIONSHIP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Eighty thousand spectators packed the far sidewalks.",
+   "delivery": "excited, building anticipation",
+   "emph": [
+    "EIGHTYTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SPECTATORS",
+    "value": "80,000"
+   }
+  },
+  {
+   "text": "Gretchen burned through two stop signs with her meteor.",
+   "delivery": "dramatic flare",
+   "emph": [
+    "TWOSTOPSIGNS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "look": {
+       "shirt": "#9370db",
+       "pants": "#222222",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#ff007f",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 8,
+      "action": "scared",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Callum crushed three ice cream trucks with his boulder.",
+   "delivery": "matter-of-fact escalation",
+   "emph": [
+    "THREETRUCKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "angry",
+      "look": {
+       "shirt": "#ff4500",
+       "pants": "#111111",
+       "hat_style": "beanie",
+       "hat": "#222222",
+       "hair": "#111111",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 9,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The judges stared as I stepped onto the asphalt.",
+   "delivery": "tense, dramatic",
+   "emph": [
+    "ASPHALT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My obsidian rock leveled up to one million.",
+   "delivery": "triumphant peak",
+   "emph": [
+    "ONEMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "sparkles",
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ROCK LVL",
+    "value": "1,000,000"
+   }
+  },
+  {
+   "text": "Dead silence.",
+   "delivery": "deadpan whisper",
+   "emph": [
+    "DEADSILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Gretchen's meteor instantly stopped glowing.",
+   "delivery": "deadpan callback",
+   "emph": [
+    "STOPPEDGLOWING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "look": {
+       "shirt": "#9370db",
+       "pants": "#222222",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#ff007f",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 6,
+      "action": "point",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I won the grand trophy and a lifetime supply of leash rope.",
+   "delivery": "smug victory speech",
+   "emph": [
+    "GRANDTROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town abandoned their rocks for pet pebbles.",
+   "delivery": "deadpan town shift",
+   "emph": [
+    "PEBBLES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And my obsidian rock holds my leash.",
+   "delivery": "flat, deadpan punchline",
+   "emph": [
+    "HOLDSMYLEASH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-14-1",
+ "theme": "everybody walks their pet rock down main street",
+ "model": "gemini-3.6-flash"
+}

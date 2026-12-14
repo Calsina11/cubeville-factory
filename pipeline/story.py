@@ -220,6 +220,8 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                 txt = r["candidates"][0]["content"]["parts"][0]["text"]
                 txt = re.sub(r"^```(json)?|```$", "", txt.strip())
                 out = json.loads(txt)
+                if isinstance(out, list) and out and isinstance(out[0], dict): out = out[0]     # some models wrap the story in a list
+                if not isinstance(out, dict): raise ValueError("model returned no JSON object")
                 if isinstance(out, dict):
                     out["structure"] = sname
                     if sname == "levels": out["level_topic"] = topic

@@ -1,0 +1,12 @@
+[render] s003 park/medium 69f in 315s
+[render] s004 street/low 62f in 335s
+[render] s009 city/ots 45f in 319s
+[render] s016 gym/low 44f in 293s
+[render] s019 bus/medium 40f in 287s
+[render] s024 stage/ots 39f in 256s
+[render] s026 stage/closeup 59f in 462s
+[render] s028 stage/low 54f in 336s
+
+real	43m23.464s
+user	170m5.560s
+sys	0m33.485s

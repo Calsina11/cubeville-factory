@@ -45,9 +45,30 @@ def impact_times(story, timeline, gap=1.4, t_min=0.8):
     return out
 
 
-def _impact_at(t, hits, dur=0.32):
-    """(zoom, shake_x, shake_y) at time t: 2-frame snap in, then an eased decay; shake = two non-multiple sines."""
+def final_hit_time(story, timeline):
+    """The punchline 'slam': first emphasised word of the last spoken line (or its last word). None if too short."""
+    import re
+    segs = [s for s in timeline if not s.get("silence") and s.get("words")]
+    if len(segs) < 3: return None
+    seg = segs[-1]
+    line = story["lines"][seg["i"]] if seg["i"] < len(story["lines"]) else {}
+    emph = {re.sub(r"[^A-Z0-9]", "", e.upper()) for e in line.get("emph", [])} - {""}
+    for w in seg["words"]:
+        key = re.sub(r"[^A-Z0-9]", "", w["w"].upper())
+        if key and (key in emph or any(len(e) > 2 and len(key) > 2 and (key.startswith(e) or e.startswith(key)) for e in emph)):
+            return w["start"]
+    return seg["words"][-1]["start"]
+
+
+def _impact_at(t, hits, dur=0.32, final=None):
+    """(zoom, shake_x, shake_y) at time t: 2-frame snap in, then an eased decay; shake = two non-multiple sines.
+    The final punchline gets a bigger, longer slam (13 % zoom, 13 px shake, 0.55 s) easing out slowly."""
     import math
+    if final is not None and 0 <= t - final < 0.55:
+        d = t - final
+        env = min(1.0, d / 0.05) if d < 0.05 else 1 - ((d - 0.05) / 0.5) ** 0.7
+        sh = 13.0 * (1 - d / 0.55) ** 2
+        return 1 + 0.13 * env, sh * math.sin(d * 67.0), sh * 0.7 * math.sin(d * 109.0 + 0.7)
     for ti in hits:
         d = t - ti
         if 0 <= d < dur:
@@ -63,6 +84,8 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     for f in glob.glob(os.path.join(seq, "*.jpg")): os.remove(f)
     k = 0; last = None
     hits = impact_times(story, timeline) if timeline else []
+    fin = final_hit_time(story, timeline) if timeline else None
+    if fin is not None: hits = [h for h in hits if abs(h - fin) > 0.9]      # the punchline slam replaces a nearby normal hit
     fps_i = int((shots[0].get("fps") if shots else 0) or 24); WF = max(3, round(fps_i * 0.14))   # = engine camera.whip_frames
     missing = [s["id"] for s in shots if not glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg"))]
     if len(missing) > max(2, len(shots) // 5):
@@ -81,7 +104,7 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
             amt = 0.0     # whip-pan smear strength: ramps up into the cut and back down after it
             if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
             if s.get("whip_in") and i < WF: amt = max(amt, (1 - i / WF) ** 2)
-            hit = _impact_at((k - 1) / fps_i, hits) if amt <= 0.05 else None
+            hit = _impact_at((k - 1) / fps_i, hits, final=fin) if amt <= 0.05 else None
             if amt > 0.05: _smear(fr, dst, amt)
             elif hit: _impact(fr, dst, *hit)
             else: os.symlink(os.path.abspath(fr), dst)
@@ -104,6 +127,8 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     events.append((0.36, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
     pu2 = os.path.join(workdir, "punch.wav")
     events += [(t, pu2, 0.32) for t in hits]     # soft thump under every impact punch (key word)
+    if fin is not None:                          # punchline slam: deep boom + thump, in the music drop-out
+        events += [(fin, bo, 0.75), (fin, pu2, 0.6)]
     from captions import badge_land_times
     events += [(t, di, 0.42) for t in badge_land_times(story, timeline)]     # level-up ding when a badge number lands
     for seg in timeline:

@@ -50,10 +50,10 @@ def set_street(sc, B, time="day", seed=0, opts=None):
         K.house(B, (x + w / 2, 21.2, 0), w=w, d=5.5, h=h, wall=walls[i % 7], roof=roofs[(i * 2 + 1) % 6], night=night and i % 2 == 0, rnd=rnd,
                 shop=PAL[i % 6] if rnd.random() < 0.4 else None)
         x += w + rnd.uniform(0.6, 1.6); i += 1
-    for k, tx in enumerate((-26, -17, -9, 9, 18, 27)):
+    for k, tx in enumerate((-27, -19, -11.5, 11.5, 19, 27)):      # no tree in |x| < 10: room for passers-by
         K.tree(B, (tx + rnd.uniform(-1, 1), 16.4, 0), rnd.uniform(0.9, 1.2), rnd=rnd)
-    for tx in (-13.5, -4.6, 4.6, 13.5): K.lamp_post(B, (tx, 14.2, 0), night=night, light=abs(tx) < 6)
-    K.traffic_light(B, (3.9, 13.9, 0), night)
+    for tx in (-13.5, -4.6, 4.6, 13.5): K.lamp_post(B, (tx, 13.75, 0), night=night, light=abs(tx) < 6)      # at the kerb
+    K.traffic_light(B, (3.9, 13.75, 0), night)
     K.hydrant(B, (-5.4, 1.3, 0)); K.mailbox(B, (5.6, 4.7, 0), PAL[seed % 6]); K.trash_can(B, (8.6, 1.4, 0)); K.bench(B, (-9.5, 4.6, 0))
     K.car(B, (-10.5 - rnd.uniform(0, 4), 12.3, 0), PAL[(seed + 1) % 6], night=night); K.car(B, (11 + rnd.uniform(0, 5), 6.7, 0), PAL[(seed + 4) % 6], rz=math.pi, night=night)
     traffic = None
@@ -67,7 +67,8 @@ def set_street(sc, B, time="day", seed=0, opts=None):
     for hx_, hw in ((-15, PAL[2]), (15, PAL[0])): K.house(B, (hx_, -17, 0), w=7, d=6, h=4.6, wall=walls[(seed + 3) % 7], roof=roofs[seed % 6], rz=math.pi, night=night, rnd=rnd)
     _sky_dressing(B, rnd, time)
     z = 0.06
-    return dict(hero=(0, 2.8, z), zone=[(-11, 11, 3.2, 16.5, z)], lanes=[(0, 14.8, 0, 0.8)], wide=(0, 9, 2.5), ambient=_amb(time), traffic=traffic)
+    return dict(hero=(0, 2.8, z), zone=[(-11, 11, 3.2, 16.5, z)], lanes=[(0, 14.8, 0, 0.8)], wide=(0, 9, 2.5), ambient=_amb(time), traffic=traffic,
+                strolls=[(16.2, -7.5, 7.5, 0.0)])      # passers-by on the far pavement, in front of the shops
 
 
 def set_park(sc, B, time="day", seed=0, opts=None):

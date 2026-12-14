@@ -17,6 +17,8 @@ def random_spec(rnd, i):
     MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
     PROPS = [None, None, "phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones", "balloon", "icecream",
              "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom"]
+    only = [x for x in os.environ.get("CV_STRESS_SETS", "").split(",") if x]      # e.g. CV_STRESS_SETS=street,beach
+    if only: SETS = only
     s = dict(set=SETS[i % len(SETS)], time=rnd.choice(["day", "sunset", "night", "indoor"]), frames=rnd.choice([30, 44, 58]), fps=rnd.choice([24, 30]), seed=rnd.randint(0, 9999),
              set_seed=rnd.randint(0, 996), id=f"t{i:03d}", start=rnd.uniform(0, 60), hook=rnd.random() < 0.1,
              hero=dict(action=rnd.choice(ACTS), expr="happy", prop=rnd.choice(PROPS)),
@@ -38,7 +40,7 @@ def main():
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 2
     rnd = random.Random(seed); tmp = tempfile.mkdtemp(prefix="cv_stress_")
     specs = [random_spec(rnd, i) for i in range(n)]
-    procs = []; bad = 0; costly = 0; crashed = 0
+    procs = []; bad = 0; costly = 0; crashed = 0; walkers = [0, 0]
     def reap(p, s, d):
         nonlocal bad, costly, crashed
         out = p.communicate()[0]
@@ -49,12 +51,13 @@ def main():
         if r["found"]: bad += 1; print("HIT ", tag, r["found"][:6])
         elif r["info"]["camera"][2] > 0: costly += 1; print("CAM ", tag)
         if r["info"]["notes"]: print("note", tag, r["info"]["notes"])
+        walkers[0] += r["info"].get("walkers", 0) or 0; walkers[1] += 1 if r["info"].get("walkers") else 0
     for i, s in enumerate(specs):
         d = os.path.join(tmp, s["id"]); os.makedirs(d); p = os.path.join(d, "spec.json"); json.dump(s, open(p, "w"))
         procs.append((subprocess.Popen([sys.executable, os.path.join(HERE, "director.py"), p, d, "--audit"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True), s, d))
         if len(procs) >= jobs: reap(*procs.pop(0))
     for pr in procs: reap(*pr)
-    print(f"[stress] {n} shots: {bad} with intersections, {costly} with a compromised camera, {crashed} crashed  (specs in {tmp})")
+    print(f"[stress] {n} shots: {bad} with intersections, {costly} with a compromised camera, {crashed} crashed, {walkers[0]} passers-by in {walkers[1]} shots  (specs in {tmp})")
     sys.exit(1 if (bad or crashed) else 0)
 
 

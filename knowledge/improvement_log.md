@@ -64,3 +64,9 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 - approve.yml: cron `7,27,47 * * * *` (cada 20 min, fuera de :00/:10) en vez de `*/10`, que no se ha disparado nunca (0 ejecuciones "schedule" a 13-dic 23:38 UTC).
 - Prueba: ci-test 49180401804 OK (historia de 79 s, mood "epic", render 39-80 min por trozo por runners lentos; no afecta al cambio, que es solo de audio).
 
+
+## 2026-12-14 (03:15 UTC, ejecución programada)
+- **Transiciones whip-pan**: `plan.py` elige 1-3 cambios de frase por vídeo (nunca el gancho, silencios ni el remate); `camera.py` barre solo el punto de mira en ~4 fotogramas a cada lado del corte, mismo sentido → un único "swish"; `assemble.py` añade smear horizontal (hasta 9 % del ancho) y whoosh sincronizado. Coste de render 0, colisiones intactas (la cámara no se mueve). Prueba: ci-test 49193520802 OK (77 s), fotogramas revisados (piscina → parque con barrido limpio).
+- **Guiones con 4 estructuras rotativas** (`story.py`: underdog 4, loop 3, misterio 2, tierna 1): evita "templated storylines" (política YouTube jul-2026), 'huss' deja de ser obligatorio (trend en fase Fading según Virlo), y la estructura "loop" cierra repitiendo la primera frase al revés. Se guarda `structure` en la historia. Prueba: ci-test 49193830278, paso write OK con Gemini (estructura loop, "nobody is allowed to care" → final "Now in this town, everybody is completely chalant.").
+- Hemeroteca: 7 fichas; cola: "Copy the Monkey" y "Christmas came in November".
+- Aprobaciones: 3 vídeos programados en la cola, 0 descartados. Cron: aún 0 ejecuciones "schedule".

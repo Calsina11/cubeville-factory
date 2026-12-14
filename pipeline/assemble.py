@@ -55,7 +55,8 @@ def final_hit_time(story, timeline):
     emph = {re.sub(r"[^A-Z0-9]", "", e.upper()) for e in line.get("emph", [])} - {""}
     for w in seg["words"]:
         key = re.sub(r"[^A-Z0-9]", "", w["w"].upper())
-        if key and key in emph: return w["start"]
+        if key and (key in emph or any(len(e) > 2 and len(key) > 2 and (key.startswith(e) or e.startswith(key)) for e in emph)):
+            return w["start"]
     return seg["words"][-1]["start"]
 
 

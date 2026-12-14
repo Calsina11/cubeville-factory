@@ -1,0 +1,16 @@
+[render] s001 street/medium 42f in 302s
+[render] s005 bedroom/medium 39f in 312s
+[render] s008 kitchen/closeup 61f in 510s
+[render] s012 gym/medium 43f in 379s
+[render] s014 beach/medium 44f in 271s
+[render] s016 beach/medium 38f in 218s
+[render] s017 supermarket/medium 49f in 403s
+[render] s020 bus/medium 39f in 375s
+[render] s033 stage/closeup 45f in 469s
+[render] s037 stage/medium 38f in 408s
+[render] s041 stage/closeup 44f in 462s
+[render] s047 street/wide 51f in 351s
+
+real	74m20.103s
+user	289m29.644s
+sys	0m52.117s

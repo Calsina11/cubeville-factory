@@ -35,6 +35,8 @@ def render(wd, k=0, n=1, preview=False):
     shots = json.load(open(os.path.join(wd, "shots.json")))
     mine = shard(shots, k, n)
     os.makedirs(os.path.join(wd, "renders"), exist_ok=True)
+    print(f"[render] shard {k}/{n}: {len(mine)} shots, {sum(s['frames'] for s in mine)} frames on {cpu_model()}", flush=True)
+    t_all = time.time(); f_all = 0
     for s in mine:
         out = os.path.join(wd, "renders", s["id"])
         if os.path.exists(out) and len([f for f in os.listdir(out) if f.endswith(".jpg")]) >= s["frames"]:
@@ -55,6 +57,17 @@ def render(wd, k=0, n=1, preview=False):
             print(f"[render] {s['id']} FAILED - assemble will hold the neighbouring frames")
             continue
         print(f"[render] {s['id']} {s['set']}/{s.get('camera')} {s['frames']}f in {time.time() - t:.0f}s", flush=True)
+        f_all += s["frames"]
+    if f_all: print(f"[render] shard {k}/{n}: {(time.time() - t_all) / f_all:.2f} s/frame", flush=True)
+
+
+def cpu_model():
+    """Runner CPU (the same shots take 3.7 s/frame on one GitHub runner and 7.5 on another: log it to compare)."""
+    try:
+        for line in open("/proc/cpuinfo"):
+            if line.startswith("model name"): return line.split(":", 1)[1].strip() + f" x{os.cpu_count()}"
+    except Exception: pass
+    return f"? x{os.cpu_count()}"
 
 
 def do_assemble(wd, out):

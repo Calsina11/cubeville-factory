@@ -21,7 +21,21 @@ env:
   COUNT: ${{ inputs.count || (github.event_name == 'push' && '1') || '5' }}
 
 jobs:
+  gate:
+    # GitHub fires our crons hours late (14-dic: 13:17 slot ran at 22:47) -> skip late or duplicate batches
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: .github/scripts}
+      - id: g
+        run: python3 .github/scripts/cron_gate.py "${{ github.event_name }}" "${{ github.event.schedule }}" "${{ github.run_id }}" "${{ github.repository }}" >> $GITHUB_OUTPUT
+
   write:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     outputs:
@@ -138,8 +152,8 @@ jobs:
 
   await-approval:
     # right after the videos reach Telegram, react to ✅/❌ within ~30 s for up to 2.5 h (cron covers the rest)
-    needs: assemble
-    if: always()
+    needs: [gate, assemble]
+    if: always() && needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 170
     concurrency: {group: state-writer, cancel-in-progress: false}

@@ -62,7 +62,7 @@ STRUCTURES = {
 3. The narrator's own level, tiny and humiliating (badge "1" or "0.5" or "-3"), the town laughs.
 4. Grind / glow-up: 4-6 very short lines, each one makes the narrator's number jump (badges growing: 10, 500, 90K...), funny specific methods.
 5. The big test: the whole town watches the scanner (silent beat line, "silence": true, badge value "???").
-6. Reveal: the narrator's number is the biggest ever (badge like "999,999,999" or "INFINITY" or "ERROR"), crowd shock, confetti/sparkles.
+6. Reveal: the narrator's number is the biggest ever (badge matching the spoken number, or "INFINITY" / "ERROR"), crowd shock, confetti/sparkles.
 7. Final twist, last line 2-9 words, deadpan (e.g. the scanner was upside down, or now everybody wants to be level zero).""",
 }
 # What the "levels" structure measures. Exaggerated numbers + power scaling = high retention (Dec-2026 trend).
@@ -85,7 +85,8 @@ NEVER BORING: every single line adds something new (a number, a reveal, a reacti
 no filler, no explanations. Escalate: each example bigger and crazier than the last. Big exaggerated numbers are good.
 SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, mogging, -maxxing, delulu, locked in, cooked), never forced.
 BADGES: optional on-screen game badge for a line that reveals someone's level, score or count (shown big above the character with a
-count-up and a ding). Use it whenever a number about a person is said; in the "text" the number stays written as words.
+count-up and a ding). Use it whenever a number about a person is said; in the "text" the number stays written as words, and the badge value must be
+EXACTLY that same number in digits (text "two million" -> "2,000,000"; "nine hundred ninety-nine trillion" -> "999T").
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
 
 Already used rules (do NOT repeat or closely resemble): {used}

@@ -222,6 +222,23 @@ def build_shot(spec):
     pred = {f: hero_at(f) + (0.0,) for f in range(1, frames + 1)}
     hero_head = lambda f: (pred[f][0], pred[f][1], pred[f][2] + CAM.HEAD)
 
+    # ---------------- passers-by (background extras strolling across, reserved before the crowd so nobody stands in their way)
+    walkers = []
+    n_walk = int(spec.get("walkers", -1))
+    if n_walk < 0: n_walk = rnd.choice((0, 1, 1, 2)) if A.get("strolls") and frames >= 20 and not A.get("narrow") else 0
+    if n_walk:
+        wfoot = AC.footprint("walk")
+        strolls = list(A.get("strolls", [])); rnd.shuffle(strolls)
+        for (wy, wx0, wx1, wz) in strolls * 2:
+            if len(walkers) >= n_walk: break
+            sp = rnd.uniform(2.1, 2.9); L = sp * dur; d = rnd.choice((-1, 1))
+            for _ in range(8):
+                mid = rnd.uniform(max(wx0 + L / 2, -9.0), min(wx1 - L / 2, 9.0)) if wx1 - wx0 > L + 1 else (wx0 + wx1) / 2
+                a, b = (mid - d * L / 2, wy), (mid + d * L / 2, wy)
+                if W.path_free(a, b, wz, wfoot, pad=0.15):
+                    W.add_path(f"walker{len(walkers)}", a, b, wz, wfoot); walkers.append((a, b, wz)); break
+    info["walkers"] = len(walkers)
+
     # ---------------- crowd placement (positions only)
     n_req = max(0, min(int(cs.get("count", 0) or 0), 16))
     ca = cs.get("action", "idle") if cs.get("action") in AC.POSES else "idle"
@@ -316,6 +333,15 @@ def build_shot(spec):
                 and not (c["seat"] and cs["prop"] in AC.PROP_PAD): prop(cs["prop"], r)     # no umbrellas / signs for people sitting in rows
         elif c["action"] == "phone": prop("phone", r)
         chars[f"npc{i}"] = r["root"]; allow_map[f"npc{i}"] = {"seat", "desk"} if c["seat"] else set()
+
+    for i, (a, b, wz) in enumerate(walkers):
+        lk = npc_look(rnd, "random", festive)
+        r = make_char(f"walker{i}", lk, (a[0], a[1], wz), rnd.choice(("happy", "neutral", "calm", "grin")), seed=rnd.randint(0, 9999), size=rnd.uniform(0.9, 1.02),
+                      extras=[e for e, pr_ in (("glasses", 0.2), ("backpack", 0.3), ("scarf", 0.6 if set_name == "snow" else 0.0)) if rnd.random() < pr_])
+        wlook = (lambda f, i=i: cam_at(f)) if rnd.random() < 0.35 else None      # some glance at the camera as they pass
+        AC.animate(r, "walk", 1, frames, fps, seed=seed * 53 + i, vary=1.0, t0=t0, start=a, end=b, base=(a[0], a[1], wz), look=wlook, look_w=0.6)
+        key_faces(r, AC.face_track("happy", 1, frames, fps, seed=seed * 11 + i), 1, frames)
+        chars[f"walker{i}"] = r["root"]; allow_map[f"walker{i}"] = set()
 
     cam = CAM.build(sc, cp, focus_fn=hero_head if cp["kind"] not in ("crowd", "wide") else None)
 

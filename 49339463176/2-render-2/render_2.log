@@ -1,0 +1,15 @@
+[render] s000 street/medium 40f in 139s
+[render] s004 street/medium 47f in 165s
+[render] s008 office/crowd 68f in 292s
+[render] s011 bedroom/medium 66f in 266s
+[render] s015 beach/medium 37f in 118s
+[render] s018 beach/medium 43f in 133s
+[render] s026 park/crowd 49f in 199s
+[render] s032 park/closeup 56f in 213s
+[render] s035 stage/closeup 56f in 289s
+[render] s037 street/medium 47f in 155s
+[render] s038 bleachers/medium 48f in 184s
+
+real	35m54.288s
+user	140m8.233s
+sys	0m40.463s

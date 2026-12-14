@@ -86,3 +86,6 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 ## 2026-12-14 (07:37 UTC, ejecución programada — turno ocupado por la sesión "historias de niveles")
 - Sin cambios de código (lock activo desde 07:15). Aprobaciones: approve-now y status-now lanzados (07:38). Tanda de la mañana 49219335094 OK (dispatch manual). Cron: `actions/runs?event=schedule` = 0; nueva pista: el último cambio de cron de produce.yml está atribuido a la cuenta ajena "bot" (email de commits automáticos) y el de approve.yml a "claude".
 - Hemeroteca: 9 fichas (trends Virlo 13-dic, fase del formato, trends/sonidos de diciembre, YPP 10M/90 d para seguir cobrando, cron/actor, horas de publicación con 3 estudios, denoise OIDN, anticipación/squash, sketch + callback). Cola: "second job", "exit song 2026", "baby faces".
+
+## 2026-12-14 · Autoaprobación permanente
+- Bernat (chat 14/12 08:51): prioridad volumen, aceptar TODOS los vídeos hasta que diga lo contrario. state/autoapprove.json until 2099. Telegram sigue recibiendo cada vídeo (marcado "Autoaprobado"). Para desactivar: borrar ese archivo.

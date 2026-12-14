@@ -1,0 +1,14 @@
+[render] s000 street/medium 47f in 261s
+[render] s003 kitchen/medium 61f in 360s
+[render] s006 shop/medium 67f in 391s
+[render] s014 bedroom/medium 41f in 248s
+[render] s018 bedroom/closeup 43f in 275s
+[render] s019 park/low 47f in 224s
+[render] s022 street/crowd 46f in 212s
+[render] s023 supermarket/medium 37f in 227s
+[render] s031 stage/medium 36f in 232s
+[render] s032 stage/low 57f in 342s
+
+real	46m10.874s
+user	181m6.570s
+sys	0m35.514s

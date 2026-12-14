@@ -18,11 +18,51 @@ def _smear(src, dst, amt):
     Image.fromarray(np.clip(out[:, :a.shape[1]], 0, 255).astype(np.uint8)).save(dst, quality=94)
 
 
+def _impact(src, dst, z, dx, dy):
+    """Impact punch on a key word: quick zoom-in (z > 1) plus a few pixels of shake, same frame size."""
+    from PIL import Image
+    im = Image.open(src).convert("RGB"); w, h = im.size
+    cw, ch = w / z, h / z
+    x0 = min(max((w - cw) / 2 + dx, 0), w - cw); y0 = min(max((h - ch) / 2 + dy, 0), h - ch)
+    im.resize((w, h), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch)).save(dst, quality=94)
+
+
+def impact_times(story, timeline, gap=1.4, t_min=0.8):
+    """One 'hit' per line on its first emphasised word (the yellow caption word): t of the word start.
+    Skips the first 0.8 s (the hook punch-in already hits there) and keeps hits >= 1.4 s apart."""
+    import re
+    out = []
+    for seg in timeline:
+        if seg.get("silence"): continue
+        line = story["lines"][seg["i"]] if seg["i"] < len(story["lines"]) else {}
+        emph = {re.sub(r"[^A-Z0-9]", "", e.upper()) for e in line.get("emph", [])} - {""}
+        for w in seg["words"]:
+            key = re.sub(r"[^A-Z0-9]", "", w["w"].upper())
+            if key and (key in emph or any(len(e) > 2 and len(key) > 2 and (key.startswith(e) or e.startswith(key)) for e in emph)):
+                t = w["start"]
+                if t >= t_min and (not out or t - out[-1] >= gap): out.append(t)
+                break
+    return out
+
+
+def _impact_at(t, hits, dur=0.32):
+    """(zoom, shake_x, shake_y) at time t: 2-frame snap in, then an eased decay; shake = two non-multiple sines."""
+    import math
+    for ti in hits:
+        d = t - ti
+        if 0 <= d < dur:
+            env = min(1.0, d / 0.06) if d < 0.06 else (1 - (d - 0.06) / (dur - 0.06)) ** 2
+            sh = 7.0 * (1 - d / dur) ** 1.5
+            return 1 + 0.075 * env, sh * math.sin(d * 71.0), sh * 0.6 * math.sin(d * 113.0 + 1.3)
+    return None
+
+
 def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, workdir, seed=0):
     rnd = random.Random(seed)
     seq = os.path.join(workdir, "seq"); os.makedirs(seq, exist_ok=True)
     for f in glob.glob(os.path.join(seq, "*.jpg")): os.remove(f)
     k = 0; last = None
+    hits = impact_times(story, timeline) if timeline else []
     fps_i = int((shots[0].get("fps") if shots else 0) or 24); WF = max(3, round(fps_i * 0.14))   # = engine camera.whip_frames
     missing = [s["id"] for s in shots if not glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg"))]
     if len(missing) > max(2, len(shots) // 5):
@@ -41,7 +81,9 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
             amt = 0.0     # whip-pan smear strength: ramps up into the cut and back down after it
             if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
             if s.get("whip_in") and i < WF: amt = max(amt, (1 - i / WF) ** 2)
+            hit = _impact_at((k - 1) / fps_i, hits) if amt <= 0.05 else None
             if amt > 0.05: _smear(fr, dst, amt)
+            elif hit: _impact(fr, dst, *hit)
             else: os.symlink(os.path.abspath(fr), dst)
         last = frames[-1]
     total = _dur(narration)
@@ -60,6 +102,8 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     events += [(max(0.0, t - WF / fps_i), wh, 0.55) for t in whip_t]     # every whip-pan gets its swish
     events.append((0.0, wh, 0.5))      # sound hook: whoosh under the camera punch-in of the very first shot...
     events.append((0.36, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
+    pu2 = os.path.join(workdir, "punch.wav")
+    events += [(t, pu2, 0.32) for t in hits]     # soft thump under every impact punch (key word)
     for seg in timeline:
         if seg.get("silence"):
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))

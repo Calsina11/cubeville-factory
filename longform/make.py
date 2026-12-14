@@ -186,7 +186,8 @@ def draw_scene(fr, sc, t):
         for i, it in enumerate(items):
             item_row(fr, t, cs[i], 110, 290 + i * gap, it, w=lw, num=(i + 1) if ty == "steps" else None, hot=(i == now), size=42 if len(it) > 44 else 46)
         if clip:
-            e2 = back(rel / 0.5); CL.card(fr, clip, rel, 1330, 150 + (1 - e2) * 100, 432, 768, min(1.0, rel / 0.3))
+            ct = (t - lt[-1]) if v.get("restart_last") and t >= lt[-1] else rel
+            e2 = back(rel / 0.5); CL.card(fr, clip, ct, 1330, 150 + (1 - e2) * 100, 432, 768, min(1.0, rel / 0.3))
     elif ty == "versus":
         blit(fr, text(sc["chapter"].upper(), 72, WHITE, stroke=6), 110, 130)
         for side, key, x, col, st in ((0, "left", 110, (255, 226, 230), lt[min(1, len(lt) - 1)]), (1, "right", 760, (222, 255, 232), lt[min(2, len(lt) - 1)])):
@@ -227,11 +228,11 @@ def draw_scene(fr, sc, t):
             if i % 3 != 2 and i + 1 < len(nodes): blit(fr, arrow(54, 60), cx + 528, cy + 76 + oy, e)
     elif ty == "cta":
         pulse = 1 + 0.03 * math.sin(rel * 5)
-        blit(fr, text(v["title"].upper(), int(96 * pulse), YEL, stroke=8, maxw=1000), 110, 170)
+        blit(fr, text(v["title"].upper(), 92, YEL, stroke=8, maxw=820), 110, 170)
         cs = cues(sc, len(v["items"]))
         for i, it in enumerate(v["items"]): item_row(fr, t, min(cs[i], t0 + 1.2 + 0.5 * i), 110, 470 + i * 108, it, w=760, num=i + 1)
         blit(fr, arrow(110, 110, down=True), 440, 815 + int(18 * math.sin(rel * 6)))
-        for i, c in enumerate(v["clips"]): CL.card(fr, c, rel, 1010 + i * 290, 210 + (i % 2) * 80, 270, 480)
+        for i, c in enumerate(v["clips"]): CL.card(fr, c, rel, 1040 + i * 280 + int(6 * math.sin(rel * 2 + i)), 210 + (i % 2) * 80, 256, 455)
 
 
 def chrome(fr, sc, t, total):
@@ -268,8 +269,16 @@ def narration(ep, out, fake):
             with wave.open(wav, "w") as wf: wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(44100); wf.writeframes(b"\x00" * 4 * int(44100 * dur))
         else:
             import audio
-            story = {"lines": [{"text": ln, "delivery": ep.get("voice_direction", "")} for ln in sc["lines"]]}
-            wav, tl, dur = audio.narrate(story, wd, backend=os.environ.get("TTS_BACKEND", "gemini"))
+            audio.GEM_SPEED = 1.0; audio.SPEEDUP = 1.0      # explainer voice: natural speed (the Shorts narrator is sped up)
+            story = {"lines": [{"text": ln, "delivery": "clear and upbeat"} for ln in sc["lines"]]}
+            nw = sum(len(ln.split()) for ln in sc["lines"])
+            for attempt in range(3):       # the TTS sometimes reads its own stage directions aloud: reject takes with extra words
+                wav, tl, dur = audio.narrate(story, wd, backend=os.environ.get("TTS_BACKEND", "gemini"))
+                full = os.path.join(wd, "gemini_full.wav")
+                try: heard = len(audio._whisper_words(full)) if os.path.exists(full) else nw
+                except Exception: heard = nw
+                print(f"[long] scene {sc['id']}: {heard} words heard / {nw} script (take {attempt + 1})", flush=True)
+                if heard <= nw * 1.08 + 2: break
         sc["t0"] = t; sc["line_t"] = [t + seg["start"] for seg in tl]
         for seg in tl:
             for w in seg["words"]: words.append({"w": w["w"], "start": t + w["start"], "end": t + w["end"]})

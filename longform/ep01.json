@@ -1,73 +1,336 @@
 {
  "title": "How to Make Viral 3D Roblox-Style Shorts Using Claude (Full System, Free Guide)",
- "voice_direction": "confident, fast, friendly YouTube tutorial host; clear and energetic, no long pauses",
  "scenes": [
-  {"id": "hook", "chapter": "", "visual": {"type": "number", "value": 18000000, "suffix": " views", "label": "one Roblox-style animation Short, 2026", "clips": ["dance_hook", "quake_giant", "rocks_a"]},
-   "lines": ["A Roblox-style animation Short hit eighteen million views this year.",
-             "One studio making these says it gets millions of views a day. And it is hiring animators.",
-             "I don't have animators. I can't animate. I didn't touch a single frame of these.",
-             "Claude wrote the code that builds every one of them in 3D. And now it makes ten new videos a day while I sleep.",
-             "In the next five minutes I'll show you the whole system. The free guide is in the link below."]},
-  {"id": "money", "chapter": "The honest money math", "visual": {"type": "math", "rows": [["Shorts pay", "$0.03 - $0.10", "per 1,000 views"], ["100,000,000 views", "$3,000 - $10,000", "typical range"], ["So you need", "VOLUME", "not one lucky video"]]},
-   "lines": ["First, the honest money math, because most videos lie about it.",
-             "Shorts typically pay three to ten cents per thousand views.",
-             "So a hundred million views is roughly three to ten thousand dollars.",
-             "That means one video will not change your life. A machine that makes ten a day might."]},
-  {"id": "format", "chapter": "Why this format works", "visual": {"type": "clipside", "clip": "dance_cast", "title": "One town. One absurd rule.", "items": ["Rule in the very first line", "A deadpan kid narrator", "He is the exception", "New shot on almost every sentence", "Big numbers on screen"]},
-   "lines": ["Every one of these videos uses the same format. A town with one absurd rule.",
-             "In this town, everybody has a dance level.",
-             "A deadpan kid tells the story. And the twist is always the same: he is the exception.",
-             "Short sentences. A new shot on almost every line.",
-             "And big numbers flying on screen. That is what keeps people watching to the end."]},
-  {"id": "noai", "chapter": "The trick: code, not AI video", "visual": {"type": "versus", "left": ["AI video generator", "Characters change every clip", "You pay for every second", "No control over the shot"], "right": ["Claude writes code", "Same characters, every video", "$0 per video", "Every camera move is a number"], "clip": "quake_a"},
-   "lines": ["Here is the part most people get wrong. There is no AI video generator in this.",
-             "Those give you different characters in every clip, and you pay for every second.",
-             "Instead, Claude writes code. The code builds a real 3D town, places the characters, moves the camera and renders every frame.",
-             "Same characters in every video. Zero dollars per video."]},
-  {"id": "need", "chapter": "What you need", "visual": {"type": "bullets", "title": "What you need", "items": ["Claude  -  builds and improves the whole factory", "A free GitHub account  -  stores it and renders it", "A free AI key  -  writes the daily scripts and the voice", "A posting tool  -  schedules the uploads"]},
-   "lines": ["Here is everything you need.",
-             "Claude, to build the factory and keep improving it.",
-             "A free GitHub account, to store the code and render the videos.",
-             "A free AI key, for the daily scripts and the voice.",
-             "And a posting tool to schedule the uploads. That's it. No editing software."]},
-  {"id": "step1", "chapter": "Step 1 - The prompt", "visual": {"type": "chat", "prompt": "Build me a factory that makes \"In this town\" Shorts with blocky characters. Everything in 3D, rendered with code. No AI video generators.", "reply": ["Here is the plan:", "1. A story writer that follows a proven formula", "2. A 3D engine: sets, characters, camera, lighting", "3. A narrator voice + word-by-word captions", "4. An editor that cuts, adds sound and exports", "5. A daily schedule so it runs by itself"]},
-   "lines": ["Step one. Tell Claude what you want, in plain words.",
-             "My first message was basically this: build me a factory that makes In this town Shorts, in 3D, with code.",
-             "Claude came back with a plan. A story writer. A 3D engine. A voice with captions. An editor. And a schedule.",
-             "Then it wrote all of it. You don't need to understand the code. You need to say what looks wrong."]},
-  {"id": "step2", "chapter": "Step 2 - The story formula", "visual": {"type": "steps", "title": "The story formula", "items": ["THE RULE  -  first line, no intro", "3 EXAMPLES  -  each one crazier", "THE PROBLEM  -  with a number", "THE GRIND  -  a training montage", "SILENCE  -  the whole town watches", "THE REVEAL  -  and a deadpan last line"], "clip": "rocks_b"},
-   "lines": ["Step two. The story formula.",
-             "The rule goes in the very first line. No intro.",
-             "Then three quick examples, each one crazier than the last.",
-             "Then the narrator's problem, with a number. Then the grind: a training montage.",
-             "Then one silent beat while the whole town watches. The reveal. And a deadpan last line.",
-             "Claude turned that into rules, and an AI writes fresh scripts from them every day."]},
-  {"id": "step3", "chapter": "Step 3 - Show what the line says", "visual": {"type": "clipside", "clip": "dance_stage", "title": "Our biggest mistake", "items": ["Line: \"the mayor sent his robot to marry his wife\"", "Video: the mayor. Alone.", "No robot. No wife.", "Fix: every story gets a cast", "Every shot shows who the line is about"]},
-   "lines": ["Step three. Show what the line says. This was our biggest mistake.",
-             "One line said: the mayor sent his robot to marry his wife.",
-             "And the video showed the mayor. Alone. No robot. No wife.",
-             "So now every story gets a cast. And every shot has to show who the line is about.",
-             "If you fix only one thing, fix this one."]},
-  {"id": "step4", "chapter": "Step 4 - The edit", "visual": {"type": "clipside", "clip": "dive", "title": "The edit that holds attention", "items": ["One word on screen at a time", "A whoosh on every camera whip", "A ding when a number lands", "Music drops before the punchline", "A different opening every video"]},
-   "lines": ["Step four. The edit.",
-             "One word on screen at a time. A whoosh on every camera whip. A ding when a number lands.",
-             "The music drops out right before the punchline.",
-             "And every video opens differently. Like this dive into the city."]},
-  {"id": "step5", "chapter": "Step 5 - Autopilot", "visual": {"type": "flow", "title": "Twice a day, by itself", "nodes": ["Write 5 stories", "Record the voice", "Render on 4 free servers", "Edit + captions", "Send to my phone", "Tap approve: it gets scheduled"]},
-   "lines": ["Step five. Put it on autopilot.",
-             "The whole factory lives in a GitHub repository.",
-             "Twice a day, GitHub's free servers write five stories, record the voice, and render the frames on four machines at once.",
-             "Each finished video lands on my phone. I tap approve, and it gets scheduled.",
-             "I never open an editor."]},
-  {"id": "loop", "chapter": "It improves itself", "visual": {"type": "clipside", "clip": "shadow_b", "title": "It keeps getting better", "items": ["Every 2 hours: review the latest videos", "Check the retention numbers", "Fix one thing, test it, ship it", "Don't ask for an opinion. Make it measure."]},
-   "lines": ["And it keeps getting better.",
-             "Every two hours, Claude reviews the latest videos, checks the retention numbers, and fixes one thing.",
-             "When I said the intros felt repetitive, it built a whole new city.",
-             "The lesson: don't ask the AI for an opinion. Make it measure."]},
-  {"id": "cta", "chapter": "", "visual": {"type": "cta", "title": "Free guide in the link below", "items": ["The prompts", "The story formula", "The full checklist"], "clips": ["walk_a", "shadow_a", "dance_hook"]},
-   "lines": ["So that's the system. One prompt. One formula. One engine. Zero animators.",
-             "The free guide, with the prompts, the story formula and the full checklist, is in the link below.",
-             "And if you want to see how the 3D engine works inside, subscribe. That's the next video."]}
+  {
+   "id": "hook",
+   "chapter": "",
+   "visual": {
+    "type": "number",
+    "value": 18000000,
+    "suffix": " views",
+    "label": "one Roblox-style animation Short, 2026",
+    "clips": [
+     "dance_hook",
+     "quake_giant",
+     "rocks_a"
+    ]
+   },
+   "lines": [
+    "A Roblox-style animation Short hit eighteen million views this year.",
+    "One studio making these says it gets millions of views a day. And it is hiring animators.",
+    "I don't have animators. I can't animate. I didn't touch a single frame of these.",
+    "Claude wrote the code that builds every one of them in 3D. And now it makes ten new videos a day while I sleep.",
+    "In the next five minutes I'll show you the whole system, step by step. And the free guide is in the link below."
+   ]
+  },
+  {
+   "id": "money",
+   "chapter": "The honest money math",
+   "visual": {
+    "type": "math",
+    "rows": [
+     [
+      "Shorts pay",
+      "$0.03 - $0.10",
+      "per 1,000 views"
+     ],
+     [
+      "100,000,000 views",
+      "$3,000 - $10,000",
+      "typical range"
+     ],
+     [
+      "So you need",
+      "VOLUME",
+      "not one lucky video"
+     ]
+    ]
+   },
+   "lines": [
+    "First, the honest money math, because most videos lie about it.",
+    "Shorts typically pay three to ten cents per thousand views.",
+    "So a hundred million views is roughly three to ten thousand dollars.",
+    "That means one video will not change your life. A machine that makes ten a day might."
+   ]
+  },
+  {
+   "id": "format",
+   "chapter": "Why this format works",
+   "visual": {
+    "type": "clipside",
+    "clip": "dance_cast",
+    "title": "One town. One absurd rule.",
+    "items": [
+     "Rule in the very first line",
+     "A deadpan kid narrator",
+     "He is the exception",
+     "New shot on almost every sentence",
+     "Big numbers on screen"
+    ]
+   },
+   "lines": [
+    "Every one of these videos uses the same format. A town with one absurd rule.",
+    "In this town, everybody has a dance level.",
+    "A deadpan kid tells the story. And the twist is always the same: he is the exception.",
+    "Short sentences. A new shot on almost every line.",
+    "And big numbers flying on screen. That is what keeps people watching to the end."
+   ]
+  },
+  {
+   "id": "noai",
+   "chapter": "The trick: code, not AI video",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "AI video generator",
+     "Characters change every clip",
+     "You pay for every second",
+     "No control over the shot"
+    ],
+    "right": [
+     "Claude writes code",
+     "Same characters, every video",
+     "$0 per video",
+     "Every camera move is a number"
+    ],
+    "clip": "quake_a"
+   },
+   "lines": [
+    "Here is the part most people get wrong. There is no AI video generator in this.",
+    "Those give you different characters in every clip, and you pay for every second.",
+    "Instead, Claude writes code. The code builds a real 3D town, places the characters, moves the camera and renders every frame.",
+    "Same characters in every video. Zero dollars per video."
+   ]
+  },
+  {
+   "id": "need",
+   "chapter": "What you need",
+   "visual": {
+    "type": "bullets",
+    "title": "What you need",
+    "items": [
+     "Claude  -  builds and improves the whole factory",
+     "A free GitHub account  -  stores it and renders it",
+     "A free AI key  -  writes the daily scripts and the voice",
+     "A posting tool  -  schedules the uploads"
+    ]
+   },
+   "lines": [
+    "Here is everything you need.",
+    "Claude, to build the factory and keep improving it.",
+    "A free GitHub account, to store the code and render the videos.",
+    "A free AI key, for the daily scripts and the voice.",
+    "And a posting tool to schedule the uploads. That's it. No editing software."
+   ]
+  },
+  {
+   "id": "step1",
+   "chapter": "Step 1 - The prompt",
+   "visual": {
+    "type": "chat",
+    "prompt": "Build me a factory that makes \"In this town\" Shorts with blocky characters. Everything in 3D, rendered with code. No AI video generators.",
+    "reply": [
+     "Here is the plan:",
+     "1. A story writer that follows a proven formula",
+     "2. A 3D engine: sets, characters, camera, lighting",
+     "3. A narrator voice + word-by-word captions",
+     "4. An editor that cuts, adds sound and exports",
+     "5. A daily schedule so it runs by itself"
+    ]
+   },
+   "lines": [
+    "Step one. Tell Claude what you want, in plain words.",
+    "My first message was basically this: build me a factory that makes In this town Shorts, in 3D, with code.",
+    "Claude came back with a plan. A story writer. A 3D engine. A voice with captions. An editor. And a schedule.",
+    "Then it wrote all of it. You don't need to understand the code. You need to say what looks wrong."
+   ]
+  },
+  {
+   "id": "engine",
+   "chapter": "Inside the engine",
+   "visual": {
+    "type": "steps",
+    "title": "What the code actually does",
+    "items": [
+     "BUILDS THE SET  -  city, school, stage, beach...",
+     "PLACES THE CAST  -  nobody inside a wall",
+     "SOLVES THE CAMERA  -  tries angles, keeps the best",
+     "ANIMATES  -  walk, cheer, fall, blink, talk",
+     "CHECKS ITSELF  -  zero intersections allowed"
+    ],
+    "clip": "quake_giant"
+   },
+   "lines": [
+    "So what does that code actually do? Five things, for every single shot.",
+    "It builds the set. A city, a school, a stage, a beach. More than fifteen of them so far.",
+    "It places the cast, and checks that nobody is standing inside a wall.",
+    "It solves the camera. It tries a dozen angles and keeps the one where you can see every face.",
+    "It animates everybody. Walking, cheering, falling, blinking, talking.",
+    "And then it checks itself. About a hundred random shots, zero intersections allowed, before anything goes live."
+   ]
+  },
+  {
+   "id": "step2",
+   "chapter": "Step 2 - The story formula",
+   "visual": {
+    "type": "steps",
+    "title": "The story formula",
+    "items": [
+     "THE RULE  -  first line, no intro",
+     "3 EXAMPLES  -  each one crazier",
+     "THE PROBLEM  -  with a number",
+     "THE GRIND  -  a training montage",
+     "SILENCE  -  the whole town watches",
+     "THE REVEAL  -  and a deadpan last line"
+    ],
+    "clip": "rocks_b"
+   },
+   "lines": [
+    "Step two. The story formula.",
+    "The rule goes in the very first line. No intro.",
+    "Then three quick examples, each one crazier than the last.",
+    "Then the narrator's problem, with a number. Then the grind: a training montage.",
+    "Then one silent beat while the whole town watches. The reveal. And a deadpan last line.",
+    "Claude turned that into rules, and an AI writes fresh scripts from them every day."
+   ]
+  },
+  {
+   "id": "step3",
+   "chapter": "Step 3 - Show what the line says",
+   "visual": {
+    "type": "clipside",
+    "clip": "dance_stage",
+    "title": "Our biggest mistake",
+    "items": [
+     "Line: \"the mayor sent his robot to marry his wife\"",
+     "Video: the mayor. Alone.",
+     "No robot. No wife.",
+     "Fix: every story gets a cast",
+     "Every shot shows who the line is about"
+    ]
+   },
+   "lines": [
+    "Step three. Show what the line says. This was our biggest mistake.",
+    "One line said: the mayor sent his robot to marry his wife.",
+    "And the video showed the mayor. Alone. No robot. No wife.",
+    "So now every story gets a cast. And every shot has to show who the line is about.",
+    "If you fix only one thing, fix this one."
+   ]
+  },
+  {
+   "id": "step4",
+   "chapter": "Step 4 - The edit",
+   "visual": {
+    "type": "clipside",
+    "clip": "dive",
+    "title": "The edit that holds attention",
+    "items": [
+     "One word on screen at a time",
+     "A whoosh on every camera whip",
+     "A ding when a number lands",
+     "Music drops before the punchline",
+     "A different opening every video"
+    ],
+    "restart_last": true
+   },
+   "lines": [
+    "Step four. The edit.",
+    "One word on screen at a time. A whoosh on every camera whip. A ding when a number lands.",
+    "The music drops out right before the punchline.",
+    "And every video opens differently. Like this dive into the city."
+   ]
+  },
+  {
+   "id": "step5",
+   "chapter": "Step 5 - Autopilot",
+   "visual": {
+    "type": "flow",
+    "title": "Twice a day, by itself",
+    "nodes": [
+     "Write 5 stories",
+     "Record the voice",
+     "Render on 4 free servers",
+     "Edit + captions",
+     "Send to my phone",
+     "Tap approve: it gets scheduled"
+    ]
+   },
+   "lines": [
+    "Step five. Put it on autopilot.",
+    "The whole factory lives in a GitHub repository.",
+    "Twice a day, GitHub's free servers write five stories, record the voice, and render the frames on four machines at once.",
+    "Each finished video lands on my phone. I tap approve, and it gets scheduled.",
+    "I never open an editor."
+   ]
+  },
+  {
+   "id": "mistakes",
+   "chapter": "3 mistakes to skip",
+   "visual": {
+    "type": "steps",
+    "title": "3 mistakes we already made for you",
+    "items": [
+     "SAME INTRO EVERY VIDEO  -  people scroll",
+     "TOY-SIZED HOUSES  -  it looks like a diorama",
+     "RAISING QUALITY  -  when the problem is variety"
+    ],
+    "clip": "walk_b"
+   },
+   "lines": [
+    "Three mistakes we already made, so you can skip them.",
+    "One. The same intro on every video. People recognise it and scroll. Rotate your openings.",
+    "Two. Houses the size of the characters. It looks like a toy box. Make them twice as tall and it becomes a town.",
+    "Three. Raising the image quality when the real problem was variety. Nobody leaves because of resolution. They leave because every shot looks the same."
+   ]
+  },
+  {
+   "id": "loop",
+   "chapter": "It improves itself",
+   "visual": {
+    "type": "clipside",
+    "clip": "shadow_b",
+    "title": "It keeps getting better",
+    "items": [
+     "Every 2 hours: review the latest videos",
+     "Check the retention numbers",
+     "Fix one thing, test it, ship it",
+     "Don't ask for an opinion. Make it measure."
+    ]
+   },
+   "lines": [
+    "And it keeps getting better.",
+    "Every two hours, Claude reviews the latest videos, checks the retention numbers, and fixes one thing.",
+    "When I said the intros felt repetitive, it built a whole new city.",
+    "The lesson: don't ask the AI for an opinion. Make it measure."
+   ]
+  },
+  {
+   "id": "cta",
+   "chapter": "",
+   "visual": {
+    "type": "cta",
+    "title": "Free guide in the link below",
+    "items": [
+     "The prompts",
+     "The story formula",
+     "The full checklist"
+    ],
+    "clips": [
+     "walk_a",
+     "shadow_a",
+     "dance_hook"
+    ]
+   },
+   "lines": [
+    "So that's the system. One prompt. One formula. One engine. Zero animators.",
+    "The free guide, with the prompts, the story formula and the full checklist, is in the link below.",
+    "And if you want to see how the 3D engine works inside, subscribe. That's the next video."
+   ]
+  }
  ],
- "sources": ["CodysTooBig 'Emperor' 18M+ views (youtube.fandom.com/wiki/CodysTooBig)", "Evergreen Animations (evergreenanimation.com): 'Millions of views daily. Now hiring.'", "Shorts RPM $0.03-$0.10 (vidiq.com/blog/post/youtube-shorts-monetization)"]
+ "sources": [
+  "CodysTooBig 'Emperor' 18M+ views (youtube.fandom.com/wiki/CodysTooBig)",
+  "Evergreen Animations (evergreenanimation.com): 'Millions of views daily. Now hiring.'",
+  "Shorts RPM $0.03-$0.10 (vidiq.com/blog/post/youtube-shorts-monetization)"
+ ]
 }

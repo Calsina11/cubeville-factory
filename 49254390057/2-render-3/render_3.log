@@ -1,0 +1,15 @@
+[render] s000 snow/low 53f in 316s
+[render] s003 bus/medium 56f in 386s
+[render] s004 bus/closeup 56f in 409s
+[render] s012 kitchen/crowd 45f in 297s
+[render] s015 street/wide 48f in 240s
+[render] s016 street/medium 47f in 260s
+[render] s020 snow/closeup 50f in 304s
+[render] s028 classroom/wide 52f in 328s
+[render] s033 gym/medium 52f in 364s
+[render] s038 snow/ots 39f in 285s
+[render] s039 snow/crowd 38f in 257s
+
+real	57m26.731s
+user	224m57.480s
+sys	0m46.677s

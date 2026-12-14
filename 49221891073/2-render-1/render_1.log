@@ -1,0 +1,16 @@
+[render] s002 beach/closeup 63f in 360s
+[render] s008 park/closeup 49f in 239s
+[render] s013 beach/medium 62f in 297s
+[render] s017 bedroom/closeup 43f in 260s
+[render] s018 park/full 38f in 178s
+[render] s022 park/closeup 54f in 271s
+[render] s023 gym/full 51f in 327s
+[render] s027 beach/wide 50f in 237s
+[render] s030 beach/closeup 58f in 302s
+[render] s035 beach/low 43f in 198s
+[render] s039 beach/wide 67f in 305s
+[render] s044 street/wide 47f in 225s
+
+real	53m20.355s
+user	208m38.877s
+sys	0m51.315s

@@ -1,0 +1,15 @@
+[render] s005 supermarket/closeup 51f in 379s
+[render] s007 kitchen/full 55f in 389s
+[render] s009 bus/ots 63f in 493s
+[render] s013 bedroom/closeup 39f in 279s
+[render] s019 supermarket/medium 50f in 365s
+[render] s023 snow/closeup 40f in 296s
+[render] s028 stage/medium 53f in 414s
+[render] s030 stage/low 45f in 329s
+[render] s038 stage/wide 46f in 351s
+[render] s041 bleachers/closeup 41f in 283s
+[render] s044 street/full 39f in 245s
+
+real	63m43.154s
+user	249m52.163s
+sys	0m44.898s

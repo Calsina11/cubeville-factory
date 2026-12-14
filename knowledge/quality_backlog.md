@@ -91,3 +91,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca) Temas con fecha: "regalos disfrazados" (21-24 dic) y "what I got for Christmas" (26-28 dic) — newengen. Resumen del año mes a mes ("I feel like I haven't done much this year") antes del 20-dic.
 - [ ] (hemeroteca) our_results: medir comentarios por 1.000 vistas (mediana Shorts 0,52; ≥1,4 = cuartil alto, OverseerOS nov-2026) para juzgar el nuevo first_comment.
 - [ ] Vigilar el 403 de packages.microsoft.com en los runners: si vuelve a romper algo, quitar también otras listas de terceros.
+
+## Nota 2026-12-14 15:40 (ejecución programada)
+- [x] PROPS DE HISTORIA (rock, cat, dog, cake, letter, box, candycane, basket, fish + regla del prompt). Pendiente: props de ESCENA grandes (árbol de Navidad dentro de casa, montón de regalos, pancarta con número) y que un personaje deje el objeto en el suelo.
+- [ ] **YouTube casi no distribuye** (3-7 vistas por vídeo a las ~20 h; Instagram 393-609). Revisar en 72 h con metrics.json. Decisión para Bernat: `containsSyntheticMedia=true` en approve.py (YouTube solo exige la etiqueta para IA realista; nuestra animación de bloques no la necesita) — ¿quitarla?
+- [ ] (hemeroteca 14-dic) Carrusel de fotos: exportar 5 fotogramas clave + titular como post de fotos (Instagram/TikTok); en el trend "GTA 6 except me" los 2 posts top eran carruseles (3,2M y 926K).
+- [ ] (hemeroteca 14-dic) "Part 2" en Instagram: ya no se pueden enlazar Reels (28-oct-2026) → caption "Part 2 is on my profile".
+- [ ] metrics.py: cuando haya 15-20 vídeos, comparar vistas por `structure` (guardar la estructura en el item de la cola: hoy llega `null`).

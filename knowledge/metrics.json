@@ -1,1 +1,99 @@
-{"videos": []}
+{
+ "videos": [
+  {
+   "request_id": "cubeville-49146444114-1",
+   "story_id": "2026-12-13-1",
+   "title": "In this town, everybody is larping 👑",
+   "published": "2026-12-13T16:30:00",
+   "structure": null,
+   "fetched_at": "2026-12-14T13:45:01+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 3,
+     "likes": 1,
+     "comments": 0,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=pphpbOpquqU"
+    },
+    "instagram": {
+     "views": 393,
+     "likes": 10,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "reach": 321,
+     "url": "https://www.instagram.com/reel/Dg52Q7RKN93/"
+    }
+   },
+   "history": [
+    {
+     "t": "2026-12-14T13:45:01+00:00",
+     "youtube": 3,
+     "instagram": 393
+    }
+   ]
+  },
+  {
+   "request_id": "cubeville-49136276243-1",
+   "story_id": "2026-12-13-1",
+   "title": "In this town, everybody sleeps with their eyes open 😳",
+   "published": "2026-12-13T15:00:00",
+   "structure": null,
+   "fetched_at": "2026-12-14T13:44:58+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 5,
+     "likes": 2,
+     "comments": 0,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=vbPXk5V7wYc"
+    },
+    "instagram": {
+     "views": 609,
+     "likes": 11,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "reach": 492,
+     "url": "https://www.instagram.com/reel/Dg5r-kiiM63/"
+    }
+   },
+   "history": [
+    {
+     "t": "2026-12-14T13:44:58+00:00",
+     "youtube": 5,
+     "instagram": 609
+    }
+   ]
+  },
+  {
+   "request_id": "cubeville-49132372826-1",
+   "story_id": "2026-12-13-1",
+   "title": "In this town, everybody sprints while eating 🍔",
+   "published": "2026-12-13T14:30:00",
+   "structure": null,
+   "fetched_at": "2026-12-14T13:44:56+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 7,
+     "likes": 2,
+     "comments": 0,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=6hbaMlOAR64"
+    }
+   },
+   "history": [
+    {
+     "t": "2026-12-14T13:44:56+00:00",
+     "youtube": 7
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-14T13:45:01+00:00",
+ "source": "Upload-Post post-analytics",
+ "total_views": {
+  "youtube": 15,
+  "instagram": 1002
+ }
+}

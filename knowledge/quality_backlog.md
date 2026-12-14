@@ -27,7 +27,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 6. [ ] Más variantes por set (distribuciones alternativas de muebles por `set_seed`, no solo colores) y más sets: cafetería, hospital-no, cine, parque de atracciones, granja, espacio.
 7. [ ] Voz: seguir afinando la interpretación (campo `delivery`).
 8. [ ] Subir a 864×1536 o 1080p nativo si GitHub da runners más rápidos (hoy sería ≈ +44 % / +125 % de coste).
-9. [ ] Mirada: pupilas que se mueven (hoy solo gira la cabeza) con más variantes de cara.
+9. [x] Mirada: vistazos de lado lookl/lookr (14-dic). Pendiente: que el vistazo apunte de verdad al personaje vecino (lado según la cámara) y parpadeo al iniciar un giro de cabeza.
 10. [ ] Ropa: capuchas, faldas, uniformes por set (profesor, socorrista, cocinero).
 
 ## Reglas para quien toque el motor
@@ -86,3 +86,8 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca 14-dic) Recopilación larga semanal "Cubeville Stories Compilation #N" concatenando Shorts ya hechos (coste de render 0) cuando haya 30-40 publicados (canal TeamDeam: 281K vistas en 18 días con una de 22 min).
 - [ ] (hemeroteca 14-dic) repost.py: re-montar con cambios reales (otro titular/primer plano/música), nunca re-subir el mismo archivo (originalidad Shorts 1-oct-2026).
 - [ ] CRON: sigue 0 ejecuciones "schedule" a las 09:40 UTC. La tanda de las 13:17 UTC hay que lanzarla por workflow_dispatch (la ejecución de las 13:37 UTC de esta tarea).
+
+## Nota 2026-12-14 13:00 (ejecución programada)
+- [ ] (hemeroteca) Temas con fecha: "regalos disfrazados" (21-24 dic) y "what I got for Christmas" (26-28 dic) — newengen. Resumen del año mes a mes ("I feel like I haven't done much this year") antes del 20-dic.
+- [ ] (hemeroteca) our_results: medir comentarios por 1.000 vistas (mediana Shorts 0,52; ≥1,4 = cuartil alto, OverseerOS nov-2026) para juzgar el nuevo first_comment.
+- [ ] Vigilar el 403 de packages.microsoft.com en los runners: si vuelve a romper algo, quitar también otras listas de terceros.

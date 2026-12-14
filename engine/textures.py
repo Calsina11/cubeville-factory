@@ -166,13 +166,34 @@ NO_BLINK = ("laugh", "squeeze", "calm", "cry", "wink")          # eyes already c
 OPEN_MOUTH = ("laugh", "squeeze", "shock")
 
 
+GAZE_EYES = (_eye_dot, _eye_round, _eye_smug)                    # eyes that can glance sideways (lookl / lookr)
+GAZE_DX = 0.085
+
+
+def _gaze(eyes, d):
+    def g(c, x, y, s):
+        if eyes is _eye_round:            # white stays, the pupil slides to the edge
+            c.arc(x, y, 0.1 * s, 0, 2 * math.pi); c.set_source_rgb(1, 1, 1); c.fill_preserve()
+            c.set_line_width(0.03 * s); c.set_source_rgb(*INK); c.stroke()
+            c.arc(x + d * 0.045 * s, y, 0.042 * s, 0, 2 * math.pi); c.set_source_rgb(*INK); c.fill()
+            return
+        c.save(); c.translate(x + d * GAZE_DX * s, y); c.scale(0.86, 1.0)    # slide + slight squash = side-eye
+        eyes(c, 0, 0, s); c.restore()
+    return g
+
+
+def can_glance(expr):
+    return EXPRESSIONS.get(expr, EXPRESSIONS["happy"])[0] in GAZE_EYES
+
+
 def face_variant(name, size=512):
-    """'happy' | 'happy_blink' | 'happy_talk' -> face surface."""
-    expr, _, var = name.partition("_")
+    """'happy' | 'happy_blink' | 'happy_talk' | 'happy_lookl' | 'happy_lookr_talk' -> face surface."""
+    expr, *vs = name.split("_")
     if expr not in EXPRESSIONS: expr = "happy"
     eyes, brow, mouth = EXPRESSIONS[expr]
-    if var == "blink" and expr not in NO_BLINK: eyes = _eye_blink
-    if var == "talk": mouth = _mouth_talk_small if expr in OPEN_MOUTH else (_mouth_o if expr in ("sad", "cry", "angry", "scared", "neutral") else _mouth_talk)
+    if "blink" in vs and expr not in NO_BLINK: eyes = _eye_blink
+    elif eyes in GAZE_EYES and ("lookl" in vs or "lookr" in vs): eyes = _gaze(eyes, -1 if "lookl" in vs else 1)
+    if "talk" in vs: mouth = _mouth_talk_small if expr in OPEN_MOUTH else (_mouth_o if expr in ("sad", "cry", "angry", "scared", "neutral") else _mouth_talk)
     return face(expr, size, parts=(eyes, brow, mouth))
 
 

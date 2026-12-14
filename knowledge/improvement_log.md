@@ -112,3 +112,13 @@ Reescritura del motor (`engine/`) para que los vídeos se vean más profesionale
 - Prueba: ci-test 49257534397 (tema forzado en la calle, "pet rock", estructura underdog, 71,5 s), trozos de 32-48 min, montaje OK; fotogramas revisados. Mergeado a main.
 - Hemeroteca: 6 fichas (originalidad Shorts 1-oct-2026, "flattening" a 30 días, recopilaciones largas, aura battles, Blender 5.3 sin mejoras para CPU, variante terror). Cola: "aura battles" (levels).
 - Aprobaciones: autoaprobación activa; 8 vídeos programados. Cron: 0 ejecuciones "schedule".
+
+## 2026-12-14 (11:39-13:50 UTC, ejecución programada)
+- **Miradas de lado (side-eye)**: texturas de cara nuevas `<expr>_lookl/_lookr` (combinables con `_talk`): los ojos de punto se desplazan y se estrechan un poco; en los ojos redondos (shock/scared) el blanco se queda y la pupila se va al borde. `actions.face_track(glance=p)` mete 1-2 vistazos de 0,35-0,9 s por plano, sin fotogramas intermedios (como recomiendan las guías de eye darts). Héroe: 0,45 con smug/neutral/angry/shock/scared, 0,2 con el resto, 0 si duerme o llora; público: 0,5 si no está ya girando la cabeza a cámara. Coste de render ≈ 0 (cambio de textura).
+- Caras de miedo/susto: mirada fija, parpadeo cada 3-5 s.
+- `first_comment`: pregunta "Which/What" con 2-3 opciones sacadas de la historia (nunca sí/no ni "comment below").
+- **CI/producción**: el runner (Ubuntu 26.04) devolvió 403 en packages.microsoft.com y `apt-get update` salía con 100 → el trozo 3 del ci-test murió en 6 s. Arreglado en `.github/actions/setup/action.yml` (quita la lista de Microsoft, reintenta y no muere por un espejo roto). Cherry-pick directo a main porque también mataba trozos de las tandas.
+- Commits automáticos con `github-actions[bot]` (antes "bot@users.noreply.github.com", que es una cuenta real ajena).
+- Cron: sigue 0 ejecuciones "schedule".
+- Cola: "letters to Santa are read out loud" (absurd). Hemeroteca: 5 fichas.
+- Prueba: ci-test 49281761188 OK (tema "1 euro por cada vez que dicen tu nombre", underdog, 76,7 s; trozos 60-80 min por runners lentos; first_comment nuevo: "Who has the luckiest name in town: Bro, Like, or Mayor Okay? 👇"). Fotogramas revisados, caras sin errores. Mergeado a main. Tanda de la tarde lanzada por workflow_dispatch (49295638207) a las 13:19 UTC porque el cron sigue sin dispararse.

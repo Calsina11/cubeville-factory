@@ -1,0 +1,16 @@
+[render] s003 street/closeup 39f in 157s
+[render] s005 kitchen/medium 63f in 232s
+[render] s014 park/closeup 52f in 188s
+[render] s015 bedroom/closeup 52f in 202s
+[render] s020 bedroom/medium 57f in 214s
+[render] s025 gym/closeup 47f in 206s
+[render] s027 snow/closeup 44f in 177s
+[render] s033 bleachers/closeup 39f in 153s
+[render] s035 stage/closeup 56f in 289s
+[render] s039 stage/closeup 43f in 222s
+[render] s041 bleachers/medium 47f in 162s
+[render] s044 street/wide 41f in 140s
+
+real	39m2.998s
+user	152m41.466s
+sys	0m39.663s

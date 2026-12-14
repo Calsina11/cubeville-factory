@@ -99,9 +99,18 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca 14-dic) "Part 2" en Instagram: ya no se pueden enlazar Reels (28-oct-2026) → caption "Part 2 is on my profile".
 - [ ] metrics.py: cuando haya 15-20 vídeos, comparar vistas por `structure` (guardar la estructura en el item de la cola: hoy llega `null`).
 
+<<<<<<< HEAD
 ## Nota 2026-12-14 17:00 (ejecución programada)
 - [x] Zoom-through (1-2 por vídeo) y variedad de estructura/apertura/tema de nivel entre vídeos.
 - [ ] Gemini: comprobar en el log de la próxima tanda qué error dio cada modelo ("every model failed") y si flash-lite salvó el guion. Si es cuota, repartir: guiones de la tanda de mañana generados con lite o espaciar llamadas.
 - [ ] YouTube 3-7 vistas vs Instagram 400-600: pedir a Bernat "Shown in feed" y "viewed vs swiped away" en Studio (posting_and_growth.md). No borrar ni resubir.
 - [ ] Prueba de proceso para apelaciones: guardar guion + plan de cada vídeo publicado (state/ o release) por si YouTube marca "inauthentic".
 - [ ] Descartado: transición "wipe the lens"/mano que tapa la cámara (hand-cover ya saturado, render_techniques.md).
+=======
+## Nota 2026-12-14 18:30 — EJEMPLO DE REFERENCIA de Bernat (qué NO hacer / qué SÍ)
+- **NO**: frase "even the mayor sends his clanker to marry his wife" → plano del alcalde solo, en un set sin relación, sin la mujer y sin el robot. La frase nombra a tres personajes y un lugar; el plano no enseñaba ninguno. Tampoco: mismo set y misma entrada en todos los vídeos; mismo encuadre (medio frontal) plano tras plano.
+- **SÍ**: ese plano = set `stage` (boda), alcalde con chistera (`hero.who: mayor`), `with: [robot con flor, mujer con velo]`. Regla general: **cada sustantivo de persona/objeto que diga la frase tiene que verse en el plano** (reparto `cast` + `with`, props de historia) y el set tiene que ser donde ocurre lo que se cuenta. Si el motor no puede enseñarlo, se reescribe la frase.
+- Criterio de Bernat: la calidad de imagen ya está bien (no subir resolución/muestras); lo que hay que subir es la variedad y el sentido de los planos. Los vídeos ya en cola no se rehacen; si alguna vez se rehace uno, se borra el anterior y se sube el nuevo completo.
+- Pendiente: música. Bernat quiere "la música tin-tin-tin" de los vídeos del estilo; no se ha podido identificar una pista única (falta que mande enlace). No incrustar música con copyright: o pista libre o melodía original parecida.
+- Pendiente: más sets propios de historia (iglesia/boda, oficina del alcalde, restaurante); grupos en interiores estrechos (bus, oficina) quedan justos de encuadre.
+>>>>>>> 2252985 (Docs: reparto, ciudad, ejemplo de referencia de Bernat)

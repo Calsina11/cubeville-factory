@@ -485,7 +485,8 @@ def setup_scene():
 
 # ---------------------------------------------------------------- hand / head props
 PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
-              "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom")
+              "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
+              "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
@@ -584,8 +585,51 @@ def prop(kind, rig):
     elif kind == "broom":
         r = empty("broom", (0, -0.3, 0.1), h)
         box("stick", (0.1, 0.1, 2.7), (0, 0, 0.1), "#C8935A", r); box("head", (0.9, 0.3, 0.45), (0, 0, -1.12), "#E0B43A", r, 0.05)
+    elif kind == "rock":     # pet rock: grey boulder with googly eyes (the "pet rock" / object-as-pet stories)
+        r = empty("rock", (0, -0.35, 0.1), h)
+        sphere("stone", 0.42, (0, 0, 0.12), mat("#8E8C88", rough=0.9), r, scale=(1.15, 0.9, 0.8))
+        for sx in (-0.15, 0.15):
+            sphere("eyew", 0.11, (sx, -0.33, 0.24), "#FFFFFF", r); sphere("eyep", 0.05, (sx + 0.02, -0.42, 0.22), "#111118", r)
+    elif kind in ("cat", "dog"):   # small blocky pet held against the chest, facing the camera
+        fur, ear = ("#F2A65A", "#E07B39") if kind == "cat" else ("#C8935A", "#6B3A1E")
+        r = empty(kind, (0, -0.45, 0.05), h)
+        box("body", (0.75, 0.55, 0.55), (0, 0, 0), fur, r, 0.08)
+        box("head", (0.6, 0.55, 0.52), (0, -0.2, 0.5), fur, r, 0.08)
+        for sx in (-0.17, 0.17):
+            box("eye", (0.08, 0.03, 0.12), (sx, -0.48, 0.56), "#111118", r, 0.02)
+            if kind == "cat": box("ear", (0.16, 0.1, 0.2), (sx * 1.3, -0.2, 0.84), ear, r, 0.03)
+            else: box("ear", (0.14, 0.14, 0.32), (sx * 2.0, -0.2, 0.56), ear, r, 0.04)
+        box("nose", (0.1, 0.04, 0.07), (0, -0.49, 0.45), "#F4A7C0" if kind == "cat" else "#111118", r, 0.02)
+        if kind == "dog": box("snout", (0.3, 0.14, 0.2), (0, -0.5, 0.4), "#E8C9A0", r, 0.05)
+        box("tail", (0.1, 0.1, 0.5), (0.4, 0.15, 0.25), ear, r, 0.04)
+    elif kind == "cake":
+        r = empty("cake", (0, -0.4, 0.1), h)
+        cyl("plate", 0.55, 0.05, (0, 0, -0.03), "#FFFFFF", r)
+        cyl("base", 0.45, 0.4, (0, 0, 0.2), "#F4A7C0", r); cyl("icing", 0.47, 0.1, (0, 0, 0.42), "#FFF1C1", r)
+        cyl("candle", 0.04, 0.3, (0, 0, 0.62), "#3A6FE8", r); sphere("flame", 0.06, (0, 0, 0.82), mat("#FFC93B", emit=5.0), r)
+    elif kind == "letter":   # envelope / letter to Santa
+        r = empty("letter", (0, -0.2, 0.15), h)
+        box("env", (0.95, 0.04, 0.62), (0, 0, 0), "#FFF6E0", r, 0.01)
+        box("flap", (0.6, 0.05, 0.05), (0, -0.02, 0.12), "#E0C9A0", r); box("stamp", (0.16, 0.05, 0.2), (0.33, -0.02, 0.17), "#E8553A", r)
+    elif kind == "box":      # cardboard package
+        r = empty("box", (0, -0.4, 0.1), h)
+        box("carton", (0.95, 0.8, 0.75), (0, 0, 0.2), "#C8935A", r, 0.02); box("tape", (0.97, 0.2, 0.77), (0, 0, 0.2), "#E0B43A", r)
+    elif kind == "candycane":
+        r = empty("cane", (0, -0.2, 0.1), h)
+        for k in range(6): box("seg", (0.13, 0.13, 0.25), (0, 0, k * 0.24), "#E8553A" if k % 2 else "#FFFFFF", r, 0.03)
+        box("hook", (0.4, 0.13, 0.13), (0.14, 0, 1.43), "#E8553A", r, 0.04); box("tip", (0.13, 0.13, 0.25), (0.3, 0, 1.3), "#FFFFFF", r, 0.03)
+    elif kind == "basket":
+        r = empty("basket", (0, -0.35, -0.1), h)
+        box("tub", (1.0, 0.7, 0.55), (0, 0, -0.5), "#B5813F", r, 0.06); box("rim", (1.04, 0.74, 0.08), (0, 0, -0.22), "#8A5A33", r, 0.03)
+        box("handle", (0.08, 0.08, 0.6), (0, 0, 0.0), "#8A5A33", r)
+        for k, c in enumerate(("#E8553A", "#3BB273", "#FFD43B")): sphere("goodie", 0.16, (-0.28 + k * 0.28, 0, -0.14), c, r)
+    elif kind == "fish":
+        r = empty("fish", (0, -0.3, 0.1), h)
+        sphere("body", 0.3, (0, 0, 0.1), "#5AB0E8", r, scale=(1.7, 0.6, 0.9))
+        box("tailf", (0.06, 0.32, 0.36), (0.58, 0, 0.1), "#3A6FE8", r, 0.03); sphere("eye", 0.05, (-0.32, -0.17, 0.18), "#111118", r)
     else:
         return None
+    if kind in ("rock", "cat", "dog"): r.scale = (1.25, 1.25, 1.25)     # story "pets" must read at a glance on a phone
     if kind not in HEAD_PROPS:   # hand props stay upright whatever the arm does (raised trophy, swinging bag...)
         c = r.constraints.new("COPY_ROTATION"); c.target = rig["root"]
     return r

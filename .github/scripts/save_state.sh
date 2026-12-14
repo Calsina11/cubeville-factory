@@ -18,7 +18,7 @@ for t in 1 2 3 4 5 6 7 8; do
   done
   cd "$D/rep"
   git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-  git add state
+  git add "${PATHS[@]}" 2>/dev/null; git add state 2>/dev/null
   if git diff --cached --quiet; then echo "state unchanged"; exit 0; fi
   git commit -qm "$MSG"
   if git push -q origin main; then echo "state saved"; exit 0; fi

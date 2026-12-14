@@ -390,7 +390,7 @@ try:
 except Exception:
     _FP = {"wide": {}, "tight": {}}
 _FALLBACK = (3.0, 2.3, 2.0)
-PROP_PAD = {"umbrella": 1.3, "sign": 0.5, "balloon": 0.4, "broom": 0.4, "bag": 0.3}
+PROP_PAD = {"umbrella": 1.3, "sign": 0.5, "balloon": 0.4, "broom": 0.4, "bag": 0.3, "basket": 0.35, "cat": 0.35, "dog": 0.35, "box": 0.35}
 
 
 def footprint(action, tight=False, seated=False, prop=None):

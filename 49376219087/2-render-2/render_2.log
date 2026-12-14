@@ -1,0 +1,11 @@
+[render] s000 classroom/top 57f in 398s
+[render] s002 classroom/crowd 57f in 406s
+[render] s003 kitchen/medium 47f in 280s
+[render] s012 bedroom/medium 51f in 303s
+[render] s016 park/medium 50f in 238s
+[render] s023 city/low 53f in 431s
+[render] s025 city/closeup 42f in 278s
+
+real	38m53.008s
+user	152m36.429s
+sys	0m27.203s

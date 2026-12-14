@@ -111,3 +111,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - Criterio de Bernat: la calidad de imagen ya está bien (no subir resolución/muestras); lo que hay que subir es la variedad y el sentido de los planos. Los vídeos ya en cola no se rehacen; si alguna vez se rehace uno, se borra el anterior y se sube el nuevo completo.
 - Pendiente: música. Bernat quiere "la música tin-tin-tin" de los vídeos del estilo; no se ha podido identificar una pista única (falta que mande enlace). No incrustar música con copyright: o pista libre o melodía original parecida.
 - Pendiente: más sets propios de historia (iglesia/boda, oficina del alcalde, restaurante); grupos en interiores estrechos (bus, oficina) quedan justos de encuadre.
+
+- [ ] (17:40 UTC 14-dic, hemeroteca) Riesgo "prompt-to-upload" (vidIQ dic-2026: Shorts con misma estructura, estilo de voz y b-roll no monetizan): variar voz Kokoro (2-3 voces/velocidades) y paleta/música según estructura; comprobar licencia comercial de Kokoro con fuente.
+- [ ] Shorts Series (nov-2026): agrupar los vídeos en una serie "Cubeville" y fijar miniatura con el fotograma del gancho (mirar si Upload-Post permite thumbnail en Shorts).
+- [ ] Corte corto 30-40 s del mismo guion (OpusClip: 15-45 s retienen mejor; fuente débil) para comparar con métricas propias cuando haya "% medio visto".
+- [ ] Variante de guion "rasgo opuesto salva el día" (note.com 15-nov): la excepción del héroe es la solución en el clímax.
+- [ ] CRON: pedir a Bernat ticket a GitHub Support (community #202602, mismo síntoma, sin respuesta de staff).

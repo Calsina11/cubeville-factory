@@ -1,32 +1,6 @@
 {
  "queue": [
   {
-   "theme": "every day at the same hour the whole town shakes (the town is inside a terrarium)",
-   "structure": "mystery",
-   "added": "2026-12-14",
-   "source": "Bernat",
-   "brief": "Idea from the channel owner. In this town, every day at exactly 5 PM everything starts to shake and everybody hides under their tables (action scared/shock, move shake, sets classroom/kitchen/office). But the ground never moves anywhere else. Why? The narrator investigates: walks to the edge of town and finds an invisible wall (glass). REVEAL near the end with fx \"giant\" on an outdoor set (city or street, camera wide or low, move shake, crowd scared): the whole town lives inside a terrarium on a giant kid's desk, like an ant farm, and the earthquake is the giant walking over to look at them at 5 PM. Show the giant in at least 3 shots after the reveal. Deadpan last line (e.g. the narrator waves and the giant waves back). The same concept can be reused later with other containers (snow globe, toy box, fish tank)."
-  },
-  {
-   "theme": "to earn your title you must catch a fish over 20 kilos",
-   "structure": "underdog",
-   "added": "2026-12-14",
-   "source": "Bernat",
-   "brief": "Idea from the channel owner. In this town, to earn your title you have to catch a fish heavier than 20 kilos. Even my 5-year-old cousin caught one (cast: cousin, kind kid; beach or pool, prop \"bigfish\", action cheer). Me? The biggest thing I ever caught is a sardine (prop \"sardine\", in the very next shot so the size comparison is SEEN). Badges with the weights (20 KG vs 0.02 KG). Then the training montage (\"So I locked in\": gym, fishing with prop \"rod\" on the beach at night, in the snow). Before the end, after all that training, he catches a 150 kilo monster, a shark (prop \"shark\", action cheer, badge 150 KG) and the whole town stands around him in shock (crowd 12+, shock). Flat physical last line."
-  },
-  {
-   "theme": "everybody's shadow does their chores",
-   "brief": "Magic-rule hook seen in Block Town examples (storytoonai.com/block-town, checked 6-dic-2026). In this town your shadow does your chores; the narrator's shadow is lazy and goes to the beach instead. Twist: the shadow becomes more popular than him. Good candidate for a Part 2."
-  },
-  {
-   "theme": "countdown: the town shrinks 1 cm every day",
-   "brief": "December 2026 trend of countdown and scale gags in 'In This Town' (tryclico.com timeline, 2-dic-2026). Daily countdown, everyone gets smaller; narrator tries everything to stay tall. Twist ending loops to the first line."
-  },
-  {
-   "theme": "brr baskets",
-   "brief": "December 2026 TikTok trend 'brr basket' (que.es 1-dic-2026: #burrbasket 39,500 videos, winter gift baskets). Rule: in this town, when it gets cold everybody must give a 'brr basket' to the person they like least, and the baskets keep getting more absurd (a basket of ice cubes, a snowman in a basket, a basket containing a smaller basket). Everybody except me. Twist at the end. No brands."
-  },
-  {
    "theme": "everybody has a second job",
    "brief": "December 2026 TikTok trend 'But I'm also…' (Epidemic Sound, 11-dec-2026). In this town everybody has a secret second job: the dentist is also the DJ, the grandma is also a wrestler, even the baby is also the mayor. Everybody except me. Three escalating reveals, third absurd. The narrator finally finds a second job... twist with a concrete image. Flat last line. Original characters, no brands."
   },
@@ -133,6 +107,37 @@
   {
    "theme": "huss huss huss (everybody goes out except me)",
    "brief": "Trending Nov-Dec 2026 meme in our exact format (TikTok @larpniverse, 13-nov-2026). 'Huss' = hard breathing while grinding. Rule: in this town everybody goes out partying every night, everybody except me: I stay training alone going 'huss, huss, huss' (basketball, running, studying). Montage of effort, locals laughing at me. Flat last line twist (e.g. six months later the whole town is hussing behind me, or I become the main character). Own original characters, no copying the original video.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "every day at the same hour the whole town shakes (the town is inside a terrarium)",
+   "structure": "mystery",
+   "added": "2026-12-14",
+   "source": "Bernat",
+   "brief": "Idea from the channel owner. In this town, every day at exactly 5 PM everything starts to shake and everybody hides under their tables (action scared/shock, move shake, sets classroom/kitchen/office). But the ground never moves anywhere else. Why? The narrator investigates: walks to the edge of town and finds an invisible wall (glass). REVEAL near the end with fx \"giant\" on an outdoor set (city or street, camera wide or low, move shake, crowd scared): the whole town lives inside a terrarium on a giant kid's desk, like an ant farm, and the earthquake is the giant walking over to look at them at 5 PM. Show the giant in at least 3 shots after the reveal. Deadpan last line (e.g. the narrator waves and the giant waves back). The same concept can be reused later with other containers (snow globe, toy box, fish tank).",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "to earn your title you must catch a fish over 20 kilos",
+   "structure": "underdog",
+   "added": "2026-12-14",
+   "source": "Bernat",
+   "brief": "Idea from the channel owner. In this town, to earn your title you have to catch a fish heavier than 20 kilos. Even my 5-year-old cousin caught one (cast: cousin, kind kid; beach or pool, prop \"bigfish\", action cheer). Me? The biggest thing I ever caught is a sardine (prop \"sardine\", in the very next shot so the size comparison is SEEN). Badges with the weights (20 KG vs 0.02 KG). Then the training montage (\"So I locked in\": gym, fishing with prop \"rod\" on the beach at night, in the snow). Before the end, after all that training, he catches a 150 kilo monster, a shark (prop \"shark\", action cheer, badge 150 KG) and the whole town stands around him in shock (crowd 12+, shock). Flat physical last line.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "everybody's shadow does their chores",
+   "brief": "Magic-rule hook seen in Block Town examples (storytoonai.com/block-town, checked 6-dic-2026). In this town your shadow does your chores; the narrator's shadow is lazy and goes to the beach instead. Twist: the shadow becomes more popular than him. Good candidate for a Part 2.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "countdown: the town shrinks 1 cm every day",
+   "brief": "December 2026 trend of countdown and scale gags in 'In This Town' (tryclico.com timeline, 2-dic-2026). Daily countdown, everyone gets smaller; narrator tries everything to stay tall. Twist ending loops to the first line.",
+   "used": "2026-12-14"
+  },
+  {
+   "theme": "brr baskets",
+   "brief": "December 2026 TikTok trend 'brr basket' (que.es 1-dic-2026: #burrbasket 39,500 videos, winter gift baskets). Rule: in this town, when it gets cold everybody must give a 'brr basket' to the person they like least, and the baskets keep getting more absurd (a basket of ice cubes, a snowman in a basket, a basket containing a smaller basket). Everybody except me. Twist at the end. No brands.",
    "used": "2026-12-14"
   }
  ]

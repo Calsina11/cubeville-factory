@@ -98,3 +98,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca 14-dic) Carrusel de fotos: exportar 5 fotogramas clave + titular como post de fotos (Instagram/TikTok); en el trend "GTA 6 except me" los 2 posts top eran carruseles (3,2M y 926K).
 - [ ] (hemeroteca 14-dic) "Part 2" en Instagram: ya no se pueden enlazar Reels (28-oct-2026) → caption "Part 2 is on my profile".
 - [ ] metrics.py: cuando haya 15-20 vídeos, comparar vistas por `structure` (guardar la estructura en el item de la cola: hoy llega `null`).
+
+## Nota 2026-12-14 17:00 (ejecución programada)
+- [x] Zoom-through (1-2 por vídeo) y variedad de estructura/apertura/tema de nivel entre vídeos.
+- [ ] Gemini: comprobar en el log de la próxima tanda qué error dio cada modelo ("every model failed") y si flash-lite salvó el guion. Si es cuota, repartir: guiones de la tanda de mañana generados con lite o espaciar llamadas.
+- [ ] YouTube 3-7 vistas vs Instagram 400-600: pedir a Bernat "Shown in feed" y "viewed vs swiped away" en Studio (posting_and_growth.md). No borrar ni resubir.
+- [ ] Prueba de proceso para apelaciones: guardar guion + plan de cada vídeo publicado (state/ o release) por si YouTube marca "inauthentic".
+- [ ] Descartado: transición "wipe the lens"/mano que tapa la cámara (hand-cover ya saturado, render_techniques.md).

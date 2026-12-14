@@ -86,6 +86,9 @@ THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "w
           "music and dancing", "video games", "family", "first jobs", "gym and fitness", "manners and politeness", "birthdays",
           "shopping", "homework", "talent shows", "time and clocks", "gravity and physics", "colors", "voices and sounds",
           "friendship", "winter and snow", "summer", "fame", "rules and laws", "breakfast", "transport",
+          "money: you get paid one coin every time something silly happens to you", "money: everything in town costs exactly one coin, even houses",
+          "money: the richest person in town got rich in the dumbest way", "money: pocket money, allowance and piggy banks",
+          "money: the town pays you for doing nothing, except the narrator", "money: prices change every minute",
           "a mysterious town secret (spooky but family friendly)", "a strange town tradition nobody explains"]
 
 PROMPT = """You write viral YouTube Shorts in the "In this town" format: a deadpan kid narrator describes a town with one absurd rule, and how HE is the exception.

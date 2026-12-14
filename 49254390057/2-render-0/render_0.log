@@ -1,0 +1,15 @@
+[render] s002 street/low 67f in 442s
+[render] s009 gym/full 52f in 457s
+[render] s013 office/low 48f in 382s
+[render] s022 snow/medium 41f in 334s
+[render] s023 snow/crowd 54f in 484s
+[render] s027 stage/closeup 46f in 476s
+[render] s032 gym/closeup 52f in 470s
+[render] s035 street/closeup 48f in 398s
+[render] s041 snow/medium 38f in 296s
+[render] s042 street/wide 51f in 343s
+[render] s045 snow/closeup 41f in 365s
+
+real	74m6.738s
+user	288m35.445s
+sys	0m54.017s

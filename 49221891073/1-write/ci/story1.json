@@ -1,0 +1,985 @@
+{
+ "rule": "Everybody walks backwards at the beach and in the park",
+ "names": [
+  "Tariq",
+  "Marisol",
+  "Kenji"
+ ],
+ "headline": "EVERYBODY WALKS BACKWARDS HERE",
+ "youtube_title": "In this town, everybody walks backwards at the beach \ud83c\udfd6\ufe0f",
+ "description": "Imagine getting stared at just for walking forward to the ocean. Would you stay stubborn or start reversing like everyone else?\n\n#shorts #inthistown #beach #park #storytime #comedy #underdog #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#beach",
+  "#park",
+  "#storytime",
+  "#comedy",
+  "#underdog",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "How many times would you trip on day one? \ud83d\udc47",
+ "share_line": "Send this to your friend who has zero coordination \ud83c\udfd6\ufe0f",
+ "tags": [
+  "in this town",
+  "walking backwards",
+  "beach",
+  "park",
+  "underdog story",
+  "comedy shorts",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "upbeat",
+ "lines": [
+  {
+   "text": "In this town, everybody walks backwards at the beach and in the park.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "BACKWARDS",
+    "PARK"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    },
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "flat, slightly annoyed",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": "wink"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My neighbor Tariq reverses down the boardwalk holding two giant ice creams.",
+   "delivery": "casual, deadpan",
+   "emph": [
+    "TARIQ",
+    "REVERSES"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "happy",
+      "prop": "icecream",
+      "look": {
+       "shirt": "#f97316",
+       "pants": "#1e3a8a",
+       "hat_style": "cap",
+       "hat": "#facc15",
+       "hair": "#1c1917",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Coach Marisol leads backward morning stretches across the park grass.",
+   "delivery": "steady, observant",
+   "emph": [
+    "MARISOL",
+    "BACKWARD"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "grin",
+      "look": {
+       "shirt": "#10b981",
+       "pants": "#111827",
+       "hat_style": "hair",
+       "hat": "#111827",
+       "hair": "#3f2e21",
+       "pattern": [
+        "stripes",
+        "#10b981",
+        "#ffffff"
+       ],
+       "logo": false
+      },
+      "action2": "clap"
+     },
+     "crowd": {
+      "count": 9,
+      "action": "jump",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Even Kenji tapes rearview mirrors to his sunglasses so he won't hit park fountains.",
+   "delivery": "dryly amused",
+   "emph": [
+    "KENJI",
+    "MIRRORS"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "sneak",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#6366f1",
+       "pants": "#374151",
+       "hat_style": "beanie",
+       "hat": "#ef4444",
+       "hair": "#0f172a",
+       "pattern": null,
+       "logo": false
+      },
+      "expr2": "shock"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Fourteen years of walking forward. Zero respect.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "FOURTEEN",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "action2": "facepalm"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "smug",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every time I strolled toward the waves, families gasped like I broke physics.",
+   "delivery": "deadpan, slightly offended",
+   "emph": [
+    "GASPED",
+    "PHYSICS"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I had zero social aura.",
+   "delivery": "flat, defeated",
+   "emph": [
+    "ZERO",
+    "AURA"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "laugh",
+      "expr": "smug",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So last Monday, I locked in.",
+   "delivery": "suddenly serious",
+   "emph": [
+    "LOCKED",
+    "IN"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "angry",
+      "action2": "nod",
+      "expr2": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I sketched a backward obstacle course in my bedroom.",
+   "delivery": "focused, brisk",
+   "emph": [
+    "BACKWARD",
+    "COURSE"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "calm",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "No shortcuts. Just pure reverse focus.",
+   "delivery": "determined",
+   "emph": [
+    "REVERSE",
+    "FOCUS"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Heel. Toe. Reverse.",
+   "delivery": "rhythmic, three sharp beats",
+   "emph": [
+    "HEEL",
+    "REVERSE"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "huss",
+      "expr": "grin",
+      "action2": "stomp"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I crashed into two park benches and three confused seagulls.",
+   "delivery": "fast, deadpan",
+   "emph": [
+    "CRASHED",
+    "SEAGULLS"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "expr2": "sad"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I hit the gym and sprinted backwards until my calves screamed.",
+   "delivery": "intense, building up",
+   "emph": [
+    "SPRINTED",
+    "BACKWARDS"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "lift",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "By Friday, I could reverse past anyone.",
+   "delivery": "smug and proud",
+   "emph": [
+    "PAST",
+    "ANYONE"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "spin",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Saturday morning brought the Annual Beachfront Reverse Sprint.",
+   "delivery": "excited, building up",
+   "emph": [
+    "REVERSE",
+    "SPRINT"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Half the town packed the sand and boardwalk.",
+   "delivery": "dramatic, brisk",
+   "emph": [
+    "HALF",
+    "PACKED"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "clap",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Coach Marisol yelled go.",
+   "delivery": "sharp, punchy",
+   "emph": [
+    "YELLED",
+    "GO"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "prop": "microphone",
+      "look": {
+       "shirt": "#10b981",
+       "pants": "#111827",
+       "hat_style": "hair",
+       "hat": "#111827",
+       "hair": "#3f2e21",
+       "pattern": [
+        "stripes",
+        "#10b981",
+        "#ffffff"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Twenty runners blasted backwards down the shoreline.",
+   "delivery": "fast, energetic",
+   "emph": [
+    "TWENTY",
+    "BACKWARDS"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "squeeze",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sand flew everywhere while Tariq tried not to drop his snacks.",
+   "delivery": "amused, quick",
+   "emph": [
+    "TARIQ",
+    "SNACKS"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "scared",
+      "prop": "icecream",
+      "look": {
+       "shirt": "#f97316",
+       "pants": "#1e3a8a",
+       "hat_style": "cap",
+       "hat": "#facc15",
+       "hair": "#1c1917",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "squeeze",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I locked onto the horizon and trusted the rhythm.",
+   "delivery": "calm, locked in",
+   "emph": [
+    "HORIZON",
+    "RHYTHM"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "calm",
+      "expr2": "grin"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I crossed the finish rope three full seconds before anyone else.",
+   "delivery": "triumphant, crisp",
+   "emph": [
+    "THREE",
+    "SECONDS"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "laugh",
+      "prop": "trophy",
+      "action2": "cheer"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [
+      "confetti",
+      "sparkles"
+     ]
+    },
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Dead silence.",
+   "delivery": "total silence",
+   "emph": [
+    "SILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Kenji was still backing into the lifeguard tower with his mirror sunglasses.",
+   "delivery": "deadpan, comic timing",
+   "emph": [
+    "KENJI",
+    "SUNGLASSES"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#6366f1",
+       "pants": "#374151",
+       "hat_style": "beanie",
+       "hat": "#ef4444",
+       "hair": "#0f172a",
+       "pattern": null,
+       "logo": false
+      },
+      "expr2": "shock"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then Tariq slowly turned his shoulders toward the ocean.",
+   "delivery": "quiet, suspenseful",
+   "emph": [
+    "TARIQ",
+    "TURNED"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "spin",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#f97316",
+       "pants": "#1e3a8a",
+       "hat_style": "cap",
+       "hat": "#facc15",
+       "hair": "#1c1917",
+       "pattern": null,
+       "logo": false
+      },
+      "action2": "nod",
+      "expr2": "happy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "By sunset, the whole town started walking forward.",
+   "delivery": "calm, matter-of-fact",
+   "emph": [
+    "SUNSET",
+    "FORWARD"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Now I only walk backwards.",
+   "delivery": "flat, deadpan",
+   "emph": [
+    "ONLY",
+    "BACKWARDS"
+   ],
+   "silence": false,
+   "pause_after": 0.5,
+   "shots": [
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-14-1",
+ "theme": "everybody walks backwards on the beach",
+ "model": "gemini-4-hydrogen"
+}

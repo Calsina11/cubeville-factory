@@ -1,0 +1,13 @@
+[render] s000 city/full 37f in 146s
+[render] s006 city/high 60f in 280s
+[render] s007 shop/dutch 44f in 172s
+[render] s010 city/crowd 44f in 186s
+[render] s013 bedroom/medium 40f in 158s
+[render] s014 kitchen/full 64f in 236s
+[render] s021 snow/closeup 39f in 166s
+[render] s027 stage/medium 55f in 257s
+[render] s029 city/crowd 65f in 374s
+
+real	32m55.658s
+user	128m42.697s
+sys	0m31.358s

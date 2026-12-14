@@ -54,17 +54,19 @@ STRUCTURES = {
 4. The narrator decides to give it to somebody else instead (a small kind plan, 3-4 lines, still funny).
 5. The moment: silent beat ("silence": true), the town notices.
 6. Warm twist: the whole town does it for the narrator (or a funny reversal of who needed it); last line 2-9 words, still deadpan.""",
-    "absurd": """Pure absurd comedy: the rule is so stupid it becomes brilliant, and the town treats it with total seriousness.
-1. FIRST line: a completely ridiculous rule stated as a boring fact, e.g. "In this town, everybody walks backwards on Tuesdays." /
-   "In this town, you must high-five every tree." / "In this town, soup is illegal after six." then "Everybody... except me."
-2. Proof: 4-5 named locals obeying it in increasingly unhinged ways, ONE short line each; each crazier than the last;
-   at least two with a huge exaggerated number (use a "badge" for those).
-3. Official seriousness: the mayor, a sign, a fine or a ceremony treats the rule as sacred (1-2 lines, deadpan).
-4. The narrator refuses or fails in a specific, visual, silly way; the town overreacts massively (shock, crowd, a number).
-5. Escalation into chaos: 3-4 very short lines, each one a new absurd consequence, faster and faster.
-6. Silent beat ("silence": true), then the dumbest possible resolution that somehow makes perfect sense.
-7. Last line 2-9 words, deadpan, introduces an even more absurd new rule or echoes the first line.
-Tone: never explain the joke, never wink; the narrator reports insanity like a weather forecast.""",
+    "absurd": """Absurd comedy: ONE simple silly rule that anyone understands in two seconds, and a town that takes it completely seriously.
+The fun comes from LOGIC: every joke is a believable consequence of that one rule, not random craziness.
+1. FIRST line: the rule, short and clear, e.g. "In this town, everybody walks backwards on Tuesdays." /
+   "In this town, you must high-five every tree." then "Everybody... except me."
+2. Proof: 3 named locals living with the rule, ONE short line each (max 10 words). Each a bit sillier than the last,
+   but always something you can picture and that follows from the rule.
+3. Official seriousness: the mayor, a sign or a fine treats the rule as normal (1-2 lines, deadpan).
+4. The narrator breaks the rule or fails at it in one clear, visual way; the town overreacts.
+5. Consequences: 3-4 very short lines, each a new logical result of what just happened, building up.
+6. Silent beat ("silence": true), then a simple, silly resolution that makes sense inside the rule.
+7. Last line 2-9 words, deadpan: a small new rule or an echo of the first line.
+RESTRAINT: at most ONE big exaggerated number in the whole story (the peak moment, with a "badge"); every other number is
+small and believable. No piles of millions. One idea per line. Never explain the joke.""",
     "levels": """Power-scaling format (trending): everybody in town has a visible LEVEL of {level_topic}, shown on screen as a game badge.
 1. FIRST line states the rule: "In this town, everybody has a {level_topic} level." then "Everybody... except me." or "Mine is zero."
 2. Ranking montage, 4-6 named locals, ONE line each, every number MUCH bigger than the last and absurdly exaggerated,
@@ -158,7 +160,7 @@ def pick_models(key):
     return out
 
 
-STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 5}   # owner (14-dic): loves levels + absurd
+STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3}   # owner (14-dic): loves levels + absurd
 
 
 def generate(key, theme, used, models, brief="", structure=None):

@@ -1,0 +1,502 @@
+{
+ "rule": "everybody has a secret second job",
+ "names": [
+  "chef brix",
+  "grandma dot",
+  "baby otto"
+ ],
+ "headline": "EVERYBODY HAS TWO JOBS",
+ "youtube_title": "In this town, everybody has two jobs \ud83c\udfa7",
+ "description": "My town is obsessed with side hustles. Wait until you see what the baby does.\n\n#shorts #inthistown #secondjob #hustle #jobs #storytime #humor #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#secondjob",
+  "#hustle",
+  "#jobs",
+  "#storytime",
+  "#humor",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What second job would you pick: chef, DJ, or mayor? \ud83d\udc47",
+ "share_line": "Send this to your friend who works way too many jobs \ud83d\udcbc",
+ "tags": [
+  "second job",
+  "hustle",
+  "town",
+  "humor",
+  "animation",
+  "story",
+  "kids",
+  "shorts",
+  "in this town",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "chef": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffffff",
+    "pants": "#000000",
+    "hat_style": "chef",
+    "hat": "#ffffff",
+    "hair": "#333333",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "grandma": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#ff69b4",
+    "pants": "#800080",
+    "hat_style": "hair",
+    "hat": "#ffffff",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "baby": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#00ffff",
+    "pants": "#ffff00",
+    "hat_style": "party",
+    "hat": "#ff0000",
+    "hair": "#ffd700",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody has a secret second JOB.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "JOB"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "smug",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Chef Brix flips burgers by day and drops epic beats by night.",
+   "delivery": "excited, building up",
+   "emph": [
+    "BEATS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "burger",
+      "look": {
+       "shirt": "#ffffff",
+       "pants": "#000000",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "dance",
+      "expr": "grin",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [
+      "music"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "JOBS",
+    "value": "2"
+   }
+  },
+  {
+   "text": "Grandma Dot knits sweaters and suplexes wrestlers in the ring.",
+   "delivery": "excited, building up",
+   "emph": [
+    "SUPLEXES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "jump",
+      "expr": "smug",
+      "prop": "book",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#800080",
+       "hat_style": "hair",
+       "hat": "#ffffff",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "JOBS",
+    "value": "2"
+   }
+  },
+  {
+   "text": "And baby Otto drinks milk and runs the entire city hall.",
+   "delivery": "shocked",
+   "emph": [
+    "CITY",
+    "HALL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#00ffff",
+       "pants": "#ffff00",
+       "hat_style": "party",
+       "hat": "#ff0000",
+       "hair": "#ffd700",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "bow",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "JOBS",
+    "value": "2"
+   }
+  },
+  {
+   "text": "Twelve years. Zero second jobs.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "TWELVE",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "sad",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "JOBS",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Time to lock in.",
+   "delivery": "smug and proud",
+   "emph": [
+    "LOCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "delivery": "excited, building up",
+   "emph": [
+    "HUSS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "grin",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The annual town talent show arrived.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TALENT",
+    "SHOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two new jobs.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TWO"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "bow",
+      "expr": "smug",
+      "prop": "microphone"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "clap",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "JOBS",
+    "value": "2"
+   }
+  },
+  {
+   "text": "Chef Brix started making beats too.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "BEATS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "dance",
+      "expr": "happy",
+      "prop": "headphones",
+      "look": {
+       "shirt": "#ffffff",
+       "pants": "#000000",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Forty spreadsheets. Fully formatted.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FORTY",
+    "SPREADSHEETS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "calm",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "FILES",
+    "value": "40"
+   }
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-15-1",
+ "theme": "everybody has a second job",
+ "model": "gemini-flash-lite-latest"
+}

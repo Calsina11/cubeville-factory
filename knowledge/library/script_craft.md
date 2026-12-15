@@ -5,7 +5,7 @@ Los guiones buenos los escribe una sesión de Claude A MANO y se guardan en `sta
 Ejemplo de referencia completo: `state/scripts/tower_rope.json` (léelo entero antes de escribir).
 
 ## Reglas de oro (no negociables)
-1. **61-85 segundos.** La narración va a ~0,31 s por palabra: **215-265 palabras**, 26-32 frases (medido: duración ≈ 23 s + 0,22 s × palabras). Menos de 61 s o más de 85 s NO se publica.
+1. **61-85 segundos.** Desde el 15-dic la voz va SIN aire muerto (~4,1 palabras/s de media, como los hits; Bernat: "esa rapidez, dopamina"): **285-335 palabras**, 34-40 frases (estimación: 0,2 s por palabra + 0,26 s por frase; nunca menos de 270 ni más de 345). Menos de 61 s o más de 85 s NO se publica.
 2. **Coherencia visual**: cada persona, objeto, número y estado que diga una frase se VE en su plano (reparto `cast`, `with`, `prop` + `prop_count`, `state`, `level`, `climb`). Si el motor no puede enseñarlo, cambia la frase o apunta en `quality_backlog.md` lo que falta.
 3. Personajes y mundo propios; nada de marcas, famosos ni copiar historias ajenas: se copia la ESTRUCTURA, nunca la idea.
 
@@ -29,7 +29,7 @@ Bernat: "estas sí que funcionan; mejóralas, adáptalas y empecemos con esta ba
 12. **Relectura como espectador** (checklist de 14 puntos, sección 7 de `guiones-adictivos`): pulgar encima, 12 años, sin sonido. Cada "no" se arregla antes de encolar.
 
 ### Lo que estas skills contradicen de lo que hacíamos (decidir con datos, no a ciegas)
-- **Ritmo de voz**: los hits van a 3,5-4,7 palabras/s; nosotros a ~3,2. Petición al motor: subir el ritmo de narración un 10-15 % (entonces el margen de palabras sube a ~240-300 para los mismos 61-85 s).
+- **Ritmo de voz** (HECHO 15-dic): los hits van a 3,5-4,7 palabras/s; íbamos a 3,3 porque un tercio de la narración era silencio entre frases. `audio.py` recorta cada frase al sonido (`CUBE_TIGHT`) y deja 0,14 s entre frases; los silencios dramáticos (`silence: true`) se mantienen.
 - **Duración**: la mediana de los hits es ~100 s (56-180). La regla de Bernat es 61-85 s y manda; si los datos propios lo piden, proponérselo.
 - **Mundo "de bloques pastel hecho a mano = se lee como juguete"** según sus mediciones; los hits parecen juegos reales de Roblox. Nuestra regla es diseño propio: compensar con lugares con vida, luz con ambiente (interiores cálidos, noche), texto en el mundo (carteles, relojes, pantallas) y saturación 0,45-0,75.
 - **Héroe recurrente con un look de firma** igual en todos los vídeos (los hits lo tienen): el narrador debe ser SIEMPRE el mismo.
@@ -57,5 +57,5 @@ Bernat: "estas sí que funcionan; mejóralas, adáptalas y empecemos con esta ba
 ## Formato y comprobación (obligatorio antes de encolar)
 - JSON con las mismas claves que `tower_rope.json` (`exact: true`, `cast` con `floor`/`state` si aplica, `lines[].shots[]`). Vocabulario válido: listas `SETS, ACTIONS, EXPRS, CAMS, MOVES, PROPS, FX` de `pipeline/story.py`.
 - Variedad de planos: no tres cámaras iguales seguidas; alterna closeup/medium/low/wide/profile/high/dutch y moves.
-- Comprobar: `python - <<'PY'` → `story.sanitize(json.load(...))` sin errores, contar palabras (215-265), y previsualizar TODOS los planos: `python /…/mkplan` no existe en el repo; usa `pipeline/plan.py plan_shots` con una línea de tiempo falsa (0,3 s/palabra) y `engine/director.py plano.json out --still --preview --audit` → 0 intersecciones y mirar una hoja de contactos con Read: ¿se entiende la historia SIN sonido?
+- Comprobar: `python - <<'PY'` → `story.sanitize(json.load(...))` sin errores, contar palabras (285-335), y previsualizar TODOS los planos: `python /…/mkplan` no existe en el repo; usa `pipeline/plan.py plan_shots` con una línea de tiempo falsa (0,3 s/palabra) y `engine/director.py plano.json out --still --preview --audit` → 0 intersecciones y mirar una hoja de contactos con Read: ¿se entiende la historia SIN sonido?
 - Encolar: añadir al principio de `state/requests.json` → `{"theme": "...", "structure": "...", "script": "<slug>.json", "source": "guionista", "added": "<fecha>"}`.

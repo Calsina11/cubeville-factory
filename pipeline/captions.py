@@ -1,5 +1,7 @@
 """Word-by-word captions as an ASS subtitle file (rendered by ffmpeg/libass)."""
-import re
+import re, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from layout import split as _split
 
 W, H = 1080, 1920
 
@@ -13,7 +15,7 @@ def _clean(word):
     return re.sub(r"[\"“”]", "", word)
 
 
-BADGE_Y = 505          # between the headline (top) and the character's head
+BADGE_Y = 1210 if _split() else 505          # full: between the headline and the character's head; split: over the gameplay
 COUNT_T = 0.55         # seconds the number spends counting up before it lands
 
 
@@ -57,7 +59,10 @@ def badge_land_times(story, timeline):
     return out
 
 
-def build_ass(timeline, story, out_path, font="Luckiest Guy", y=1330):
+def build_ass(timeline, story, out_path, font="Luckiest Guy", y=None):
+    sp = _split()
+    if y is None: y = 960 if sp else 1330          # split: captions sit on the seam between story and gameplay
+    head_size, head_mv = (78, 50) if sp else (92, 170)
     emph = {}
     for i, line in enumerate(story["lines"]):
         emph[i] = {re.sub(r"[^A-Z0-9]", "", e.upper()) for e in line.get("emph", [])}
@@ -72,7 +77,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Word,{font},118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,9,4,5,40,40,0,1
 Style: Emph,{font},140,&H003BD4FF,&H003BD4FF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,10,5,5,40,40,0,1
-Style: Head,{font},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,8,4,8,70,70,170,1
+Style: Head,{font},{head_size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,1,0,1,8,4,8,70,70,{head_mv},1
 Style: BadgeL,{font},60,&H00FFFFFF,&H00FFFFFF,&H00B8338E,&H00B8338E,0,0,0,0,100,100,3,0,3,14,0,5,40,40,0,1
 Style: BadgeV,{font},150,&H003BD4FF,&H003BD4FF,&H00000000,&H96000000,0,0,0,0,100,100,3,0,1,11,7,5,40,40,0,1
 

@@ -1,9 +1,39 @@
 """Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
 import os, glob, subprocess, json, random
 from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, _dur
+from layout import split as _split
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
+
+
+RUNNER_DIR = os.path.join(ROOT, "assets", "runner")
+
+
+def runner_bottom(total, seed, workdir):
+    """Bottom half of the split screen: endless-runner gameplay cut from the clip library (assets/runner/*.mp4,
+    rendered by engine/runner.py). Random 4-9 s pieces from random clips and offsets, hard-cut together, so no two
+    videos show the same run. Returns a 1080x960 silent MP4, or None if there is no library."""
+    clips = sorted(glob.glob(os.path.join(RUNNER_DIR, "*.mp4")))
+    if not clips: return None
+    rnd = random.Random(seed * 31 + 7)
+    durs = {c: _dur(c) for c in clips}
+    d = os.path.join(workdir, "runner"); os.makedirs(d, exist_ok=True)
+    parts, t, last = [], 0.0, None
+    while t < total + 0.5:
+        c = rnd.choice([x for x in clips if x != last] or clips); last = c
+        seg = min(rnd.uniform(4.0, 9.0), total + 0.6 - t) if total + 0.6 - t > 2.5 else total + 0.6 - t
+        seg = max(seg, 1.0)
+        off = rnd.uniform(0, max(0.0, durs[c] - seg - 0.1))
+        out = os.path.join(d, f"p{len(parts):03d}.mp4")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{off:.3f}", "-i", c, "-t", f"{seg:.3f}", "-an",
+                        "-vf", "scale=1080:960:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", out], check=True)
+        parts.append(out); t += seg
+    lst = os.path.join(d, "list.txt")
+    open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+    out = os.path.join(d, "bottom.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
+    return out
 
 
 def _smear(src, dst, amt):
@@ -215,12 +245,25 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     ass = ass_path.replace(":", r"\:")
     # 720p render -> 1080p, light sharpening, soft bloom on the highlights (blurred quarter-size copy screened back in RGB),
     # then grade + vignette and captions. The bloom costs ~nothing and makes lamps, skies and screens glow.
-    vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.45:3:3:0.0,format=gbrp,split[base][hl];"
-          f"[hl]scale=270:480,curves=all='0/0 0.6/0 1/1',gblur=sigma=8,scale=1080:1920:flags=bilinear[glow];"
+    bottom = runner_bottom(total + 0.4, seed, workdir) if _split() else None
+    TH = 960 if _split() else 1920          # split screen: the story fills the top half, gameplay the bottom half
+    vf = (f"scale=1080:{TH}:flags=lanczos,unsharp=5:5:0.45:3:3:0.0,format=gbrp,split[base][hl];"
+          f"[hl]scale=270:{TH // 4},curves=all='0/0 0.6/0 1/1',gblur=sigma=8,scale=1080:{TH}:flags=bilinear[glow];"
           f"[base][glow]blend=all_mode=screen:all_opacity=0.35,"
-          f"eq=saturation=1.14:contrast=1.05:gamma=1.0,vignette=angle=0.38,"
-          f"ass='{ass}':fontsdir='{FONTS}',format=yuv420p")
-    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(af) + f";[0:v]{vf}[vout]",
+          f"eq=saturation=1.14:contrast=1.05:gamma=1.0,vignette=angle=0.38")
+    subs = f"ass='{ass}':fontsdir='{FONTS}',format=yuv420p"
+    if bottom:
+        inputs += ["-i", bottom]; bi = 3 + len(events)
+        vgraph = (f"[0:v]{vf},format=yuv420p[top];[{bi}:v]eq=saturation=1.08:contrast=1.03,format=yuv420p[bot];"
+                  f"[top][bot]vstack=inputs=2,drawbox=x=0:y=957:w=1080:h=6:color=black@0.85:t=fill,{subs}[vout]")
+    elif _split():      # split render but no gameplay library: blurred, darkened copy of the story fills the bottom half
+        print("[assemble] WARNING no runner clips found: blurred bottom half")
+        vf = vf.replace("1080:960", "1080:960")
+        vgraph = (f"[0:v]{vf},format=yuv420p,split[top][b0];[b0]vflip,gblur=sigma=30,eq=brightness=-0.18[bot];"
+                  f"[top][bot]vstack=inputs=2,{subs}[vout]")
+    else:
+        vgraph = f"[0:v]{vf},{subs}[vout]"
+    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(af) + f";{vgraph}",
            "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
            "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart",
            "-t", f"{total + 0.4:.2f}", out_mp4]

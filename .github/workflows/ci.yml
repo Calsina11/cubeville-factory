@@ -92,6 +92,12 @@ jobs:
           pattern: renders-*
           path: out/work1/renders
           merge-multiple: true
+      - name: Runner clips (bottom half of split-screen videos)
+        continue-on-error: true
+        run: |
+          mkdir -p assets/runner
+          git fetch -q --depth 1 origin runner-assets && git --work-tree=assets/runner checkout FETCH_HEAD -- . && git reset -q
+          ls -la assets/runner || true
       - name: Assemble
         continue-on-error: true
         run: |

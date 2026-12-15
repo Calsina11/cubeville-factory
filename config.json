@@ -21,5 +21,6 @@
     "youtube",
     "instagram"
   ],
-  "fps": 30
+  "fps": 30,
+  "layout": "split"
 }

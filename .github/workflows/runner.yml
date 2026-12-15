@@ -1,0 +1,68 @@
+name: runner
+# Push to branch runner-make -> renders endless-runner gameplay clips (engine/runner.py) for the bottom half of
+# split-screen videos and stores them on branch runner-assets (assets/runner/*.mp4 in the assemble jobs).
+# Seeds come from runner_seeds.txt on the pushed commit (one per line).
+on:
+  push:
+    branches: [runner-make]
+permissions:
+  contents: write
+jobs:
+  seeds:
+    runs-on: ubuntu-latest
+    outputs:
+      seeds: ${{ steps.s.outputs.seeds }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "seeds=$(python3 -c "import json;print(json.dumps([int(l) for l in open('runner_seeds.txt').read().split()]))")" >> $GITHUB_OUTPUT
+  render:
+    needs: seeds
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ${{ fromJson(needs.seeds.outputs.seeds) }}
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with: {blender: "true"}
+      - name: Render
+        run: |
+          N=2700; per=$(( (N + 3) / 4 )); lo=$(( ${{ matrix.shard }} * per + 1 )); hi=$(( lo + per - 1 )); [ $hi -gt $N ] && hi=$N
+          mkdir -p out/r
+          python engine/runner.py out/r --seed ${{ matrix.seed }} --seconds 90 --frames $lo-$hi 2>&1 | grep -vE "^Fra:" | tail -20
+          ls out/r | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runner-${{ matrix.seed }}-${{ matrix.shard }}
+          path: out/r
+          retention-days: 1
+  pack:
+    needs: [seeds, render]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null || true
+      - uses: actions/download-artifact@v4
+        with: {pattern: "runner-*", path: frames}
+      - name: Encode and store
+        run: |
+          set -x
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p pack; SEEDS="$(cat runner_seeds.txt | tr '\n' ' ')"
+          for s in $SEEDS; do
+            mkdir -p seq; rm -f seq/*
+            for sh in 0 1 2 3; do cp frames/runner-$s-$sh/*.jpg seq/ 2>/dev/null || true; done
+            n=$(ls seq | wc -l); echo "seed $s: $n frames"
+            [ "$n" -lt 2400 ] && continue
+            ffmpeg -v error -y -framerate 30 -pattern_type glob -i 'seq/f*.jpg' -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p pack/runner_s$s.mp4
+          done
+          ls -la pack
+          if git fetch -q origin runner-assets; then git checkout -q -B runner-assets origin/runner-assets; else git checkout -q --orphan runner-assets; git rm -rfq . ; fi
+          cp pack/*.mp4 . 2>/dev/null || true
+          git add *.mp4 && git commit -qm "runner clips $SEEDS" && git push -q origin runner-assets || echo "nothing to store"

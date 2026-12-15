@@ -125,6 +125,13 @@ def set_time(set_name, t):
 
 
 # ---------------------------------------------------------------- render settings
+def _split_layout():
+    v = env_ = os.environ.get("CV_LAYOUT")
+    if v: return v == "split"
+    try: return json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.json"))).get("layout") == "split"
+    except Exception: return False
+
+
 def render_settings(sc, preview=False):
     env = os.environ.get
     sc.render.engine = 'CYCLES'
@@ -144,6 +151,7 @@ def render_settings(sc, preview=False):
     sc.render.use_persistent_data = True
     sc.render.use_motion_blur = env("CV_MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.32
     w, h = (360, 640) if preview else (720, 1280)
+    if _split_layout(): w, h = (360, 320) if preview else (720, 640)     # split screen: story on the top half only (9:8)
     if env("CV_RES"): w = int(env("CV_RES")); h = w * 16 // 9
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.film_transparent = False

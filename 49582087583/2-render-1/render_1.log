@@ -1,0 +1,10 @@
+[render] shard 1/4: 4 shots, 206 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s000 cafe/top 51f in 171s
+[render] s009 gym/medium 47f in 199s
+[render] s013 city/medium 38f in 168s
+[render] s015 street/high 70f in 305s
+[render] shard 1/4: 4.09 s/frame
+
+real	14m3.604s
+user	54m37.098s
+sys	0m14.039s

@@ -1,0 +1,15 @@
+[render] shard 1/4: 9 shots, 450 frames on AMD EPYC 9V74 80-Core Processor x4
+[render] s003 cafe/profile 44f in 184s
+[render] s004 cafe/closeup 44f in 204s
+[render] s006 cafe/closeup 47f in 222s
+[render] s009 street/wide 69f in 386s
+[render] s011 city/closeup 58f in 408s
+[render] s019 cafe/profile 43f in 188s
+[render] s024 cafe/medium 38f in 175s
+[render] s030 cafe/medium 55f in 230s
+[render] s031 cafe/medium 52f in 217s
+[render] shard 1/4: 4.92 s/frame
+
+real	36m54.815s
+user	144m28.717s
+sys	0m33.449s

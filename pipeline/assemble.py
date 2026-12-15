@@ -10,16 +10,71 @@ FONTS = os.path.join(ROOT, "assets", "fonts")
 RUNNER_DIR = os.path.join(ROOT, "assets", "runner")
 
 
+def _runner_seed(clip):
+    import re
+    m = re.search(r"_s(\d+)", os.path.basename(clip))
+    return int(m.group(1)) if m else None
+
+
+def runner_hud(pieces, total, out_ass):
+    """Coin counter over the gameplay (Subway-style dopamine): a gold coin + the running total, +1 with a small pop exactly
+    when a coin of the clip on screen is collected (frames from engine/runner_plan.py, the same plan that rendered the
+    clip). The total keeps climbing across the hard cuts, as if it were one long run. Top-left of the bottom half: clear of
+    the caption on the seam, the level badges (centre) and the platforms' buttons (right edge and bottom)."""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "engine"))
+    from runner_plan import coin_frames
+    times = []
+    for (clip, t0, off, seg) in pieces:
+        sd = _runner_seed(clip)
+        if sd is None: continue
+        for f in coin_frames(sd, 90):
+            tc = (f - 1) / 30.0
+            if off <= tc < off + seg: times.append(t0 + tc - off)
+    times = sorted(t for t in times if t < total)
+    def ts(t):
+        t = max(0.0, t); return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+    font = "Luckiest Guy"
+    hdr = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 960
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Num,{font},76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,2,0,1,7,4,4,0,0,0,1
+Style: Coin,{font},10,&H003CC9FF,&H003CC9FF,&H00106BA8,&H78000000,0,0,0,0,100,100,0,0,1,5,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = []
+    circle = "m 0 -30 b 17 -30 30 -17 30 0 b 30 17 17 30 0 30 b -17 30 -30 17 -30 0 b -30 -17 -17 -30 0 -30"
+    inner = "m 0 -17 b 9 -17 17 -9 17 0 b 17 9 9 17 0 17 b -9 17 -17 9 -17 0 b -17 -9 -9 -17 0 -17"
+    ev.append(f"Dialogue: 0,{ts(0)},{ts(total)},Coin,,0,0,0,,{{\\an7\\pos(78,158)\\p1}}{circle}{{\\p0}}")
+    ev.append(f"Dialogue: 1,{ts(0)},{ts(total)},Coin,,0,0,0,,{{\\an7\\pos(78,158)\\bord0\\shad0\\1c&H1FA6F0&\\p1}}{inner}{{\\p0}}")
+    marks = [0.0] + times + [total]
+    for i in range(len(marks) - 1):
+        a, b = marks[i], marks[i + 1]
+        if b - a < 0.005: continue
+        pop = r"\t(0,110,\fscx118\fscy118)\t(110,220,\fscx100\fscy100)" if i > 0 else ""
+        ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Num,,0,0,0,,{{\\an4\\pos(124,160){pop}}}{i}")
+    open(out_ass, "w").write(hdr + "\n".join(ev) + "\n")
+    return len(times)
+
+
 def runner_bottom(total, seed, workdir):
     """Bottom half of the split screen: endless-runner gameplay cut from the clip library (assets/runner/*.mp4,
     rendered by engine/runner.py). Random 4-9 s pieces from random clips and offsets, hard-cut together, so no two
-    videos show the same run. Returns a 1080x960 silent MP4, or None if there is no library."""
+    videos show the same run. Returns (1080x960 silent MP4, coin-counter .ass or None), or (None, None) if there is no
+    library."""
     clips = sorted(glob.glob(os.path.join(RUNNER_DIR, "*.mp4")))
-    if not clips: return None
+    if not clips: return None, None
     rnd = random.Random(seed * 31 + 7)
     durs = {c: _dur(c) for c in clips}
     d = os.path.join(workdir, "runner"); os.makedirs(d, exist_ok=True)
-    parts, t, last = [], 0.0, None
+    parts, pieces, t, last = [], [], 0.0, None
     while t < total + 0.5:
         c = rnd.choice([x for x in clips if x != last] or clips); last = c
         seg = min(rnd.uniform(4.0, 9.0), total + 0.6 - t) if total + 0.6 - t > 2.5 else total + 0.6 - t
@@ -28,12 +83,17 @@ def runner_bottom(total, seed, workdir):
         out = os.path.join(d, f"p{len(parts):03d}.mp4")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{off:.3f}", "-i", c, "-t", f"{seg:.3f}", "-an",
                         "-vf", "scale=1080:960:flags=lanczos,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", out], check=True)
-        parts.append(out); t += seg
+        parts.append(out); pieces.append((c, t, off, seg)); t += seg
     lst = os.path.join(d, "list.txt")
     open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
     out = os.path.join(d, "bottom.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
-    return out
+    hud = os.path.join(d, "hud.ass")
+    try:
+        n = runner_hud(pieces, total, hud); print(f"[assemble] runner: {len(pieces)} pieces, {n} coins on the counter")
+    except Exception as e:
+        print(f"[assemble] WARNING coin counter skipped: {e}"); hud = None
+    return out, hud
 
 
 def _smear(src, dst, amt):
@@ -245,7 +305,7 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     ass = ass_path.replace(":", r"\:")
     # 720p render -> 1080p, light sharpening, soft bloom on the highlights (blurred quarter-size copy screened back in RGB),
     # then grade + vignette and captions. The bloom costs ~nothing and makes lamps, skies and screens glow.
-    bottom = runner_bottom(total + 0.4, seed, workdir) if _split() else None
+    bottom, hud = runner_bottom(total + 0.4, seed, workdir) if _split() else (None, None)
     TH = 960 if _split() else 1920          # split screen: the story fills the top half, gameplay the bottom half
     vf = (f"scale=1080:{TH}:flags=lanczos,unsharp=5:5:0.45:3:3:0.0,format=gbrp,split[base][hl];"
           f"[hl]scale=270:{TH // 4},curves=all='0/0 0.6/0 1/1',gblur=sigma=8,scale=1080:{TH}:flags=bilinear[glow];"
@@ -254,7 +314,8 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     subs = f"ass='{ass}':fontsdir='{FONTS}',format=yuv420p"
     if bottom:
         inputs += ["-i", bottom]; bi = 3 + len(events)
-        vgraph = (f"[0:v]{vf},format=yuv420p[top];[{bi}:v]eq=saturation=1.08:contrast=1.03,format=yuv420p[bot];"
+        hud_f = (",ass='" + hud.replace(":", r"\:") + f"':fontsdir='{FONTS}'") if hud else ""
+        vgraph = (f"[0:v]{vf},format=yuv420p[top];[{bi}:v]eq=saturation=1.08:contrast=1.03{hud_f},format=yuv420p[bot];"
                   f"[top][bot]vstack=inputs=2,drawbox=x=0:y=957:w=1080:h=6:color=black@0.85:t=fill,{subs}[vout]")
     elif _split():      # split render but no gameplay library: blurred, darkened copy of the story fills the bottom half
         print("[assemble] WARNING no runner clips found: blurred bottom half")

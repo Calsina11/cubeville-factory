@@ -1,0 +1,14 @@
+[render] shard 0/4: 8 shots, 416 frames on Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz x4
+[render] s001 office/medium 55f in 200s
+[render] s003 bedroom/medium 60f in 214s
+[render] s004 park/profile 71f in 208s
+[render] s006 pool/closeup 39f in 114s
+[render] s012 city/closeup 40f in 154s
+[render] s015 stage/low 62f in 235s
+[render] s018 street/closeup 35f in 144s
+[render] s023 bedroom/medium 54f in 193s
+[render] shard 0/4: 3.52 s/frame
+
+real	24m23.547s
+user	95m24.554s
+sys	0m24.100s

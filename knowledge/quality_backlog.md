@@ -171,3 +171,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Oficina: plano con `hero_sits` donde la cámara low/ots enseña la mesa y el portátil sin el héroe (ci-test 49511268147, ~49 s, palabra "BOSS").
 - [ ] (hemeroteca 15-dic, atlabs) Medir golpes de sonido por segundo en nuestros vídeos (referencia ~1,3/s) y consecuencias físicas graduadas de la regla (pequeña → enorme) en el prompt.
 - [ ] YouTube a 0 vistas en todos los vídeos del 14-dic (Instagram 108-474): sigue pendiente que Bernat mire YouTube Studio y decida sobre `containsSyntheticMedia=true`.
+
+## Nota 2026-12-15 13:00 (ejecución programada)
+- [x] Héroe sentado: `low` → `dutch` (el portátil tapaba la cara). [x] Desfase 0,11 s del compañero en highfive/shake.
+- [ ] (hemeroteca 15-dic) story.py: estructura nueva por escalada temporal "Day 1 / Day 7 / Day 30" (variante de `levels`, canal Helix²) y estructuras "duel" (rival fijo, usa `interact`) y "saturday morning" (un objetivo imposible, cada frase un intento).
+- [ ] (hemeroteca 15-dic) story.py: abrir UNA pregunta concreta entre la frase 3 y la mitad que solo se cierre en el remate (bucle abierto, script_patterns.md).
+- [ ] (hemeroteca 15-dic) La historia tiene que entenderse a 2x y en mudo (Shorts 2x, Clear Screen): props y acciones que cuenten el chiste.
+- [ ] Choque preexistente: zapato del héroe con el escenario en `sneak` al fotograma 1 (stress-test 15-dic).

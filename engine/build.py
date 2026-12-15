@@ -454,6 +454,24 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
             box(name + "_gl", (0.5, 0.05, 0.42), (sx, FACE_Y - 0.035, 0.74), None, neck, 0.05, mat("#23232C", rough=0.3))
             box(name + "_gll", (0.38, 0.06, 0.3), (sx, FACE_Y - 0.04, 0.74), None, neck, 0.04, mat("#CFEBFF", rough=0.1, emit=0.25))
         box(name + "_glb", (0.2, 0.05, 0.07), (0, FACE_Y - 0.035, 0.78), "#23232C", neck)
+    # --- visible state (the picture must say what the line says): hungry people LOOK hungry, rich people LOOK rich
+    if "thin" in extras:      # sunken cheeks + dark eye bags on a pale face; the body is narrowed by the root scale below
+        for sx in (-0.5, 0.5):
+            box(name + "_cheek", (0.26, 0.04, 0.44), (sx, FACE_Y - 0.02, 0.44), None, neck, 0.02, mat(shade(skin, 0.74), rough=0.8))
+            box(name + "_bag", (0.3, 0.04, 0.09), (sx * 0.62, FACE_Y - 0.025, 0.68), None, neck, 0.02, mat(shade(skin, 0.66), rough=0.8))
+    if "patches" in extras:
+        for k, (px, pz, pc) in enumerate(((-0.42, 1.15, "#8A6A48"), (0.36, 0.55, "#5E6E86"), (0.5, 1.3, "#7A7468"))):
+            box(f"{name}_patch{k}", (0.44, 0.05, 0.4), (px, -0.45, pz), None, torso, 0.02, mat(pc, rough=0.95), rot=(0, 0.2 * (k - 1), 0))
+        box(name + "_patchl", (0.4, 0.05, 0.36), (0.0, -0.42, -0.6), None, legs["L"], 0.02, mat("#6B5A45", rough=0.95))
+    if "chain" in extras:
+        gm = mat("#FFC93B", rough=0.2, metal=0.9)
+        box(name + "_chain", (0.9, 0.06, 0.1), (0, -0.46, 1.42), None, torso, 0.03, gm)
+        for sx in (-0.36, 0.36): box(name + "_chainv", (0.1, 0.06, 0.4), (sx * 0.8, -0.46, 1.26), None, torso, 0.03, gm, rot=(0, -sx * 0.9, 0))
+        sphere(name + "_medal", 0.2, (0, -0.5, 1.02), "#FFC93B", torso, scale=(1, 0.5, 1))
+    if "tie" in extras:
+        box(name + "_tiek", (0.22, 0.06, 0.2), (0, -0.46, 1.5), None, torso, 0.03, mat("#C0392B", rough=0.6))
+        box(name + "_tie", (0.26, 0.06, 0.8), (0, -0.46, 1.02), None, torso, 0.04, mat("#C0392B", rough=0.6))
+        box(name + "_lapel", (1.1, 0.04, 0.5), (0, -0.44, 1.42), None, torso, 0.02, mat("#FFFFFF", rough=0.7))
     if "scarf" in extras:
         sc_m = mat(hat, rough=0.9)
         box(name + "_scarf", (W + 0.02, D + 0.02, 0.34), (0, 0, 0.02), None, neck, 0.14, sc_m)
@@ -471,7 +489,7 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
             cyl(name + f"_bolt{sx}", 0.2, 0.1, (sx * 0.5, -0.45, 1.35), mat("#FFD43B", emit=0.8), torso, rot=(math.pi / 2, 0, 0), n=10)
         box(name + "_panel", (0.9, 0.06, 0.5), (0, -0.44, 0.7), None, torso, 0.03, mat("#23232C", rough=0.3))
         for k in range(3): box(name + f"_led{k}", (0.16, 0.08, 0.16), (-0.28 + k * 0.28, -0.46, 0.7), None, torso, 0.03, mat(("#7CE38B", "#FFD43B", "#FF6B6B")[k], emit=2.0))
-    root.scale = (size, size, size)
+    root.scale = (size * 0.76, size * 0.8, size) if "thin" in extras else (size, size, size)
     rig = dict(face_y=face_y, root=root, hips=hips, torso=torso, neck=neck, size=size, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"], footL=legs["footL"], footR=legs["footR"],
                faces={}, handL=arms["handL"], handR=arms["handR"], name=name, expr=expr)
     face_plane(rig, expr).hide_render = False
@@ -516,6 +534,19 @@ PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ba
               "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
               "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
+
+
+def prop_n(kind, rig, n, side="R"):
+    """n copies of a hand prop, fanned out so every one can be counted (the line says "three cookies": three are visible)."""
+    out = []
+    for k in range(max(1, min(6, int(n)))):
+        r = prop(kind, rig, side)
+        if r is None: break
+        if k:
+            col, row = (k + 1) // 2 * (1 if k % 2 else -1), 0
+            r.location.x += 0.34 * col; r.location.z += 0.22 * abs(col) + 0.0 * row; r.location.y -= 0.05 * k
+        out.append(r)
+    return out[0] if out else None
 
 
 def prop(kind, rig, side="R"):

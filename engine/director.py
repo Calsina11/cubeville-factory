@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
 import textures as T
-from build import setup_scene, character, prop, box, cyl, mat, Batch, key_faces, HAIR_STYLES, PROP_KINDS
+from build import setup_scene, character, prop, prop_n, box, cyl, mat, Batch, key_faces, HAIR_STYLES, PROP_KINDS, HEAD_PROPS
 from sets import SETS, INDOOR, wants_mirror, mirror_set
 import actions as AC
 import camera as CAM
@@ -63,6 +63,23 @@ def hand_over(src, dst, t_swap, frames, fps):
     dst.location = loc0; dst.rotation_euler = rot0
     dst.keyframe_insert("location", frame=min(frames, fs + 4)); dst.keyframe_insert("rotation_euler", frame=min(frames, fs + 4))
     sc.frame_set(1)
+
+
+def wealth_look(level, rnd, look=None):
+    """How rich or poor somebody LOOKS: 1 = top hat, white-and-gold suit, gold chain ... 4-5 = ordinary ... 7 = faded, patched clothes,
+    8 = thin, pale, rags, barefoot. Returns (look, extras). Used for the tower floors and for any character with a "state"."""
+    lk = dict(look or npc_look(rnd, "random", False)); lvl = max(1, min(8, int(level))); ex = []
+    grey = lambda h, k: "#%02x%02x%02x" % tuple(int(int(h[i:i + 2], 16) * (1 - k) + 128 * k) for i in (1, 3, 5))
+    pale = lambda h, k: "#%02x%02x%02x" % tuple(int(int(h[i:i + 2], 16) * (1 - k) + 205 * k) for i in (1, 3, 5))
+    if lvl == 1: lk.update(shirt="#FFFFFF", pants="#F2E6C4", hat="#FFC93B", hat_style="tophat", pattern=None); ex = ["chain", "tie"]
+    elif lvl == 2: lk.update(shirt=rnd.choice(("#6B3FA0", "#1F3A93")), pants="#2B2B3A", hat="#2B2B3A", hat_style="tophat", pattern=None); ex = ["chain"]
+    elif lvl == 3: lk.update(pants="#2F4A7A", pattern=None); ex = ["tie"]
+    elif lvl in (4, 5): pass
+    elif lvl == 6: lk.update(shirt=grey(lk["shirt"], 0.45), pants=grey(lk["pants"], 0.4), pattern=None, hat_style="hair" if lk.get("hat_style") != "none" else "none")
+    elif lvl == 7: lk.update(shirt=grey(lk["shirt"], 0.7), pants="#6B6258", pattern=None, hat_style="hair"); ex = ["patches"]
+    else: lk.update(shirt="#8C857A", pants="#5E574E", pattern=None, hat_style="hair", skin=pale(lk["skin"], 0.38)); ex = ["patches", "thin"]
+    if look and look.get("hat_style") == "beanie" and lvl >= 4: lk["hat_style"] = "beanie"; lk["hat"] = look.get("hat", lk.get("hat"))      # the narrator keeps his beanie: it is his face
+    return lk, ex
 
 
 def npc_look(rnd, hats="random", festive=False):
@@ -295,7 +312,12 @@ def build_shot(spec):
     if hkind == "elder": look_d["hair"] = "#D9D9D9"
     import zlib
     hseed = int(spec.get("hero_seed", 1)) if not custom_look else zlib.crc32(json.dumps(hs.get("look"), sort_keys=True).encode()) % 97   # other townspeople get their own hair / shoes
-    hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=KINDS[hkind][1], kind=hkind)
+    hex_ = list(KINDS[hkind][1])
+    if hs.get("resident"):      # an anonymous neighbour of that floor, always the same one for the same floor
+        look_d = dict(HERO); look_d.update(npc_look(random.Random(4000 + int(hs["resident"])), "random", False)); hseed = 40 + int(hs["resident"]); custom_look = True
+    if hs.get("wealth") and hkind != "robot":
+        look_d, wx = wealth_look(hs["wealth"], random.Random(seed + 5), look_d); hex_ += wx
+    hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=hex_, kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
     head_drop = (1 - KINDS[hkind][0]) * CAM.HEAD       # a kid's face is lower: the camera and everybody's eyes follow
 
@@ -441,7 +463,7 @@ def build_shot(spec):
                                   glance=0.0 if act in ("sleep", "cry") else (0.45 if hs.get("expr", "happy") in ("smug", "neutral", "angry", "shock", "scared") else 0.2)), 1, frames)
     pr = hs.get("prop") if not inter_c else None
     if act == "lift" and not pr: barbell(hero)
-    elif pr in PROP_KINDS: prop(pr, hero)
+    elif pr in PROP_KINDS: (prop_n(pr, hero, hs["prop_n"]) if int(hs.get("prop_n") or 1) > 1 and pr not in HEAD_PROPS and pr not in AC.PROP_PAD else prop(pr, hero))
     give_from = prop(gprop, hero, side="L" if inter_c["hmirror"] else "R") if (inter_c and gprop) else None
 
     chars = {"hero": hero["root"]}; allow_map = {"hero": allow}
@@ -450,10 +472,12 @@ def build_shot(spec):
         w = c["spec"]; lk = dict(HERO); lk.update(npc_look(random.Random(seed * 3 + j + 7), "random", False)); lk.update(w.get("look") or {})
         if w.get("narrator"): lk = dict(HERO); lk.update(spec.get("hero_look") or {})
         if c["kind"] == "elder": lk["hair"] = "#D9D9D9"
+        wex = list(KINDS[c["kind"]][1])
+        if w.get("wealth") and c["kind"] != "robot": lk, wx_ = wealth_look(w["wealth"], random.Random(seed * 3 + j + 9), lk); wex += wx_
         import zlib as _z
         r = make_char(f"with{j}", lk, c["pos"], w.get("expr", "happy"),
                       seed=int(spec.get("hero_seed", 1)) if w.get("narrator") else _z.crc32(json.dumps(w.get("look") or j, sort_keys=True).encode()) % 97,
-                      size=KINDS[c["kind"]][0], extras=KINDS[c["kind"]][1], kind=c["kind"])
+                      size=KINDS[c["kind"]][0], extras=wex, kind=c["kind"])
         r["root"].rotation_euler.z = c["yaw"]
         sw_f = rnd.randint(frames // 3, max(frames // 3 + 1, 2 * frames // 3))
         def wlook(f, sw_f=sw_f, j=j):
@@ -490,6 +514,8 @@ def build_shot(spec):
         ex = [e for e, pr_ in (("glasses", 0.16), ("backpack", 0.3 if set_name in ("classroom", "street", "bus", "park") else 0.0),
                                ("scarf", 0.6 if set_name == "snow" else (0.25 if festive else 0.0))) if rnd.random() < pr_]
         if c["seat"]: ex = [e for e in ex if e != "backpack"]
+        if set_name == "floor" and spec.get("level"):      # the neighbours of a floor look as rich or as poor as their floor
+            lk, wx_ = wealth_look(spec["level"], rnd, lk); ex = [e for e in ex if e != "backpack"] + wx_
         r = make_char(f"npc{i}", lk, c["pos"], expr, seed=rnd.randint(0, 9999), size=1.0 if c["seat"] else rnd.uniform(0.88, 1.03), extras=ex)
         r["root"].rotation_euler.z = c["yaw"]
         glance = rnd.random() < 0.3; g0 = rnd.randint(4, max(5, frames - 8)); g1 = g0 + rnd.randint(8, 16)

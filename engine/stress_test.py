@@ -25,6 +25,8 @@ def random_spec(rnd, i):
              crowd=dict(count=rnd.choice([0, 0, 2, 4, 6, 10, 14]), action=rnd.choice(CROWD), expr="happy", prop=rnd.choice(PROPS + [None] * 20), hats=rnd.choice(["random", "party"])),
              camera=rnd.choice(CAMS), move=rnd.choice(MOVES), fx=rnd.sample(["confetti", "snow", "hearts", "sweat", "exclaim", "sparkles", "music", "rain", "giant"], rnd.choice([0, 0, 1])))
     if s["set"] == "floor": s["level"] = rnd.randint(1, 8)
+    if rnd.random() < 0.35: s["hero"]["wealth"] = rnd.randint(1, 8)
+    if s["hero"].get("prop") and rnd.random() < 0.4: s["hero"]["prop_n"] = rnd.randint(2, 6)
     if rnd.random() < 0.2: s["hero"]["action2"] = rnd.choice(["cheer", "shock", "laugh", "point", "talk"])
     if rnd.random() < 0.3: s["hero"]["expr2"] = rnd.choice(["laugh", "shock", "smug", "cry"])
     if rnd.random() < 0.5: s["speech"] = [[round(k * 0.35, 2), round(k * 0.35 + 0.28, 2)] for k in range(rnd.randint(1, 6))]

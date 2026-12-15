@@ -887,7 +887,7 @@ def set_tower(sc, B, time="day", seed=0, opts=None):
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width
     1: ("#FFF6DC", "#F5EFE2", "#E9E0CF", 1.15, 11.0), 2: ("#F1E6FF", "#EFE7DA", "#E2D8C8", 1.1, 8.0), 3: ("#DDEEFA", "#D9B98C", "#CBA878", 1.0, 6.0),
     4: ("#E3F2DA", "#C9A27A", "#B98F66", 0.95, 4.5), 5: ("#EADCC0", "#B98B5E", "#AC7F53", 0.85, 3.4), 6: ("#CFC2A6", "#A68762", "#987A56", 0.7, 2.6),
-    7: ("#9F988C", "#8A8378", "#7C766C", 0.5, 1.8), 8: ("#6F6B66", "#5F5C58", "#54514E", 0.34, 0.0)}
+    7: ("#9F988C", "#8A8378", "#7C766C", 0.62, 1.8), 8: ("#77736D", "#66635E", "#5A5753", 0.52, 0.0)}
 
 
 def set_floor(sc, B, time="indoor", seed=0, opts=None):

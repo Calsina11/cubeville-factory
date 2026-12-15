@@ -130,6 +130,12 @@ BADGES: optional on-screen game badge for a line that reveals someone's level, s
 count-up and a ding). Use it whenever a number about a person is said; in the "text" the number stays written as words, and the badge value must be
 EXACTLY that same number in digits (text "two million" -> "2,000,000"; "nine hundred ninety-nine trillion" -> "999T").
 Style: very short sentences, present or past tense, punchlines of 1-3 words, numbers written as words, no emojis inside "text".
+VISUAL TRUTH (the owner's rule, it applies to EVERY story): whatever the line says must be literally visible and countable.
+- A number of things somebody holds (2-6): set "prop_count" to that number ("three burgers" -> prop "burger", prop_count 3). Never say a number the picture cannot show.
+- A state of a person must be seen on the body: "state": "thin" (starving: narrow body, pale face, sunken cheeks, patched rags), "poor" (faded, patched clothes),
+  "rich" (top hat, suit, gold chain), "fancy" (tie and a neat shirt). Use it on the hero and inside "with" entries. A cast member may carry "state" too and keeps it in every shot.
+- In tower stories give every cast member "floor": 1-8 (the narrator too); people automatically look as rich or as poor as their floor, and the neighbours in a
+  "floor" shot too. A line about a floor shows SOMEBODY WHO LIVES THERE (hero.who = that neighbour, or leave "who" null), not the narrator, unless the narrator is there.
 RHYTHM (measured on shorts with 3.5-26 M views): half of the sentences have 5-7 words, at least a quarter have 4 words or fewer, and only ONE
 may be long (up to 20 words). Build with parallel pairs or triples ("A does this. B does that."), start some sentences with And / But / Then,
 use round big numbers and repeat them, everyday words a seven-year-old knows, no adverb piles, no abstract nouns, no moral said out loud.
@@ -200,7 +206,7 @@ Return ONLY JSON:
   "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
              "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
              "badge": null or {{"label": "<1-2 WORDS, what is measured, e.g. SWORD LVL, AURA, RIZZ>", "value": "<digits, e.g. 200X, 15,000, 10M, 999,999,999, INFINITY, ???>"}},
-             "shots": [{{"set": "...", "level": null, "time": "...", "hero": {{"who": "narrator", "action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}}, "with": [], "interact": null,
+             "shots": [{{"set": "...", "level": null, "time": "...", "hero": {{"who": "narrator", "action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null, "prop_count": 1, "state": null}}, "with": [], "interact": null,
                         "crowd": {{"count": 0, "action": "...", "expr": "...", "hats": "random"}}, "camera": "...", "move": "...", "fx": []}}]}}]}}
 """
 
@@ -314,6 +320,19 @@ def _look(d):
 
 
 _floor_mem = {}
+STATES = {"thin": 8, "starving": 8, "hungry": 8, "poor": 7, "rich": 1, "fancy": 3}      # how somebody LOOKS (engine: director.wealth_look)
+NUMW = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+
+
+def _wealth(d):
+    """1 (rich) .. 8 (starving) from a cast entry / hero / with dict: "state" wins, then "floor"."""
+    if not isinstance(d, dict): return None
+    st_ = str(d.get("state") or "").strip().lower()
+    if st_ in STATES: return STATES[st_]
+    try:
+        f = int(d.get("floor"))
+        return f if 1 <= f <= 8 else None
+    except (TypeError, ValueError): return None
 
 
 def sanitize(st):
@@ -322,8 +341,13 @@ def sanitize(st):
     for k, v in (st.get("cast") or {}).items() if isinstance(st.get("cast"), dict) else []:
         if isinstance(v, dict) and len(cast) < 12:
             cast[str(k).strip().lower()[:24]] = {"kind": _pick(v.get("kind"), list(CHAR_KINDS), "person"), "look": _look(v.get("look") if isinstance(v.get("look"), dict) else {})}
+            w_ = _wealth(v)
+            if w_: cast[str(k).strip().lower()[:24]]["wealth"] = w_
     st["cast"] = cast
     lines = []
+    tower_story = any(isinstance(sh, dict) and sh.get("set") == "floor" for ln_ in (st.get("lines") or []) if isinstance(ln_, dict) for sh in (ln_.get("shots") or []))
+    narr_w = (cast.get("narrator") or {}).get("wealth") or _wealth(st.get("narrator") if isinstance(st.get("narrator"), dict) else None) or (8 if tower_story else None)
+    _floor_mem.clear()
     for ln in st.get("lines", []):
         text = str(ln.get("text", "")).strip()
         if not text: continue
@@ -337,8 +361,17 @@ def sanitize(st):
             h = s.get("hero") if isinstance(s.get("hero"), dict) else {}
             c = s.get("crowd") if isinstance(s.get("crowd"), dict) else {}
             hero = {"action": _pick(h.get("action"), ACTIONS, "talk"), "expr": _pick(h.get("expr"), EXPRS, "happy")}
-            if h.get("prop") in PROPS: hero["prop"] = h["prop"]
+            if h.get("prop") in PROPS:
+                hero["prop"] = h["prop"]
+                try: n_ = int(h.get("prop_count") or 1)
+                except (TypeError, ValueError): n_ = 1
+                m_ = re.search(r"\b(two|three|four|five|six|[2-6])\s+(?:\w+\s+)?" + re.escape(h["prop"][:4]), text.lower())      # "three burgers" said aloud
+                if m_: n_ = NUMW.get(m_.group(1)) or int(m_.group(1))
+                if 2 <= n_ <= 6: hero["prop_n"] = n_
             who = str(h.get("who") or "").strip().lower()
+            narr = who in ("", "narrator", "me", "hero")
+            hw = _wealth(h) or (cast.get(who) or {}).get("wealth") or (narr_w if narr else None)
+            if hw: hero["wealth"] = hw
             if who in cast: hero["look"] = dict(cast[who]["look"]); hero["kind"] = cast[who]["kind"]
             elif isinstance(h.get("look"), dict): hero["look"] = _look(h["look"])
             withs = []
@@ -350,10 +383,13 @@ def sanitize(st):
                 if wa in ("walk", "run", "sneak", "swim", "sit", "study", "sleep", "pushup", "fall", "spin"): wa = "idle"
                 one = {"action": wa, "expr": _pick(wv.get("expr"), EXPRS, "happy")}
                 if wv.get("prop") in PROPS: one["prop"] = wv["prop"]
+                ww = _wealth(wv) or (cast.get(wid) or {}).get("wealth")
+                if ww: one["wealth"] = ww
                 if wid in cast: one["look"] = dict(cast[wid]["look"]); one["kind"] = cast[wid]["kind"]
                 elif wid in ("narrator", "me", "hero"):
                     if not who or who in ("narrator", "me", "hero"): continue
                     one["narrator"] = True
+                    if narr_w: one["wealth"] = narr_w
                 elif isinstance(wv.get("look"), dict): one["look"] = _look(wv["look"])
                 else: continue
                 withs.append(one)
@@ -377,11 +413,20 @@ def sanitize(st):
             if set_ == "floor":
                 # the floor the line talks about ("floor seven", "floor 2") wins; else the writer's "level"; else stay on the last floor shown
                 m = re.search(r"\bfloor\s+(one|two|three|four|five|six|seven|eight|[1-8])\b", text.lower())
+                fp_ = re.search(r"\b(i|me|my|we|us|our)\b", text.lower())
+                there = re.search(r"(^(on|by|at)\s+floor\s|\b(doors of|reached|into|onto|up to|down to|arrived at)\s+floor\s)", text.lower())
+                if m and fp_ and not there and "lvl" in _floor_mem: m = None      # "I told him floor eight cooks..." is said wherever the narrator already is
                 if m: lvl = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}.get(m.group(1)) or int(m.group(1))
                 else:
                     try: lvl = int(s.get("level"))
                     except (TypeError, ValueError): lvl = _floor_mem.get("lvl", 8)
                 shot["level"] = _floor_mem["lvl"] = max(1, min(8, lvl))
+                first_person = re.search(r"\b(i|me|my|we|us|our|i'm|i'd|i've)\b", text.lower())
+                if narr and m and shot["level"] != (narr_w or 8) and not first_person:      # a line about another floor shows somebody who lives there
+                    hero.pop("look", None); hero.pop("kind", None); hero["resident"] = shot["level"]; hero["wealth"] = shot["level"]
+                elif not narr and not hero.get("wealth"): hero["wealth"] = shot["level"]
+                for one in withs:
+                    if not one.get("wealth") and not one.get("narrator"): one["wealth"] = shot["level"]
             if withs and hero["action"] not in ("walk", "run", "sneak", "swim", "sleep", "pushup", "fall"):
                 shot["with"] = withs
                 it = str(s.get("interact") or "").strip().lower().replace("-", "").replace(" ", "")

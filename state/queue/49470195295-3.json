@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49470195295",
  "idx": "3",
  "story_id": "2026-12-15-3",
@@ -109,5 +109,17 @@
  "part": 1,
  "message_id": 26,
  "caption": "\ud83c\udfac <b>In this town, my baby face vanished \ud83c\udf36\ufe0f</b>\nRegla: Everybody in this town has a spicy food level and never loses their baby face\n\u23f1 59s \u00b7 #3",
- "created": "2026-12-15T06:38:20Z"
+ "created": "2026-12-15T06:38:20Z",
+ "scheduled": "2026-12-15T16:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49470195295-3",
+  "job_id": "2bd108d9f098427d83d05da7d5257cfa",
+  "post_id": null,
+  "success": true
+ }
 }

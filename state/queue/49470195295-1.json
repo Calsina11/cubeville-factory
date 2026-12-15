@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49470195295",
  "idx": "1",
  "story_id": "2026-12-15-1",
@@ -106,5 +106,17 @@
  "part": 1,
  "message_id": 22,
  "caption": "\ud83c\udfac <b>In this town everybody has a secret second job \ud83d\udcbc</b>\nRegla: in this town everybody has a second job\n\u23f1 29s \u00b7 #1",
- "created": "2026-12-15T06:37:20Z"
+ "created": "2026-12-15T06:37:20Z",
+ "scheduled": "2026-12-15T21:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49470195295-1",
+  "job_id": "4a26ed124e4b4f549ddd09b48568448a",
+  "post_id": null,
+  "success": true
+ }
 }

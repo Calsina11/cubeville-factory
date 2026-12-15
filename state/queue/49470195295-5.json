@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49470195295",
  "idx": "5",
  "story_id": "2026-12-15-5",
@@ -126,5 +126,17 @@
  "part": 1,
  "message_id": 25,
  "caption": "\ud83c\udfac <b>In this town, all Santa letters are read out loud \ud83c\udf85</b>\nRegla: Every letter to Santa is read out loud in the town square on December 20th.\n\u23f1 60s \u00b7 #5",
- "created": "2026-12-15T06:38:15Z"
+ "created": "2026-12-15T06:38:15Z",
+ "scheduled": "2026-12-15T19:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49470195295-5",
+  "job_id": "cbfe5ee2e7d24a358e91c09a34f45672",
+  "post_id": null,
+  "success": true
+ }
 }

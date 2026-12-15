@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49470195295",
  "idx": "4",
  "story_id": "2026-12-15-4",
@@ -107,5 +107,17 @@
  "part": 1,
  "message_id": 23,
  "caption": "\ud83c\udfac <b>In this town, everyone has a drip level \ud83e\udd76</b>\nRegla: In this town, everybody has a drip level.\n\u23f1 48s \u00b7 #4",
- "created": "2026-12-15T06:37:54Z"
+ "created": "2026-12-15T06:37:54Z",
+ "scheduled": "2026-12-15T15:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49470195295-4",
+  "job_id": "2f8cf5e6f41b492996b320011bd7220d",
+  "post_id": null,
+  "success": true
+ }
 }

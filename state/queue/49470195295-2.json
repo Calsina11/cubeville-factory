@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49470195295",
  "idx": "2",
  "story_id": "2026-12-15-2",
@@ -102,5 +102,17 @@
  "part": 1,
  "message_id": 24,
  "caption": "\ud83c\udfac <b>In this town, every year ends with a song \ud83c\udfb5</b>\nRegla: everybody walks out of 2026 with an exit song\n\u23f1 47s \u00b7 #2",
- "created": "2026-12-15T06:38:04Z"
+ "created": "2026-12-15T06:38:04Z",
+ "scheduled": "2026-12-15T18:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49470195295-2",
+  "job_id": "fdd3ed5354ea4b1ca0f7a624f3dd22fd",
+  "post_id": null,
+  "success": true
+ }
 }

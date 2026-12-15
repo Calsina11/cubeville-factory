@@ -906,11 +906,11 @@ def set_floor(sc, B, time="indoor", seed=0, opts=None):
     if ww: K.window(B, (2.8 if lvl > 2 else 2.0, D - 0.05, 4.9), w=ww, h=4.6 if lvl <= 2 else 3.0, time="indoor", curtains=PAL[seed % 6] if 3 <= lvl <= 5 else None)
     if lvl <= 3:
         K.sofa(B, (5.6, 8.6, 0), w=5.0 if lvl == 1 else 4.2, color=("#F2D9A0", "#B79AE8", "#3A6FE8")[lvl - 1])
-        K.plant(B, (-9.0, 9.9, 0), s=1.5); K.plant(B, (9.2, 4.0, 0), s=1.2); K.rug(B, (0.3, 3.0), 7.5, 5.0, ("#C9A227", "#8F6FD6", "#F4A7C0")[lvl - 1])
+        K.plant(B, (-9.0, 9.9, 0), s=1.5); K.plant(B, (9.0, 0.8, 0), s=1.2); K.rug(B, (0.3, 3.0), 7.5, 5.0, ("#C9A227", "#8F6FD6", "#F4A7C0")[lvl - 1])
     if lvl == 1:
         B.box((6.4, 4.2, 0.5), (-5.6, 7.8, 0.25), "#FFFFFF", 0.1, tag="pool"); B.box((5.8, 3.6, 0.12), (-5.6, 7.8, 0.5), tex_mat("water", "#3FA9DD", "#63CBE8", scale=1.2, emit=0.3), 0, solid=False)
-        B.box((3.4, 3.0, 0.9), (7.4, 1.2, 0.45), "#FF8FB0", 0.1, tag="ballpit")
-        for k in range(46): B.sphere(0.24, (7.4 + rnd.uniform(-1.4, 1.4), 1.2 + rnd.uniform(-1.2, 1.2), 0.95 + rnd.uniform(0, 0.25)), PAL[k % 6], solid=False)
+        B.box((3.4, 3.0, 0.9), (-7.6, 1.6, 0.45), "#FF8FB0", 0.1, tag="ballpit")
+        for k in range(46): B.sphere(0.24, (-7.6 + rnd.uniform(-1.4, 1.4), 1.6 + rnd.uniform(-1.2, 1.2), 0.95 + rnd.uniform(0, 0.25)), PAL[k % 6], solid=False)
         for sx in (-3.2, 0.2, 3.6): B.cyl(0.5, 0.12, (sx, 3.5, H - 1.3), gold, solid=False); B.sphere(0.34, (sx, 3.5, H - 1.75), mat("#FFF2D6", emit=6.0), solid=False); B.cyl(0.04, 1.2, (sx, 3.5, H - 0.6), gold, solid=False)
         for sx in (-9.3, 9.3): B.cyl(0.55, 5.2, (sx, 10.9, 2.6), "#FFFFFF", solid=False); B.box((1.5, 1.5, 0.4), (sx, 10.9, 5.4), gold, 0.05, solid=False)
         B.box((1.0, 1.0, 1.6), (0.2, 10.6, 0.8), "#FFFFFF", 0.05, tag="plinth"); B.sphere(0.62, (0.2, 10.6, 2.2), gold, solid=False)
@@ -942,7 +942,20 @@ def set_floor(sc, B, time="indoor", seed=0, opts=None):
         if lvl == 8:
             B.cyl(1.3, 0.03, (-3.0, 1.5, 0.02), mat("#3E4A5A", rough=0.1), solid=False)                       # a puddle
             for k in range(4): B.box((2.2, 0.2, 0.3), (2.8, D - 0.1, 3.4 + k * 0.6), "#4A3B2E", 0.02, rz=0.0, rot=(0, 0.12 * (k % 2 * 2 - 1), 0), solid=False)   # the boarded-up window
-    zone = [(-7.5, 7.5, 1.8, 6.6, 0.0)]
+    # the food lift on the right wall of every floor (gold doors at the top, dented grey at the bottom); on floor 8 the big crank that moves it
+    dm = mat("#FFC93B", rough=0.25, metal=0.9) if lvl <= 2 else mat("#B8BCC6" if lvl <= 6 else "#7C8088", rough=0.4, metal=0.7)
+    xw = W / 2 - 0.02
+    B.box((0.3, 3.6, 5.0), (xw - 0.1, 6.0, 2.5), shade(wall, 0.6), 0.04, solid=False)
+    for sy in (-0.82, 0.82): B.box((0.16, 1.56, 4.6), (xw - 0.26, 6.0 + sy, 2.3), dm, 0.03, solid=False)
+    B.box((0.2, 0.5, 0.5), (xw - 0.2, 6.0, 5.3), mat("#FF5A5A" if lvl >= 7 else "#7CFC9A", emit=3.0), 0.05, solid=False)
+    if lvl == 8:
+        cm = mat("#C0392B", rough=0.5, metal=0.4)
+        B.cyl(1.25, 0.22, (xw - 0.6, 2.6, 2.6), cm, n=24, rot=(0, math.pi / 2, 0), solid=False)
+        B.cyl(0.85, 0.3, (xw - 0.6, 2.6, 2.6), shade(wall, 0.7), n=24, rot=(0, math.pi / 2, 0), solid=False)
+        for k in range(4): B.box((0.14, 2.3, 0.14), (xw - 0.72, 2.6, 2.6), cm, 0.02, rot=(k * math.pi / 4, 0, 0), solid=False)
+        B.box((0.9, 0.16, 0.16), (xw - 1.1, 2.6, 3.75), DARK, 0.04, solid=False); B.sphere(0.2, (xw - 1.55, 2.6, 3.75), "#2E2E3A", solid=False)
+        B.box((0.5, 0.7, 2.6), (xw - 0.3, 2.6, 1.3), DARK, 0.04, tag="crankpost")
+    zone = [(-5.2, 7.2, 1.8, 6.6, 0.0)] if lvl == 1 else [(-7.5, 7.2, 1.8, 6.6, 0.0)]
     return dict(hero=hero, zone=zone, lanes=[(0, 6.4, 0, -1.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[], night=night)
 
 

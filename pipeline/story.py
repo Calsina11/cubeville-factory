@@ -390,11 +390,11 @@ def sanitize(st):
                 if wv.get("prop") in PROPS: one["prop"] = wv["prop"]
                 ww = _wealth(wv) or (cast.get(wid) or {}).get("wealth")
                 if ww: one["wealth"] = ww
-                if wid in cast: one["look"] = dict(cast[wid]["look"]); one["kind"] = cast[wid]["kind"]
-                elif wid in ("narrator", "me", "hero"):
+                if wid in ("narrator", "me", "hero"):
                     if not who or who in ("narrator", "me", "hero"): continue
                     one["narrator"] = True
                     if narr_w: one["wealth"] = narr_w
+                elif wid in cast: one["look"] = dict(cast[wid]["look"]); one["kind"] = cast[wid]["kind"]
                 elif isinstance(wv.get("look"), dict): one["look"] = _look(wv["look"])
                 else: continue
                 withs.append(one)
@@ -428,7 +428,8 @@ def sanitize(st):
                     except (TypeError, ValueError): lvl = _floor_mem.get("lvl", 8)
                 shot["level"] = _floor_mem["lvl"] = max(1, min(8, lvl))
                 first_person = re.search(r"\b(i|me|my|we|us|our|i'm|i'd|i've)\b", text.lower())
-                if narr and m and shot["level"] != (narr_w or 8) and not first_person:      # a line about another floor shows somebody who lives there
+                anon = st.get("exact") and h.get("who") in (None, "")
+                if narr and (m or anon) and shot["level"] != (narr_w or 8) and not first_person:      # a line about another floor shows somebody who lives there
                     hero.pop("look", None); hero.pop("kind", None); hero["resident"] = shot["level"]; hero["wealth"] = shot["level"]
                 elif not narr and not hero.get("wealth"): hero["wealth"] = shot["level"]
                 for one in withs:

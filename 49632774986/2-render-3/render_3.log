@@ -1,0 +1,14 @@
+[render] shard 3/4: 8 shots, 416 frames on AMD EPYC 9V45 96-Core Processor x4
+[render] s002 office/closeup 54f in 113s
+[render] s009 gym/wide 67f in 96s
+[render] s016 tower/high 49f in 101s
+[render] s019 park/profile 65f in 96s
+[render] s020 snow/wide 43f in 92s
+[render] s022 kitchen/closeup 62f in 96s
+[render] s026 city/wide 40f in 85s
+[render] s027 city/medium 36f in 89s
+[render] shard 3/4: 1.84 s/frame
+
+real	12m47.619s
+user	49m46.253s
+sys	0m20.154s

@@ -381,21 +381,21 @@ GIVE_PAIR = {"give": "take"}      # interactions where the partner plays a DIFFE
 
 
 def a_highfive(c, t):
-    k = CONTACT["highfive"]; th = k["aR"][0]
-    reach = ease_out((t - 0.08) / 0.24)                    # arm swings up-forward, no overshoot (the other hand is right there)
-    wind = -0.35 * math.sin(math.pi * clamp((t - 0.0) / 0.1)) if t < 0.1 else 0.0      # tiny pull-back first = anticipation
+    k = CONTACT["highfive"]; th = k["aR"][0]; lag = c.kw.get("lag", 0.0)   # partner: starts later, same contact instant, lets go later (no twinning)
+    reach = ease_out((t - 0.08 - lag) / (0.24 - lag))      # arm swings up-forward, no overshoot (the other hand is right there)
+    wind = -0.35 * math.sin(math.pi * clamp((t - lag) / 0.1)) if lag <= t < 0.1 + lag else 0.0      # tiny pull-back first = anticipation
     hit = smooth((t - CONTACT_T + 0.08) / 0.07) * (1 - smooth((t - CONTACT_T - 0.14) / 0.07))   # the slap: both lean in and HOLD ~6 frames (a quick touch does not read)
-    down = smooth((t - 0.52) / 0.3)                        # quick slap: the arm comes straight back down and the happy bounce takes over
+    down = smooth((t - 0.52 - lag) / 0.3)                  # quick slap: the arm comes straight back down and the happy bounce takes over
     a = (th * reach + wind) * (1 - down) + 0.05 * down
-    u = c.cyc(t) * 2.2; b = max(0.0, math.sin(u * math.pi)) * smooth((t - 0.62) / 0.2)
+    u = c.cyc(t - lag) * 2.2; b = max(0.0, math.sin(u * math.pi)) * smooth((t - 0.62 - lag) / 0.2)
     return dict(hz=-0.06 * hit + 0.05 * b, dz=0.12 * c.amp * b, lean=0.06 * reach * (1 - down) + 0.046 * hit, sq=1 - 0.05 * hit + 0.03 * b,
                 aR=(a, k["aR"][1] * (1 - down) + 0.06, 0.0), aL=(0.15 + 0.25 * down * b, 0.1 + 0.15 * b, 0.0),
                 neck=(-0.05 * reach * (1 - down) + 0.08 * hit, 0.0, 0.0), roll=-0.03 * hit, loose=0.15)
 
 
 def a_shake(c, t):
-    k = CONTACT["shake"]; th = k["aR"][0]
-    reach = ease_out((t - 0.06) / 0.32)
+    k = CONTACT["shake"]; th = k["aR"][0]; lag = c.kw.get("lag", 0.0)
+    reach = ease_out((t - 0.06 - lag) / (0.32 - lag))
     pump = 0.13 * math.sin(TAU * 3.0 * (t - CONTACT_T)) * smooth((t - CONTACT_T) / 0.06) * (1 - smooth((t - 1.25) / 0.2))
     nodd = 0.06 * math.sin(TAU * 1.5 * (t - CONTACT_T)) * smooth((t - CONTACT_T) / 0.1)
     return dict(hz=0.01 * math.sin(TAU * 3.0 * t), lean=k["lean"] * reach, aR=(th * reach + pump, k["aR"][1], 0.0), aL=(0.08, 0.07, 0.0),

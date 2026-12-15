@@ -377,6 +377,7 @@ def build_shot(spec):
     if inter_c and kind not in ("medium", "full", "low", "wide", "high"): kind = "full" if kind in ("profile", "dutch") else "medium"     # both faces + the hands in frame
     if comps and kind in ("crowd", "ots", "top"): kind = "medium"
     if "giant" in (spec.get("fx") or []) and spec.get("set") not in INDOOR and kind not in ("wide", "low", "full", "crowd"): kind = "wide"      # the giant only fits in an open frame
+    if seated and kind == "low": kind = "dutch"      # a seated hero has a desk/table (laptop, cups) in front: from the floor the lens only sees its underside
     if kind == "high" and spec.get("set") in INDOOR: kind = "full"      # no room above the heads under a ceiling      # the line is about these characters: keep them on screen
     cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, group=group, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0),
@@ -440,7 +441,7 @@ def build_shot(spec):
                 hx, hy, hzz = track[min(frames, max(1, f))][:3]; p_ = (hx, hy, hzz + CAM.HEAD - head_drop); c_ = cam_at(f)
                 return tuple(a + 0.35 * (b - a) for a, b in zip(p_, c_))
             AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.0, t0=t0, look=wlook, look_w=0.9, base=c["pos"], base_yaw=c["yaw"], tight=True,
-                       mirror=c.get("mirror", False), t_off=float(spec.get("act_t", 0.0)))
+                       mirror=c.get("mirror", False), t_off=float(spec.get("act_t", 0.0)), lag=0.11 if c["action"] in ("highfive", "shake") else 0.0)
         else:
             AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.6, t0=t0, look=wlook, look_w=0.85, base=c["pos"], base_yaw=c["yaw"], tight=True,
                        var=rnd.randint(0, 11), delay=0.15 * (j + 1) if c["action"] in AC.ONE_SHOT else 0.0,

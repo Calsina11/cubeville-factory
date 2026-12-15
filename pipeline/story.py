@@ -10,10 +10,10 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe"]
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
-INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office")
-SEAT_SETS = ("classroom", "bedroom", "bus", "office")
+INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe")
+SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
 TIMES = ["day", "sunset", "night", "indoor"]
 ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm",
            "shock", "sit", "study", "sleep", "fall", "spin", "wave", "stare", "laugh", "phone",
@@ -142,9 +142,9 @@ NAMES: invent fresh, varied first names for the locals in every story (mix of cu
 VISUALS: every line has 1-2 "shots". Use ONLY these values:
 - set: {sets}
   time: {times}  (outdoor sets street/bleachers/park/stage/beach/snow/pool/city: day, sunset or night; indoor sets: "indoor" = daytime, or "sunset" / "night")
-  Use MANY different sets in one story (5-8), pick the place that fits each line (kitchen for food, bus for commuting, office for jobs, pool/beach for summer, snow for winter and Christmas, supermarket for shopping...).
+  Use MANY different sets in one story (5-8), pick the place that fits each line (kitchen for food, bus for commuting, office for jobs, cafe for coffee/breakfast/dates/gossip/waiting, pool/beach for summer, snow for winter and Christmas, supermarket for shopping...).
 - hero.action / crowd.action: {actions}
-  (sit/study only in classroom, bedroom, bus or office; sleep only in bedroom; lift and pushup fit the gym; swim only in pool; walk/run/sneak move the character through the set)
+  (sit/study only in classroom, bedroom, bus, office or cafe; sleep only in bedroom; lift and pushup fit the gym; swim only in pool; walk/run/sneak move the character through the set)
 - hero.action2 (optional): a second action for the second half of the same shot, e.g. action "idle" then action2 "shock", or "think" then "cheer"
 - hero.expr / crowd.expr: {exprs}
 - camera: {cams}   move: {moves}

@@ -887,7 +887,7 @@ def set_tower(sc, B, time="day", seed=0, opts=None):
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width
     1: ("#FFF6DC", "#F5EFE2", "#E9E0CF", 1.15, 11.0), 2: ("#F1E6FF", "#EFE7DA", "#E2D8C8", 1.1, 8.0), 3: ("#DDEEFA", "#D9B98C", "#CBA878", 1.0, 6.0),
     4: ("#E3F2DA", "#C9A27A", "#B98F66", 0.95, 4.5), 5: ("#EADCC0", "#B98B5E", "#AC7F53", 0.85, 3.4), 6: ("#CFC2A6", "#A68762", "#987A56", 0.7, 2.6),
-    7: ("#9F988C", "#8A8378", "#7C766C", 0.62, 1.8), 8: ("#77736D", "#66635E", "#5A5753", 0.52, 0.0)}
+    7: ("#9F988C", "#8A8378", "#7C766C", 0.6, 1.8), 8: ("#77736D", "#66635E", "#5A5753", 1.05, 0.0)}
 
 
 def set_floor(sc, B, time="indoor", seed=0, opts=None):
@@ -896,7 +896,8 @@ def set_floor(sc, B, time="indoor", seed=0, opts=None):
     The floor number is painted huge on the back wall so the viewer always knows where we are."""
     rnd = random.Random(seed); lvl = max(1, min(8, int((opts or {}).get("level") or 4))); W, D, H = 20, 12, 8.5
     wall, fa, fb, key, ww = FLOOR_STYLE[lvl]; hero = (0, 1.0, 0)
-    night = K.indoor_light(sc, "night" if lvl >= 7 else time, W, D, H, hero, key=key, warm="#FFE9CC" if lvl < 7 else "#C9D6FF")
+    # the poor floors are dim and cold but every face must stay readable on a phone (15-dic CI: with "night" + key 0.34 they rendered almost black)
+    night = K.indoor_light(sc, "night" if lvl == 8 else time, W, D, H, hero, key=key, warm="#FFE9CC" if lvl < 7 else "#C9D6FF")
     floor = tex_mat("tiles", fa, fb, scale=2.0, c3=shade(fb, 0.9)) if lvl <= 2 or lvl >= 7 else tex_mat("planks", fa, fb, scale=1.2)
     gold = mat("#FFC93B", rough=0.25, metal=0.9)
     bounds = K.room(B, W, D, H, wall=wall, floor=floor, trim="#FFC93B" if lvl <= 2 else ("#FFFFFF" if lvl <= 5 else shade(wall, 0.7)),
@@ -933,7 +934,7 @@ def set_floor(sc, B, time="indoor", seed=0, opts=None):
         B.box((2.4, 2.4, 0.2), (4.2, 9.6, 0.55), "#7F8FA6" if lvl == 7 else "#5E5A55", 0.1, solid=False)
         K.crate(B, (-4.2, 10.3, 0), s=1.1, color="#6B5A45"); B.cyl(0.55, 0.9, (-8.6, 3.5, 0.45), "#6C7480", r2=0.65, solid=False)
         B.cyl(0.03, 2.0, (0, 3.5, H - 1.0), DARK, solid=False); B.sphere(0.22, (0, 3.5, H - 2.1), mat("#FFD9A0", emit=5.0 if lvl == 7 else 3.2), solid=False)
-        K.point((0, 3.5, H - 2.4), "#FFD9A0", 260 if lvl == 7 else 150, 0.3)
+        K.point((0, 3.5, H - 2.4), "#FFD9A0", 300 if lvl == 7 else 420, 0.3)
         for k in range(7 if lvl == 8 else 3):      # cracks and damp stains
             cx, cz = rnd.uniform(-9, 9), rnd.uniform(1.0, 7.0)
             B.box((rnd.uniform(0.8, 2.4), 0.06, 0.09), (cx, D - 0.04, cz), shade(wall, 0.45), 0, rot=(0, rnd.uniform(-0.9, 0.9), 0), solid=False)

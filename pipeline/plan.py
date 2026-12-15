@@ -6,6 +6,7 @@ try:
     FPS = int(_json.load(open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "config.json"))).get("fps", 24))
 except Exception:
     FPS = 24
+LEAD_FRAMES = 2  # picture cuts this many frames before the first word of each new line
 MAX_SHOT = 2.4   # seconds; longer segments get split into extra angles (fast cutting like the trend)
 
 ALT_CAM = {"closeup": "medium", "medium": "closeup", "full": "closeup", "wide": "medium", "low": "closeup",
@@ -129,6 +130,17 @@ def plan_shots(story, timeline, seed=0):
         if len(zused) >= max(1, min(2, len(shots) // 14)): break
         if any(abs(j - u) < 5 for u in zused): continue
         shots[j - 1]["zoom_out"] = 1; shots[j]["zoom_in"] = 1; zused.append(j)
+    # 15-dic: cut to the next line's picture 2 frames BEFORE its first word (atlabs breakdown of an "In this town" short:
+    # cuts sit 0.06 s ahead of the word). The image leads the voice, so the change reads as motivated and snappy instead of
+    # late. The time comes out of the pause at the end of the previous line, so total length and lip-sync are unchanged.
+    lead = round(LEAD_FRAMES / FPS, 3)
+    for j in range(1, len(shots)):
+        a, b = shots[j - 1], shots[j]
+        if a["_line"] == b["_line"] or a["_sil"] or b["_sil"] or a["dur"] < 0.6: continue
+        a["dur"] = round(a["dur"] - lead, 3); b["dur"] = round(b["dur"] + lead, 3); b["start"] = round(b["start"] - lead, 3)
+        if a.get("speech"): a["speech"] = [[s0, min(s1, a["dur"])] for s0, s1 in a["speech"] if s0 < a["dur"]]
+        if b.get("speech"): b["speech"] = [[round(s0 + lead, 3), round(s1 + lead, 3)] for s0, s1 in b["speech"]]
+        b["lead"] = lead
     for s in shots: s.pop("_line", None); s.pop("_sil", None)
     # the narrator wears a different outfit in every story
     import sys, os

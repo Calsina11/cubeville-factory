@@ -259,3 +259,9 @@ Crítica de Bernat a los vídeos publicados: todos empiezan igual y en el mismo 
 - Hemeroteca: 7 fichas (sludge content y originalidad YouTube/Instagram aplicadas al split; estudio Schuetze N=75/100 sobre atención con pantalla partida; piloto EEG; guía split de GhostShorts; memes 2026 de Brut) + línea base de resultados antes del split. Cola: "victory dance por pequeñas victorias".
 - Aprobaciones: approve-now 49578878937 y 49592759504, status-now 49578881758 y 49592766127 OK; produce 49554383055 OK. Cron: nueva ejecución "schedule" de approve (14:58 UTC, success): el cron funciona con retraso; la tarea sigue de respaldo.
 - Biblioteca del juego: semillas 77, 88, 99 y 111 lanzadas en runner-make (de 6 a 10 clips, menos repetición entre vídeos).
+
+### 2026-12-15 18:40 UTC — turno programado (solo hemeroteca: lock activo de la sesión de Bernat)
+- Sin tocar código ni CI (lock de 17:20 UTC sin cerrar). approve-now y status-now lanzados desde main.
+- Hemeroteca: 8 fichas nuevas — Shorts Series y 40 % de vistas tras 30 días; bono de Shorts (no aplica a España), bloqueo de 30 días por spam y "result, not the tool"; quejas sin verificar de caída del feed de Shorts (4-nov y 2-dic) + diagnóstico "Shown in feed" vs "Stayed to watch"; competidores This Town Rules / In This Town (fórmula y elenco con nombre); gancho "resultado primero" de Zyvo; memes de diciembre (I got so mad); formatos/tonos que ganan (comedia e indignación, animales; lo inspiracional es lo peor); contornos toon (EEVEE-only, casco invertido como vía para Cycles).
+- Cola: "when you get really mad, your house shrinks".
+- Ideas para el backlog: serie de YouTube "Temporada 1" (Bernat en Studio), nombres propios al elenco recurrente, línea "ficción animada" en la descripción, A/B del gancho resultado-primero.

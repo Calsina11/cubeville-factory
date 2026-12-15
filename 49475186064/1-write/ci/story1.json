@@ -1,0 +1,925 @@
+{
+ "rule": "in this town every deal must be sealed with a handshake",
+ "names": [
+  "arthur",
+  "brenda",
+  "carl"
+ ],
+ "headline": "MY HANDS ARE SWEATY",
+ "youtube_title": "In this town nobody will touch my hand \ud83e\udd1d",
+ "description": "I have the sweatist palms in town and everyone refuses to buy my bread.\n\n#shorts #inthistown #handshake #bakery #deal #sweaty #town #comedy #storytime #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#handshake",
+  "#bakery",
+  "#deal",
+  "#sweaty",
+  "#town",
+  "#comedy",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What deal would you risk a handshake for: free bread or free rent? \ud83d\udc47",
+ "share_line": "Send this to your friend with the clammy hands.",
+ "tags": [
+  "handshake",
+  "bakery",
+  "deal",
+  "sweaty",
+  "bread",
+  "town",
+  "comedy",
+  "shorts",
+  "in this town",
+  "animation",
+  "storytime",
+  "funny"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "arthur": {
+   "kind": "person",
+   "look": {
+    "shirt": "#4A6FA5",
+    "pants": "#2C3E50",
+    "hat_style": "cap",
+    "hat": "#16222A",
+    "hair": "#555555",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "brenda": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#D98880",
+    "pants": "#6E2C00",
+    "hat_style": "none",
+    "hat": "#000000",
+    "hair": "#FFFFFF",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "carl": {
+   "kind": "person",
+   "look": {
+    "shirt": "#52BE80",
+    "pants": "#145A32",
+    "hat_style": "beanie",
+    "hat": "#1E8449",
+    "hair": "#333333",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody seals every single deal with a handshake.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYSINGLEDEAL",
+    "HANDSHAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Arthur buys fresh milk and shakes hands with the farmer.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ARTHUR",
+    "MILK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "look": {
+       "shirt": "#4A6FA5",
+       "pants": "#2C3E50",
+       "hat_style": "cap",
+       "hat": "#16222A",
+       "hair": "#555555",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ],
+     "interact": "shake"
+    }
+   ],
+   "badge": {
+    "label": "DEALS",
+    "value": "1"
+   }
+  },
+  {
+   "text": "Brenda trades a silver ring and shakes hands for yarn.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "BRENDA",
+    "RING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "gift",
+      "look": {
+       "shirt": "#D98880",
+       "pants": "#6E2C00",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#FFFFFF",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "nod",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ],
+     "interact": "shake"
+    }
+   ],
+   "badge": {
+    "label": "DEALS",
+    "value": "45"
+   }
+  },
+  {
+   "text": "And Carl bought ten thousand bricks with one giant handshake.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TENTHOUSAND",
+    "GIANTHANDSHAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "rock",
+      "look": {
+       "shirt": "#52BE80",
+       "pants": "#145A32",
+       "hat_style": "beanie",
+       "hat": "#1E8449",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ],
+     "interact": "shake"
+    }
+   ],
+   "badge": {
+    "label": "BRICKS",
+    "value": "10,000"
+   }
+  },
+  {
+   "text": "Twelve years. Zero handshakes.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "TWELVEYEARS",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "YEARS",
+    "value": "12"
+   }
+  },
+  {
+   "text": "My palms are like puddles.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "PUDDLES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "scared",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nobody wants to touch my wet hands.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "WETHANDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I set up my own bakery.",
+   "delivery": "excited, building up",
+   "emph": [
+    "BAKERY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "cake"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Fresh bread every morning.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FRESHBREAD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Dry. Wipe. Shake.",
+   "delivery": "excited, building up",
+   "emph": [
+    "DRY",
+    "WIPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "smug",
+      "expr2": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "huss",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "WIPES",
+    "value": "1,000"
+   }
+  },
+  {
+   "text": "Dry. Wipe. Shake.",
+   "delivery": "excited, building up",
+   "emph": [
+    "DRY",
+    "WIPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "smug",
+      "expr2": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "huss",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "WIPES",
+    "value": "2,000"
+   }
+  },
+  {
+   "text": "Dry. Wipe. Shake.",
+   "delivery": "excited, building up",
+   "emph": [
+    "DRY",
+    "WIPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "smug",
+      "expr2": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "huss",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "WIPES",
+    "value": "3,000"
+   }
+  },
+  {
+   "text": "The Grand Bread Festival arrived.",
+   "delivery": "excited, building up",
+   "emph": [
+    "GRANDBREADFESTIVAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Arthur wanted fifty loaves of sourdough.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIFTYLOAVES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "look": {
+       "shirt": "#4A6FA5",
+       "pants": "#2C3E50",
+       "hat_style": "cap",
+       "hat": "#16222A",
+       "hair": "#555555",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "LOAVES",
+    "value": "50"
+   }
+  },
+  {
+   "text": "He offered his hand.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "OFFEREDHISHAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "neutral",
+       "look": {
+        "shirt": "#4A6FA5",
+        "pants": "#2C3E50",
+        "hat_style": "cap",
+        "hat": "#16222A",
+        "hair": "#555555",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The crowd held their breath.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "HELDTHEIRBREATH"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Arthur grabbed my sweaty palm.",
+   "delivery": "shocked",
+   "emph": [
+    "SWEATYPALM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "look": {
+       "shirt": "#4A6FA5",
+       "pants": "#2C3E50",
+       "hat_style": "cap",
+       "hat": "#16222A",
+       "hair": "#555555",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "narrator": true
+      }
+     ],
+     "interact": "shake"
+    }
+   ]
+  },
+  {
+   "text": "Deal closed.",
+   "delivery": "smug and proud",
+   "emph": [
+    "DEALCLOSED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DEALS",
+    "value": "1"
+   }
+  },
+  {
+   "text": "Then Brenda ordered ten thousand muffins.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TENTHOUSANDMUFFINS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "prop": "cake",
+      "look": {
+       "shirt": "#D98880",
+       "pants": "#6E2C00",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#FFFFFF",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "narrator": true
+      }
+     ],
+     "interact": "shake"
+    }
+   ],
+   "badge": {
+    "label": "MUFFINS",
+    "value": "10,000"
+   }
+  },
+  {
+   "text": "And Carl bought my whole bakery with one giant handshake.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "WHOLEBAKERY",
+    "GIANTHANDSHAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "bag",
+      "look": {
+       "shirt": "#52BE80",
+       "pants": "#145A32",
+       "hat_style": "beanie",
+       "hat": "#1E8449",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "smug",
+       "narrator": true
+      }
+     ],
+     "interact": "shake"
+    }
+   ],
+   "badge": {
+    "label": "BAKERY",
+    "value": "1"
+   }
+  },
+  {
+   "text": "My palms are swimming pools.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "SWIMMINGPOOLS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "swim",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-15-1",
+ "theme": "in this town every deal, even buying bread, must be sealed with a handshake",
+ "model": "gemini-flash-lite-latest"
+}

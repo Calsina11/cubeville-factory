@@ -197,6 +197,28 @@ def build_shot(spec):
                 and not travel and act not in ("sleep", "swim", "fall", "pushup"))
     if ots_turn: hero_yaw = math.pi      # over-the-shoulder: the hero turns to face the crowd behind him, the camera looks past his back
     if act in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall"): act2 = None
+    # ---------------- two-character interaction ("interact": highfive | shake with the first "with" character): the pair turn to
+    # each other (3/4 to camera, upstage hands) and the companion is placed so that both hands meet at full reach
+    inter = spec.get("interact") if spec.get("interact") in AC.CONTACT else None; inter_c = None
+    wl0 = [x for x in (spec.get("with") or []) if isinstance(x, dict)]
+    if inter and wl0 and not travel and not seated and not ots_turn and act not in ("sleep", "swim", "pushup", "fall", "sit", "study"):
+        k0 = wl0[0].get("kind") if wl0[0].get("kind") in KINDS else "person"; hk0 = hs.get("kind") if hs.get("kind") in KINDS else "person"
+        s_h, s_c = KINDS[hk0][0], KINDS[k0][0]
+        if abs(s_h - s_c) <= 0.08:
+            PHI = math.pi / 2 - 0.5
+            def _w(v, yaw): return (v[0] * math.cos(yaw) - v[1] * math.sin(yaw), v[0] * math.sin(yaw) + v[1] * math.cos(yaw), v[2])
+            gx, gy = AC.CONTACT_GAP[inter]
+            fi = AC.footprint(inter, tight=True)
+            for sd, ox, oy in [(sd, sd * k, ky) for (k, ky) in ((0.0, 0.0), (-1.2, 0.0), (-2.3, 0.0), (1.0, 0.0), (-1.2, 1.0), (-3.4, 0.0), (0.0, 1.2)) for sd in rnd.sample((1, -1), 2)]:
+                yh, yc = sd * PHI, -sd * PHI; mh, mc = sd < 0, sd > 0
+                hx, hy = H[0] + ox, H[1] + oy
+                wh = _w(AC.contact_hand(inter, mh, s_h), yh); wc = _w(AC.contact_hand(inter, mc, s_c), yc)
+                cx, cy = hx + wh[0] + sd * gx - wc[0], hy + wh[1] + gy - wc[1]
+                if W.free(hx, hy, hz, yh, fi) and W.free(cx, cy, hz, yc, tuple(v * max(0.75, s_c) for v in fi)):
+                    act = inter; act2 = None; hero_yaw = yh; hprop = None; H = (hx, hy, hz)
+                    inter_c = dict(pos=(cx, cy, hz), yaw=yc, mirror=mc, hmirror=mh, kind=k0); break
+        if inter_c is None: info["notes"].append(f"{inter}: no room")
+    info["interact"] = inter if inter_c else None
     has_with = bool(spec.get("with")) and not travel
     has_tight = has_with and act not in ("fall", "spin", "dance"); foot = hero_foot(has_tight); hero_tight = has_tight      # sharing the frame with other characters: arms go up-forward, not sideways
     if not travel and act not in ("sleep", "swim"):
@@ -226,6 +248,10 @@ def build_shot(spec):
         slots = [(sx * dx, dy) for (dx, dy) in ((3.5, 0.5), (4.2, 0.4), (4.9, 0.6), (3.6, -1.0), (5.6, 0.9), (4.6, -1.8), (4.0, 1.8), (6.4, 0.6), (5.2, 2.4)) for sx in (-1, 1)]
         first = rnd.choice((-1, 1))
         for j, w in enumerate([x for x in (spec.get("with") or []) if isinstance(x, dict)][:2]):
+            if j == 0 and inter_c:
+                ft = tuple(v * max(0.75, KINDS[inter_c["kind"]][0]) for v in AC.footprint(inter, tight=True))
+                W.add("with0", inter_c["pos"][0], inter_c["pos"][1], hz, inter_c["yaw"], ft)
+                comps.append(dict(pos=inter_c["pos"], yaw=inter_c["yaw"], action=inter, prop=None, kind=inter_c["kind"], spec=w, mirror=inter_c["mirror"])); continue
             wa = w.get("action") if w.get("action") in AC.POSES and w.get("action") not in AC.TRAVEL + ("sleep", "swim", "pushup", "fall", "sit", "study", "spin") else "idle"
             wp = w.get("prop") if w.get("prop") in PROP_KINDS else None
             wk = w.get("kind") if w.get("kind") in KINDS else "person"
@@ -314,6 +340,7 @@ def build_shot(spec):
     if act == "swim" and kind != "wide": kind = "top"
     if act == "pushup" and kind in ("top", "ots", "crowd", "full", "low"): kind = "medium"
     if kind == "ots" and not (ots_turn or A.get("audience_front")): kind = "medium"
+    if inter_c and kind not in ("medium", "full", "low", "wide", "high"): kind = "full" if kind in ("profile", "dutch") else "medium"     # both faces + the hands in frame
     if comps and kind in ("crowd", "ots", "top"): kind = "medium"
     if "giant" in (spec.get("fx") or []) and spec.get("set") not in INDOOR and kind not in ("wide", "low", "full", "crowd"): kind = "wide"      # the giant only fits in an open frame
     if kind == "high" and spec.get("set") in INDOOR: kind = "full"      # no room above the heads under a ceiling      # the line is about these characters: keep them on screen
@@ -338,14 +365,21 @@ def build_shot(spec):
     if cp["kind"] == "ots" and crowd_pts:      # he looks at the people he is facing
         cc = (sum(p[0] for p in crowd_pts) / len(crowd_pts), sum(p[1] for p in crowd_pts) / len(crowd_pts), crowd_pts[0][2] + CAM.HEAD)
         hero_look = lambda f: cc
+    if inter_c:       # they look at each other until just after the slap / the shake, then at the camera
+        t_sw = max(1, int(round((0.75 - float(spec.get("act_t", 0.0))) * fps)))
+        ch = inter_c["pos"]; s_c = KINDS[inter_c["kind"]][0]
+        def hero_look(f, ch=ch, s_c=s_c):      # between the partner and the lens: a full profile would hide the face
+            if f >= t_sw: return cam_at(f)
+            c_ = cam_at(f); p_ = (ch[0], ch[1], ch[2] + CAM.HEAD * s_c); return tuple(a + 0.35 * (b - a) for a, b in zip(p_, c_))
+        hero_look_w = 0.9
     speech = spec.get("speech") if (not custom_look and act in TALKY) else None
     track = AC.animate(hero, act, 1, frames, fps, seed=seed, vary=0.0, t0=t0, action2=act2, look=hero_look, look_w=hero_look_w, speech=speech,
-                       base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight,
+                       base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight, mirror=bool(inter_c and inter_c["hmirror"]),
                        t_off=float(spec.get("act_t", 0.0)) if act in AC.ONE_SHOT else 0.0, **kw)
     key_faces(hero, AC.face_track(hs.get("expr", "happy"), 1, frames, fps, seed=seed, expr2=hs.get("expr2"), speech=speech,
                                   talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk"),
                                   glance=0.0 if act in ("sleep", "cry") else (0.45 if hs.get("expr", "happy") in ("smug", "neutral", "angry", "shock", "scared") else 0.2)), 1, frames)
-    pr = hs.get("prop")
+    pr = hs.get("prop") if not inter_c else None
     if act == "lift" and not pr: barbell(hero)
     elif pr in PROP_KINDS: prop(pr, hero)
 
@@ -364,9 +398,18 @@ def build_shot(spec):
         def wlook(f, sw_f=sw_f, j=j):
             if (f < sw_f) == (j % 2 == 0): return cam_at(f)
             hx, hy, hzz = track[min(frames, max(1, f))][:3]; return (hx, hy, hzz + CAM.HEAD - head_drop)
-        AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.6, t0=t0, look=wlook, look_w=0.85, base=c["pos"], base_yaw=c["yaw"], tight=True,
-                   var=rnd.randint(0, 11), delay=0.15 * (j + 1) if c["action"] in AC.ONE_SHOT else 0.0,
-                   appear=(0.1 + 0.2 * j) if spec.get("with_in", True) and frames > 14 else None)
+        if c["action"] in AC.CONTACT:      # interaction partner: same timing as the hero, no pop-in, eyes on the hero then the camera
+            t_sw = max(1, int(round((0.75 - float(spec.get("act_t", 0.0))) * fps)))
+            def wlook(f, t_sw=t_sw):
+                if f >= t_sw: return cam_at(f)
+                hx, hy, hzz = track[min(frames, max(1, f))][:3]; p_ = (hx, hy, hzz + CAM.HEAD - head_drop); c_ = cam_at(f)
+                return tuple(a + 0.35 * (b - a) for a, b in zip(p_, c_))
+            AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.0, t0=t0, look=wlook, look_w=0.9, base=c["pos"], base_yaw=c["yaw"], tight=True,
+                       mirror=c.get("mirror", False), t_off=float(spec.get("act_t", 0.0)))
+        else:
+            AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.6, t0=t0, look=wlook, look_w=0.85, base=c["pos"], base_yaw=c["yaw"], tight=True,
+                       var=rnd.randint(0, 11), delay=0.15 * (j + 1) if c["action"] in AC.ONE_SHOT else 0.0,
+                       appear=(0.1 + 0.2 * j) if spec.get("with_in", True) and frames > 14 else None)
         key_faces(r, AC.face_track(w.get("expr", "happy"), 1, frames, fps, seed=seed * 5 + j, expr2=w.get("expr2"), talk=c["action"] == "talk"), 1, frames)
         if c["prop"]: prop(c["prop"], r)
         chars[f"with{j}"] = r["root"]; allow_map[f"with{j}"] = set()

@@ -31,7 +31,8 @@
  "cast": {
   "narrator": {
    "kind": "person",
-   "look": {}
+   "look": {},
+   "tag": "???"
   },
   "max": {
    "kind": "person",
@@ -41,7 +42,8 @@
     "pants": "#2E2E3A",
     "hair": "#5A3A1E",
     "hat_style": "hair"
-   }
+   },
+   "tag": "1,000,000"
   },
   "mia": {
    "kind": "person",
@@ -51,7 +53,8 @@
     "pants": "#7A4FD0",
     "hair": "#C0392B",
     "hat_style": "hair"
-   }
+   },
+   "tag": "400,000"
   },
   "dad": {
    "kind": "person",
@@ -61,7 +64,8 @@
     "pants": "#2E2E3A",
     "hair": "#5A3A1E",
     "hat_style": "hair"
-   }
+   },
+   "tag": "500,000"
   },
   "mom": {
    "kind": "person",
@@ -71,7 +75,8 @@
     "pants": "#F2E6C4",
     "hair": "#8A4B2A",
     "hat_style": "hair"
-   }
+   },
+   "tag": "250,000"
   },
   "mayor": {
    "kind": "elder",
@@ -82,7 +87,8 @@
     "hair": "#D9D9D9",
     "hat_style": "tophat",
     "hat": "#2E2E3A"
-   }
+   },
+   "tag": "9,000,000"
   },
   "doc": {
    "kind": "elder",
@@ -92,27 +98,30 @@
     "pants": "#CFE8F7",
     "hair": "#D9D9D9",
     "hat_style": "hair"
-   }
+   },
+   "tag": "50,000"
   },
   "babymax": {
-   "kind": "kid",
+   "kind": "baby",
    "look": {
     "skin": "#F1C9A5",
     "shirt": "#FFC93B",
     "pants": "#FFFFFF",
     "hair": "#5A3A1E",
     "hat_style": "hair"
-   }
+   },
+   "tag": "1,000,000"
   },
   "babyme": {
-   "kind": "kid",
+   "kind": "baby",
    "look": {
     "skin": "#F1C9A5",
     "shirt": "#CFE8F7",
     "pants": "#FFFFFF",
     "hair": "#5A3A1E",
     "hat_style": "hair"
-   }
+   },
+   "tag": "???"
   }
  },
  "lines": [
@@ -182,7 +191,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "310,000"
      },
      "with": [],
      "interact": null,
@@ -212,7 +222,7 @@
    },
    "shots": [
     {
-     "set": "bedroom",
+     "set": "hospital",
      "level": null,
      "time": "indoor",
      "hero": {
@@ -251,7 +261,7 @@
    },
    "shots": [
     {
-     "set": "bedroom",
+     "set": "hospital",
      "level": null,
      "time": "indoor",
      "hero": {
@@ -292,7 +302,7 @@
    },
    "shots": [
     {
-     "set": "bedroom",
+     "set": "hospital",
      "level": null,
      "time": "indoor",
      "hero": {
@@ -333,7 +343,7 @@
    },
    "shots": [
     {
-     "set": "bedroom",
+     "set": "hospital",
      "level": null,
      "time": "indoor",
      "hero": {
@@ -386,7 +396,7 @@
    "badge": null,
    "shots": [
     {
-     "set": "bedroom",
+     "set": "hospital",
      "level": null,
      "time": "indoor",
      "hero": {
@@ -436,7 +446,7 @@
    },
    "shots": [
     {
-     "set": "bedroom",
+     "set": "hospital",
      "level": null,
      "time": "indoor",
      "hero": {
@@ -476,7 +486,7 @@
    "badge": null,
    "shots": [
     {
-     "set": "bedroom",
+     "set": "hospital",
      "level": null,
      "time": "indoor",
      "hero": {
@@ -521,7 +531,7 @@
    "badge": null,
    "shots": [
     {
-     "set": "bedroom",
+     "set": "hospital",
      "level": null,
      "time": "indoor",
      "hero": {
@@ -667,7 +677,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "80,000"
      },
      "with": [],
      "interact": null,
@@ -920,7 +931,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "??7"
      },
      "with": [],
      "interact": null,
@@ -963,7 +975,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "???"
      },
      "with": [],
      "interact": null,
@@ -1171,7 +1184,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": "rich"
+      "state": "rich",
+      "tag": "100,000,000"
      },
      "with": [],
      "interact": null,
@@ -1212,7 +1226,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": "rich"
+      "state": "rich",
+      "tag": "100,000,000"
      },
      "with": [],
      "interact": null,
@@ -1260,7 +1275,8 @@
        "who": "narrator",
        "action": "stare",
        "expr": "grin",
-       "prop": null
+       "prop": null,
+       "tag": "100,000,000"
       }
      ],
      "interact": null,
@@ -1305,7 +1321,8 @@
        "who": "narrator",
        "action": "stare",
        "expr": "smug",
-       "prop": null
+       "prop": null,
+       "tag": "100,000,000"
       }
      ],
      "interact": null,
@@ -1352,7 +1369,8 @@
        "who": "narrator",
        "action": "stare",
        "expr": "smug",
-       "prop": null
+       "prop": null,
+       "tag": "100,000,000"
       }
      ],
      "interact": null,
@@ -1395,7 +1413,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": "rich"
+      "state": "rich",
+      "tag": "100,000,000"
      },
      "with": [
       {
@@ -1440,7 +1459,8 @@
       "action2": null,
       "prop": "book",
       "prop_count": 1,
-      "state": "rich"
+      "state": "rich",
+      "tag": "100,000,000"
      },
      "with": [],
      "interact": null,
@@ -1481,7 +1501,8 @@
       "action2": null,
       "prop": "book",
       "prop_count": 1,
-      "state": "rich"
+      "state": "rich",
+      "tag": "?,???,???,???"
      },
      "with": [],
      "interact": null,
@@ -1524,7 +1545,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": "rich"
+      "state": "rich",
+      "tag": "1,000,000,000"
      },
      "with": [],
      "interact": null,
@@ -1542,5 +1564,6 @@
     }
    ]
   }
- ]
+ ],
+ "crowd_tags": "random"
 }

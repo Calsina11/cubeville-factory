@@ -1,0 +1,17 @@
+[render] shard 3/4: 11 shots, 563 frames on Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz x4
+[render] s003 cafe/ots 61f in 485s
+[render] s010 street/profile 67f in 486s
+[render] s014 street/high 57f in 414s
+[render] s015 street/medium 53f in 393s
+[render] s019 cafe/profile 48f in 388s
+[render] s020 park/ots 38f in 265s
+[render] s023 stage/closeup 40f in 320s
+[render] s025 stage/low 40f in 276s
+[render] s034 street/closeup 43f in 349s
+[render] s041 park/wide 48f in 272s
+[render] s044 street/profile 68f in 472s
+[render] shard 3/4: 7.32 s/frame
+
+real	68m40.513s
+user	269m11.580s
+sys	0m49.328s

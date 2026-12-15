@@ -1,0 +1,11 @@
+[render] shard 0/4: 5 shots, 276 frames on INTEL(R) XEON(R) PLATINUM 8573C x4
+[render] s002 street/closeup 54f in 154s
+[render] s006 street/full 56f in 151s
+[render] s014 classroom/profile 71f in 196s
+[render] s016 park/profile 35f in 73s
+[render] s019 street/profile 60f in 166s
+[render] shard 0/4: 2.68 s/frame
+
+real	12m20.283s
+user	48m14.247s
+sys	0m14.161s

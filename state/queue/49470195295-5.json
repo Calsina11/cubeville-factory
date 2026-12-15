@@ -1,0 +1,130 @@
+{
+ "status": "pending",
+ "run_id": "49470195295",
+ "idx": "5",
+ "story_id": "2026-12-15-5",
+ "title": "In this town, all Santa letters are read out loud \ud83c\udf85",
+ "description": "I wrote a joke letter to Santa not knowing the rule. Then the mayor got to my name.\n\n#shorts #inthistown #santa #christmas #storytime #humor #comedy #town #festive #animation #funny #cartoon #viral #fyp",
+ "tags": [
+  "santa",
+  "letters",
+  "christmas",
+  "town",
+  "joke",
+  "pizza",
+  "mayor",
+  "shorts",
+  "in this town",
+  "animation",
+  "storytime",
+  "funny"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#santa",
+  "#christmas",
+  "#storytime",
+  "#humor",
+  "#comedy",
+  "#town",
+  "#festive",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What would you write: world peace, a giant pizza, or same as last year? \ud83d\udc47",
+ "share_line": "Send this to your friend who asks for weird things on Christmas \ud83c\udf55",
+ "structure": "absurd",
+ "mood": "whimsy",
+ "rule": "Every letter to Santa is read out loud in the town square on December 20th.",
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#4A90E2",
+    "pants": "#333333",
+    "hat_style": "beanie",
+    "hat": "#E74C3C",
+    "hair": "#8B4513",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "bram": {
+   "kind": "person",
+   "look": {
+    "shirt": "#F1C40F",
+    "pants": "#2C3E50",
+    "hat_style": "chef",
+    "hat": "#FFFFFF",
+    "hair": "#000000",
+    "pattern": [
+     "stripes",
+     "#FFFFFF",
+     "#F1C40F"
+    ],
+    "logo": false
+   }
+  },
+  "nia": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#E91E63",
+    "pants": "#00BCD4",
+    "hat_style": "cap",
+    "hat": "#9C27B0",
+    "hair": "#5D4037",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayorrex": {
+   "kind": "person",
+   "look": {
+    "shirt": "#111111",
+    "pants": "#111111",
+    "hat_style": "tophat",
+    "hat": "#111111",
+    "hair": "#CCCCCC",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "grandmadot": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#8E44AD",
+    "pants": "#BDC3C7",
+    "hat_style": "none",
+    "hair": "#FFFFFF",
+    "pattern": [
+     "dots",
+     "#8E44AD",
+     "#FFFFFF"
+    ],
+    "logo": false
+   }
+  }
+ },
+ "narrator_look": {
+  "skin": "#F6C27E",
+  "shirt": "#E8553A",
+  "pants": "#4A6FA5",
+  "hat": "#8E5AC8",
+  "hat_style": "beanie",
+  "hair": "#B5541E",
+  "pattern": [
+   "dots",
+   "#E8553A",
+   "#FFD43B"
+  ],
+  "logo": false
+ },
+ "part": 1,
+ "message_id": 25,
+ "caption": "\ud83c\udfac <b>In this town, all Santa letters are read out loud \ud83c\udf85</b>\nRegla: Every letter to Santa is read out loud in the town square on December 20th.\n\u23f1 60s \u00b7 #5",
+ "created": "2026-12-15T06:38:15Z"
+}

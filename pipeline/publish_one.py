@@ -14,6 +14,15 @@ import approve
 
 def main():
     job = json.load(open(sys.argv[1])); os.makedirs("out", exist_ok=True); video = "out/publish.mp4"
+    if job.get("kind") == "status":      # what happened to an earlier upload?
+        hd = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
+        for url in ("https://api.upload-post.com/api/uploadposts/status?request_id=" + job["request_id"],
+                    "https://api.upload-post.com/api/uploadposts/status?job_id=" + str(job.get("job_id", "")),
+                    "https://api.upload-post.com/api/uploadposts/post-analytics/" + job["request_id"]):
+            try:
+                r = requests.get(url, headers=hd, timeout=60); print("[status]", url.split("/api/")[1][:60], r.status_code, r.text[:900], flush=True)
+            except Exception as e: print("[status] error", e)
+        return
     subprocess.run(["git", "fetch", "-q", "origin", "+refs/heads/ci-results:refs/remotes/origin/ci-results"], check=True)
     with open(video, "wb") as f:
         subprocess.run(["git", "show", "origin/ci-results:" + job["video"]], stdout=f, check=True)
@@ -26,6 +35,7 @@ def main():
     data = [("user", approve.profile()), ("platform[]", "youtube"), ("title", job["title"][:100]), ("description", job["description"][:4900]),
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("categoryId", "27"),
             ("defaultLanguage", "en"), ("defaultAudioLanguage", "en"), ("async_upload", "true"), ("request_id", job["request_id"])]
+    if job.get("scheduled_date"): data += [("scheduled_date", job["scheduled_date"]), ("timezone", job.get("timezone", "Europe/Madrid"))]
     for t in job.get("tags", [])[:15]: data.append(("tags[]", t))
     with open(video, "rb") as f:
         r = requests.post("https://api.upload-post.com/api/upload",

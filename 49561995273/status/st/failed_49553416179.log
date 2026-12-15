@@ -1,0 +1,150 @@
+approve	Process taps	2026-12-15T13:40:19.1811597Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+approve	Process taps	2026-12-15T13:40:19.1812273Z     response = self._make_request(
+approve	Process taps	2026-12-15T13:40:19.1812544Z         conn,
+approve	Process taps	2026-12-15T13:40:19.1812805Z     ...<10 lines>...
+approve	Process taps	2026-12-15T13:40:19.1813068Z         **response_kw,
+approve	Process taps	2026-12-15T13:40:19.1813292Z     )
+approve	Process taps	2026-12-15T13:40:19.1813908Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+approve	Process taps	2026-12-15T13:40:19.1814737Z     raise new_e
+approve	Process taps	2026-12-15T13:40:19.1815352Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+approve	Process taps	2026-12-15T13:40:19.1815893Z     self._validate_conn(conn)
+approve	Process taps	2026-12-15T13:40:19.1816240Z     ~~~~~~~~~~~~~~~~~~~^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1817114Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+approve	Process taps	2026-12-15T13:40:19.1817748Z     conn.connect()
+approve	Process taps	2026-12-15T13:40:19.1818047Z     ~~~~~~~~~~~~^^
+approve	Process taps	2026-12-15T13:40:19.1818570Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 904, in connect
+approve	Process taps	2026-12-15T13:40:19.1819120Z     wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+approve	Process taps	2026-12-15T13:40:19.1819709Z                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+approve	Process taps	2026-12-15T13:40:19.1819984Z         sock=sock,
+approve	Process taps	2026-12-15T13:40:19.1820191Z         ^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1820408Z     ...<14 lines>...
+approve	Process taps	2026-12-15T13:40:19.1820693Z         assert_fingerprint=self.assert_fingerprint,
+approve	Process taps	2026-12-15T13:40:19.1821012Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1821270Z     )
+approve	Process taps	2026-12-15T13:40:19.1821462Z     ^
+approve	Process taps	2026-12-15T13:40:19.1821967Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 1106, in _ssl_wrap_socket_and_match_hostname
+approve	Process taps	2026-12-15T13:40:19.1822479Z     ssl_sock = ssl_wrap_socket(
+approve	Process taps	2026-12-15T13:40:19.1822739Z         sock=sock,
+approve	Process taps	2026-12-15T13:40:19.1822978Z     ...<8 lines>...
+approve	Process taps	2026-12-15T13:40:19.1823209Z         tls_in_tls=tls_in_tls,
+approve	Process taps	2026-12-15T13:40:19.1823459Z     )
+approve	Process taps	2026-12-15T13:40:19.1823859Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+approve	Process taps	2026-12-15T13:40:19.1824435Z     ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+approve	Process taps	2026-12-15T13:40:19.1825009Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+approve	Process taps	2026-12-15T13:40:19.1825660Z     return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+approve	Process taps	2026-12-15T13:40:19.1826052Z            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1826662Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 469, in wrap_socket
+approve	Process taps	2026-12-15T13:40:19.1827232Z     return self.sslsocket_class._create(
+approve	Process taps	2026-12-15T13:40:19.1827535Z            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+approve	Process taps	2026-12-15T13:40:19.1827816Z         sock=sock,
+approve	Process taps	2026-12-15T13:40:19.1828026Z         ^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1828271Z     ...<5 lines>...
+approve	Process taps	2026-12-15T13:40:19.1828486Z         session=session
+approve	Process taps	2026-12-15T13:40:19.1828704Z         ^^^^^^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1828949Z     )
+approve	Process taps	2026-12-15T13:40:19.1829170Z     ^
+approve	Process taps	2026-12-15T13:40:19.1829514Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1087, in _create
+approve	Process taps	2026-12-15T13:40:19.1829875Z     self.do_handshake()
+approve	Process taps	2026-12-15T13:40:19.1830094Z     ~~~~~~~~~~~~~~~~~^^
+approve	Process taps	2026-12-15T13:40:19.1830514Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1383, in do_handshake
+approve	Process taps	2026-12-15T13:40:19.1830897Z     self._sslobj.do_handshake()
+approve	Process taps	2026-12-15T13:40:19.1831150Z     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+approve	Process taps	2026-12-15T13:40:19.1831461Z ConnectionResetError: [Errno 104] Connection reset by peer
+approve	Process taps	2026-12-15T13:40:19.1831664Z 
+approve	Process taps	2026-12-15T13:40:19.1831846Z During handling of the above exception, another exception occurred:
+approve	Process taps	2026-12-15T13:40:19.1832110Z 
+approve	Process taps	2026-12-15T13:40:19.1832208Z Traceback (most recent call last):
+approve	Process taps	2026-12-15T13:40:19.1832684Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+approve	Process taps	2026-12-15T13:40:19.1833145Z     resp = conn.urlopen(
+approve	Process taps	2026-12-15T13:40:19.1833390Z         method=request.method,
+approve	Process taps	2026-12-15T13:40:19.1833679Z     ...<9 lines>...
+approve	Process taps	2026-12-15T13:40:19.1833896Z         chunked=chunked,
+approve	Process taps	2026-12-15T13:40:19.1834099Z     )
+approve	Process taps	2026-12-15T13:40:19.1834518Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+approve	Process taps	2026-12-15T13:40:19.1834995Z     retries = retries.increment(
+approve	Process taps	2026-12-15T13:40:19.1835349Z         method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+approve	Process taps	2026-12-15T13:40:19.1835660Z     )
+approve	Process taps	2026-12-15T13:40:19.1836105Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/retry.py", line 519, in increment
+approve	Process taps	2026-12-15T13:40:19.1836772Z     raise reraise(type(error), error, _stacktrace)
+approve	Process taps	2026-12-15T13:40:19.1837145Z           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1837708Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/util.py", line 38, in reraise
+approve	Process taps	2026-12-15T13:40:19.1838283Z     raise value.with_traceback(tb)
+approve	Process taps	2026-12-15T13:40:19.1838745Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+approve	Process taps	2026-12-15T13:40:19.1839219Z     response = self._make_request(
+approve	Process taps	2026-12-15T13:40:19.1839486Z         conn,
+approve	Process taps	2026-12-15T13:40:19.1839710Z     ...<10 lines>...
+approve	Process taps	2026-12-15T13:40:19.1839933Z         **response_kw,
+approve	Process taps	2026-12-15T13:40:19.1840195Z     )
+approve	Process taps	2026-12-15T13:40:19.1840616Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+approve	Process taps	2026-12-15T13:40:19.1841086Z     raise new_e
+approve	Process taps	2026-12-15T13:40:19.1841546Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+approve	Process taps	2026-12-15T13:40:19.1841986Z     self._validate_conn(conn)
+approve	Process taps	2026-12-15T13:40:19.1842243Z     ~~~~~~~~~~~~~~~~~~~^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1842739Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+approve	Process taps	2026-12-15T13:40:19.1843207Z     conn.connect()
+approve	Process taps	2026-12-15T13:40:19.1843414Z     ~~~~~~~~~~~~^^
+approve	Process taps	2026-12-15T13:40:19.1843802Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 904, in connect
+approve	Process taps	2026-12-15T13:40:19.1844354Z     wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+approve	Process taps	2026-12-15T13:40:19.1844712Z                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+approve	Process taps	2026-12-15T13:40:19.1845453Z         sock=sock,
+approve	Process taps	2026-12-15T13:40:19.1845700Z         ^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1845923Z     ...<14 lines>...
+approve	Process taps	2026-12-15T13:40:19.1846193Z         assert_fingerprint=self.assert_fingerprint,
+approve	Process taps	2026-12-15T13:40:19.1846643Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1846978Z     )
+approve	Process taps	2026-12-15T13:40:19.1847178Z     ^
+approve	Process taps	2026-12-15T13:40:19.1847686Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 1106, in _ssl_wrap_socket_and_match_hostname
+approve	Process taps	2026-12-15T13:40:19.1848265Z     ssl_sock = ssl_wrap_socket(
+approve	Process taps	2026-12-15T13:40:19.1848539Z         sock=sock,
+approve	Process taps	2026-12-15T13:40:19.1848786Z     ...<8 lines>...
+approve	Process taps	2026-12-15T13:40:19.1849034Z         tls_in_tls=tls_in_tls,
+approve	Process taps	2026-12-15T13:40:19.1849268Z     )
+approve	Process taps	2026-12-15T13:40:19.1849685Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+approve	Process taps	2026-12-15T13:40:19.1850200Z     ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+approve	Process taps	2026-12-15T13:40:19.1850819Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+approve	Process taps	2026-12-15T13:40:19.1851350Z     return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+approve	Process taps	2026-12-15T13:40:19.1851725Z            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1852186Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 469, in wrap_socket
+approve	Process taps	2026-12-15T13:40:19.1852567Z     return self.sslsocket_class._create(
+approve	Process taps	2026-12-15T13:40:19.1852843Z            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+approve	Process taps	2026-12-15T13:40:19.1853098Z         sock=sock,
+approve	Process taps	2026-12-15T13:40:19.1853345Z         ^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1853550Z     ...<5 lines>...
+approve	Process taps	2026-12-15T13:40:19.1853765Z         session=session
+approve	Process taps	2026-12-15T13:40:19.1854025Z         ^^^^^^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1854223Z     )
+approve	Process taps	2026-12-15T13:40:19.1854451Z     ^
+approve	Process taps	2026-12-15T13:40:19.1854772Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1087, in _create
+approve	Process taps	2026-12-15T13:40:19.1855176Z     self.do_handshake()
+approve	Process taps	2026-12-15T13:40:19.1855401Z     ~~~~~~~~~~~~~~~~~^^
+approve	Process taps	2026-12-15T13:40:19.1855753Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1383, in do_handshake
+approve	Process taps	2026-12-15T13:40:19.1856213Z     self._sslobj.do_handshake()
+approve	Process taps	2026-12-15T13:40:19.1856706Z     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+approve	Process taps	2026-12-15T13:40:19.1857152Z urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+approve	Process taps	2026-12-15T13:40:19.1857532Z 
+approve	Process taps	2026-12-15T13:40:19.1857693Z During handling of the above exception, another exception occurred:
+approve	Process taps	2026-12-15T13:40:19.1857938Z 
+approve	Process taps	2026-12-15T13:40:19.1858134Z Traceback (most recent call last):
+approve	Process taps	2026-12-15T13:40:19.1858599Z   File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/approve.py", line 229, in <module>
+approve	Process taps	2026-12-15T13:40:19.1859079Z     main()
+approve	Process taps	2026-12-15T13:40:19.1859312Z     ~~~~^^
+approve	Process taps	2026-12-15T13:40:19.1859690Z   File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/approve.py", line 128, in main
+approve	Process taps	2026-12-15T13:40:19.1860122Z     ups = tg.updates(st)
+approve	Process taps	2026-12-15T13:40:19.1860546Z   File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/tg.py", line 28, in updates
+approve	Process taps	2026-12-15T13:40:19.1861092Z     res = _api("getUpdates", offset=st.get("offset", 0), timeout=0, allowed_updates=["message", "callback_query"])
+approve	Process taps	2026-12-15T13:40:19.1861669Z   File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/tg.py", line 11, in _api
+approve	Process taps	2026-12-15T13:40:19.1862242Z     r = requests.post(f"https://api.telegram.org/bot{tok}/{method}", data=kw if files else None,
+approve	Process taps	2026-12-15T13:40:19.1862686Z                       json=None if files else kw, files=files, timeout=300)
+approve	Process taps	2026-12-15T13:40:19.1863170Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/api.py", line 134, in post
+approve	Process taps	2026-12-15T13:40:19.1863681Z     return request("post", url, data=data, json=json, **kwargs)
+approve	Process taps	2026-12-15T13:40:19.1864242Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/api.py", line 71, in request
+approve	Process taps	2026-12-15T13:40:19.1864735Z     return session.request(method=method, url=url, **kwargs)
+approve	Process taps	2026-12-15T13:40:19.1865104Z            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	Process taps	2026-12-15T13:40:19.1865573Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+approve	Process taps	2026-12-15T13:40:19.1866030Z     resp = self.send(prep, **send_kwargs)
+approve	Process taps	2026-12-15T13:40:19.1866689Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+approve	Process taps	2026-12-15T13:40:19.1867148Z     r = adapter.send(request, **kwargs)
+approve	Process taps	2026-12-15T13:40:19.1867628Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 711, in send
+approve	Process taps	2026-12-15T13:40:19.1868126Z     raise ConnectionError(err, request=request)
+approve	Process taps	2026-12-15T13:40:19.1868619Z requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+approve	Process taps	2026-12-15T13:40:19.2047903Z ##[error]Process completed with exit code 1.

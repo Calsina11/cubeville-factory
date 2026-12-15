@@ -1,5 +1,5 @@
 """Tiny Telegram Bot API client (no dependencies beyond requests)."""
-import os, json, requests
+import os, json, time, requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "telegram.json")
@@ -8,8 +8,19 @@ STATE = os.path.join(ROOT, "state", "telegram.json")
 def _api(method, **kw):
     tok = os.environ["TELEGRAM_BOT_TOKEN"]
     files = kw.pop("files", None)
-    r = requests.post(f"https://api.telegram.org/bot{tok}/{method}", data=kw if files else None,
-                      json=None if files else kw, files=files, timeout=300)
+    for attempt in range(4):      # api.telegram.org sometimes resets the TLS handshake (approve run 49553416179): retry with backoff
+        try:
+            if files:
+                for f in files.values():
+                    if hasattr(f, "seek"): f.seek(0)
+            r = requests.post(f"https://api.telegram.org/bot{tok}/{method}", data=kw if files else None,
+                              json=None if files else kw, files=files, timeout=300)
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(5 * (attempt + 1) ** 2); continue
+            break
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if attempt == 3: raise
+            print(f"[tg] {method}: {type(e).__name__}, retry {attempt + 1}/3", flush=True); time.sleep(5 * (attempt + 1) ** 2)
     j = r.json()
     if not j.get("ok"):
         raise RuntimeError(f"telegram {method}: {j}")

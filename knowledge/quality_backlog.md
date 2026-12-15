@@ -149,3 +149,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Apertura "dive" a la ciudad aunque la frase 1 pase en otro set (ci-test 49440524294: regla de oficina, entrada aérea a la plaza): la dive debería aterrizar en un plano que ENSEÑE la regla (o usarse solo si el set de la frase 1 es exterior).
 - [ ] Secuela: cuando un vídeo pase de ~1.000 vistas o <25 % de salto, añadir `{"theme": "...", "sequel_of": "<story_id>"}` a requests.json (y "Part 2 is on my profile" en Instagram).
 - [ ] (hemeroteca 15-dic) Probar first_comment como elección binaria fuerte "Would you take the deal? YES or NO" en 1 de cada 3 vídeos y comparar comentarios/1.000 vistas.
+
+## Nota 2026-12-15 05:30 (ejecución programada)
+- [x] Guion corto → reintento con orden de longitud (`MIN_LINES`); dive que no sustituye el set de la regla.
+- [ ] Cuota Gemini (platform_rules 15-dic): RPD por proyecto, reinicio 08:00 UTC; la tanda de las 05:17 UTC es la que más sufre. Los ci-test nocturnos que no prueban el guion deberían usar `STORY_MODELS=lite` o un sample (añadir variable en ci.yml) para no gastar los ~20 RPD de flash.
+- [ ] La dive partida (ciudad → set de la frase 1) aún no se ha visto en un render real (el ci-test cayó en punch por acompañante): revisar fotogramas 0-2 s del primer vídeo de la tanda que salga con opening "dive" y frase 1 interior.
+- [ ] Instagram: etiqueta IA para la voz sintética si Upload-Post la expone; pedir a Bernat que active "content protection" (contra canales clon).

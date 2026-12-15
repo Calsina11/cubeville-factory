@@ -1,0 +1,112 @@
+{
+ "status": "pending",
+ "run_id": "49554383055",
+ "idx": "5",
+ "story_id": "2026-12-15-5",
+ "title": "In this town, everything almost happens \ud83d\ude2c",
+ "description": "Watch until the very last frame. Which near miss gave you a heart attack?\n\n#shorts #inthistown #almst #nearmiss #town #comedy #relatable #storytime #animation #funny #cartoon #viral #fyp",
+ "tags": [
+  "shorts",
+  "story",
+  "comedy",
+  "animation",
+  "town",
+  "rule",
+  "in this town",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#almst",
+  "#nearmiss",
+  "#town",
+  "#comedy",
+  "#relatable",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which near disaster almost got you: the piano or the rocket? \ud83d\udc47",
+ "share_line": "Send this to your friend who almost catches things \ud83d\udce6",
+ "structure": "absurd",
+ "mood": "tense",
+ "rule": "In this town, everything almost happens",
+ "cast": {
+  "mayor": {
+   "kind": "person",
+   "look": {
+    "shirt": "#223344",
+    "pants": "#111111",
+    "hat_style": "tophat",
+    "hat": "#223344",
+    "hair": "#ffffff",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "grandma": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#ff88aa",
+    "pants": "#664444",
+    "hat_style": "none",
+    "hat": "#ff88aa",
+    "hair": "#cccccc",
+    "pattern": [
+     "dots",
+     "#ff88aa",
+     "#ffffff"
+    ],
+    "logo": false
+   }
+  },
+  "chef": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffffff",
+    "pants": "#333333",
+    "hat_style": "chef",
+    "hat": "#ffffff",
+    "hair": "#442200",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "captain": {
+   "kind": "person",
+   "look": {
+    "shirt": "#336699",
+    "pants": "#223344",
+    "hat_style": "cap",
+    "hat": "#336699",
+    "hair": "#111111",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "narrator_look": {
+  "skin": "#F6C27E",
+  "shirt": "#E8553A",
+  "pants": "#4A6FA5",
+  "hat": "#8E5AC8",
+  "hat_style": "beanie",
+  "hair": "#B5541E",
+  "pattern": [
+   "dots",
+   "#E8553A",
+   "#FFD43B"
+  ],
+  "logo": false
+ },
+ "part": 1,
+ "message_id": 27,
+ "caption": "\ud83c\udfac <b>In this town, everything almost happens \ud83d\ude2c</b>\nRegla: In this town, everything almost happens\n\u23f1 22s \u00b7 #5",
+ "created": "2026-12-15T16:09:31Z"
+}

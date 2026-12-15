@@ -1,0 +1,126 @@
+{
+ "status": "pending",
+ "run_id": "49554383055",
+ "idx": "3",
+ "story_id": "2026-12-15-3",
+ "title": "In this town, everybody wears matching pajamas \ud83c\udf84",
+ "description": "In December, matching holiday pajamas are strictly enforced by the mayor. But my drip never matches. Which print are you wearing?\n\n#shorts #inthistown #matchingpajamas #holidaypajamas #pajamadrip #holidayvibes #chalant #pajamaclub #animation #storytime #funny #cartoon #viral #fyp",
+ "tags": [
+  "matching pajamas",
+  "holiday pajamas",
+  "in this town",
+  "deadpan narrator",
+  "shorts comedy",
+  "viral shorts",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#matchingpajamas",
+  "#holidaypajamas",
+  "#pajamadrip",
+  "#holidayvibes",
+  "#chalant",
+  "#pajamaclub",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which pajama person are you: 500 identical onesies or 7 clashing socks? \ud83d\udc47",
+ "share_line": "Send this to your friend whose pajamas never match \ud83e\udd9d",
+ "structure": "loop",
+ "mood": "whimsy",
+ "rule": "everybody wears matching pajamas",
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#ff3333",
+    "pants": "#ffff00",
+    "hat_style": "none",
+    "hat": "#000000",
+    "hair": "#4a2e00",
+    "pattern": [
+     "dots",
+     "#ff3333",
+     "#00ff00"
+    ],
+    "logo": false
+   }
+  },
+  "duke": {
+   "kind": "person",
+   "look": {
+    "shirt": "#cc0000",
+    "pants": "#cc0000",
+    "hat_style": "cap",
+    "hat": "#112244",
+    "hair": "#222222",
+    "pattern": [
+     "stripes",
+     "#cc0000",
+     "#ffffff"
+    ],
+    "logo": false
+   }
+  },
+  "cleo": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#cc0000",
+    "pants": "#cc0000",
+    "hat_style": "none",
+    "hat": "#000000",
+    "hair": "#cccccc",
+    "pattern": [
+     "stripes",
+     "#cc0000",
+     "#ffffff"
+    ],
+    "logo": false
+   }
+  },
+  "felix": {
+   "kind": "person",
+   "look": {
+    "shirt": "#cc0000",
+    "pants": "#cc0000",
+    "hat_style": "tophat",
+    "hat": "#111111",
+    "hair": "#553311",
+    "pattern": [
+     "stripes",
+     "#cc0000",
+     "#ffffff"
+    ],
+    "logo": false
+   }
+  }
+ },
+ "narrator_look": {
+  "skin": "#F6C27E",
+  "shirt": "#3A6FE8",
+  "pants": "#4A6FA5",
+  "hat": "#2E2E3A",
+  "hat_style": "cap",
+  "hair": "#5A3A1E",
+  "pattern": [
+   "stripes",
+   "#3A6FE8",
+   "#E8553A"
+  ],
+  "logo": false
+ },
+ "part": 1,
+ "message_id": 30,
+ "caption": "\ud83c\udfac <b>In this town, everybody wears matching pajamas \ud83c\udf84</b>\nRegla: everybody wears matching pajamas\n\u23f1 78s \u00b7 #3",
+ "created": "2026-12-15T16:10:56Z"
+}

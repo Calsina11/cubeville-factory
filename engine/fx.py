@@ -149,3 +149,42 @@ def traffic(tr, frames, fps=24, t0=0.0):
                 _key(root, f - 1, (prev + d * tr["speed"] / fps, tr["y"], tr["z"]))
             if f in (1, frames) or (prev is not None and abs(x - prev) > 5): _key(root, f, (x, tr["y"], tr["z"]))
             prev = x
+
+
+TAG_NUMS = ("5,000", "12,000", "25,000", "40,000", "80,000", "120,000", "250,000", "310,000", "500,000", "75,000", "8,000", "150,000")
+
+
+def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False):
+    """A number floating over somebody's head (what they are worth, their score, their level...).
+    It rides on the neck (so it follows walks, bows and jumps) but stays upright and always turns its face to the camera
+    (Track To with world-Z up), bobs gently and casts no shadow. Text: digits / , . ? + - $ (max 13 chars)."""
+    text = str(text)[:13] or "?"
+    e = empty("tag", (0.0, 0.0, (2.95 if tall else 2.42) * size))
+    c = e.constraints.new('COPY_LOCATION'); c.target = rig["neck"]; c.use_offset = True
+    t = e.constraints.new('TRACK_TO'); t.target = cam; t.track_axis = 'TRACK_NEGATIVE_Y'; t.up_axis = 'UP_Z'
+    try: t.use_target_z = False
+    except Exception: pass
+    s = 0.62 + 0.38 * min(1.0, size)
+    mystery = "?" in text
+    neg = text.startswith("-") or text in ("0", "$0")
+    fg = "#FFFFFF" if mystery else ("#FF6B6B" if neg else "#FFE14D")
+    w = (0.34 * len(text) - 0.1 * text.count(",") + 0.5) * s
+    plate = box("tagplate", (w, 0.1, 0.7 * s), (0, 0, 0), None, e, 0.06, mat("#1B1B26", rough=0.6, emit=0.15))
+    rim = box("tagrim", (w + 0.12 * s, 0.06, 0.82 * s), (0, 0.03, 0), None, e, 0.06, mat(fg, rough=0.5, emit=0.6))
+    pin = box("tagpin", (0.12 * s, 0.06, 0.32 * s), (0, 0.0, -0.5 * s), None, e, 0.0, mat(fg, rough=0.5, emit=0.6))
+    cu = bpy.data.curves.new("tagtxt", 'FONT'); cu.body = text; cu.size = 0.6 * s; cu.extrude = 0.02
+    cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    o = bpy.data.objects.new("tagtxt", cu); bpy.context.scene.collection.objects.link(o)
+    cu.materials.append(mat(fg, emit=1.1)); o.parent = e; o.location = (0, -0.075, 0); o.rotation_euler = (math.pi / 2, 0, 0)
+    for ob in (plate, rim, pin, o):
+        try: ob.visible_shadow = False
+        except Exception: pass
+    import random as _r
+    rnd = _r.Random(seed); ph = rnd.uniform(0, 6.3); base = e.location.z
+    for f in range(1, frames + 1, 4):      # gentle float
+        e.location.z = base + 0.07 * math.sin(ph + 2.4 * (f - 1) / fps); e.keyframe_insert("location", index=2, frame=f)
+    if mystery and frames > 12:      # question marks flicker now and then (the "unknown number" look)
+        for f in range(1, frames + 1, 3):
+            on = rnd.random() > 0.12
+            o.scale = (1.0, 1.0, 1.0) if on else (1.08, 1.08, 1.08); o.keyframe_insert("scale", frame=f)
+    return e

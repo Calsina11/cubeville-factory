@@ -349,6 +349,8 @@ def build_shot(spec):
         look_d, wx = cond_look(hs["cond"], look_d); hex_ = [e for e in hex_ if not (e == "scarf" and "scarf" in wx)] + wx
     hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=hex_, kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
+    tag_req = []      # (rig, text, size, tall): numbers floating over heads, made once the camera exists
+    if hs.get("tag"): tag_req.append((hero, hs["tag"], KINDS[hkind][0], look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
     head_drop = (1 - KINDS[hkind][0]) * CAM.HEAD       # a kid's face is lower: the camera and everybody's eyes follow
 
     # ---------------- companions: the other characters this line talks about stand next to the hero ("with")
@@ -510,6 +512,7 @@ def build_shot(spec):
                       seed=int(spec.get("hero_seed", 1)) if w.get("narrator") else _z.crc32(json.dumps(w.get("look") or j, sort_keys=True).encode()) % 97,
                       size=KINDS[c["kind"]][0], extras=wex, kind=c["kind"])
         r["root"].rotation_euler.z = c["yaw"]
+        if w.get("tag"): tag_req.append((r, w["tag"], KINDS[c["kind"]][0], lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
         sw_f = rnd.randint(frames // 3, max(frames // 3 + 1, 2 * frames // 3))
         def wlook(f, sw_f=sw_f, j=j):
             if (f < sw_f) == (j % 2 == 0): return cam_at(f)
@@ -547,7 +550,12 @@ def build_shot(spec):
         if c["seat"]: ex = [e for e in ex if e != "backpack"]
         if set_name == "floor" and spec.get("level"):      # the neighbours of a floor look as rich or as poor as their floor
             lk, wx_ = wealth_look(spec["level"], rnd, lk); ex = [e for e in ex if e != "backpack"] + wx_
-        r = make_char(f"npc{i}", lk, c["pos"], expr, seed=rnd.randint(0, 9999), size=1.0 if c["seat"] else rnd.uniform(0.88, 1.03), extras=ex)
+        c_sz = 1.0 if c["seat"] else rnd.uniform(0.88, 1.03)
+        r = make_char(f"npc{i}", lk, c["pos"], expr, seed=rnd.randint(0, 9999), size=c_sz, extras=ex)
+        ctags = cs.get("tags")
+        if ctags:      # everybody in this town wears a number: a list from the script, or "random" plausible amounts
+            tv = ctags[i % len(ctags)] if isinstance(ctags, list) else random.Random(seed * 41 + i).choice(FX.TAG_NUMS)
+            tag_req.append((r, tv, c_sz, lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
         r["root"].rotation_euler.z = c["yaw"]
         glance = rnd.random() < 0.3; g0 = rnd.randint(4, max(5, frames - 8)); g1 = g0 + rnd.randint(8, 16)
         offs = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.2, 0.3))
@@ -576,6 +584,9 @@ def build_shot(spec):
         chars[f"walker{i}"] = r["root"]; allow_map[f"walker{i}"] = set()
 
     cam = CAM.build(sc, cp, focus_fn=hero_head if cp["kind"] not in ("crowd", "wide") else None)
+    for k_, (rig_, txt_, sz_, tall_) in enumerate(tag_req):
+        FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_)
+    info["tags"] = len(tag_req)
 
     # ---------------- effects
     fxs = list(spec.get("fx", []) or [])

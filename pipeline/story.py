@@ -143,6 +143,9 @@ VISUAL TRUTH (the owner's rule, it applies to EVERY story): whatever the line sa
   If a line says somebody is soaked / muddy / freezing / bandaged / a chef / a doctor / a cop / a firefighter, that shot MUST carry that "state".
 - In tower stories give every cast member "floor": 1-8 (the narrator too); people automatically look as rich or as poor as their floor, and the neighbours in a
   "floor" shot too. A line about a floor shows SOMEBODY WHO LIVES THERE (hero.who = that neighbour, or leave "who" null), not the narrator, unless the narrator is there.
+- A number that FLOATS over people's heads (their worth, score, level, days left, likes...): give a cast member "tag": "500,000" (digits, commas, ?, $, + or -;
+  max 13 characters) and it hangs over that person in every shot; a hero / "with" entry may override it for one shot (the number changes!). For a town where
+  EVERYBODY has one, set "crowd_tags": "random" at the top level (or "tags": ["5,000", "80,000"] inside one shot's crowd). "???" = an unknown number.
 RHYTHM (measured on shorts with 3.5-26 M views): half of the sentences have 5-7 words, at least a quarter have 4 words or fewer, and only ONE
 may be long (up to 20 words). Build with parallel pairs or triples ("A does this. B does that."), start some sentences with And / But / Then,
 use round big numbers and repeat them, everyday words a seven-year-old knows, no adverb piles, no abstract nouns, no moral said out loud.
@@ -349,6 +352,13 @@ def _cond(d):
 NUMW = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 
 
+def _tag(v):
+    """A number floating over somebody's head ("500,000", "???", "LVL 3"): upper case, digits and a few signs, max 13 chars."""
+    if v in (None, "", False): return None
+    t = re.sub(r"[^A-Z0-9.,+?$\- ]", "", str(v).upper()).strip()[:13]
+    return t or None
+
+
 def _wealth(d):
     """1 (rich) .. 8 (starving) from a cast entry / hero / with dict: "state" wins, then "floor"."""
     if not isinstance(d, dict): return None
@@ -370,6 +380,8 @@ def sanitize(st):
             if w_: cast[str(k).strip().lower()[:24]]["wealth"] = w_
             c_ = _cond(v)
             if c_: cast[str(k).strip().lower()[:24]]["cond"] = c_
+            t_ = _tag(v.get("tag"))
+            if t_: cast[str(k).strip().lower()[:24]]["tag"] = t_
     alltext = " ".join(str(l.get("text", "")) for l in (st.get("lines") or []) if isinstance(l, dict)).lower()
     for k in cast:      # "Nia the chef", "Orla the police officer": the job is worn in every shot of that character
         m_ = re.search(r"\b" + re.escape(k) + r",?\s+(?:is\s+)?the\s+(chef|cook|doctor|nurse|police|cop|officer|firefighter|fireman)\b", alltext)
@@ -408,6 +420,8 @@ def sanitize(st):
             if not hc and narr:
                 hc = next((c_ for rx_, c_ in COND_WORDS if rx_.search(text.lower())), None) if (re.search(r"\b(i|i'm|i am|me|my)\b", text.lower()) and not re.search(r"\b(except|never|not)\b|n't", text.lower())) else None
             if hc: hero["cond"] = hc
+            ht = _tag(h.get("tag")) or (cast.get(who) or {}).get("tag") or ((cast.get("narrator") or {}).get("tag") if narr else None)
+            if ht: hero["tag"] = ht
             if who in cast: hero["look"] = dict(cast[who]["look"]); hero["kind"] = cast[who]["kind"]
             elif isinstance(h.get("look"), dict): hero["look"] = _look(h["look"])
             withs = []
@@ -423,6 +437,8 @@ def sanitize(st):
                 if ww: one["wealth"] = ww
                 wc = _cond(wv) or (cast.get(wid) or {}).get("cond")
                 if wc: one["cond"] = wc
+                wt = _tag(wv.get("tag")) or (cast.get(wid) or {}).get("tag") or ((cast.get("narrator") or {}).get("tag") if wid in ("narrator", "me", "hero") else None)
+                if wt: one["tag"] = wt
                 if wid in ("narrator", "me", "hero"):
                     if not who or who in ("narrator", "me", "hero"): continue
                     one["narrator"] = True
@@ -445,6 +461,10 @@ def sanitize(st):
                      "hats": _pick(c.get("hats"), ["party", "random", "none"], "random")}
             if crowd["action"] in ("sleep", "walk", "run", "fall", "spin", "sneak", "swim", "pushup", "study"): crowd["action"] = "cheer" if crowd["action"] == "spin" else "idle"
             if c.get("prop") in PROPS: crowd["prop"] = c["prop"]
+            ctg = c.get("tags") if c.get("tags") is not None else st.get("crowd_tags")      # a town where EVERYBODY wears a number
+            if isinstance(ctg, list): ctg = [t for t in (_tag(x) for x in ctg[:16]) if t]
+            if ctg == "random" or ctg is True: crowd["tags"] = "random"
+            elif ctg: crowd["tags"] = ctg
             fx = [f for f in (s.get("fx") or []) if f in FX][:2]
             shot = {"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                     "move": _pick(s.get("move"), MOVES, "push"), "fx": fx}

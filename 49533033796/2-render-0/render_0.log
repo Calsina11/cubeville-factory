@@ -1,0 +1,17 @@
+[render] shard 0/4: 11 shots, 531 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s000 office/medium 52f in 149s
+[render] s003 office/medium 51f in 144s
+[render] s004 office/ots 46f in 128s
+[render] s005 office/profile 41f in 124s
+[render] s009 office/low 50f in 139s
+[render] s014 office/low 39f in 106s
+[render] s025 office/closeup 45f in 137s
+[render] s035 office/closeup 39f in 105s
+[render] s042 cafe/profile 37f in 114s
+[render] s043 cafe/medium 59f in 174s
+[render] s044 office/wide 72f in 172s
+[render] shard 0/4: 2.81 s/frame
+
+real	24m51.984s
+user	97m3.464s
+sys	0m28.133s

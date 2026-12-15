@@ -1,0 +1,17 @@
+[render] shard 0/4: 11 shots, 520 frames on AMD EPYC 9V74 80-Core Processor x4
+[render] s000 tower/full 39f in 233s
+[render] s003 tower/closeup 35f in 243s
+[render] s005 floor/closeup 47f in 335s
+[render] s006 floor/low 52f in 336s
+[render] s010 floor/medium 36f in 217s
+[render] s021 floor/closeup 72f in 455s
+[render] s024 tower/medium 44f in 292s
+[render] s027 floor/medium 42f in 257s
+[render] s028 floor/closeup 38f in 242s
+[render] s034 floor/closeup 62f in 407s
+[render] s036 floor/medium 53f in 357s
+[render] shard 0/4: 6.49 s/frame
+
+real	56m14.642s
+user	220m43.537s
+sys	0m40.750s

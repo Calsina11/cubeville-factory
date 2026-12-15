@@ -11,6 +11,7 @@ PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemin
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
         "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city"]
+MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office")
 SEAT_SETS = ("classroom", "bedroom", "bus", "office")
 TIMES = ["day", "sunset", "night", "indoor"]
@@ -239,7 +240,7 @@ def opener_set(st):
     except Exception: return None
 
 
-def generate(key, theme, used, models, brief="", structure=None, recent_topics=(), avoid_open=()):
+def generate(key, theme, used, models, brief="", structure=None, recent_topics=(), avoid_open=(), extra=""):
     sname = structure if structure in STRUCTURES else os.environ.get("STORY_STRUCTURE") if os.environ.get("STORY_STRUCTURE") in STRUCTURES else \
         random.choices(list(STRUCTURE_WEIGHTS), weights=list(STRUCTURE_WEIGHTS.values()))[0]
     stext = STRUCTURES[sname]
@@ -253,6 +254,7 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                            props=", ".join(PROPS), fx=", ".join(FX))
     if avoid_open:   # the last videos opened here: a new first frame keeps the feed from looking templated
         prompt += "\nVARIETY: the FIRST shot of line 1 must NOT use these sets (recent videos opened there): " + ", ".join(avoid_open) + "\n"
+    if extra: prompt += "\n" + extra + "\n"
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 1.05}}
     last = None; errs = []
@@ -443,10 +445,25 @@ def main():
         print("[story] structures:", plan)
     made = 0
     for i, (theme, brief, structure) in enumerate(themes):
+        short = None; extra = ""
         for attempt in range(3):
             try:
-                st, model = generate(key, theme, hist["rules"], models, brief, structure,
-                                     recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])))
+                try:
+                    st, model = generate(key, theme, hist["rules"], models, brief, structure,
+                                         recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])), extra=extra)
+                except Exception:
+                    if not short: raise
+                    print("[story] longer draft failed, keeping the short one", flush=True); st, model = short
+                # 15-dic: the flash-lite fallback (night quota) wrote 12 lines / 30 s although the prompt asks for 24-30.
+                # Too short -> one more draft with an explicit length order; keep the longer of the two.
+                nl = len([x for x in (st.get("lines") or []) if isinstance(x, dict)])
+                if nl < MIN_LINES and attempt < 2 and short is None:
+                    print(f"[story] {model} wrote only {nl} lines, asking again for 24-30", flush=True)
+                    short = (st, model); structure = structure or st.get("structure")
+                    extra = (f"LENGTH CHECK: a previous draft of this story had only {nl} lines (~{nl * 2.5:.0f} seconds) and was rejected. "
+                             f"Write 24-30 lines (210-250 words): every beat of the structure gets its lines; do not merge beats.")
+                    continue
+                if short and nl < len([x for x in (short[0].get("lines") or []) if isinstance(x, dict)]): st, model = short
                 if i in sequels:      # Part 2: the same characters with the same looks, the same narrator, "Part N" in the title
                     prev = sequels[i]; st["cast"] = {**(st.get("cast") if isinstance(st.get("cast"), dict) else {}), **(prev.get("cast") or {})}
                 st = sanitize(st)

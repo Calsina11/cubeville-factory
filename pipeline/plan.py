@@ -12,6 +12,7 @@ ALT_CAM = {"closeup": "medium", "medium": "closeup", "full": "closeup", "wide": 
            "crowd": "closeup", "ots": "crowd", "top": "medium", "profile": "closeup", "high": "medium", "dutch": "closeup"}
 MOVES = ["push", "pull", "left", "right", "orbit", "push", "crane"]
 TRAVEL = ("walk", "run", "sneak", "swim")
+DIVE_SETS = ("city", "street", "park")      # outdoor town sets where landing in the main square still shows the place of the rule
 
 
 def plan_shots(story, timeline, seed=0):
@@ -69,6 +70,22 @@ def plan_shots(story, timeline, seed=0):
         if _os.environ.get("CV_OPENING") in ("dive", "punch", "walk"): opening = _os.environ["CV_OPENING"]      # tests
         h0 = shots[0].get("hero") or {}
         if h0.get("action") in ("sit", "study", "sleep", "swim", "pushup") or shots[0].get("with"): opening = "punch"
+    split = False
+    if shots and opening == "dive" and shots[0].get("set") not in DIVE_SETS:
+        # 15-dic: the rule happens somewhere else (office, kitchen...): the dive over the town must not replace the place that
+        # SHOWS the rule. Dive for ~1.6 s, then cut to the writer's own set for the rest of line 1 (or no dive if no room).
+        same_line = len(shots) > 1 and shots[1].get("_line") == shots[0].get("_line")
+        if same_line: split = True
+        elif shots[0]["dur"] >= 2.0:
+            orig = shots[0]; dd = round(min(1.6, orig["dur"] - 0.6), 3)
+            dv = copy.deepcopy(orig); dv["dur"] = dd
+            dv["speech"] = [[a, min(b, dd)] for a, b in orig.get("speech", []) if a < dd]
+            orig["speech"] = [[round(max(0.0, a - dd), 3), round(b - dd, 3)] for a, b in orig.get("speech", []) if b > dd]
+            orig["start"] = round(orig["start"] + dd, 3); orig["dur"] = round(orig["dur"] - dd, 3)
+            orig["camera"] = rnd.choice(("closeup", "medium", "low")); orig["move"] = "push"; orig["with_in"] = False
+            shots.insert(0, dv); split = True
+        else: opening = "punch"
+        h0 = shots[0].get("hero") or {}
     if shots and opening == "dive":
         # fly in from the sky over the whole town and land on the narrator in the main square
         s0 = shots[0]
@@ -78,7 +95,7 @@ def plan_shots(story, timeline, seed=0):
         c0 = s0.setdefault("crowd", {}); c0["count"] = max(6, int(c0.get("count", 0) or 0)); c0.setdefault("action", "idle"); c0.setdefault("expr", "happy")
         s0.pop("whip_in", None)
         k = 1
-        while k < len(shots) and shots[k].get("_line") == s0.get("_line") and shots[k].get("set") != "city":      # the rest of line 1 stays in the square
+        while not split and k < len(shots) and shots[k].get("_line") == s0.get("_line") and shots[k].get("set") != "city":      # the rest of line 1 stays in the square
             shots[k]["set"] = "city"; shots[k]["time"] = s0["time"]; k += 1
     elif shots and opening == "walk":
         # the narrator walks up to the camera through the place while he states the rule

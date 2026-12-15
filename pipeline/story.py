@@ -2,7 +2,7 @@
 
 python pipeline/story.py N OUT_DIR          (needs GEMINI_API_KEY)
 """
-import os, sys, json, random, re, time, datetime, urllib.request, urllib.error
+import zlib, os, sys, json, random, re, time, datetime, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "state", "history.json")
@@ -169,6 +169,9 @@ CAST: list every recurring or mentioned character once in "cast" (key = short lo
 - hero.who: the cast id of the character the camera is on (omit it or use "narrator" for the narrator).
 - with: 0-2 extra characters standing next to the hero in this shot: [{{"who": "<cast id or 'narrator'>", "action": "...", "expr": "...", "prop": null}}].
   Use "with" whenever a line involves two or three specific characters (someone and their robot, a couple, the narrator next to the person he talks about).
+- interact: null | "highfive" | "shake" — the hero and the FIRST "with" character really touch: a high five (a win, a deal done, "we did it",
+  best friends) or a handshake (a deal, a bet, meeting someone, a truce). Use it 1-3 times per story where the line is about two people
+  agreeing or celebrating together; it overrides the hero's action for that shot.
 Vary cameras a lot: closeup for reactions, low for the win, crowd for the town, profile (side view) for walking or two characters, high (from above)
 to show a place and the people in it, dutch (tilted) for tension or chaos, wide to show a new place. Never use the same camera in two lines in a row.
 Match expressions to the line. Do not start every story on the same set: line 1's set must fit THIS rule.
@@ -189,7 +192,7 @@ Return ONLY JSON:
   "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
              "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
              "badge": null or {{"label": "<1-2 WORDS, what is measured, e.g. SWORD LVL, AURA, RIZZ>", "value": "<digits, e.g. 200X, 15,000, 10M, 999,999,999, INFINITY, ???>"}},
-             "shots": [{{"set": "...", "time": "...", "hero": {{"who": "narrator", "action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}}, "with": [],
+             "shots": [{{"set": "...", "time": "...", "hero": {{"who": "narrator", "action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}}, "with": [], "interact": null,
                         "crowd": {{"count": 0, "action": "...", "expr": "...", "hats": "random"}}, "camera": "...", "move": "...", "fx": []}}]}}]}}
 """
 
@@ -358,7 +361,13 @@ def sanitize(st):
             fx = [f for f in (s.get("fx") or []) if f in FX][:2]
             shot = {"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                     "move": _pick(s.get("move"), MOVES, "push"), "fx": fx}
-            if withs and hero["action"] not in ("walk", "run", "sneak", "swim", "sleep", "pushup", "fall"): shot["with"] = withs
+            if withs and hero["action"] not in ("walk", "run", "sneak", "swim", "sleep", "pushup", "fall"):
+                shot["with"] = withs
+                it = str(s.get("interact") or "").strip().lower().replace("-", "").replace(" ", "")
+                it = {"highfive": "highfive", "hi5": "highfive", "handshake": "shake", "shake": "shake", "shakehands": "shake"}.get(it)
+                if it is None and hero["action"] in ("cheer", "clap", "laugh") and withs[0]["action"] in ("cheer", "clap", "laugh", "wave") \
+                        and zlib.crc32(text.encode()) % 2 == 0: it = "highfive"      # two people celebrating together: half the time they slap hands
+                if it and hero["action"] not in ("sit", "study"): shot["interact"] = it
             shots.append(shot)
         emph = [re.sub(r"[^A-Za-z0-9]", "", str(e)).upper() for e in (ln.get("emph") or [])][:2]
         line = {"text": text, "delivery": str(ln.get("delivery") or "")[:60], "emph": [e for e in emph if e], "silence": bool(ln.get("silence")),

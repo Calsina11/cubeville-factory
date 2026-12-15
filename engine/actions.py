@@ -378,6 +378,12 @@ CONTACT_GAP = {"highfive": (0.76, 0.0), "shake": (0.3, 0.8), "give": (0.8, 0.0),
 CONTACT = {"highfive": dict(aR=(1.75, 0.12, 0.0), lean=0.11), "shake": dict(aR=(1.0, 0.1, 0.0), lean=0.07),
            "give": dict(aR=(1.3, 0.1, 0.0), lean=0.08), "take": dict(aR=(1.3, 0.1, 0.0), lean=0.08)}
 GIVE_PAIR = {"give": "take"}      # interactions where the partner plays a DIFFERENT pose (the hand-over is not a mirror image)
+# Side hug ("arm around the shoulders" photo pose): NOT hand-to-hand, the director places the pair side by side facing the
+# camera, the partner HUG_OFF in front (x = towards the partner, y = -forward) so the hero's arm passes behind his back and
+# head. Both poses are written with the partner / hero on their +x side (aR = inner arm); the director mirrors as needed.
+HUG_PAIR = {"sidehug": "hugged"}
+HUG_OFF = (2.1, 1.3)        # heads + hats (cap visor, top-hat brim, veil) clear side to side; the partner far enough in front that his head clears the arm
+HUG_ARM = (-0.1, 1.75, 0.0)        # hero's inner arm: out sideways, a bit above horizontal (hand over the far shoulder), a hair backwards
 
 
 def a_highfive(c, t):
@@ -429,6 +435,38 @@ def a_take(c, t):
                 neck=(-0.06 * reach + 0.14 * pull * (1 - joy) - 0.05 * joy, 0.0, 0.0), roll=0.04 * b, loose=0.12)
 
 
+def a_sidehug(c, t):
+    """Hero: arm around the partner's shoulders. Tiny dip, the arm swings out and lands behind the partner's neck at CONTACT_T
+    with a squeeze (lean in, little bob), then both sway gently like a photo pose. The inner arm never moves sideways after
+    landing (the partner's head is right in front of it); the outer hand gives a thumbs-up after the squeeze."""
+    fw, out, tw = HUG_ARM
+    reach = ease_out((t - 0.06) / 0.28)
+    lift = 0.12 * bell(t, 0.2, 0.08)                                # the arm rises a little above the shoulder on the way over
+    sq = bell(t, CONTACT_T + 0.08, 0.09)                            # the squeeze
+    sway = 0.022 * math.sin(TAU * 0.85 * (t - CONTACT_T)) * smooth((t - CONTACT_T - 0.25) / 0.3)
+    thumb = smooth((t - CONTACT_T - 0.35) / 0.22)
+    u = c.cyc(t) * 1.4; b = max(0.0, math.sin(u * math.pi)) * smooth((t - 0.9) / 0.3)
+    return dict(hz=-0.05 * bell(t, 0.04, 0.05) - 0.04 * sq + 0.025 * b, roll=0.025 * reach + sway, lean=0.02 * reach,
+                aR=(fw * reach, (out + lift) * reach + 0.05 * (1 - reach), tw), aL=(0.08 + 0.95 * thumb, 0.08 + 0.1 * thumb, 0.0),
+                neck=(0.03 * sq, 0.06 * reach, 0.0), loose=0.05, keep_arms=1)
+
+
+def a_hugged(c, t):
+    """Partner of the side hug: a beat later he leans into the hero (shoulder and head towards him) and throws up a happy wave
+    with the outer arm; same sway as the hero once the arm is on him (they move as one)."""
+    lag = 0.11
+    lean_in = smooth((t - CONTACT_T + 0.04) / 0.22)
+    sq = bell(t, CONTACT_T + 0.12, 0.1)
+    sway = 0.022 * math.sin(TAU * 0.85 * (t - CONTACT_T)) * smooth((t - CONTACT_T - 0.25) / 0.3)
+    up = back((t - CONTACT_T - lag) / 0.3, 1.4) if t > CONTACT_T + lag else 0.0
+    wv = 0.28 * math.sin(TAU * 2.2 * (t - CONTACT_T - lag)) * smooth((t - CONTACT_T - lag - 0.2) / 0.15) * (1 - smooth((t - 1.9) / 0.3))
+    u = c.cyc(t - lag) * 1.4; b = max(0.0, math.sin(u * math.pi)) * smooth((t - 0.9) / 0.3)
+    return dict(hz=-0.035 * sq + 0.025 * b, roll=0.035 * lean_in + 0.01 * sq - sway,      # the partner is mirrored: -sway = same world direction as the hero (they sway as one)
+                lean=0.015 * lean_in,
+                aR=(0.06, 0.05, 0.0), aL=(0.35 * up, 0.08 + 2.35 * up + wv, 0.0),
+                neck=(-0.02 * sq, 0.07 * lean_in, 0.0), loose=0.08, keep_arms=1)
+
+
 def hand_local(pose, side="R", size=1.0):
     """Centre of a hand in the character's own frame (x right of the model, -y = forward, z up from the root) for a pose dict
     (missing keys = defaults). Mirrors animate()'s rig: hips -> torso(lean, roll, twist) -> shoulder(+-1.2, 0, 1.5) -> hand (0, 0, -1.38)."""
@@ -454,7 +492,7 @@ def contact_hand(action, mirror=False, size=1.0):
 
 
 POSES = {
-    "highfive": a_highfive, "shake": a_shake, "give": a_give, "take": a_take,
+    "highfive": a_highfive, "shake": a_shake, "give": a_give, "take": a_take, "sidehug": a_sidehug, "hugged": a_hugged,
     "idle": a_idle, "talk": a_talk, "walk": a_walk, "run": a_run, "jump": a_jump, "cheer": a_cheer, "dance": a_dance,
     "huss": a_huss, "lift": a_lift, "point": a_point, "clap": a_clap, "shrug": a_shrug, "facepalm": a_facepalm, "shock": a_shock,
     "sit": a_sit, "study": a_study, "sleep": a_sleep, "fall": a_fall, "spin": a_spin, "wave": a_wave, "stare": a_stare,
@@ -464,7 +502,7 @@ POSES = {
 }
 ACTIONS = POSES   # name kept for callers that only need the vocabulary
 TRAVEL = ("walk", "run", "sneak", "swim")
-ONE_SHOT = ("highfive", "shake", "give", "take", "point", "shrug", "facepalm", "shock", "fall", "spin", "bow", "think", "scared", "wave")
+ONE_SHOT = ("highfive", "shake", "give", "take", "sidehug", "hugged", "point", "shrug", "facepalm", "shock", "fall", "spin", "bow", "think", "scared", "wave")
 SEATED_OK = ("sit", "study", "phone", "eat", "drink", "nod", "no", "think", "clap", "laugh", "stare", "talk", "wave", "cheer", "shock", "idle", "cry", "point")
 
 # Footprint half-sizes in the character's own frame (half width, front reach, back reach) incl. limb swing, hats and lean.
@@ -555,7 +593,7 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
             p["seat"] = seat_over; p["flat"] = 0.0; p["lL"] = p["lR"] = (1.5, 0.02); p["hz"] = 0.25 * max(0.0, p["dz"]) + 0.5 * p["hz"]
             p["fwd"] = p["side"] = p["dz"] = p["yaw"] = p["pitch"] = 0.0; p["sq"] = 1.0; p["lean"] = max(-0.1, min(0.3, p["lean"]))
             for k in ("pos", "posz", "yaw_abs"): p.pop(k, None)
-        if tight:                      # crowd members raise their arms up-forward instead of sideways: half the floor space
+        if tight and not p.get("keep_arms"):     # crowd members raise their arms up-forward instead of sideways: half the floor space
             for k in ("aL", "aR"):
                 fw, out, tw = p[k]
                 if out > 0.3: p[k] = (max(fw, out * 1.08), 0.2 + 0.1 * math.sin(out * 3.0), tw)

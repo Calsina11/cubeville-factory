@@ -230,7 +230,7 @@ def build_shot(spec):
     if act in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall"): act2 = None
     # ---------------- two-character interaction ("interact": highfive | shake with the first "with" character): the pair turn to
     # each other (3/4 to camera, upstage hands) and the companion is placed so that both hands meet at full reach
-    inter = spec.get("interact") if spec.get("interact") in AC.CONTACT and spec.get("interact") not in AC.GIVE_PAIR.values() else None; inter_c = None
+    inter = spec.get("interact") if (spec.get("interact") in AC.CONTACT or spec.get("interact") in AC.HUG_PAIR) and spec.get("interact") not in AC.GIVE_PAIR.values() else None; inter_c = None
     gprop = None
     if inter in AC.GIVE_PAIR:       # hand-over: the object travels from the hero's active hand to the partner's (small hand props only)
         gprop = hprop if hprop in GIVE_PROPS else "gift"
@@ -238,7 +238,22 @@ def build_shot(spec):
     if inter and wl0 and not travel and not seated and not ots_turn and act not in ("sleep", "swim", "pushup", "fall", "sit", "study"):
         k0 = wl0[0].get("kind") if wl0[0].get("kind") in KINDS else "person"; hk0 = hs.get("kind") if hs.get("kind") in KINDS else "person"
         s_h, s_c = KINDS[hk0][0], KINDS[k0][0]
-        if abs(s_h - s_c) <= 0.08:
+        if inter in AC.HUG_PAIR and abs(s_h - s_c) <= 0.08:
+            # side hug: both face the camera side by side, the partner HUG_OFF in front so the hero's arm goes behind his back
+            def _w(v, yaw): return (v[0] * math.cos(yaw) - v[1] * math.sin(yaw), v[0] * math.sin(yaw) + v[1] * math.cos(yaw), v[2])
+            dx, fy = AC.HUG_OFF
+            hats = {(wl0[0].get("look") or {}).get("hat_style"), (hs.get("look") or {}).get("hat_style"), (spec.get("hero_look") or {}).get("hat_style")}
+            if "veil" in hats: fy += 0.3      # a bridal veil hangs well behind the head
+            if hats & {"tophat", "veil"}: dx += 0.35      # wide brims / veils: heads further apart side to side (they turn to the lens)
+            fh = AC.footprint(inter, tight=True); fc = tuple(v * max(0.75, s_c) for v in AC.footprint(AC.HUG_PAIR[inter], tight=True))
+            for sd, ox, oy in [(sd, sd * k, ky) for (k, ky) in ((-1.15, 0.0), (0.0, 0.0), (-2.3, 0.0), (1.0, 0.0), (-1.15, 1.0), (-3.4, 0.0), (0.0, 1.2)) for sd in rnd.sample((1, -1), 2)]:
+                yh = hero_yaw if abs(hero_yaw) < 0.6 else 0.0
+                hx, hy = H[0] + ox, H[1] + oy
+                o = _w((sd * dx * s_h, -fy * s_h, 0.0), yh); cx, cy = hx + o[0], hy + o[1]
+                if W.free(hx, hy, hz, yh, fh) and W.free(cx, cy, hz, yh, fc):
+                    act = inter; act2 = None; hero_yaw = yh; hprop = None; H = (hx, hy, hz)
+                    inter_c = dict(pos=(cx, cy, hz), yaw=yh, mirror=sd > 0, hmirror=sd < 0, kind=k0); break
+        elif inter in AC.CONTACT and abs(s_h - s_c) <= 0.08:
             PHI = math.pi / 2 - 0.5
             def _w(v, yaw): return (v[0] * math.cos(yaw) - v[1] * math.sin(yaw), v[0] * math.sin(yaw) + v[1] * math.cos(yaw), v[2])
             gx, gy = AC.CONTACT_GAP[inter]
@@ -283,9 +298,9 @@ def build_shot(spec):
         first = rnd.choice((-1, 1))
         for j, w in enumerate([x for x in (spec.get("with") or []) if isinstance(x, dict)][:2]):
             if j == 0 and inter_c:
-                ft = tuple(v * max(0.75, KINDS[inter_c["kind"]][0]) for v in AC.footprint(inter, tight=True))
+                ft = tuple(v * max(0.75, KINDS[inter_c["kind"]][0]) for v in AC.footprint(AC.HUG_PAIR.get(inter, inter), tight=True))
                 W.add("with0", inter_c["pos"][0], inter_c["pos"][1], hz, inter_c["yaw"], ft)
-                comps.append(dict(pos=inter_c["pos"], yaw=inter_c["yaw"], action=AC.GIVE_PAIR.get(inter, inter), prop=None, kind=inter_c["kind"], spec=w, mirror=inter_c["mirror"])); continue
+                comps.append(dict(pos=inter_c["pos"], yaw=inter_c["yaw"], action=AC.GIVE_PAIR.get(inter, AC.HUG_PAIR.get(inter, inter)), prop=None, kind=inter_c["kind"], spec=w, mirror=inter_c["mirror"])); continue
             wa = w.get("action") if w.get("action") in AC.POSES and w.get("action") not in AC.TRAVEL + ("sleep", "swim", "pushup", "fall", "sit", "study", "spin") else "idle"
             wp = w.get("prop") if w.get("prop") in PROP_KINDS else None
             wk = w.get("kind") if w.get("kind") in KINDS else "person"
@@ -400,7 +415,9 @@ def build_shot(spec):
     if cp["kind"] == "ots" and crowd_pts:      # he looks at the people he is facing
         cc = (sum(p[0] for p in crowd_pts) / len(crowd_pts), sum(p[1] for p in crowd_pts) / len(crowd_pts), crowd_pts[0][2] + CAM.HEAD)
         hero_look = lambda f: cc
-    if inter_c:       # they look at each other until just after the slap / the shake, then at the camera
+    if inter_c and inter in AC.HUG_PAIR:      # side hug = photo pose: both look at the lens (a head turned to the partner would hit the arm)
+        hero_look = cam_at; hero_look_w = 0.9
+    elif inter_c:       # they look at each other until just after the slap / the shake, then at the camera
         t_sw = max(1, int(round((0.75 - float(spec.get("act_t", 0.0))) * fps)))
         ch = inter_c["pos"]; s_c = KINDS[inter_c["kind"]][0]
         def hero_look(f, ch=ch, s_c=s_c):      # between the partner and the lens: a full profile would hide the face
@@ -434,13 +451,14 @@ def build_shot(spec):
         def wlook(f, sw_f=sw_f, j=j):
             if (f < sw_f) == (j % 2 == 0): return cam_at(f)
             hx, hy, hzz = track[min(frames, max(1, f))][:3]; return (hx, hy, hzz + CAM.HEAD - head_drop)
-        if c["action"] in AC.CONTACT:      # interaction partner: same timing as the hero, no pop-in, eyes on the hero then the camera
+        if c["action"] in AC.CONTACT or c["action"] in AC.HUG_PAIR.values():      # interaction partner: same timing as the hero, no pop-in, eyes on the hero then the camera
             t_sw = max(1, int(round((0.75 - float(spec.get("act_t", 0.0))) * fps)))
             def wlook(f, t_sw=t_sw):
                 if f >= t_sw: return cam_at(f)
                 hx, hy, hzz = track[min(frames, max(1, f))][:3]; p_ = (hx, hy, hzz + CAM.HEAD - head_drop); c_ = cam_at(f)
                 return tuple(a + 0.35 * (b - a) for a, b in zip(p_, c_))
-            AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.0, t0=t0, look=wlook, look_w=0.9, base=c["pos"], base_yaw=c["yaw"], tight=True,
+            if c["action"] in AC.HUG_PAIR.values(): wlook = cam_at
+            AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.0, t0=t0, look=wlook, look_w=0.6 if c["action"] in AC.HUG_PAIR.values() else 0.9, base=c["pos"], base_yaw=c["yaw"], tight=True,
                        mirror=c.get("mirror", False), t_off=float(spec.get("act_t", 0.0)), lag=0.11 if c["action"] in ("highfive", "shake") else 0.0)
         else:
             AC.animate(r, c["action"], 1, frames, fps, seed=seed * 17 + j, vary=0.6, t0=t0, look=wlook, look_w=0.85, base=c["pos"], base_yaw=c["yaw"], tight=True,
@@ -497,6 +515,7 @@ def build_shot(spec):
     # ---------------- effects
     fxs = list(spec.get("fx", []) or [])
     if act in ("shock", "scared") and "exclaim" not in fxs and not custom_look and frames >= 16: fxs.append("exclaim")
+    if act in AC.HUG_PAIR: fxs = ["hearts" if f in FX.FLOATING else f for f in fxs if f not in ("exclaim", "question")]    # the partner's head is next to his: hearts float up between them
     ceil = A["bounds"][4] + 0.6 if A.get("bounds") else None
     for fx in fxs:
         if fx in FX.FALLING: FX.fall(fx, frames, (H[0], H[1], hz), rnd, fps, t0=t0, ceiling=ceil, area=(9, 7) if not A.get("narrow") else (3.5, 8))

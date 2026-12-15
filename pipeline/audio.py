@@ -105,7 +105,9 @@ def tts_gemini(text, out_wav, delivery=""):
 
 
 # ---------------------------------------------------------------- Gemini: whole story in ONE request (avoids 429 rate limits)
+BED_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "music")
 GEM_SPEED = float(os.environ.get("CUBE_SPEEDUP_GEMINI", "1.10"))
+GEM_PITCH = float(os.environ.get("CUBE_PITCH_GEMINI", "1.15"))     # 15-dic, Bernat: "la voz un poco más aguda" (was = speed, 1.10): +0.8 semitones, same speed
 
 
 def _gem_request(prompt, out_wav, tries=4):
@@ -302,9 +304,10 @@ def narrate(story, workdir, backend="espeak"):
             tw = tts(speakable(line["text"]), raw, backend, line.get("delivery", ""))
         trim = "" if tw else ("silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"
                               "stop_threshold=-45dB:stop_duration=0.25,")
-        # speed+pitch up together, resample to 44.1k stereo
+        # speed + pitch: asetrate raises both, atempo then gives back the speed we want, so the pitch can be set on its own
+        pitch = GEM_PITCH if speed == GEM_SPEED and backend == "gemini" else speed
         _run(["ffmpeg", "-y", "-i", raw, "-af",
-              f"{trim}aresample=44100,asetrate={int(44100 * speed)},aresample=44100,"
+              f"{trim}aresample=44100,asetrate={int(44100 * pitch)},aresample=44100,atempo={speed / pitch:.4f},"
               f"highpass=f=90,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,volume=1.6",
               "-ac", "2", fast])
         d = _dur(fast)
@@ -461,6 +464,11 @@ def _music_whimsy(duration, seed, bpm=None, silences=()):
 
 
 def music(duration, out_wav, seed=0, bpm=None, silences=(), mood=None):
+    bed = next((os.path.join(BED_DIR, f) for f in sorted(os.listdir(BED_DIR)) if f.startswith("bed.")), None) if os.path.isdir(BED_DIR) else None
+    if bed:      # a fixed licensed/free track chosen by the owner: loop it to length, duck it to silence where the edit asks for it
+        vol = "".join(f",volume=enable='between(t,{a:.2f},{b:.2f})':volume=0" for a, b in silences)
+        _run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", bed, "-t", f"{duration:.2f}", "-af", f"aresample=44100,loudnorm=I=-20:TP=-2{vol},afade=t=in:d=0.15", "-ac", "2", out_wav])
+        return out_wav
     rnd = np.random.default_rng(seed)
     if mood not in STYLES and mood != "whimsy":     # no mood given: the 'tin-tin' carousel is the house sound (2 in 7)
         mood = (MOODS + ["whimsy", "whimsy"])[int(rnd.integers(0, len(MOODS) + 2))]

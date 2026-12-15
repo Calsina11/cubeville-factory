@@ -269,7 +269,7 @@ def narration(ep, out, fake):
             with wave.open(wav, "w") as wf: wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(44100); wf.writeframes(b"\x00" * 4 * int(44100 * dur))
         else:
             import audio
-            audio.GEM_SPEED = 1.0; audio.SPEEDUP = 1.0      # explainer voice: natural speed (the Shorts narrator is sped up)
+            audio.GEM_SPEED = 1.0; audio.GEM_PITCH = 1.0; audio.SPEEDUP = 1.0      # explainer voice: natural speed (the Shorts narrator is sped up)
             story = {"lines": [{"text": ln, "delivery": "clear and upbeat"} for ln in sc["lines"]]}
             nw = sum(len(ln.split()) for ln in sc["lines"])
             import time

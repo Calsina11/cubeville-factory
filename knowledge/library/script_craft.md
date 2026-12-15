@@ -5,9 +5,35 @@ Los guiones buenos los escribe una sesión de Claude A MANO y se guardan en `sta
 Ejemplo de referencia completo: `state/scripts/tower_rope.json` (léelo entero antes de escribir).
 
 ## Reglas de oro (no negociables)
-1. **61-85 segundos.** La narración va a ~0,31 s por palabra: **215-265 palabras**, 26-32 frases. Menos de 61 s o más de 85 s NO se publica.
+1. **61-85 segundos.** La narración va a ~0,31 s por palabra: **215-265 palabras**, 26-32 frases (medido: duración ≈ 23 s + 0,22 s × palabras). Menos de 61 s o más de 85 s NO se publica.
 2. **Coherencia visual**: cada persona, objeto, número y estado que diga una frase se VE en su plano (reparto `cast`, `with`, `prop` + `prop_count`, `state`, `level`, `climb`). Si el motor no puede enseñarlo, cambia la frase o apunta en `quality_backlog.md` lo que falta.
 3. Personajes y mundo propios; nada de marcas, famosos ni copiar historias ajenas: se copia la ESTRUCTURA, nunca la idea.
+
+## BASE DE TRABAJO desde el 15-dic-2026: las dos skills que pasó Bernat
+Bernat: "estas sí que funcionan; mejóralas, adáptalas y empecemos con esta base". Están en `knowledge/library/skills/`:
+- `guiones-adictivos.SKILL.md` (Argo YTA; 750 Shorts de 22 canales sin cara): la diferencia entre 50.000 y 1,2 M de visitas en el mismo canal está en **cuándo se da la respuesta**.
+- `roblox-in-this-town/` (laSenu, MIT; hits de 0,2-5,6 M de likes contra vídeos flojos del mismo nicho): `story.md`, `viral_patterns.md`, `directing.md`. Su parte de Roblox Studio NO se usa (nuestro motor es Blender y los personajes son propios); se usa historia, patrones medidos y puesta en escena.
+
+### Método (orden obligatorio al escribir)
+1. **Escribe al revés.** Primero la ÚLTIMA frase (la que deja con la boca abierta), luego la PRIMERA, luego el medio.
+2. **Primera frase = regla imposible dicha como normal, que abre una pregunta.** Nunca un dato que se entiende y se olvida. Prueba: si suena a Wikipedia, se reescribe. En 1,5 s hay un personaje grande y legible con la regla visible encima (sin sonido se tiene que entender).
+3. **Apunta 3-4 giros antes de escribir.** Si no salen, la historia no da para un minuto: otra idea. **Algo nuevo cada 10-15 s** (sube lo que está en juego, algo empeora, algo cambia de golpe) y, cuando parece que ya está, una última puerta.
+4. **Prueba del cronómetro**: apunta en qué segundo se responde la pregunta del principio (0,3 s por palabra). Tiene que ser en el último tramo (>75 % del vídeo); si se responde antes, ya tiene que haber otra pregunta más gorda abierta. Se anota en el commit: "pregunta: … / se cierra en el s NN de MM".
+5. **Estructura del género** (laSenu): regla → cómo funciona con UN ejemplo con número → caso pequeño y caso enorme → vida del pueblo → "and me / except me" → **una persona con nombre que vuelve** (con un objeto o manía) → problema → **intentos que fallan (tres)** → última oportunidad → gran momento → giro que da la vuelta al principio o revela qué significaban los detalles plantados.
+6. **Planta 2-3 detalles al principio que vuelven al final** (un nombre, un objeto, una manía). Diálogo entre comillas hace escena. Nombres y números exactos, no palabras vagas.
+7. **Pocos lugares, revisitados**: en los hits el 49-83 % de los cortes se queda en el mismo lugar (en los flojos, 18-33 %). Máximo 3-4 `set` por historia; se vuelve a ellos con lo que ha cambiado. Cada lugar con SU gente haciendo lo propio del lugar (no extras bailando a cámara).
+8. **Héroe + 1-2 compañeros en pantalla casi siempre**; dos o más personas en el 25-60 % de los planos (`with`). No 15 caras nuevas.
+9. **Caras**: expresión grande solo en los puntos de giro; si más de un tercio de los planos lleva `shock`/`scared`, se baja.
+10. **Puesta en escena de cada frase** (`directing.md`): primero se ve exactamente lo que dice, luego se exagera eso mismo (más grande, más cantidad, reacción más rara); una idea fuerte por momento. Nunca añadir historia que el guion no tiene.
+11. **Final que pide comentario**: pregunta que encaja con la regla, o "Part 2?" cuando el bucle lo permite (`first_comment`).
+12. **Relectura como espectador** (checklist de 14 puntos, sección 7 de `guiones-adictivos`): pulgar encima, 12 años, sin sonido. Cada "no" se arregla antes de encolar.
+
+### Lo que estas skills contradicen de lo que hacíamos (decidir con datos, no a ciegas)
+- **Ritmo de voz**: los hits van a 3,5-4,7 palabras/s; nosotros a ~3,2. Petición al motor: subir el ritmo de narración un 10-15 % (entonces el margen de palabras sube a ~240-300 para los mismos 61-85 s).
+- **Duración**: la mediana de los hits es ~100 s (56-180). La regla de Bernat es 61-85 s y manda; si los datos propios lo piden, proponérselo.
+- **Mundo "de bloques pastel hecho a mano = se lee como juguete"** según sus mediciones; los hits parecen juegos reales de Roblox. Nuestra regla es diseño propio: compensar con lugares con vida, luz con ambiente (interiores cálidos, noche), texto en el mundo (carteles, relojes, pantallas) y saturación 0,45-0,75.
+- **Héroe recurrente con un look de firma** igual en todos los vídeos (los hits lo tienen): el narrador debe ser SIEMPRE el mismo.
+- El formato está inundado de vídeos de un clic desde nov-2026: gana la historia entera con final, no la lista de rarezas.
 
 ## La forma que funciona (medida en Shorts del género con 0,2-17 M de vistas; ver `reference_world_story.md`)
 1. **Gancho = la regla en la primera frase**, con una imagen dentro. Sin saludo ni contexto.

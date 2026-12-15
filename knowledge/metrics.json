@@ -1,6 +1,41 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49295638207-4",
+   "story_id": "2026-12-14-4",
+   "title": "In this town, your age changes every morning 🎂",
+   "published": "2026-12-14T19:30:00",
+   "structure": null,
+   "fetched_at": "2026-12-15T01:38:58+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=WO9vJ8qaZrc"
+    },
+    "instagram": {
+     "views": 172,
+     "likes": 1,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 122,
+     "reels_skip_rate": 19.4,
+     "url": "https://www.instagram.com/reel/Dg8vtj8sZHw/"
+    }
+   },
+   "mood": null,
+   "history": [
+    {
+     "t": "2026-12-15T01:38:58+00:00",
+     "youtube": 0,
+     "instagram": 172
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49295638207-5",
    "story_id": "2026-12-14-5",
    "title": "In this town, everybody parties every night except me 🏀",
@@ -417,10 +452,10 @@
    "mood": null
   }
  ],
- "updated": "2026-12-15T00:59:57+00:00",
+ "updated": "2026-12-15T01:38:59+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
   "youtube": 47,
-  "instagram": 2690
+  "instagram": 2862
  }
 }

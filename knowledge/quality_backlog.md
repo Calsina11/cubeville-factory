@@ -24,7 +24,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).
 4. [~] (15-dic: hechos `interact: highfive | shake | give`; give con poses distintas dador/receptor y prop que pasa de mano a mano) Interacción entre personajes. Pendiente: abrazo, sentarse/levantarse; desfase de 2-3 fotogramas en highfive/shake para romper el twinning; plano del clímax con órbita lenta tipo trend "Avril slow motion" (héroe quieto, público en caos).
 5. [x] Transiciones whip-pan en 1-3 cambios de frase por vídeo (14-dic). Pendiente: variante vertical (tilt) y whip sincronizado con un golpe de la música.
-6. [~] (15-dic: hecho el espejo izquierda↔derecha en 12 sets según `set_seed`, `sets.mirror_set`) Siguiente: distribuciones alternativas de muebles por `set_seed` (no solo espejo y colores) y más sets: cafetería, hospital-no, cine, parque de atracciones, granja, espacio.
+6. [~] (15-dic: hecho el espejo izquierda↔derecha en 12 sets según `set_seed`, `sets.mirror_set`; 15-dic: set nuevo `cafe`) Siguiente: distribuciones alternativas de muebles por `set_seed` (no solo espejo y colores) y más sets: cine, parque de atracciones, granja, espacio.
 7. [ ] Voz: seguir afinando la interpretación (campo `delivery`).
 8. [ ] Subir a 864×1536 o 1080p nativo si GitHub da runners más rápidos (hoy sería ≈ +44 % / +125 % de coste).
 9. [x] Mirada: vistazos de lado lookl/lookr (14-dic). Pendiente: que el vistazo apunte de verdad al personaje vecino (lado según la cámara) y parpadeo al iniciar un giro de cabeza.
@@ -165,3 +165,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 ## Nota 2026-12-15 09:00 (ejecución programada)
 - [ ] YouTube: los 4 vídeos del 14-dic tarde siguen en 0 vistas a 9-15 h (Instagram 121-348). Si los de hoy también quedan en 0 a las 24 h, pedir a Bernat que revise en YouTube Studio visibilidad (público/Short) y avisos del canal.
 - [ ] Guiones: el ci-test de hoy (flash-lite) metió "Huss. Huss. Huss." y frases de relleno sin imagen ("It is the annual Morning Gift Festival"); revisar calidad cuando vuelvan los modelos flash.
+
+## Nota 2026-12-15 11:15 (ejecución programada)
+- [x] Set `cafe` y corte 2 fotogramas antes de la palabra (improvement_log).
+- [ ] Oficina: plano con `hero_sits` donde la cámara low/ots enseña la mesa y el portátil sin el héroe (ci-test 49511268147, ~49 s, palabra "BOSS").
+- [ ] (hemeroteca 15-dic, atlabs) Medir golpes de sonido por segundo en nuestros vídeos (referencia ~1,3/s) y consecuencias físicas graduadas de la regla (pequeña → enorme) en el prompt.
+- [ ] YouTube a 0 vistas en todos los vídeos del 14-dic (Instagram 108-474): sigue pendiente que Bernat mire YouTube Studio y decida sobre `containsSyntheticMedia=true`.

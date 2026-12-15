@@ -1,0 +1,17 @@
+[render] shard 1/4: 11 shots, 524 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s001 tower/medium 44f in 95s
+[render] s005 floor/closeup 53f in 130s
+[render] s008 floor/medium 57f in 113s
+[render] s011 floor/crowd 49f in 114s
+[render] s013 floor/medium 46f in 90s
+[render] s015 floor/medium 42f in 86s
+[render] s017 floor/medium 39f in 81s
+[render] s018 floor/closeup 41f in 78s
+[render] s030 floor/wide 44f in 86s
+[render] s041 floor/full 39f in 74s
+[render] s045 tower/wide 70f in 109s
+[render] shard 1/4: 2.01 s/frame
+
+real	17m35.122s
+user	68m41.176s
+sys	0m21.798s

@@ -35,7 +35,7 @@ def random_spec(rnd, i):
         s["with"] = [dict(kind=rnd.choice(["person", "kid", "elder", "robot"]), action=rnd.choice(CROWD), expr="happy", prop=rnd.choice(PROPS),
                           look={"shirt": "#3A6FE8", "hat_style": rnd.choice(["hair", "tophat", "veil", "chef", "cap"])}) for _ in range(rnd.choice([1, 2]))]
         if rnd.random() < 0.3: s["with"][0] = dict(narrator=True, action="idle", expr="happy")
-        if rnd.random() < float(os.environ.get("CV_STRESS_INTERACT", "0.35")): s["interact"] = rnd.choice(["highfive", "shake"])
+        if rnd.random() < float(os.environ.get("CV_STRESS_INTERACT", "0.35")): s["interact"] = rnd.choice(["highfive", "shake", "give"])
     if rnd.random() < 0.25: s["hero"]["kind"] = rnd.choice(["kid", "elder", "robot"])
     return s
 

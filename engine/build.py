@@ -518,9 +518,9 @@ PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ba
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
-def prop(kind, rig):
-    """Attach a prop to the character's right hand (or head). Returns root empty (None if unknown)."""
-    h = rig["handR"]; n = rig["neck"]
+def prop(kind, rig, side="R"):
+    """Attach a prop to the character's right hand (side="L": left hand) or head. Returns root empty (None if unknown)."""
+    h = rig["hand" + side]; n = rig["neck"]
     gold = mat("#FFC93B", rough=0.25, metal=0.9)
     if kind == "phone":
         r = empty("phone", (0, -0.1, -0.1), h); r.rotation_euler.x = 0.6

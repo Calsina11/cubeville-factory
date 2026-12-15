@@ -374,8 +374,10 @@ def a_swim(c, t):
 # hand of one touches the active hand of the other (see director: hand matching with hand_local()). The active hand is
 # always the pose's aR; the director mirrors the character whose upstage hand is the left one.
 CONTACT_T = 0.34
-CONTACT_GAP = {"highfive": (0.76, 0.0), "shake": (0.3, 0.8)}     # hand-centre offset at contact: along the pair (palm to palm) / across it (side by side)
-CONTACT = {"highfive": dict(aR=(1.75, 0.12, 0.0), lean=0.11), "shake": dict(aR=(1.0, 0.1, 0.0), lean=0.07)}
+CONTACT_GAP = {"highfive": (0.76, 0.0), "shake": (0.3, 0.8), "give": (0.8, 0.0), "take": (0.8, 0.0)}     # hand-centre offset at contact: along the pair (palm to palm) / across it (side by side)
+CONTACT = {"highfive": dict(aR=(1.75, 0.12, 0.0), lean=0.11), "shake": dict(aR=(1.0, 0.1, 0.0), lean=0.07),
+           "give": dict(aR=(1.3, 0.1, 0.0), lean=0.08), "take": dict(aR=(1.3, 0.1, 0.0), lean=0.08)}
+GIVE_PAIR = {"give": "take"}      # interactions where the partner plays a DIFFERENT pose (the hand-over is not a mirror image)
 
 
 def a_highfive(c, t):
@@ -398,6 +400,33 @@ def a_shake(c, t):
     nodd = 0.06 * math.sin(TAU * 1.5 * (t - CONTACT_T)) * smooth((t - CONTACT_T) / 0.1)
     return dict(hz=0.01 * math.sin(TAU * 3.0 * t), lean=k["lean"] * reach, aR=(th * reach + pump, k["aR"][1], 0.0), aL=(0.08, 0.07, 0.0),
                 neck=(nodd - 0.04, 0.0, 0.0), loose=0.1)
+
+
+def a_give(c, t):
+    """Hand an object over: the giver offers it with the box on his palm, holds while the other grabs it, lets go and shows
+    both palms ("it's yours"). The director moves the prop from his hand to the receiver's at CONTACT_T + 0.06 s."""
+    th = CONTACT["give"]["aR"][0]
+    reach = ease_out((t - 0.04) / 0.26)
+    back = smooth((t - CONTACT_T - 0.03) / 0.24)                   # let go as soon as the other hand has it: the arm comes back down
+    pres = bell(t, CONTACT_T + 0.5, 0.16) + 0.35 * smooth((t - CONTACT_T - 0.55) / 0.3)   # open palms, then a proud little pose
+    u = c.cyc(t) * 1.6; b = max(0.0, math.sin(u * math.pi)) * smooth((t - 0.8) / 0.3)
+    a = th * reach * (1 - back) + (0.55 * pres + 0.05) * back
+    return dict(hz=0.03 * b, lean=CONTACT["give"]["lean"] * reach * (1 - back) - 0.03 * pres, aR=(a, 0.1 + 0.35 * pres * back, 0.0),
+                aL=(0.1 + 0.45 * pres * back, 0.08 + 0.35 * pres * back, 0.0), neck=(-0.08 * reach * (1 - back) + 0.05 * pres, 0.0, 0.0), loose=0.12)
+
+
+def a_take(c, t):
+    """Receive the object: the reach starts a beat later (eagerness reads better than twinning), the hand meets the box, then
+    hugs it to the chest with both arms and bounces with joy while looking at it."""
+    th = CONTACT["take"]["aR"][0]
+    reach = ease_out((t - 0.12) / 0.2)
+    pull = smooth((t - CONTACT_T - 0.12) / 0.26)                    # bring the prize in
+    joy = smooth((t - CONTACT_T - 0.4) / 0.2)
+    u = c.cyc(t) * 2.4; b = max(0.0, math.sin(u * math.pi)) * joy
+    a = th * reach * (1 - pull) + 0.95 * pull
+    return dict(hz=-0.03 * bell(t, CONTACT_T, 0.06) + 0.05 * b, dz=0.1 * c.amp * b, lean=CONTACT["take"]["lean"] * reach * (1 - pull) + 0.02 * b,
+                aR=(a, 0.1 - 0.05 * pull, 0.0), aL=(0.12 + 0.8 * pull, 0.1, 0.0),
+                neck=(-0.06 * reach + 0.14 * pull * (1 - joy) - 0.05 * joy, 0.0, 0.0), roll=0.04 * b, loose=0.12)
 
 
 def hand_local(pose, side="R", size=1.0):
@@ -425,7 +454,7 @@ def contact_hand(action, mirror=False, size=1.0):
 
 
 POSES = {
-    "highfive": a_highfive, "shake": a_shake,
+    "highfive": a_highfive, "shake": a_shake, "give": a_give, "take": a_take,
     "idle": a_idle, "talk": a_talk, "walk": a_walk, "run": a_run, "jump": a_jump, "cheer": a_cheer, "dance": a_dance,
     "huss": a_huss, "lift": a_lift, "point": a_point, "clap": a_clap, "shrug": a_shrug, "facepalm": a_facepalm, "shock": a_shock,
     "sit": a_sit, "study": a_study, "sleep": a_sleep, "fall": a_fall, "spin": a_spin, "wave": a_wave, "stare": a_stare,
@@ -435,7 +464,7 @@ POSES = {
 }
 ACTIONS = POSES   # name kept for callers that only need the vocabulary
 TRAVEL = ("walk", "run", "sneak", "swim")
-ONE_SHOT = ("highfive", "shake", "point", "shrug", "facepalm", "shock", "fall", "spin", "bow", "think", "scared", "wave")
+ONE_SHOT = ("highfive", "shake", "give", "take", "point", "shrug", "facepalm", "shock", "fall", "spin", "bow", "think", "scared", "wave")
 SEATED_OK = ("sit", "study", "phone", "eat", "drink", "nod", "no", "think", "clap", "laugh", "stare", "talk", "wave", "cheer", "shock", "idle", "cry", "point")
 
 # Footprint half-sizes in the character's own frame (half width, front reach, back reach) incl. limb swing, hats and lean.

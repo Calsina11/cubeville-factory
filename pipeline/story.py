@@ -169,8 +169,9 @@ CAST: list every recurring or mentioned character once in "cast" (key = short lo
 - hero.who: the cast id of the character the camera is on (omit it or use "narrator" for the narrator).
 - with: 0-2 extra characters standing next to the hero in this shot: [{{"who": "<cast id or 'narrator'>", "action": "...", "expr": "...", "prop": null}}].
   Use "with" whenever a line involves two or three specific characters (someone and their robot, a couple, the narrator next to the person he talks about).
-- interact: null | "highfive" | "shake" — the hero and the FIRST "with" character really touch: a high five (a win, a deal done, "we did it",
-  best friends) or a handshake (a deal, a bet, meeting someone, a truce). Use it 1-3 times per story where the line is about two people
+- interact: null | "highfive" | "shake" | "give" — the hero and the FIRST "with" character really touch: a high five (a win, a deal done, "we did it",
+  best friends), a handshake (a deal, a bet, meeting someone, a truce) or "give": the hero HANDS his "prop" to that character (a gift,
+  a pizza, money, a letter, a trophy, a cat… whatever the line says changes hands: paying, gifting, a delivery, passing a prize). Use it 1-3 times per story where the line is about two people
   agreeing or celebrating together; it overrides the hero's action for that shot.
 Vary cameras a lot: closeup for reactions, low for the win, crowd for the town, profile (side view) for walking or two characters, high (from above)
 to show a place and the people in it, dutch (tilted) for tension or chaos, wide to show a new place. Never use the same camera in two lines in a row.
@@ -364,7 +365,8 @@ def sanitize(st):
             if withs and hero["action"] not in ("walk", "run", "sneak", "swim", "sleep", "pushup", "fall"):
                 shot["with"] = withs
                 it = str(s.get("interact") or "").strip().lower().replace("-", "").replace(" ", "")
-                it = {"highfive": "highfive", "hi5": "highfive", "handshake": "shake", "shake": "shake", "shakehands": "shake"}.get(it)
+                it = {"highfive": "highfive", "hi5": "highfive", "handshake": "shake", "shake": "shake", "shakehands": "shake",
+                      "give": "give", "handover": "give", "hand": "give", "gift": "give", "pass": "give"}.get(it)
                 if it is None and hero["action"] in ("cheer", "clap", "laugh") and withs[0]["action"] in ("cheer", "clap", "laugh", "wave") \
                         and zlib.crc32(text.encode()) % 2 == 0: it = "highfive"      # two people celebrating together: half the time they slap hands
                 if it and hero["action"] not in ("sit", "study"): shot["interact"] = it

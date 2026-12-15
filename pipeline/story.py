@@ -116,6 +116,9 @@ Write ONE new story, theme hint: "{theme}".{brief} Audience: English-speaking te
 STRUCTURE "{structure_name}" (follow it, about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated):
 {structure}
 HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
+The rule must be VISIBLE in line 1's shot: its set, action, props and "with" characters SHOW people doing the thing (rule "everybody
+walks backwards" -> townspeople walking, not the hero standing still). Prefer rules about something people DO or HAVE (seen) over
+rules about something that never happens or nobody does (an absence cannot be shown: those openings were skipped far more).
 NEVER BORING: every single line adds something new (a number, a reveal, a reaction, a joke, a new place). No two calm lines in a row,
 no filler, no explanations. Escalate: each example bigger and crazier than the last. Big exaggerated numbers are good.
 SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, mogging, -maxxing, delulu, locked in, cooked), never forced.
@@ -395,6 +398,27 @@ def sanitize(st):
     return st
 
 
+def find_episode(ref):
+    """A published/queued video (state/queue) by story_id, "<run_id>-<idx>" or a piece of its title: the base of a sequel."""
+    import glob
+    ref = str(ref).strip().lower(); best = None
+    for f in sorted(glob.glob(os.path.join(ROOT, "state", "queue", "*.json"))):
+        try: it = json.load(open(f))
+        except Exception: continue
+        key = os.path.basename(f)[:-5].lower()
+        if ref in (key, str(it.get("story_id", "")).lower()) or (len(ref) > 6 and ref in str(it.get("title", "")).lower()): best = it
+    if best is None: print(f"[story] sequel_of {ref!r}: no such video in state/queue, writing a normal story")
+    return best
+
+
+def sequel_brief(prev):
+    cast = "; ".join(f"{k} ({v.get('kind', 'person')})" for k, v in (prev.get("cast") or {}).items())
+    return (f"\nSEQUEL: this is PART {int(prev.get('part') or 1) + 1} of the video \"{prev.get('title', '')}\" (town rule: \"{prev.get('rule', '')}\"). "
+            "Same town, same rule, same narrator, picking up right after its ending; line 1 may say \"Remember when...\" or restate the rule in 1 line. "
+            + (f"REUSE these cast ids exactly (their looks are fixed): {cast}. " if cast else "")
+            + "New escalation and a NEW twist; do not retell part 1.")
+
+
 def main():
     n = int(sys.argv[1]); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     key = os.environ["GEMINI_API_KEY"]
@@ -407,10 +431,12 @@ def main():
     # owner requests (state/requests.json) go first
     reqf = os.path.join(ROOT, "state", "requests.json")
     req = json.load(open(reqf)) if os.path.exists(reqf) else {"queue": [], "done": []}
-    take = req["queue"][:n]
+    take = req["queue"][:n]; sequels = {}
     if os.environ.get("STORY_SKIP_REQUESTS"): take = []
     for k, r in enumerate(take):
         themes[k] = (r["theme"], r.get("brief", ""), r.get("structure"))
+        prev = find_episode(r.get("sequel_of")) if r.get("sequel_of") else None
+        if prev: sequels[k] = prev; themes[k] = (themes[k][0], themes[k][1] + sequel_brief(prev), themes[k][2] or prev.get("structure"))
     if not os.environ.get("STORY_STRUCTURE") in STRUCTURES:
         plan = plan_structures(n, [t[2] for t in themes], hist.get("structures", []))
         themes = [(t[0], t[1], plan[k]) for k, t in enumerate(themes)]
@@ -421,7 +447,13 @@ def main():
             try:
                 st, model = generate(key, theme, hist["rules"], models, brief, structure,
                                      recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])))
+                if i in sequels:      # Part 2: the same characters with the same looks, the same narrator, "Part N" in the title
+                    prev = sequels[i]; st["cast"] = {**(st.get("cast") if isinstance(st.get("cast"), dict) else {}), **(prev.get("cast") or {})}
                 st = sanitize(st)
+                if i in sequels:
+                    part = int(prev.get("part") or 1) + 1; st["part"] = part; st["sequel_of"] = prev.get("story_id")
+                    if prev.get("narrator_look"): st["narrator_look"] = prev["narrator_look"]
+                    if not re.search(r"part\s*\d", st.get("youtube_title", ""), re.I): st["youtube_title"] = (st["youtube_title"].rstrip() + f" (Part {part})")[:100]
                 hist.setdefault("structures", []).append(st.get("structure"))
                 if st.get("level_topic"): hist.setdefault("level_topics", []).append(st["level_topic"])
                 if opener_set(st): hist.setdefault("openers", []).append(opener_set(st))

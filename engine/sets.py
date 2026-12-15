@@ -724,9 +724,10 @@ def set_city(sc, B, time="day", seed=0, opts=None):
     B.box((10, 150, 0.08), (0, -88, 0.0), road, 0, solid=False)                                   # the avenue the camera flies along
     for sx in (-1, 1): B.box((3.4, 150, 0.12), (sx * 6.7, -88, 0.0), pav, 0, solid=False)
     for k in range(24): B.box((0.3, 2.6, 0.02), (0, -18 - k * 6, 0.05), "#F2F2F2", 0, solid=False)
-    B.box((260, 9, 0.08), (0, 24.5, 0.0), road, 0, solid=False); B.box((260, 3, 0.12), (0, 18.6, 0.0), pav, 0, solid=False)   # street behind the square
-    for sx in (-1, 1): B.box((9, 300, 0.08), (sx * 62, 0, 0.0), road, 0, solid=False)
-    B.box((300, 9, 0.08), (0, -52, 0.0), road, 0, solid=False)
+    # crossing roads sit a few mm apart in height: coplanar overlapping faces rendered the crossings pitch black in Cycles
+    B.box((260, 9, 0.08), (0, 24.5, 0.006), road, 0, solid=False); B.box((260, 3, 0.12), (0, 18.6, 0.0), pav, 0, solid=False)   # street behind the square
+    for sx in (-1, 1): B.box((9, 300, 0.08), (sx * 62, 0, 0.003), road, 0, solid=False)
+    B.box((300, 9, 0.08), (0, -52, 0.006), road, 0, solid=False)
     # river + bridge
     B.box((900, 13, 0.1), (0, -96, 0.02), tex_mat("water", "#3FA9DD", "#63CBE8", scale=2.5, emit=0.12 if not night else 0.03), 0, solid=False)
     B.box((18, 15, 0.5), (0, -96, 0.25), "#B8B2A8", 0.07, solid=False)

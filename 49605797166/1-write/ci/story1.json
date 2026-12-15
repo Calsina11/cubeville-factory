@@ -1,0 +1,1076 @@
+{
+ "rule": "Your floor dictates your hourly wage",
+ "names": [
+  "Otto",
+  "Zara",
+  "Liam",
+  "Nina"
+ ],
+ "headline": "THE 8 FLOOR TOWN",
+ "youtube_title": "In this town, your floor dictates your wage \ud83c\udfe2",
+ "description": "Floor 1 makes two thousand an hour while Floor 8 gets one dollar. What floor would you end up on?\n\n#shorts #inthistown #robloxstyle #inhistown #tower #underdog #gaming #relatable #lockedin #animation #storytime #funny #cartoon #viral",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#robloxstyle",
+  "#inhistown",
+  "#tower",
+  "#underdog",
+  "#gaming",
+  "#relatable",
+  "#lockedin",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral"
+ ],
+ "first_comment": "Where are you living: Floor 1 with the ball pit or Floor 8 with the potato? \ud83d\udc47",
+ "share_line": "Send this to your friend who is always broke on floor eight \ud83c\udfe2",
+ "tags": [
+  "in this town",
+  "shorts",
+  "storytelling",
+  "underdog",
+  "tower",
+  "roblox style animation",
+  "blocky animation",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "otto": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFD700",
+    "pants": "#111111",
+    "hat_style": "tophat",
+    "hat": "#FFD700",
+    "hair": "#332211",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "zara": {
+   "kind": "person",
+   "look": {
+    "shirt": "#9B59B6",
+    "pants": "#FFFFFF",
+    "hat_style": "hair",
+    "hat": "#000000",
+    "hair": "#FF69B4",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "liam": {
+   "kind": "person",
+   "look": {
+    "shirt": "#3498DB",
+    "pants": "#2C3E50",
+    "hat_style": "cap",
+    "hat": "#3498DB",
+    "hair": "#553311",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "nina": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2ECC71",
+    "pants": "#333333",
+    "hat_style": "hair",
+    "hat": "#000000",
+    "hair": "#F1C40F",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody gets paid based on which floor they live on.",
+   "delivery": "deadpan, matter-of-fact hook",
+   "emph": [
+    "FLOOR",
+    "PAID"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "dramatic pause, deadpan",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "On floor one, Otto earns two thousand dollars an hour.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "TWOTHOUSAND",
+    "DOLLARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#FFD700",
+       "pants": "#111111",
+       "hat_style": "tophat",
+       "hat": "#FFD700",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "level": 1
+    }
+   ],
+   "badge": {
+    "label": "HOURLY WAGE",
+    "value": "2,000"
+   }
+  },
+  {
+   "text": "He has a private pool and aura farms in a ball pit.",
+   "delivery": "dry sarcasm",
+   "emph": [
+    "AURA",
+    "FARMS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "laugh",
+      "prop": "ball",
+      "look": {
+       "shirt": "#FFD700",
+       "pants": "#111111",
+       "hat_style": "tophat",
+       "hat": "#FFD700",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": [
+      "money_rain"
+     ],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "On floor two, Zara earns five hundred dollars an hour.",
+   "delivery": "flat observation",
+   "emph": [
+    "FIVEHUNDRED",
+    "DOLLARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "phone",
+      "expr": "happy",
+      "prop": "phone",
+      "look": {
+       "shirt": "#9B59B6",
+       "pants": "#FFFFFF",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#FF69B4",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [],
+     "level": 2
+    }
+   ],
+   "badge": {
+    "label": "HOURLY WAGE",
+    "value": "500"
+   }
+  },
+  {
+   "text": "On floor three, Liam gets one hundred dollars.",
+   "delivery": "quick list pacing",
+   "emph": [
+    "ONEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "drink",
+      "expr": "calm",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "cap",
+       "hat": "#3498DB",
+       "hair": "#553311",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ],
+   "badge": {
+    "label": "HOURLY WAGE",
+    "value": "100"
+   }
+  },
+  {
+   "text": "On floor four, Nina earns fifty dollars an hour.",
+   "delivery": "monotone readout",
+   "emph": [
+    "FIFTYDOLLARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "neutral",
+      "prop": "burger",
+      "look": {
+       "shirt": "#2ECC71",
+       "pants": "#333333",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#F1C40F",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "level": 4
+    }
+   ],
+   "badge": {
+    "label": "HOURLY WAGE",
+    "value": "50"
+   }
+  },
+  {
+   "text": "Floor five earns twenty dollars.",
+   "delivery": "speeding up",
+   "emph": [
+    "TWENTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "left",
+     "fx": [],
+     "level": 5
+    }
+   ],
+   "badge": {
+    "label": "HOURLY WAGE",
+    "value": "20"
+   }
+  },
+  {
+   "text": "Floor six gets ten dollars.",
+   "delivery": "rapid rhythm",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": [],
+     "level": 6
+    }
+   ],
+   "badge": {
+    "label": "HOURLY WAGE",
+    "value": "10"
+   }
+  },
+  {
+   "text": "Floor seven gets five dollars.",
+   "delivery": "dropping tone",
+   "emph": [
+    "FIVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "sit",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [],
+     "level": 7
+    }
+   ],
+   "badge": {
+    "label": "HOURLY WAGE",
+    "value": "5"
+   }
+  },
+  {
+   "text": "On floor eight, I earn one dollar an hour.",
+   "delivery": "deadpan rock-bottom tone",
+   "emph": [
+    "ONEDOLLAR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "sit",
+      "expr": "squeeze",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [],
+     "level": 8
+    }
+   ],
+   "badge": {
+    "label": "HOURLY WAGE",
+    "value": "1"
+   }
+  },
+  {
+   "text": "But grocery prices are identical on every floor.",
+   "delivery": "revealing the unfair rule",
+   "emph": [
+    "GROCERY",
+    "IDENTICAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "prop": "box"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "Twelve years. Zero light bulbs.",
+   "delivery": "dry underdog struggle",
+   "emph": [
+    "TWELVE",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "static",
+     "fx": [],
+     "level": 8
+    }
+   ],
+   "badge": {
+    "label": "LIGHT BULBS",
+    "value": "0"
+   }
+  },
+  {
+   "text": "My dinner was half a potato split three ways.",
+   "delivery": "specific, depressing joke detail",
+   "emph": [
+    "HALFAPOTATO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "sad",
+      "prop": "bag"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "eat",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "Then on Tuesday, the food lift completely stopped.",
+   "delivery": "turning point narrative shift",
+   "emph": [
+    "FOODLIFT",
+    "STOPPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "question"
+     ],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "I locked in and hit the stairwell.",
+   "delivery": "determined, energetic shift",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "Step. Step. Step.",
+   "delivery": "rhythmic 3-beat grind chant",
+   "emph": [
+    "STEP",
+    "STEP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "huss",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "huss",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "level": 7
+    }
+   ]
+  },
+  {
+   "text": "Floor seven joined us with their five dollar soup.",
+   "delivery": "building momentum",
+   "emph": [
+    "JOINEDUS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [],
+     "level": 7
+    }
+   ]
+  },
+  {
+   "text": "Floor six joined with ten dollar bread.",
+   "delivery": "escalating crowd build",
+   "emph": [
+    "FLOORSIX"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": [],
+     "level": 6
+    }
+   ]
+  },
+  {
+   "text": "By floor two, eight hundred people were climbing together.",
+   "delivery": "epic escalation",
+   "emph": [
+    "EIGHTHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "stomp",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [],
+     "level": 2
+    }
+   ],
+   "badge": {
+    "label": "MARCHERS",
+    "value": "800"
+   }
+  },
+  {
+   "text": "We reached the top floor penthouse at noon.",
+   "delivery": "climactic big day arrival",
+   "emph": [
+    "PENTHOUSE",
+    "NOON"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "Otto stared as eight hundred hungry workers entered his ball pit.",
+   "delivery": "satirical absurdity reveal",
+   "emph": [
+    "ENTERED",
+    "BALLPIT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "look": {
+       "shirt": "#FFD700",
+       "pants": "#111111",
+       "hat_style": "tophat",
+       "hat": "#FFD700",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "jump",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "orbit",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "Without floor eight, nobody was left to cook or run the elevator.",
+   "delivery": "the logical truth dropped dryly",
+   "emph": [
+    "WITHOUTFLOOREIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "nod",
+      "expr": "smug",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 8,
+     "with": [
+      {
+       "action": "cry",
+       "expr": "scared",
+       "look": {
+        "shirt": "#FFD700",
+        "pants": "#111111",
+        "hat_style": "tophat",
+        "hat": "#FFD700",
+        "hair": "#332211",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Zero workers.",
+   "delivery": "dramatic silent beat punchline",
+   "emph": [
+    "ZEROWORKERS"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "look": {
+       "shirt": "#FFD700",
+       "pants": "#111111",
+       "hat_style": "tophat",
+       "hat": "#FFD700",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ],
+     "level": 1
+    }
+   ],
+   "badge": {
+    "label": "TOP FLOOR WORK",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Otto traded his entire floor just for my dinner.",
+   "delivery": "smug victory reveal",
+   "emph": [
+    "TRADED",
+    "ENTIREFLOOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "prop": "bag"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "level": 1,
+     "with": [
+      {
+       "action": "bow",
+       "expr": "sad",
+       "look": {
+        "shirt": "#FFD700",
+        "pants": "#111111",
+        "hat_style": "tophat",
+        "hat": "#FFD700",
+        "hair": "#332211",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "Now we live on floor one eating steak.",
+   "delivery": "proud callback setup",
+   "emph": [
+    "FLOORONE",
+    "STEAK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "burger"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "And Otto gets half a potato.",
+   "delivery": "deadpan final punchline callback",
+   "emph": [
+    "HALFAPOTATO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "cry",
+      "prop": "box",
+      "look": {
+       "shirt": "#FFD700",
+       "pants": "#111111",
+       "hat_style": "tophat",
+       "hat": "#FFD700",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-15-1",
+ "theme": "this whole town is ONE building with 8 floors, and the floor you live on decides how much you earn",
+ "model": "gemini-3.6-flash"
+}

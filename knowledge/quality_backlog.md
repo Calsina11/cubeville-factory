@@ -22,7 +22,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 1. [ ] Guiones (14-dic: 4 estructuras rotativas underdog/loop/misterio/tierna, 'huss' opcional; vigilar en Telegram cuáles aprueba Bernat): más gracia, giros mejores; estudiar los vídeos virales del formato. Usar más los sets, acciones y fx nuevos (el prompt ya los ofrece).
 2. [x] Gancho sonoro: golpe grave al aterrizar el punch-in (0,36 s) — 14-dic. Pendiente: variar el whoosh/golpe por mood.
 3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).
-4. [ ] Interacción entre personajes: chocar la mano, entregar un objeto, sentarse/levantarse (hoy cada personaje actúa en su sitio).
+4. [~] (15-dic: hechos `interact: highfive | shake` con el 1er personaje de `with`) Interacción entre personajes. Pendiente: entregar un objeto (cambio de padre del prop en el contacto), abrazo, sentarse/levantarse; romper el espejo exacto de la pareja (twinning).
 5. [x] Transiciones whip-pan en 1-3 cambios de frase por vídeo (14-dic). Pendiente: variante vertical (tilt) y whip sincronizado con un golpe de la música.
 6. [~] (15-dic: hecho el espejo izquierda↔derecha en 12 sets según `set_seed`, `sets.mirror_set`) Siguiente: distribuciones alternativas de muebles por `set_seed` (no solo espejo y colores) y más sets: cafetería, hospital-no, cine, parque de atracciones, granja, espacio.
 7. [ ] Voz: seguir afinando la interpretación (campo `delivery`).
@@ -155,3 +155,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Cuota Gemini (platform_rules 15-dic): RPD por proyecto, reinicio 08:00 UTC; la tanda de las 05:17 UTC es la que más sufre. Los ci-test nocturnos que no prueban el guion deberían usar `STORY_MODELS=lite` o un sample (añadir variable en ci.yml) para no gastar los ~20 RPD de flash.
 - [ ] La dive partida (ciudad → set de la frase 1) aún no se ha visto en un render real (el ci-test cayó en punch por acompañante): revisar fotogramas 0-2 s del primer vídeo de la tanda que salga con opening "dive" y frase 1 interior.
 - [ ] Instagram: etiqueta IA para la voz sintética si Upload-Post la expone; pedir a Bernat que active "content protection" (contra canales clon).
+
+## Nota 2026-12-15 07:00 (ejecución programada)
+- [x] Interacciones highfive/shake (director + actions + story.py). Probado en local (auditoría 0 intersecciones en las parejas; contacto mano-mano medido por fotograma).
+- [ ] Twinning: la pareja hace exactamente la misma pose en espejo; dar al compañero otra inclinación de cabeza/mano libre y 2 fotogramas de retraso en la anticipación (sin mover el contacto) — render_techniques 15-dic.
+- [ ] Stress-test: `street` + `fall` + tráfico → 'n.001' toca 'traffic' (0,4) en t032 (semilla 21); y cámara 'wide' de ciudad dentro de 'lamp' en t047 (semilla 33). Preexistentes, no de las interacciones: revisar.
+- [ ] Semana de Navidad (posting_and_growth 15-dic): reservar los mejores vídeos para 27, 28 y 31-dic; el 25 publicar temprano (7-9 h UK); 26-27 (finde) Reels 18-21 h; historias de 30-45 s esa semana.

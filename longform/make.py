@@ -305,7 +305,7 @@ def narration(ep, out, fake):
 def main():
     ep = json.load(open(sys.argv[1])); out = sys.argv[2]; fake = "--fake" in sys.argv; stills = "--stills" in sys.argv
     nar, total, words = narration(ep, out, fake)
-    json.dump({"total": total, "scenes": [{k: s[k] for k in ("id", "t0", "t1", "line_t")} for s in ep["scenes"]]}, open(os.path.join(out, "timeline.json"), "w"), indent=1)
+    json.dump({"total": total, "scenes": [{k: s[k] for k in ("id", "t0", "t1", "line_t")} for s in ep["scenes"]], "words": words}, open(os.path.join(out, "timeline.json"), "w"), indent=1)
     print(f"[long] narration {total:.1f}s, {len(words)} words", flush=True)
     bg = background(); scenes = ep["scenes"]
 

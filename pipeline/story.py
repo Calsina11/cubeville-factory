@@ -460,15 +460,15 @@ def sanitize(st):
     st["lines"] = lines
     st["youtube_title"] = str(st.get("youtube_title") or ("In this town, " + st.get("rule", "")))[:95]
     tags = [str(t).strip("#")[:30] for t in (st.get("tags") or [])]
-    for t in ("shorts", "in this town", "roblox style animation", "blocky animation", "animated story", "animation", "storytime", "funny", "cartoon"):
+    for t in ("shorts", "in this town", "roblox", "roblox animation", "roblox story", "roblox shorts", "animated story", "animation", "storytime", "funny", "cartoon"):
         if t not in [x.lower() for x in tags]: tags.append(t)
-    st["tags"] = tags[:14]
+    st["tags"] = tags[:15]
     desc = re.sub(r"\s*#\w+", "", str(st.get("description") or "")).strip()
     topic = []
     for h in (st.get("hashtags") or []) + re.findall(r"#\w+", str(st.get("description") or "")):
         h = "#" + re.sub(r"[^a-z0-9_]", "", str(h).lower().lstrip("#"))
         if len(h) > 2 and h not in topic: topic.append(h)
-    base = ["#shorts", "#inthistown", "#robloxstyle", "#animation", "#storytime", "#funny", "#cartoon", "#viral", "#fyp"]      # "roblox style" = how viewers search this genre (we never claim it IS Roblox)
+    base = ["#shorts", "#inthistown", "#roblox", "#animation", "#storytime", "#funny", "#cartoon", "#viral", "#fyp"]      # 15-dic, decisión de Bernat: #roblox a secas, como todos los canales del género con visitas
     tags_all = []
     for h in base[:3] + topic[:7] + base[3:]:
         if h not in tags_all: tags_all.append(h)

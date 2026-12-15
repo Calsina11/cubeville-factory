@@ -91,7 +91,7 @@ def upload(item, video, when, only=None):
     if not plats: raise RuntimeError(f"none of {only} is connected in Upload-Post")
     title = item["title"].strip()
     # hashtags in the title: every block-town Short measured on 15-dic (350 views in hours on tiny channels, up to 17 M) carries the genre
-    # tag in the TITLE; ours go "#shorts #robloxstyle + 1 topic tag" (hashtags = [#shorts, #inthistown, #robloxstyle, topic...]).
+    # tag in the TITLE; ours go "#shorts #roblox + 1 topic tag" (hashtags = [#shorts, #inthistown, #roblox, topic...]).
     for h in ["#shorts"] + [h for h in item.get("hashtags", []) if h != "#shorts"][1:3]:
         if h.lower() not in title.lower() and len(title) + len(h) + 1 <= 100: title += " " + h
     data = [("user", profile())] + [("platform[]", p) for p in plats] + [

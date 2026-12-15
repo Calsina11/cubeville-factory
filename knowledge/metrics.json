@@ -6,13 +6,16 @@
    "title": "In this town, you gift baskets to your enemies 🧺",
    "published": "2026-12-14T22:30:00",
    "structure": "absurd",
-   "fetched_at": "2026-12-15T05:50:30+00:00",
+   "fetched_at": "2026-12-15T09:40:29+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
      "likes": 0,
      "comments": 1,
+     "shares": 0,
      "favorites": 0,
+     "average_view_duration_seconds": 0,
+     "average_view_percentage": 0.0,
      "url": "https://www.youtube.com/watch?v=fVh5eyLv6QA"
     },
     "instagram": {
@@ -22,7 +25,7 @@
      "shares": 0,
      "saves": 0,
      "reach": 138,
-     "reels_skip_rate": 37.8,
+     "reels_skip_rate": 38.5,
      "url": "https://www.instagram.com/reel/Dg9EQMizt1n/"
     }
    },
@@ -30,6 +33,11 @@
    "history": [
     {
      "t": "2026-12-15T05:50:30+00:00",
+     "youtube": 0,
+     "instagram": 155
+    },
+    {
+     "t": "2026-12-15T09:40:29+00:00",
      "youtube": 0,
      "instagram": 155
     }
@@ -81,23 +89,26 @@
    "title": "In this town, your age changes every morning 🎂",
    "published": "2026-12-14T19:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T05:50:25+00:00",
+   "fetched_at": "2026-12-15T09:40:22+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
      "likes": 0,
      "comments": 1,
+     "shares": 0,
      "favorites": 0,
+     "average_view_duration_seconds": 0,
+     "average_view_percentage": 0.0,
      "url": "https://www.youtube.com/watch?v=WO9vJ8qaZrc"
     },
     "instagram": {
-     "views": 348,
-     "likes": 5,
+     "views": 474,
+     "likes": 8,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 303,
-     "reels_skip_rate": 21.5,
+     "reach": 417,
+     "reels_skip_rate": 24.8,
      "url": "https://www.instagram.com/reel/Dg8vtj8sZHw/"
     }
    },
@@ -112,6 +123,11 @@
      "t": "2026-12-15T05:50:25+00:00",
      "youtube": 0,
      "instagram": 348
+    },
+    {
+     "t": "2026-12-15T09:40:22+00:00",
+     "youtube": 0,
+     "instagram": 474
     }
    ]
   },
@@ -121,23 +137,26 @@
    "title": "In this town, everybody parties every night except me 🏀",
    "published": "2026-12-14T18:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T05:50:27+00:00",
+   "fetched_at": "2026-12-15T09:40:25+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
      "likes": 0,
      "comments": 1,
+     "shares": 0,
      "favorites": 0,
+     "average_view_duration_seconds": 0,
+     "average_view_percentage": 0.0,
      "url": "https://www.youtube.com/watch?v=QF1jmNyWVg4"
     },
     "instagram": {
-     "views": 121,
-     "likes": 2,
+     "views": 123,
+     "likes": 3,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 108,
-     "reels_skip_rate": 34.6,
+     "reach": 110,
+     "reels_skip_rate": 33.9,
      "url": "https://www.instagram.com/reel/Dg8lZLlJ0Gk/"
     }
    },
@@ -152,6 +171,11 @@
      "t": "2026-12-15T05:50:27+00:00",
      "youtube": 0,
      "instagram": 121
+    },
+    {
+     "t": "2026-12-15T09:40:25+00:00",
+     "youtube": 0,
+     "instagram": 123
     }
    ]
   },
@@ -206,13 +230,16 @@
    "title": "In this town, nobody ever reacts to anything 😐",
    "published": "2026-12-14T15:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T05:50:18+00:00",
+   "fetched_at": "2026-12-15T09:40:17+00:00",
    "platforms": {
     "youtube": {
      "views": 2,
      "likes": 0,
      "comments": 1,
+     "shares": 0,
      "favorites": 0,
+     "average_view_duration_seconds": 0,
+     "average_view_percentage": 0.0,
      "url": "https://www.youtube.com/watch?v=k0gphtyOBTA"
     },
     "instagram": {
@@ -240,6 +267,11 @@
     },
     {
      "t": "2026-12-15T05:50:18+00:00",
+     "youtube": 2,
+     "instagram": 115
+    },
+    {
+     "t": "2026-12-15T09:40:17+00:00",
      "youtube": 2,
      "instagram": 115
     }
@@ -351,23 +383,26 @@
    "title": "In this town, everybody uses a clanker for everything 🤖",
    "published": "2026-12-14T10:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T05:50:21+00:00",
+   "fetched_at": "2026-12-15T09:40:20+00:00",
    "platforms": {
     "youtube": {
      "views": 6,
      "likes": 1,
      "comments": 1,
+     "shares": 0,
      "favorites": 0,
+     "average_view_duration_seconds": 0,
+     "average_view_percentage": 0.0,
      "url": "https://www.youtube.com/watch?v=6obXwaMeYIg"
     },
     "instagram": {
-     "views": 116,
+     "views": 119,
      "likes": 5,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 95,
-     "reels_skip_rate": 31.1,
+     "reach": 98,
+     "reels_skip_rate": 32.1,
      "url": "https://www.instagram.com/reel/Dg7x3sdB9o4/"
     }
    },
@@ -391,6 +426,11 @@
      "t": "2026-12-15T05:50:21+00:00",
      "youtube": 6,
      "instagram": 116
+    },
+    {
+     "t": "2026-12-15T09:40:20+00:00",
+     "youtube": 6,
+     "instagram": 119
     }
    ],
    "mood": null
@@ -456,13 +496,16 @@
    "title": "In this town, everybody is larping 👑",
    "published": "2026-12-13T16:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T05:50:16+00:00",
+   "fetched_at": "2026-12-15T09:40:14+00:00",
    "platforms": {
     "youtube": {
      "views": 14,
      "likes": 1,
      "comments": 0,
+     "shares": 0,
      "favorites": 0,
+     "average_view_duration_seconds": 0,
+     "average_view_percentage": 0.0,
      "url": "https://www.youtube.com/watch?v=pphpbOpquqU"
     },
     "instagram": {
@@ -501,6 +544,11 @@
      "t": "2026-12-15T05:50:16+00:00",
      "youtube": 14,
      "instagram": 733
+    },
+    {
+     "t": "2026-12-15T09:40:14+00:00",
+     "youtube": 14,
+     "instagram": 733
     }
    ],
    "mood": null
@@ -511,13 +559,16 @@
    "title": "In this town, everybody sleeps with their eyes open 😳",
    "published": "2026-12-13T15:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T05:50:14+00:00",
+   "fetched_at": "2026-12-15T09:40:11+00:00",
    "platforms": {
     "youtube": {
      "views": 8,
      "likes": 2,
      "comments": 0,
+     "shares": 0,
      "favorites": 0,
+     "average_view_duration_seconds": 0,
+     "average_view_percentage": 0.0,
      "url": "https://www.youtube.com/watch?v=vbPXk5V7wYc"
     },
     "instagram": {
@@ -556,6 +607,11 @@
      "t": "2026-12-15T05:50:14+00:00",
      "youtube": 8,
      "instagram": 1092
+    },
+    {
+     "t": "2026-12-15T09:40:11+00:00",
+     "youtube": 8,
+     "instagram": 1092
     }
    ],
    "mood": null
@@ -566,13 +622,16 @@
    "title": "In this town, everybody sprints while eating 🍔",
    "published": "2026-12-13T14:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T05:50:11+00:00",
+   "fetched_at": "2026-12-15T09:40:08+00:00",
    "platforms": {
     "youtube": {
      "views": 5,
      "likes": 2,
      "comments": 0,
+     "shares": 0,
      "favorites": 0,
+     "average_view_duration_seconds": 0,
+     "average_view_percentage": 0.0,
      "url": "https://www.youtube.com/watch?v=6hbaMlOAR64"
     }
    },
@@ -596,15 +655,19 @@
     {
      "t": "2026-12-15T05:50:11+00:00",
      "youtube": 5
+    },
+    {
+     "t": "2026-12-15T09:40:08+00:00",
+     "youtube": 5
     }
    ],
    "mood": null
   }
  ],
- "updated": "2026-12-15T07:40:04+00:00",
+ "updated": "2026-12-15T09:40:29+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
   "youtube": 50,
-  "instagram": 3479
+  "instagram": 3610
  }
 }

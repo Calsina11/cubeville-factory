@@ -1,0 +1,97 @@
+{
+ "status": "pending",
+ "run_id": "49554383055",
+ "idx": "2",
+ "story_id": "2026-12-15-2",
+ "title": "In this town everybody glitch-walks \ud83e\udd16",
+ "description": "In this town everybody glitch-walks like a lagging video game character, except me. Which glitch would break your brain first?\n\n#shorts #inthistown #glitchwalking #genalpha #shortstory #comedy #skit #relatable #underdog #animation #storytime #funny #cartoon #viral",
+ "tags": [
+  "glitch walking",
+  "in this town",
+  "absurd comedy",
+  "viral shorts",
+  "underdog story",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#glitchwalking",
+  "#genalpha",
+  "#shortstory",
+  "#comedy",
+  "#skit",
+  "#relatable",
+  "#underdog",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral"
+ ],
+ "first_comment": "Which lagger is worst: the school bus, Officer Hank, or Pickles the pug? \ud83d\udc47",
+ "share_line": "Send this to your friend whose Wi-Fi is always lagging \ud83d\udcf6",
+ "structure": "underdog",
+ "mood": "whimsy",
+ "rule": "everybody glitch-walks",
+ "cast": {
+  "hank": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1e3a8a",
+    "pants": "#172554",
+    "hat_style": "cap",
+    "hat": "#1e3a8a",
+    "hair": "#1e293b",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "dax": {
+   "kind": "person",
+   "look": {
+    "shirt": "#dc2626",
+    "pants": "#991b1b",
+    "hat_style": "cap",
+    "hat": "#dc2626",
+    "hair": "#451a03",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor_nora": {
+   "kind": "person",
+   "look": {
+    "shirt": "#7e22ce",
+    "pants": "#581c87",
+    "hat_style": "tophat",
+    "hat": "#3b0764",
+    "hair": "#fbbf24",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "narrator_look": {
+  "skin": "#E9B07A",
+  "shirt": "#C8323C",
+  "pants": "#2E2E3A",
+  "hat": "#F4A7C0",
+  "hat_style": "hair",
+  "hair": "#E0B43A",
+  "pattern": [
+   "stars",
+   "#C8323C",
+   "#FF8C3A"
+  ],
+  "logo": false
+ },
+ "part": 1,
+ "message_id": 28,
+ "caption": "\ud83c\udfac <b>In this town everybody glitch-walks \ud83e\udd16</b>\nRegla: everybody glitch-walks\n\u23f1 71s \u00b7 #2",
+ "created": "2026-12-15T16:09:44Z"
+}

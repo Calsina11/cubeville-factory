@@ -1,0 +1,41 @@
+"""One-off publish of a finished video that lives in the ci-results branch (owner-requested uploads only).
+
+  python pipeline/publish_one.py publish/job.json
+
+job.json: {"video": "<run_id>/…/file.mp4" (path inside ci-results), "kind": "long" | "short", "platforms": ["youtube"],
+           "title": …, "description": …, "tags": […], "hashtags": […], "first_comment": …, "request_id": …}
+"long" = normal 16:9 YouTube video, published right away. "short" = same call as the daily Shorts (approve.upload).
+"""
+import os, sys, json, subprocess, datetime, requests
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import approve
+
+
+def main():
+    job = json.load(open(sys.argv[1])); os.makedirs("out", exist_ok=True); video = "out/publish.mp4"
+    subprocess.run(["git", "fetch", "-q", "origin", "+refs/heads/ci-results:refs/remotes/origin/ci-results"], check=True)
+    with open(video, "wb") as f:
+        subprocess.run(["git", "show", "origin/ci-results:" + job["video"]], stdout=f, check=True)
+    print("[publish] video", job["video"], os.path.getsize(video), "bytes", flush=True)
+    if job.get("kind") == "short":
+        item = {"title": job["title"], "description": job["description"], "hashtags": job.get("hashtags", []), "tags": job.get("tags", []),
+                "first_comment": job.get("first_comment"), "run_id": job["request_id"], "idx": 1}
+        when = datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=20)
+        print(json.dumps(approve.upload(item, video, when, only=job.get("platforms")))[:800]); return
+    data = [("user", approve.profile()), ("platform[]", "youtube"), ("title", job["title"][:100]), ("description", job["description"][:4900]),
+            ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("categoryId", "27"),
+            ("defaultLanguage", "en"), ("defaultAudioLanguage", "en"), ("async_upload", "true"), ("request_id", job["request_id"])]
+    for t in job.get("tags", [])[:15]: data.append(("tags[]", t))
+    with open(video, "rb") as f:
+        r = requests.post("https://api.upload-post.com/api/upload",
+                          headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}", "Idempotency-Key": job["request_id"]},
+                          data=data, files={"video": ("video.mp4", f, "video/mp4")}, timeout=900)
+    try: j = r.json()
+    except Exception: j = {"raw": r.text[:500]}
+    print("[publish]", r.status_code, json.dumps(j)[:800], flush=True)
+    if r.status_code >= 300 or j.get("success") is False: raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

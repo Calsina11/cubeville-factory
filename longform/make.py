@@ -272,7 +272,9 @@ def narration(ep, out, fake):
             audio.GEM_SPEED = 1.0; audio.SPEEDUP = 1.0      # explainer voice: natural speed (the Shorts narrator is sped up)
             story = {"lines": [{"text": ln, "delivery": "clear and upbeat"} for ln in sc["lines"]]}
             nw = sum(len(ln.split()) for ln in sc["lines"])
-            for attempt in range(3):       # the TTS sometimes reads its own stage directions aloud: reject takes with extra words
+            import time
+            if k: time.sleep(float(os.environ.get("LONG_TTS_GAP", "25")))      # one call per scene, spaced out: the TTS quota is per minute
+            for attempt in range(2):       # the TTS sometimes reads its own stage directions aloud: reject takes with extra words
                 wav, tl, dur = audio.narrate(story, wd, backend=os.environ.get("TTS_BACKEND", "gemini"))
                 full = os.path.join(wd, "gemini_full.wav")
                 try: heard = len(audio._whisper_words(full)) if os.path.exists(full) else nw

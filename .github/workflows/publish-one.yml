@@ -1,0 +1,28 @@
+name: publish-one
+# Push to branch publish-one -> uploads the video described in publish/job.json (owner-requested one-off uploads).
+on:
+  push:
+    branches: [publish-one]
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - name: Upload
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+        run: |
+          set -o pipefail
+          mkdir -p out/rep
+          python pipeline/publish_one.py publish/job.json 2>&1 | tee out/rep/publish.log
+      - name: Report
+        if: always()
+        run: .github/scripts/report.sh publish out/rep

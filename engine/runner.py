@@ -14,7 +14,7 @@ import kit as K
 import actions as AC
 from director import render_settings
 
-from runner_plan import FPS, SPEED, LANES, TRAIN_COLS, WALLS, GRAFFITI, plan, lane_x, act_at
+from runner_plan import FPS, SPEED, LANES, TRAIN_COLS, WALLS, GRAFFITI, plan, lane_x, act_at, clock
 
 
 # ---------------------------------------------------------------- scene
@@ -75,7 +75,7 @@ def shade(h, k):
     return _s(h, k)
 
 
-def make_coins(P, frame_of_y):
+def make_coins(P, frame_of_y, collect=True):
     gold = mat("#FFC93C", rough=0.25, metal=0.85, emit=0.15)
     proto = None; out = []
     for i, (k, y, z) in enumerate(P["coins"]):
@@ -85,6 +85,7 @@ def make_coins(P, frame_of_y):
         o.keyframe_insert("rotation_euler", frame=FPS * 300)
         for fc in _fcurves(o):
             for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+        if not collect: out.append(o); continue          # the "dodge every coin" run: coins stay where they are
         f = frame_of_y(y - 0.4)
         o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=max(1, f - 1))
         o.scale = (0.01, 0.01, 0.01); o.location.z += 1.5; o.keyframe_insert("scale", frame=max(2, f + 3)); o.keyframe_insert("location", frame=max(2, f + 3))
@@ -111,9 +112,9 @@ def build(seed, seconds, f_lo, f_hi):
     K.outdoor_light(sc, ("day", "day", "sunset")[seed % 3])
     build_world(P, seed)
     nfr = int(seconds * FPS)
-    y_of_f = lambda f: (f - 1) / FPS * SPEED
-    frame_of_y = lambda y: int(round(y / SPEED * FPS)) + 1
-    make_coins(P, frame_of_y)
+    y_of_f, frame_of_y = clock(P)
+    make_coins(P, frame_of_y, collect=P["style"] != "nocoins")
+    stops = [(frame_of_y(ys), frame_of_y(ys) + int(d * FPS)) for (ys, d) in sorted(P["stops"])]
     rnd = random.Random(seed)
     from director import SKINS, SHIRTS, PANTS, HAIRS
     rig = character("runner", (0, 0, 0.06), skin=rnd.choice(SKINS), shirt=rnd.choice(SHIRTS), pants=rnd.choice(PANTS),
@@ -122,6 +123,17 @@ def build(seed, seconds, f_lo, f_hi):
     t0 = (a - 1) / FPS
     AC.animate(rig, "run", a, b, fps=FPS, seed=seed, t0=t0, start=(0, y_of_f(a)), end=(0, y_of_f(b)))
     root = rig["root"]
+    cop = None
+    if P["cop"]:      # the policeman: navy uniform, cap, always the same man
+        cop = character("cop", (0, -40, 0.06), skin=SKINS[(seed + 2) % len(SKINS)], shirt="#1F3A93", pants="#16254F", hat="#16254F", hat_style="cap",
+                        hair="#2B1B12", expr="angry", variant=3, extras=("tie",))
+        AC.animate(cop, "run", a, b, fps=FPS, seed=seed + 5, t0=t0 + 0.17, start=(0, y_of_f(a)), end=(0, y_of_f(b)))
+    def cop_gap(t):       # metres behind the kid: 14 = out of sight behind the camera, ~3.5 = breathing down his neck
+        for (c0, c1) in P["cop"]:
+            if c0 <= t <= c1:
+                if P["style"] == "caught": return 14 - (14 - 1.5) * min(1.0, (t - c0) / 3.4) ** 1.5
+                u = (t - c0) / (c1 - c0); return 14 - 10.4 * math.sin(math.pi * u) ** 0.6
+        return 14.0
     cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
     cam_d.lens = 24; cam_d.clip_end = 900
     for f in range(a, b + 1):
@@ -130,11 +142,22 @@ def build(seed, seconds, f_lo, f_hi):
         jz = 3.4 * 4 * u * (1 - u) if kind == "jump" else 0.0
         sq = 1.0 - 0.45 * math.sin(math.pi * min(1, u * 1.25)) if kind == "roll" else 1.0
         sc.frame_set(f)
-        root.location = (x, y, 0.06 + jz); root.keyframe_insert("location", frame=f)
-        root.scale = (1.0 + (1 - sq) * 0.3, 1.0, sq); root.keyframe_insert("scale", frame=f)
+        down = 0.0; blink = False
+        for (s0, s1) in stops:      # tripped: face-plant in 5 frames, lie there, blink back up in the last 0.4 s (the run restarts)
+            if s0 <= f <= s1:
+                down = min(1.0, (f - s0) / 5.0) if f < s1 - 12 else max(0.0, (s1 - f) / 6.0 - 1.0)
+                blink = f >= s1 - 12 and (f // 2) % 2 == 0
+        root.location = (x, y, 0.06 + jz - 0.0 * down); root.keyframe_insert("location", frame=f)
+        if blink: root.scale = (0.001, 0.001, 0.001)
+        else: root.scale = (1.0 + (1 - sq) * 0.3, 1.0, sq)
+        root.keyframe_insert("scale", frame=f)
+        if cop:
+            g = cop_gap((f - 1) / FPS); cr = cop["root"]
+            cr.location = (lane_x(P, max(0.0, y - g)) if g > 2.5 else x + 1.3, y - g, 0.06); cr.keyframe_insert("location", frame=f)
+            cr.rotation_euler = (cr.rotation_euler.x, 0, cr.rotation_euler.z); cr.keyframe_insert("rotation_euler", frame=f)
         lean = (lane_x(P, y + 1.0) - lane_x(P, y - 1.0)) * 0.12
         pitch = 0.55 * math.sin(math.pi * min(1, u * 1.25)) if kind == "roll" else (-0.12 * math.sin(math.pi * u) if kind == "jump" else 0.0)
-        root.rotation_euler = (root.rotation_euler.x + pitch, -lean, root.rotation_euler.z); root.keyframe_insert("rotation_euler", frame=f)
+        root.rotation_euler = (root.rotation_euler.x + pitch + 1.45 * down, -lean, root.rotation_euler.z); root.keyframe_insert("rotation_euler", frame=f)
         cx = x * 0.6
         cam.location = (cx, y - 11.5, 6.6 + 0.35 * jz)
         tgt = Vector((x * 0.75, y + 14, 2.2 + 0.2 * jz))

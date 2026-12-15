@@ -14,6 +14,19 @@ import approve
 
 def main():
     job = json.load(open(sys.argv[1])); os.makedirs("out", exist_ok=True); video = "out/publish.mp4"
+    if job.get("kind") == "cancel":      # stop a scheduled post that must not go out (owner's order)
+        hd = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
+        r = requests.get("https://api.upload-post.com/api/uploadposts/schedule", headers=hd, timeout=60)
+        print("[cancel] schedule list", r.status_code, r.text[:300], flush=True)
+        try: jobs = r.json(); jobs = jobs.get("scheduled_posts") or jobs.get("jobs") or jobs.get("data") or (jobs if isinstance(jobs, list) else [])
+        except Exception: jobs = []
+        hit = [j for j in jobs if isinstance(j, dict) and (job["match"].lower() in json.dumps(j).lower())]
+        print("[cancel] matches", len(hit), [(j.get("job_id"), j.get("scheduled_date"), str(j.get("title"))[:50]) for j in hit], flush=True)
+        for j in hit:
+            if j.get("job_id"):
+                d = requests.delete("https://api.upload-post.com/api/uploadposts/schedule/" + str(j["job_id"]), headers=hd, timeout=60)
+                print("[cancel] delete", j["job_id"], d.status_code, d.text[:300], flush=True)
+        return
     if job.get("kind") == "status":      # what happened to an earlier upload?
         hd = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
         for url in ("https://api.upload-post.com/api/uploadposts/status?request_id=" + job["request_id"],

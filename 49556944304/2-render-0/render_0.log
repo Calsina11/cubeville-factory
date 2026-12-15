@@ -1,0 +1,18 @@
+[render] shard 0/4: 12 shots, 598 frames on INTEL(R) XEON(R) PLATINUM 8573C x4
+[render] s005 park/wide 70f in 342s
+[render] s008 stage/closeup 58f in 429s
+[render] s009 park/full 59f in 256s
+[render] s012 street/medium 36f in 232s
+[render] s013 stage/dutch 67f in 475s
+[render] s017 street/medium 46f in 296s
+[render] s018 cafe/medium 52f in 369s
+[render] s021 park/profile 35f in 177s
+[render] s037 stage/medium 49f in 339s
+[render] s038 stage/low 44f in 254s
+[render] s039 stage/high 43f in 273s
+[render] s040 stage/medium 39f in 273s
+[render] shard 0/4: 6.21 s/frame
+
+real	61m55.907s
+user	242m38.504s
+sys	0m50.487s

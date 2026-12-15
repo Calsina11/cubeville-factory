@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49554383055",
  "idx": "2",
  "story_id": "2026-12-15-2",
@@ -93,5 +93,17 @@
  "part": 1,
  "message_id": 28,
  "caption": "\ud83c\udfac <b>In this town everybody glitch-walks \ud83e\udd16</b>\nRegla: everybody glitch-walks\n\u23f1 71s \u00b7 #2",
- "created": "2026-12-15T16:09:44Z"
+ "created": "2026-12-15T16:09:44Z",
+ "scheduled": "2026-12-16T10:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49554383055-2",
+  "job_id": "43b93f9c27954650a6786329b06b8f4e",
+  "post_id": null,
+  "success": true
+ }
 }

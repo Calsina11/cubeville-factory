@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49554383055",
  "idx": "3",
  "story_id": "2026-12-15-3",
@@ -122,5 +122,17 @@
  "part": 1,
  "message_id": 30,
  "caption": "\ud83c\udfac <b>In this town, everybody wears matching pajamas \ud83c\udf84</b>\nRegla: everybody wears matching pajamas\n\u23f1 78s \u00b7 #3",
- "created": "2026-12-15T16:10:56Z"
+ "created": "2026-12-15T16:10:56Z",
+ "scheduled": "2026-12-16T13:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49554383055-3",
+  "job_id": "78b56accc250461b8576be18c267acbf",
+  "post_id": null,
+  "success": true
+ }
 }

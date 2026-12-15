@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49554383055",
  "idx": "1",
  "story_id": "2026-12-15-1",
@@ -118,5 +118,17 @@
  "part": 1,
  "message_id": 29,
  "caption": "\ud83c\udfac <b>In this town, anybody shorter than the mayor works for Santa \ud83c\udf85</b>\nRegla: In this town, everybody shorter than the mayor gets sent to the North Pole every December.\n\u23f1 68s \u00b7 #1",
- "created": "2026-12-15T16:10:33Z"
+ "created": "2026-12-15T16:10:33Z",
+ "scheduled": "2026-12-16T09:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49554383055-1",
+  "job_id": "0cce36ab317f4681b23ae702b1dc8c1a",
+  "post_id": null,
+  "success": true
+ }
 }

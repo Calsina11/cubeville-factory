@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49554383055",
  "idx": "4",
  "story_id": "2026-12-15-4",
@@ -101,5 +101,17 @@
  "part": 1,
  "message_id": 31,
  "caption": "\ud83c\udfac <b>In this town, December is 100% pink \ud83d\udc96</b>\nRegla: In December, everything in this town must be pink.\n\u23f1 73s \u00b7 #4",
- "created": "2026-12-15T16:11:07Z"
+ "created": "2026-12-15T16:11:07Z",
+ "scheduled": "2026-12-16T12:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49554383055-4",
+  "job_id": "37331fa21a844764abc34884f310d636",
+  "post_id": null,
+  "success": true
+ }
 }

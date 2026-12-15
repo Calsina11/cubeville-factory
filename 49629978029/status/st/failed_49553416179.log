@@ -1,0 +1,150 @@
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1832209Z Traceback (most recent call last):
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1832686Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1833147Z     resp = conn.urlopen(
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1833392Z         method=request.method,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1833680Z     ...<9 lines>...
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1833897Z         chunked=chunked,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1834100Z     )
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1834546Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1834997Z     retries = retries.increment(
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1835354Z         method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1835661Z     )
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1836107Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/retry.py", line 519, in increment
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1836778Z     raise reraise(type(error), error, _stacktrace)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1837147Z           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1837710Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/util.py", line 38, in reraise
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1838285Z     raise value.with_traceback(tb)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1838747Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1839220Z     response = self._make_request(
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1839488Z         conn,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1839711Z     ...<10 lines>...
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1839934Z         **response_kw,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1840197Z     )
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1840621Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1841087Z     raise new_e
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1841548Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1841987Z     self._validate_conn(conn)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1842245Z     ~~~~~~~~~~~~~~~~~~~^^^^^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1842741Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1843208Z     conn.connect()
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1843416Z     ~~~~~~~~~~~~^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1843845Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 904, in connect
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1844356Z     wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1844778Z                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1845458Z         sock=sock,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1845701Z         ^^^^^^^^^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1845924Z     ...<14 lines>...
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1846195Z         assert_fingerprint=self.assert_fingerprint,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1846649Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1846980Z     )
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1847179Z     ^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1847688Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 1106, in _ssl_wrap_socket_and_match_hostname
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1848267Z     ssl_sock = ssl_wrap_socket(
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1848541Z         sock=sock,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1848788Z     ...<8 lines>...
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1849035Z         tls_in_tls=tls_in_tls,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1849269Z     )
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1849687Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1850205Z     ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1850820Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1851352Z     return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1851727Z            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1852188Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 469, in wrap_socket
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1852569Z     return self.sslsocket_class._create(
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1852845Z            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1853100Z         sock=sock,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1853347Z         ^^^^^^^^^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1853552Z     ...<5 lines>...
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1853766Z         session=session
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1854026Z         ^^^^^^^^^^^^^^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1854225Z     )
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1854452Z     ^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1854777Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1087, in _create
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1855178Z     self.do_handshake()
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1855402Z     ~~~~~~~~~~~~~~~~~^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1855755Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1383, in do_handshake
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1856214Z     self._sslobj.do_handshake()
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1856710Z     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1857154Z urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1857535Z 
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1857695Z During handling of the above exception, another exception occurred:
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1857939Z 
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1858135Z Traceback (most recent call last):
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1858600Z   File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/approve.py", line 229, in <module>
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1859080Z     main()
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1859318Z     ~~~~^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1859692Z   File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/approve.py", line 128, in main
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1860124Z     ups = tg.updates(st)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1860548Z   File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/tg.py", line 28, in updates
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1861094Z     res = _api("getUpdates", offset=st.get("offset", 0), timeout=0, allowed_updates=["message", "callback_query"])
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1861670Z   File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/tg.py", line 11, in _api
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1862244Z     r = requests.post(f"https://api.telegram.org/bot{tok}/{method}", data=kw if files else None,
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1862687Z                       json=None if files else kw, files=files, timeout=300)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1863171Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/api.py", line 134, in post
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1863750Z     return request("post", url, data=data, json=json, **kwargs)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1864243Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/api.py", line 71, in request
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1864737Z     return session.request(method=method, url=url, **kwargs)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1865106Z            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1865575Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1866031Z     resp = self.send(prep, **send_kwargs)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1866695Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1867150Z     r = adapter.send(request, **kwargs)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1867630Z   File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 711, in send
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1868131Z     raise ConnectionError(err, request=request)
+approve	UNKNOWN STEP	2026-12-15T13:40:19.1868620Z requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2047919Z ##[error]Process completed with exit code 1.
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2090532Z ##[group]Run python pipeline/metrics.py
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2090829Z ^[[36;1mpython pipeline/metrics.py^[[0m
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2108515Z shell: /usr/bin/bash -e {0}
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2108847Z env:
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2109109Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2109474Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2109866Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2110222Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2110582Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2110913Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2112281Z   UPLOAD_POST_API_KEY: ***
+approve	UNKNOWN STEP	2026-12-15T13:40:19.2112508Z ##[endgroup]
+approve	UNKNOWN STEP	2026-12-15T13:40:39.7871610Z [metrics] 8 API calls, 13 videos, total views {'youtube': 54, 'instagram': 3790}
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8107101Z ##[group]Run .github/scripts/report.sh approve /tmp/job.log
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8107551Z ^[[36;1m.github/scripts/report.sh approve /tmp/job.log^[[0m
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8124146Z shell: /usr/bin/bash -e {0}
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8124506Z env:
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8124821Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8125297Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8125695Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8126094Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8126609Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8127002Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8128949Z   GH_TOKEN: ***
+approve	UNKNOWN STEP	2026-12-15T13:40:39.8129159Z ##[endgroup]
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4843045Z reported approve
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4874202Z ##[group]Run .github/scripts/save_state.sh "approvals + metrics" state knowledge/metrics.json
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4874711Z ^[[36;1m.github/scripts/save_state.sh "approvals + metrics" state knowledge/metrics.json^[[0m
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4892175Z shell: /usr/bin/bash -e {0}
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4892520Z env:
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4892793Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4893187Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4893589Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4893952Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4894385Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4894727Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4897073Z   GH_TOKEN: ***
+approve	UNKNOWN STEP	2026-12-15T13:45:28.4897327Z ##[endgroup]
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2039505Z state saved
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2143706Z Post job cleanup.
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2783129Z [command]/usr/bin/git version
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2818518Z git version 2.56.1
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2842577Z Temporarily overriding HOME='/home/runner/work/_temp/d0b63068-7f10-48f9-a6a5-84bce3be56a6' before making global git config changes
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2843701Z Adding repository directory to the temporary git global config as a safe directory
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2845299Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cubeville-factory/cubeville-factory
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2873603Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+approve	UNKNOWN STEP	2026-12-15T13:45:30.2898551Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+approve	UNKNOWN STEP	2026-12-15T13:45:30.3096877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+approve	UNKNOWN STEP	2026-12-15T13:45:30.3127584Z http.https://github.com/.extraheader
+approve	UNKNOWN STEP	2026-12-15T13:45:30.3128783Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+approve	UNKNOWN STEP	2026-12-15T13:45:30.3155723Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+approve	UNKNOWN STEP	2026-12-15T13:45:30.3347158Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+approve	UNKNOWN STEP	2026-12-15T13:45:30.3379498Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+approve	UNKNOWN STEP	2026-12-15T13:45:30.3661266Z Cleaning up orphan processes
+approve	UNKNOWN STEP	2026-12-15T13:45:30.3892691Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,10 @@
+[render] shard 3/4: 4 shots, 207 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s002 street/closeup 40f in 94s
+[render] s003 park/full 67f in 103s
+[render] s005 stage/low 54f in 132s
+[render] s014 stage/low 46f in 103s
+[render] shard 3/4: 2.09 s/frame
+
+real	7m12.005s
+user	28m0.792s
+sys	0m9.809s

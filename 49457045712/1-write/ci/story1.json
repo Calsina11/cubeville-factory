@@ -1,0 +1,1093 @@
+{
+ "rule": "Everybody obeys their talking fridge",
+ "names": [
+  "Felix",
+  "Nora",
+  "Mayor Hayes"
+ ],
+ "headline": "THE FRIDGE IS NOT THE BOSS",
+ "youtube_title": "In this town, everybody obeys their talking fridge \ud83e\udd66",
+ "description": "My smart fridge tried to tell me what to eat... so I broke the system! Would you eat what your fridge commands?\n\n#shorts #inthistown #talkingfridge #underdog #relatable #pizzalover #smartappliances #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#talkingfridge",
+  "#underdog",
+  "#relatable",
+  "#pizzalover",
+  "#smartappliances",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which fridge meal is worse: cold sardines, raw celery soup, or plain ice cubes? \ud83d\udc47",
+ "share_line": "Send this to your friend who lets their microwave control their life \ud83c\udf55",
+ "tags": [
+  "in this town",
+  "animation",
+  "funny short",
+  "talking fridge",
+  "underdog story",
+  "viral comedy",
+  "shorts",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "fridge": {
+   "kind": "robot",
+   "look": {
+    "shirt": "#00d2ff",
+    "pattern": null,
+    "logo": false,
+    "hat_style": "hair"
+   }
+  },
+  "felix": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff4444",
+    "pants": "#111111",
+    "hat_style": "cap",
+    "hat": "#333333",
+    "hair": "#4a2e10",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "nora": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffbb00",
+    "pants": "#222222",
+    "hat_style": "none",
+    "hat": "#000000",
+    "hair": "#e0a020",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor_hayes": {
+   "kind": "person",
+   "look": {
+    "shirt": "#222222",
+    "pants": "#000000",
+    "hat_style": "tophat",
+    "hat": "#000000",
+    "hair": "#aaaaaa",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody lets their talking fridge control their meals.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TALKINGFRIDGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "sad",
+      "prop": "sardine"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "talk",
+       "expr": "angry",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "smug and proud",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [],
+     "with": [
+      {
+       "action": "shock",
+       "expr": "angry",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Felix\u2019s fridge yelled at him to eat a cold sardine for breakfast.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "COLDSARDINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "cry",
+      "prop": "sardine",
+      "look": {
+       "shirt": "#ff4444",
+       "pants": "#111111",
+       "hat_style": "cap",
+       "hat": "#333333",
+       "hair": "#4a2e10",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [
+      "anger"
+     ],
+     "with": [
+      {
+       "action": "talk",
+       "expr": "angry",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nora\u2019s fridge forced her to eat raw celery soup with a spoon.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "CELERYSOUP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#ffbb00",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#e0a020",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": [
+      "sweat"
+     ],
+     "with": [
+      {
+       "action": "point",
+       "expr": "angry",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mayor Hayes\u2019s fridge locked its doors until he completed ninety pushups.",
+   "delivery": "excited, building up",
+   "emph": [
+    "NINETYPUSHUPS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#222222",
+       "pants": "#000000",
+       "hat_style": "tophat",
+       "hat": "#000000",
+       "hair": "#aaaaaa",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PUSHUPS",
+    "value": "90"
+   }
+  },
+  {
+   "text": "Twelve years. Zero orders taken by me.",
+   "delivery": "smug and proud",
+   "emph": [
+    "ZEROORDERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "YEARS REBEL",
+    "value": "12"
+   }
+  },
+  {
+   "text": "My fridge hated my non-chalant aura.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "NONCHALANTAURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "with": [
+      {
+       "action": "talk",
+       "expr": "angry",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every morning it beeped loudly and demanded I eat plain raw broccoli.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "RAWBROCCOLI"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ],
+     "with": [
+      {
+       "action": "talk",
+       "expr": "angry",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It even locked the freezer to ruin my daily vibe.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "DAILYVIBE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "smug",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I decided to defeat the smart appliance forever.",
+   "delivery": "excited, building up",
+   "emph": [
+    "DEFEAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I locked in completely.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "nod",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I built a hidden stone oven right inside my bedroom closet.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "STONEOVEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Bake. Flip. Serve.",
+   "delivery": "excited, building up",
+   "emph": [
+    "BAKE",
+    "SERVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "grin",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I baked forty hot cheese pizzas in total secrecy.",
+   "delivery": "smug and proud",
+   "emph": [
+    "FORTYPIZZAS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PIZZAS BAKED",
+    "value": "40"
+   }
+  },
+  {
+   "text": "My fridge buzzed angrily and tried to unplug itself.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "UNPLUGITSELF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "laugh",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "shock",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Today was the annual Grand Town Cooking Contest.",
+   "delivery": "excited, building up",
+   "emph": [
+    "COOKINGCONTEST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The entire town gathered at the park to serve fridge recipes.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FRIDGERECIPES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "talk",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Felix was sitting on the grass crying over his smelly sardine.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "SMELLYSARDINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "cry",
+      "prop": "sardine",
+      "look": {
+       "shirt": "#ff4444",
+       "pants": "#111111",
+       "hat_style": "cap",
+       "hat": "#333333",
+       "hair": "#4a2e10",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Hayes presented a bowl of crunching ice cubes to the crowd.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ICECUBES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "sad",
+      "look": {
+       "shirt": "#222222",
+       "pants": "#000000",
+       "hat_style": "tophat",
+       "hat": "#000000",
+       "hair": "#aaaaaa",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "shock",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My fridge rolled up to the judges and shouted loud instructions.",
+   "delivery": "shocked",
+   "emph": [
+    "SHOUTED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": [
+      "anger"
+     ],
+     "with": [
+      {
+       "action": "talk",
+       "expr": "angry",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It ordered everyone to eat frozen grass sticks right now.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FROZENGRASS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "stomp",
+       "expr": "angry",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I stepped up and unplugged that loud metal box.",
+   "delivery": "excited, building up",
+   "emph": [
+    "UNPLUGGED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "shock",
+       "look": {
+        "shirt": "#00d2ff",
+        "pattern": null,
+        "logo": false,
+        "hat_style": "hair"
+       },
+       "kind": "robot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I handed out forty steaming hot pepperoni pizzas to the crowd.",
+   "delivery": "smug and proud",
+   "emph": [
+    "HOTPEPPERONI"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "pizza"
+     },
+     "crowd": {
+      "count": 7,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I scored ten thousand points.",
+   "delivery": "smug and proud",
+   "emph": [
+    "TENTHOUSAND"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "smug",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SCORE",
+    "value": "10,000"
+   }
+  },
+  {
+   "text": "The judges immediately threw all their talking fridges away.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "THREWAWAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "laugh",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stomp",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Felix finally threw his cold sardine straight into the lake.",
+   "delivery": "excited, building up",
+   "emph": [
+    "COLDSARDINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "happy",
+      "prop": "sardine",
+      "look": {
+       "shirt": "#ff4444",
+       "pants": "#111111",
+       "hat_style": "cap",
+       "hat": "#333333",
+       "hair": "#4a2e10",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Now forty fridges sit inside the recycling bin.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FORTYFRIDGES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-15-1",
+ "theme": "every kitchen in town has a talking fridge",
+ "model": "gemini-3.5-flash"
+}

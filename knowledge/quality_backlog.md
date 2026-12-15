@@ -24,7 +24,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).
 4. [ ] Interacción entre personajes: chocar la mano, entregar un objeto, sentarse/levantarse (hoy cada personaje actúa en su sitio).
 5. [x] Transiciones whip-pan en 1-3 cambios de frase por vídeo (14-dic). Pendiente: variante vertical (tilt) y whip sincronizado con un golpe de la música.
-6. [ ] Más variantes por set (distribuciones alternativas de muebles por `set_seed`, no solo colores) y más sets: cafetería, hospital-no, cine, parque de atracciones, granja, espacio.
+6. [~] (15-dic: hecho el espejo izquierda↔derecha en 12 sets según `set_seed`, `sets.mirror_set`) Siguiente: distribuciones alternativas de muebles por `set_seed` (no solo espejo y colores) y más sets: cafetería, hospital-no, cine, parque de atracciones, granja, espacio.
 7. [ ] Voz: seguir afinando la interpretación (campo `delivery`).
 8. [ ] Subir a 864×1536 o 1080p nativo si GitHub da runners más rápidos (hoy sería ≈ +44 % / +125 % de coste).
 9. [x] Mirada: vistazos de lado lookl/lookr (14-dic). Pendiente: que el vistazo apunte de verdad al personaje vecino (lado según la cámara) y parpadeo al iniciar un giro de cabeza.
@@ -126,7 +126,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Cuando metrics.json tenga `reels_skip_rate`: objetivo < 30 % (fastlane, hooks.md); comparar por mood/estructura.
 
 ## Nota 2026-12-14 23:30 — pendientes tras la sesión de tutoriales
-- `bedroom` de noche cuesta ~7,8 s/fotograma en CI (un trozo llegó a 72 min): bajar luces/rebotes o limitar planos nocturnos de interior por historia.
+- [x] ~~`bedroom` de noche caro~~ (15-dic: FALSO. Logs por plano: los mismos sets a 3,7 s/f en un runner y 7,5 en otro; en local dormitorio noche = día = calle. Es la máquina de GitHub, no el set. Ver render_techniques.md.)
 - Vídeo largo (`longform/`): regenerar con voz Gemini cuando haya cuota (una llamada por escena, espaciadas), publicar solo con el enlace real de la guía en la descripción.
 - Decidir con Bernat: Shorts de ~2 min (formato de los canales grandes) y emoji al final del título.
 ## Nota 2026-12-14 22:40 (ejecución programada; lock de la sesión Fable activo → solo hemeroteca)
@@ -135,3 +135,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Premisa VISIBLE en el plano 1: "nobody ever reacts" (premisa de ausencia) tuvo 40,8 % de salto frente a ~30 % del resto → regla en el prompt de story.py.
 - [ ] Estructura sorteable "plans" (Plan one/two/three con escalada + plano de grupo "todo el pueblo mira") (script_patterns.md, Fableclip).
 - [ ] Cámara en mano muy leve (Noise en un Empty padre) en close-ups/reacciones + golpe corto en sustos; coste de render 0 (render_techniques.md).
+
+## Nota 2026-12-15 00:40 (ejecución programada)
+- [x] **Puerta de cron en produce.yml** (`.github/scripts/cron_gate.py`, job `gate`): el cron de las 13:17 UTC del 14-dic se disparó a las 22:47 UTC (9,5 h tarde) y sacó una tanda duplicada de 5 vídeos de noche. Ahora una ejecución "schedule" se salta si llega >3 h tarde o si ya hay otra tanda (dispatch o schedule) desde 90 min antes de su hora. Por eso la tarea programada puede seguir lanzando produce por workflow_dispatch a las 05:37/13:37 UTC si no hay tanda: el cron tardío ya no duplica.
+- [ ] Tiempo de trozo: en el ci-test 49423531663 los 4 trozos renderizaron en 24-26 min (misma CPU AMD EPYC 9V74 x4, 5,3-5,8 s/f) pero dos jobs acabaron 12-16 min más tarde: mirar el setup (descarga de Blender/caché) de los runners lentos. Los logs ya imprimen CPU y s/fotograma por trozo.
+- [ ] Gemini: en el ci-test de las 23:51 UTC volvió a escribir el guion `gemini-flash-lite-latest` (los flash fallaron). Mirar story.log de la tanda de las 05:17: si los flash fallan siempre de noche, es cuota diaria.
+- [ ] (hemeroteca 15-dic) Vídeo largo: si la cuenta de Instagram tiene "Features" (horizontal hasta 90 min), publicar ep01 ahí con 3-8 Reels enlazados.
+- [ ] (hemeroteca 15-dic) Shorts Series ya es global (19-nov): agrupar "Part 2" del mismo pueblo en una serie.

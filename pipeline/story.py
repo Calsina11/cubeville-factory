@@ -25,7 +25,8 @@ CHAR_KINDS = ("person", "kid", "elder", "robot")
 MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
-         "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod"]
+         "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
+         "potato", "apple", "cookie", "bread"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger", "giant"]
 USED_NAMES = []
 # Story skeletons, rotated per story: one fixed template for every video reads as "templated storylines" (YouTube
@@ -371,6 +372,7 @@ def sanitize(st):
             who = str(h.get("who") or "").strip().lower()
             narr = who in ("", "narrator", "me", "hero")
             hw = _wealth(h) or (cast.get(who) or {}).get("wealth") or (narr_w if narr else None)
+            if narr and narr_w and (hw or 0) > 3: hw = narr_w      # the narrator does not change body from shot to shot (he may only get rich)
             if hw: hero["wealth"] = hw
             if who in cast: hero["look"] = dict(cast[who]["look"]); hero["kind"] = cast[who]["kind"]
             elif isinstance(h.get("look"), dict): hero["look"] = _look(h["look"])
@@ -415,7 +417,7 @@ def sanitize(st):
                 m = re.search(r"\bfloor\s+(one|two|three|four|five|six|seven|eight|[1-8])\b", text.lower())
                 fp_ = re.search(r"\b(i|me|my|we|us|our)\b", text.lower())
                 there = re.search(r"(^(on|by|at)\s+floor\s|\b(doors of|reached|into|onto|up to|down to|arrived at)\s+floor\s)", text.lower())
-                if m and fp_ and not there and "lvl" in _floor_mem: m = None      # "I told him floor eight cooks..." is said wherever the narrator already is
+                if m and not there and "lvl" in _floor_mem and (fp_ or (who in cast and not narr)): m = None      # "I told him floor eight cooks..." is said wherever the narrator already is
                 if m: lvl = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}.get(m.group(1)) or int(m.group(1))
                 else:
                     try: lvl = int(s.get("level"))

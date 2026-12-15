@@ -532,7 +532,8 @@ def setup_scene():
 # ---------------------------------------------------------------- hand / head props
 PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
               "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
-              "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod")
+              "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
+              "potato", "apple", "cookie", "bread")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
@@ -644,6 +645,20 @@ def prop(kind, rig, side="R"):
     elif kind == "broom":
         r = empty("broom", (0, -0.3, 0.1), h)
         box("stick", (0.1, 0.1, 2.7), (0, 0, 0.1), "#C8935A", r); box("head", (0.9, 0.3, 0.45), (0, 0, -1.12), "#E0B43A", r, 0.05)
+    elif kind in ("potato", "apple", "cookie", "bread"):      # plain food that stories count ("three potatoes", "half a cookie")
+        r = empty(kind, (0, -0.35, 0.1), h)
+        if kind == "potato":
+            sphere("potato", 0.34, (0, 0, 0.12), mat("#B98B4E", rough=0.95), r, scale=(1.3, 0.9, 0.85))
+            for px, pz in ((-0.2, 0.2), (0.16, 0.05), (0.05, 0.28)): sphere("eye", 0.05, (px, -0.27, pz), mat("#7A5A30", rough=0.95), r)
+        elif kind == "apple":
+            sphere("apple", 0.34, (0, 0, 0.14), mat("#D8342B", rough=0.35), r, scale=(1, 1, 0.92)); box("stem", (0.05, 0.05, 0.18), (0, 0, 0.5), "#5A3A1E", r)
+            box("leaf", (0.2, 0.04, 0.1), (0.12, 0, 0.52), "#3BB273", r, 0.02)
+        elif kind == "cookie":
+            cyl("cookie", 0.36, 0.1, (0, 0, 0.12), mat("#C98E4B", rough=0.9), r, rot=(math.pi / 2, 0, 0))
+            for px, pz in ((-0.15, 0.2), (0.14, 0.24), (0.02, 0.02), (-0.12, -0.02), (0.18, 0.06)): sphere("chip", 0.055, (px, -0.06, pz + 0.0), mat("#4A2E1A", rough=0.8), r)
+        else:
+            box("loaf", (0.9, 0.42, 0.4), (0, 0, 0.2), None, r, 0.16, mat("#D9A45B", rough=0.9))
+            for k in (-0.25, 0.0, 0.25): box("cut", (0.05, 0.44, 0.08), (k, 0, 0.4), None, r, 0.02, mat("#B07A3A", rough=0.9), rot=(0, 0.3, 0))
     elif kind == "rock":     # pet rock: grey boulder with googly eyes (the "pet rock" / object-as-pet stories)
         r = empty("rock", (0, -0.35, 0.1), h)
         sphere("stone", 0.42, (0, 0, 0.12), mat("#8E8C88", rough=0.9), r, scale=(1.15, 0.9, 0.8))

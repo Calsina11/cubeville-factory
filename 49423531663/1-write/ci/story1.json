@@ -1,0 +1,947 @@
+{
+ "rule": "Everybody in town has a drip level",
+ "names": [
+  "Zane",
+  "Jagger",
+  "Nico",
+  "Grams"
+ ],
+ "headline": "MY DRIP LEVEL IS ZERO",
+ "youtube_title": "In this town, my drip level is broken \ud83e\udd76",
+ "description": "My drip level is literally zero while everyone else has millions. Watch me max it out.\n\n#shorts #inthistown #drip #aurafarming #glowup #maxxing #humor #storytime #trend #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#drip",
+  "#aurafarming",
+  "#glowup",
+  "#maxxing",
+  "#humor",
+  "#storytime",
+  "#trend",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which drip level are you: Jagger at two hundred X or Grams at infinity? \ud83d\udc47",
+ "share_link": "Send this to your friend with negative drip \ud83e\udd76",
+ "tags": [
+  "drip level",
+  "glow up",
+  "comedy",
+  "trending",
+  "animation",
+  "story",
+  "shorts",
+  "in this town",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "upbeat",
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#88aaff",
+    "pants": "#444444",
+    "hat_style": "cap",
+    "hat": "#ff5555",
+    "hair": "#332211",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "zane": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffcc00",
+    "pants": "#222222",
+    "hat_style": "none",
+    "hair": "#111111",
+    "pattern": [
+     "stripes",
+     "#ffcc00",
+     "#ff6600"
+    ],
+    "logo": false
+   }
+  },
+  "jagger": {
+   "kind": "person",
+   "look": {
+    "shirt": "#00ffcc",
+    "pants": "#111155",
+    "hat_style": "tophat",
+    "hat": "#00ffcc",
+    "hair": "#ffffff",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "nico": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff00ff",
+    "pants": "#331133",
+    "hat_style": "beanie",
+    "hat": "#ff00ff",
+    "hair": "#ffaa00",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "grams": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#9966cc",
+    "pants": "#553355",
+    "hat_style": "none",
+    "hair": "#cccccc",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody has a drip level.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "DRIP",
+    "LEVEL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "talk",
+      "expr": "smug",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "1,000"
+   }
+  },
+  {
+   "text": "Mine is zero.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "0"
+   }
+  },
+  {
+   "text": "My little brother Zane? Two hundred X.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TWO",
+    "HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "happy",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#ffcc00",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hair": "#111111",
+       "pattern": [
+        "stripes",
+        "#ffcc00",
+        "#ff6600"
+       ],
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "200X"
+   }
+  },
+  {
+   "text": "The mailman Jagger? Fifteen thousand.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIFTEEN",
+    "THOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "letter",
+      "look": {
+       "shirt": "#00ffcc",
+       "pants": "#111155",
+       "hat_style": "tophat",
+       "hat": "#00ffcc",
+       "hair": "#ffffff",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "15,000"
+   }
+  },
+  {
+   "text": "The mayor Nico? Ten million.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TEN",
+    "MILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#ff00ff",
+       "pants": "#331133",
+       "hat_style": "beanie",
+       "hat": "#ff00ff",
+       "hair": "#ffaa00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "10,000,000"
+   }
+  },
+  {
+   "text": "Grams? Nobody knows. The scanner exploded.",
+   "delivery": "shocked",
+   "emph": [
+    "EXPLODED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#9966cc",
+       "pants": "#553355",
+       "hat_style": "none",
+       "hair": "#cccccc",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "scared",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "INFINITY"
+   }
+  },
+  {
+   "text": "Even the stray dog is level fifty.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIFTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "sad",
+      "prop": "dog",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "jump",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "50"
+   }
+  },
+  {
+   "text": "While I was stuck at minus three.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "MINUS",
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "orbit",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "-3"
+   }
+  },
+  {
+   "text": "Time for a massive glow up.",
+   "delivery": "smug and proud",
+   "emph": [
+    "MASSIVE",
+    "GLOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "happy",
+      "prop": "rock",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "10"
+   }
+  },
+  {
+   "text": "Step one: walk in slow motion.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "SLOW",
+    "MOTION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Step two: wear fake gold chains.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FAKE",
+    "GOLD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "money",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "nod",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "90K"
+   }
+  },
+  {
+   "text": "Step three: aura farming at the bus stop.",
+   "delivery": "excited, building up",
+   "emph": [
+    "AURA",
+    "FARMING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bus",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "phone",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "500M"
+   }
+  },
+  {
+   "text": "The whole town gathers around the scanner.",
+   "delivery": "excited, building up",
+   "emph": [
+    "WHOLE",
+    "TOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "???"
+   }
+  },
+  {
+   "text": "Silence.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "SILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "???"
+   }
+  },
+  {
+   "text": "My number goes up.",
+   "delivery": "excited, building up",
+   "emph": [
+    "GOES",
+    "UP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "happy",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "999,999,999"
+   }
+  },
+  {
+   "text": "Bigger than the mayor.",
+   "delivery": "smug and proud",
+   "emph": [
+    "BIGGER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "look": {
+        "shirt": "#ff00ff",
+        "pants": "#331133",
+        "hat_style": "beanie",
+        "hat": "#ff00ff",
+        "hair": "#ffaa00",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "INFINITY"
+   }
+  },
+  {
+   "text": "Bigger than Grams.",
+   "delivery": "smug and proud",
+   "emph": [
+    "GRAMS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 7,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "sparkles"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "shock",
+       "prop": "sunglasses",
+       "look": {
+        "shirt": "#9966cc",
+        "pants": "#553355",
+        "hat_style": "none",
+        "hair": "#cccccc",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "ERROR"
+   }
+  },
+  {
+   "text": "The scanner was upside down.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "UPSIDE",
+    "DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#88aaff",
+       "pants": "#444444",
+       "hat_style": "cap",
+       "hat": "#ff5555",
+       "hair": "#332211",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "facepalm",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DRIP LVL",
+    "value": "0"
+   }
+  }
+ ],
+ "structure": "levels",
+ "level_topic": "drip",
+ "share_line": null,
+ "id": "2026-12-14-1",
+ "theme": "everybody has a second job",
+ "model": "gemini-flash-lite-latest"
+}

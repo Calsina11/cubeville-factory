@@ -1,0 +1,1303 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "rule": "the whole town is one building and your floor decides your pay; the top floor is reached by a rope",
+ "names": [
+  "Mr. Gold",
+  "Nan",
+  "Bo"
+ ],
+ "headline": "FLOOR 8 EARNS 1",
+ "youtube_title": "In This Town, Your Floor Decides Your Pay\u2026 \ud83c\udfe2",
+ "description": "This whole town is one building. Floor 1 earns $2,000 an hour. Floor 8 earns $1. One night, floor 8 found a rope.\n\n#shorts #inthistown #roblox #robloxstory #tower #plottwist #mystery #richvspoor #creepy #animation #storytime #funny #cartoon #viral",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#tower",
+  "#plottwist",
+  "#mystery",
+  "#richvspoor",
+  "#creepy",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral"
+ ],
+ "first_comment": "Would you climb the rope: yes and take the hat, or no and keep the potato? \ud83d\udc47",
+ "share_line": "Send this to the friend who would climb the rope \ud83e\udea2",
+ "tags": [
+  "roblox story",
+  "rich vs poor",
+  "plot twist",
+  "underdog",
+  "tower",
+  "shorts",
+  "in this town",
+  "roblox",
+  "roblox animation",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "pattern": null,
+    "logo": false,
+    "hat_style": "hair"
+   },
+   "wealth": 8
+  },
+  "gold": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#F2E6C4",
+    "hat": "#FFC93B",
+    "hat_style": "tophat",
+    "hair": "#D9D9D9",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 1
+  },
+  "guard": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "cap",
+    "hair": "#2B1B12",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 2
+  },
+  "guard2": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "cap",
+    "hair": "#5A3A1E",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 2
+  },
+  "nan": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hat_style": "hair",
+    "hair": "#D9D9D9",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 8
+  },
+  "bo": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hat_style": "hair",
+    "hair": "#2B1B12",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 8
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody lives in ONE building.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Eight floors. And your floor decides your pay.",
+   "delivery": "deadpan, counting",
+   "emph": [
+    "EIGHT",
+    "PAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "You see, floor one is the top. Two thousand dollars an hour.",
+   "delivery": "impressed, a little bitter",
+   "emph": [
+    "TWOTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "laugh",
+      "expr": "smug",
+      "prop": "money",
+      "prop_n": 3,
+      "wealth": 1,
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#F2E6C4",
+       "hat": "#FFC93B",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "bow",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ],
+     "level": 1
+    }
+   ],
+   "badge": {
+    "label": "PER HOUR",
+    "value": "2,000"
+   }
+  },
+  {
+   "text": "Nobody has ever seen Mr. Gold's face. Only his hat.",
+   "delivery": "low, a strange detail",
+   "emph": [
+    "HAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "wealth": 1,
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#F2E6C4",
+       "hat": "#FFC93B",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "bow",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "Floor two gets five hundred.",
+   "delivery": "fast, listing",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "smug",
+      "prop": "coffee",
+      "wealth": 2,
+      "resident": 2
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "level": 2
+    }
+   ],
+   "badge": {
+    "label": "PER HOUR",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Floor three, one hundred. Floor four, fifty.",
+   "delivery": "fast, listing",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "phone",
+      "expr": "happy",
+      "wealth": 3,
+      "resident": 3
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": [],
+     "level": 3
+    },
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "wealth": 4,
+      "resident": 4
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [],
+     "level": 4
+    }
+   ],
+   "badge": {
+    "label": "PER HOUR",
+    "value": "100"
+   }
+  },
+  {
+   "text": "Five gets twenty. Six gets ten.",
+   "delivery": "fast, listing, slowing down",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral",
+      "wealth": 5,
+      "resident": 5
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "push",
+     "fx": [],
+     "level": 5
+    },
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "sad",
+      "wealth": 6,
+      "resident": 6
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "level": 6
+    }
+   ],
+   "badge": {
+    "label": "PER HOUR",
+    "value": "20"
+   }
+  },
+  {
+   "text": "Seven gets five.",
+   "delivery": "quieter",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "wealth": 7,
+      "resident": 7
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "level": 7
+    }
+   ],
+   "badge": {
+    "label": "PER HOUR",
+    "value": "5"
+   }
+  },
+  {
+   "text": "And floor eight gets ONE. That's me.",
+   "delivery": "flat, final",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "level": 8
+    }
+   ],
+   "badge": {
+    "label": "PER HOUR",
+    "value": "1"
+   }
+  },
+  {
+   "text": "I turn the crank of the food lift. Twelve hours a day.",
+   "delivery": "tired, matter-of-fact",
+   "emph": [
+    "CRANK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "My dinner is half a potato. Split in three.",
+   "delivery": "deadpan, hungry",
+   "emph": [
+    "HALF",
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "sad",
+      "prop": "potato",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "level": 8,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "wealth": 8,
+       "look": {
+        "shirt": "#8C857A",
+        "pants": "#5E574E",
+        "hat_style": "hair",
+        "hair": "#D9D9D9",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      },
+      {
+       "action": "stare",
+       "expr": "sad",
+       "wealth": 8,
+       "look": {
+        "shirt": "#8C857A",
+        "pants": "#5E574E",
+        "hat_style": "hair",
+        "hair": "#2B1B12",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "There are no stairs in this building. There never were.",
+   "delivery": "low, uneasy",
+   "emph": [
+    "NOSTAIRS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "shrug",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "push",
+     "fx": [
+      "question"
+     ],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "But every night, something taps on my wall.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "TAPS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "One night I went outside to look. A rope. Hanging from the very top.",
+   "delivery": "slow, amazed",
+   "emph": [
+    "ROPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "climb": 8
+    }
+   ]
+  },
+  {
+   "text": "So I climbed.",
+   "delivery": "quiet, decided",
+   "emph": [
+    "CLIMBED"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 7
+    }
+   ]
+  },
+  {
+   "text": "Floor by floor. Past people who had never once looked down.",
+   "delivery": "breathless",
+   "emph": [
+    "LOOKEDDOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "scared",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "climb": 5
+    },
+    {
+     "set": "tower",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 3
+    }
+   ]
+  },
+  {
+   "text": "At the top, Mr. Gold was asleep. On his money.",
+   "delivery": "whispering",
+   "emph": [
+    "ASLEEP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "money",
+      "prop_n": 4,
+      "wealth": 1,
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#F2E6C4",
+       "hat": "#FFC93B",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "zzz"
+     ],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "One bonk.",
+   "delivery": "flat, quick",
+   "emph": [
+    "BONK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "stomp",
+      "expr": "squeeze",
+      "prop": "broom",
+      "wealth": 8,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": [],
+     "level": 1,
+     "with": [
+      {
+       "action": "idle",
+       "expr": "calm",
+       "wealth": 1,
+       "look": {
+        "shirt": "#FFFFFF",
+        "pants": "#F2E6C4",
+        "hat": "#FFC93B",
+        "hat_style": "tophat",
+        "hair": "#D9D9D9",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    },
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "wealth": 1,
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#F2E6C4",
+       "hat": "#FFC93B",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "level": 1
+    }
+   ],
+   "badge": {
+    "label": "BONKS",
+    "value": "1"
+   }
+  },
+  {
+   "text": "I put on his suit. I put on his hat.",
+   "delivery": "smug, slow",
+   "emph": [
+    "HAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "spin",
+      "expr": "smug",
+      "wealth": 1,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "And I sent him down. On his own rope.",
+   "delivery": "amused",
+   "emph": [
+    "DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "scared",
+      "wealth": 1,
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#F2E6C4",
+       "hat": "#FFC93B",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [],
+     "climb": 4
+    }
+   ]
+  },
+  {
+   "text": "Next morning, everybody bowed. Nobody noticed. They only ever looked at the hat.",
+   "delivery": "deadpan, delighted",
+   "emph": [
+    "NOBODYNOTICED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "wave",
+      "expr": "smug",
+      "wealth": 1,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "bow",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "Now I earn two thousand an hour. And I eat sushi with gold on it.",
+   "delivery": "proud, savoring",
+   "emph": [
+    "GOLD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "grin",
+      "prop": "sushi",
+      "prop_n": 3,
+      "wealth": 1,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ],
+     "level": 1
+    }
+   ],
+   "badge": {
+    "label": "PER HOUR",
+    "value": "2,000"
+   }
+  },
+  {
+   "text": "Then I found something inside the hat. A name.",
+   "delivery": "curious, slowing down",
+   "emph": [
+    "ANAME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "shock",
+      "prop": "letter",
+      "wealth": 1,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "It wasn't his.",
+   "delivery": "flat, cold",
+   "emph": [
+    "WASNTHIS"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "prop": "letter",
+      "wealth": 1,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "static",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "Under it, nine more names. All crossed out.",
+   "delivery": "low, counting",
+   "emph": [
+    "NINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "prop": "letter",
+      "wealth": 1,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ],
+     "level": 1
+    }
+   ],
+   "badge": {
+    "label": "MR GOLDS",
+    "value": "10"
+   }
+  },
+  {
+   "text": "Every Mr. Gold came up the same rope.",
+   "delivery": "slow, the big idea",
+   "emph": [
+    "SAMEROPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "wealth": 1,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "climb": 1
+    }
+   ]
+  },
+  {
+   "text": "And last night, something tapped on my wall.",
+   "delivery": "whispering, dread",
+   "emph": [
+    "TAPPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "wealth": 1,
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-15-1",
+ "theme": "this whole town is ONE building with 8 floors, and the floor you live on decides how much you earn",
+ "model": "claude-script",
+ "layout": "full"
+}

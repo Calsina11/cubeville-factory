@@ -15,6 +15,26 @@ HEAD = 3.95        # head centre above the character root
 ASPECT = 9 / 16
 
 
+def _split():
+    import os, json
+    v = os.environ.get("CV_LAYOUT")
+    if v: return v == "split"
+    try: return json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.json"))).get("layout") == "split"
+    except Exception: return False
+
+
+# Sensor (mm) that Blender's AUTO fit maps to each axis. Full 9:16: the 36 mm goes to the height. Split screen (720x640,
+# story on the top half): the 36 mm goes to the WIDTH, so the same lens showed 1.78x more width, 0.89x the height and the
+# characters came out tiny on the half screen (checked 15-dic: cafe medium / park full / city wide). SPLIT_ZOOM tightens
+# each kind of shot back to a readable size; frame_h/min_d use the real sensor so the composition (head height, groups
+# fitting the width) stays right.
+SPLIT = _split()
+SENS_V = 36.0 * 640 / 720 if SPLIT else 36.0
+SENS_H = 36.0 if SPLIT else 36.0 * ASPECT
+SPLIT_ZOOM = {"closeup": 1.1, "medium": 1.35, "full": 1.45, "low": 1.2, "top": 1.3, "profile": 1.35, "high": 1.4, "dutch": 1.3,
+              "wide": 1.3, "crowd": 1.3, "ots": 1.25} if SPLIT else {}
+
+
 def _ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 def _back(x, s=1.6): x = max(0.0, min(1.0, x)) - 1; return 1 + (s + 1) * x ** 3 + s * x ** 2
 
@@ -38,7 +58,7 @@ def whip_frames(fps):
 
 
 def frame_h(dist, lens):
-    return 2 * dist * 18.0 / lens
+    return dist * SENS_V / lens
 
 
 class Solver:
@@ -97,10 +117,11 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
     if kind in KINDS:
         if group and kind == "closeup": kind = "medium"
         dist, lens, v, fs, h, spread = KINDS[kind]
+        lens *= SPLIT_ZOOM.get(kind, 1.0)
         min_d = 0.0
         if group:
             subj = subj + Vector((group[0], group[1], 0)); head = subj + Vector((0, 0, HEAD))
-            min_d = group[2] * (16 / 9) * lens / 36.0 * (1.0 if kind != "profile" else 0.6)
+            min_d = group[2] * lens / SENS_H * (1.0 if kind != "profile" else 0.6)
             dist = max(dist, min_d); fs = max(fs, 4.0)
             if kind != "profile": spread *= 0.3          # people side by side: stay frontal so nobody hides anybody
             v += 0.07                                    # a group is framed a little lower: less empty floor
@@ -172,6 +193,7 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
         if c < best_c: best, best_c = (pos, tgt, lens, fs), c
         if c == 0: break
     pos, tgt, lens, fs = best
+    if kind not in KINDS: lens *= SPLIT_ZOOM.get(kind, 1.0)      # wide / crowd / ots: fixed lenses above
     pos = S.clamp(pos)
 
     # ---- animate

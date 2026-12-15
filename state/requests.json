@@ -63,6 +63,14 @@
    "added": "2026-12-15",
    "source": "hemeroteca (SocialBee, meme 'I got so mad', 10-dic-2026)",
    "brief": "In this town, the madder you get, the smaller your house becomes. Everybody stays calm on purpose: the neighbours smile through burnt toast and parking tickets, and the mayor lives in a mansion because he never gets angry. Me, I got so mad at my little brother that my house is now the size of a shoebox and I sleep with my legs out of the window. Escalation with concrete images (dog house bigger than mine). Twist: my little brother did it on purpose to get my room. Comedy/outrage tone, never inspirational. Flat last line."
+  },
+  {
+   "theme": "in this town, at midnight on New Year's Eve everybody eats 12 grapes, one per bell, and each grape grants a wish... except mine",
+   "structure": "underdog",
+   "added": "2026-12-15",
+   "source": "hemeroteca (NewEngen, trends de Nochevieja; tradición de Bernat)",
+   "not_before": "2026-12-29",
+   "brief": "Spanish New Year tradition: 12 bells at midnight in the town square, one grape per bell. Show the clock, the crowd eating grapes with prop_count, each wish coming true literally and visibly. The narrator chokes/falls behind on grape 7. Publish 30-31 Dec."
   }
  ],
  "done": [

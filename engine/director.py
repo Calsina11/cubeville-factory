@@ -82,6 +82,34 @@ def wealth_look(level, rnd, look=None):
     return lk, ex
 
 
+CONDS = ("wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter")
+
+
+def cond_look(cond, look):
+    """What happened to somebody / what they work as, seen on the body (VISUAL TRUTH): soaked, muddy, freezing, bandaged,
+    in pyjamas; chef, doctor, police, firefighter. Returns (look, extras) for build.character."""
+    lk = dict(look); c = str(cond or "")
+    dark = lambda h, k: "#%02x%02x%02x" % tuple(int(int(h[i:i + 2], 16) * k) for i in (1, 3, 5))
+    def solid(h): return h if isinstance(h, str) and h.startswith("#") else "#888888"
+    if c == "wet":
+        lk.update(shirt=dark(solid(lk.get("shirt")), 0.68), pants=dark(solid(lk.get("pants")), 0.68), hair=dark(solid(lk.get("hair", "#5A3A1E")), 0.7), pattern=None)
+        if lk.get("hat_style") in ("tophat", "party", "chef", "veil"): lk["hat_style"] = "hair"
+        return lk, ["wet"]
+    if c == "dirty": return lk, ["dirty"]
+    if c == "cold":
+        if lk.get("hat_style") not in ("beanie",): lk.update(hat_style="beanie", hat=lk.get("hat") or "#3A6FE8")
+        return lk, ["cold", "scarf"]
+    if c == "hurt": return lk, ["hurt"]
+    if c == "sleepy":
+        lk.update(shirt="#A9C8F0", pants="#A9C8F0", pattern=("stripes", "#A9C8F0", "#F4F7FF"), hat_style="nightcap", hat="#3A6FE8", sleeves="long")
+        return lk, ["sleepy"]
+    if c == "chef": lk.update(shirt="#FFFFFF", pants="#2E2E3A", pattern=None, hat_style="chef"); return lk, ["apron"]
+    if c == "doctor": lk.update(shirt="#8FC9C3", pants="#8FC9C3", pattern=None, sleeves="short"); return lk, ["labcoat"]
+    if c == "police": lk.update(shirt="#1F3A93", pants="#1B2340", pattern=None, hat_style="cap", hat="#1B2340", sleeves="short"); return lk, ["badge"]
+    if c == "firefighter": lk.update(shirt="#D9A21B", pants="#D9A21B", pattern=None, hat_style="helmet", hat="#C0392B"); return lk, ["reflect"]
+    return lk, []
+
+
 def npc_look(rnd, hats="random", festive=False):
     shirt = rnd.choice(SHIRTS); accent = rnd.choice([c for c in SHIRTS if c != shirt])
     pk = rnd.choice(PATTERNS + (["knit", "knit"] if festive else []))
@@ -317,6 +345,8 @@ def build_shot(spec):
         look_d = dict(HERO); look_d.update(npc_look(random.Random(4000 + int(hs["resident"])), "random", False)); hseed = 40 + int(hs["resident"]); custom_look = True
     if hs.get("wealth") and hkind != "robot":
         look_d, wx = wealth_look(hs["wealth"], random.Random(seed + 5), look_d); hex_ += wx
+    if hs.get("cond") in CONDS and hkind != "robot":
+        look_d, wx = cond_look(hs["cond"], look_d); hex_ = [e for e in hex_ if not (e == "scarf" and "scarf" in wx)] + wx
     hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=hex_, kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
     head_drop = (1 - KINDS[hkind][0]) * CAM.HEAD       # a kid's face is lower: the camera and everybody's eyes follow
@@ -474,6 +504,7 @@ def build_shot(spec):
         if c["kind"] == "elder": lk["hair"] = "#D9D9D9"
         wex = list(KINDS[c["kind"]][1])
         if w.get("wealth") and c["kind"] != "robot": lk, wx_ = wealth_look(w["wealth"], random.Random(seed * 3 + j + 9), lk); wex += wx_
+        if w.get("cond") in CONDS and c["kind"] != "robot": lk, wx_ = cond_look(w["cond"], lk); wex = [e for e in wex if e not in wx_] + wx_
         import zlib as _z
         r = make_char(f"with{j}", lk, c["pos"], w.get("expr", "happy"),
                       seed=int(spec.get("hero_seed", 1)) if w.get("narrator") else _z.crc32(json.dumps(w.get("look") or j, sort_keys=True).encode()) % 97,

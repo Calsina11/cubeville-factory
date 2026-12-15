@@ -1,0 +1,10 @@
+[render] shard 0/4: 4 shots, 207 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s001 cafe/profile 48f in 153s
+[render] s006 gym/dutch 71f in 311s
+[render] s008 gym/closeup 49f in 221s
+[render] s010 street/profile 39f in 169s
+[render] shard 0/4: 4.13 s/frame
+
+real	14m14.851s
+user	55m25.393s
+sys	0m13.091s

@@ -333,7 +333,9 @@ def narrate(story, workdir, backend="espeak"):
         fast = os.path.join(workdir, f"line{i:02d}.wav")
         if pre:
             raw, tw = pre[i]
-            if TIGHT: raw, tw = tighten(raw, tw, os.path.join(workdir, f"line{i:02d}_tight.wav"))
+            if TIGHT:
+                try: raw, tw = tighten(raw, tw, os.path.join(workdir, f"line{i:02d}_tight.wav"))
+                except Exception as e: print("[tts] tighten failed, keeping the raw line:", e)
         else:
             tw = tts(speakable(line["text"]), raw, backend, line.get("delivery", ""))
         trim = "" if tw else ("silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"

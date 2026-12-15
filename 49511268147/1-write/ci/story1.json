@@ -1,0 +1,1247 @@
+{
+ "rule": "Your coffee order decides your job for the day.",
+ "names": [
+  "Leo",
+  "Maya",
+  "Boris",
+  "Mayor Otis"
+ ],
+ "headline": "COFFEE DECIDES YOUR JOB",
+ "youtube_title": "In this town, your coffee order decides your job \u2615",
+ "description": "One wrong sip and you're the mayor. What are you ordering tomorrow?\n\n#shorts #inthistown #absurdism #comedy #coffee #lockedin #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#absurdism",
+  "#comedy",
+  "#coffee",
+  "#lockedin",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What drink are you ordering tomorrow: black espresso, iced matcha, or the slushie? \ud83d\udc47",
+ "share_line": "Send this to a friend who takes three hours to order coffee \u2615",
+ "tags": [
+  "in this town",
+  "yt shorts story",
+  "deadpan comedy",
+  "coffee job",
+  "absurd rule",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#3498DB",
+    "pants": "#2C3E50",
+    "hat_style": "none",
+    "hair": "#333333",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "leo": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#7F8C8D",
+    "hat_style": "none",
+    "hair": "#E67E22",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "maya": {
+   "kind": "person",
+   "look": {
+    "shirt": "#E74C3C",
+    "pants": "#95A5A6",
+    "hat_style": "none",
+    "hair": "#F1C40F",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "boris": {
+   "kind": "person",
+   "look": {
+    "shirt": "#16A085",
+    "pants": "#34495E",
+    "hat_style": "none",
+    "hair": "#7F8C8D",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "barista": {
+   "kind": "person",
+   "look": {
+    "shirt": "#27AE60",
+    "pants": "#2C3E50",
+    "hat_style": "cap",
+    "hat": "#1E8449",
+    "hair": "#2C3E50",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor_otis": {
+   "kind": "person",
+   "look": {
+    "shirt": "#8E44AD",
+    "pants": "#2C3E50",
+    "hat_style": "tophat",
+    "hat": "#5B2C6F",
+    "hair": "#ECF0F1",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, your coffee order decides your job for the day.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "COFFEEORDER",
+    "JOB"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "calm",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#27AE60",
+       "pants": "#2C3E50",
+       "hat_style": "cap",
+       "hat": "#1E8449",
+       "hair": "#2C3E50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "drink",
+       "expr": "happy",
+       "prop": "coffee",
+       "look": {
+        "shirt": "#FFFFFF",
+        "pants": "#7F8C8D",
+        "hat_style": "none",
+        "hair": "#E67E22",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody drinks... except me.",
+   "delivery": "smug and serious",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "drink",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Leo orders a black espresso and becomes a surgeon.",
+   "delivery": "flat observation",
+   "emph": [
+    "BLACKESPRESSO",
+    "SURGEON"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "happy",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#7F8C8D",
+       "hat_style": "none",
+       "hair": "#E67E22",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "talk",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Maya gets an iced matcha and leads the fire department.",
+   "delivery": "casual detail",
+   "emph": [
+    "ICEDMATCHA",
+    "FIREDEPARTMENT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#E74C3C",
+       "pants": "#95A5A6",
+       "hat_style": "none",
+       "hair": "#F1C40F",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Boris drinks decaf tap water through a tiny yellow straw.",
+   "delivery": "deadpan reveal",
+   "emph": [
+    "DECAFTAPWATER",
+    "YELLOWSTRAW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "sad",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#16A085",
+       "pants": "#34495E",
+       "hat_style": "none",
+       "hair": "#7F8C8D",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He cleans the sewers every single day.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "SEWERS",
+    "EVERYSINGLEDAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "huss",
+      "expr": "sad",
+      "prop": "broom",
+      "look": {
+       "shirt": "#16A085",
+       "pants": "#34495E",
+       "hat_style": "none",
+       "hair": "#7F8C8D",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Otis signed the Official Coffee Decree back in nineteen ninety-four.",
+   "delivery": "historical deadpan",
+   "emph": [
+    "OFFICIALCOFFEEDECREE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "sign",
+      "look": {
+       "shirt": "#8E44AD",
+       "pants": "#2C3E50",
+       "hat_style": "tophat",
+       "hat": "#5B2C6F",
+       "hair": "#ECF0F1",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Order wrong, and you get reassigned to traffic duty.",
+   "delivery": "warning tone",
+   "emph": [
+    "REASSIGNED",
+    "TRAFFICDUTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "angry",
+      "prop": "sign",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#7F8C8D",
+       "hat_style": "none",
+       "hair": "#E67E22",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "right",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "This morning, I walk up to the counter.",
+   "delivery": "building tension",
+   "emph": [
+    "THISMORNING",
+    "COUNTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The barista waits with his pen ready.",
+   "delivery": "suspenseful",
+   "emph": [
+    "PENREADY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "happy",
+      "prop": "book",
+      "look": {
+       "shirt": "#27AE60",
+       "pants": "#2C3E50",
+       "hat_style": "cap",
+       "hat": "#1E8449",
+       "hair": "#2C3E50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I was totally locked in.",
+   "delivery": "slang, confident",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "nod",
+      "expr": "wink",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then I panic.",
+   "delivery": "sudden shift",
+   "emph": [
+    "PANIC"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I order a triple caramel pumpkin oat milk slushie.",
+   "delivery": "fast, desperate burst",
+   "emph": [
+    "TRIPLECARAMEL",
+    "SLUSHIE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "prop": "book",
+       "look": {
+        "shirt": "#27AE60",
+        "pants": "#2C3E50",
+        "hat_style": "cap",
+        "hat": "#1E8449",
+        "hair": "#2C3E50",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The barista drops his pen.",
+   "delivery": "dramatic pause",
+   "emph": [
+    "DROPSHISPEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "look": {
+       "shirt": "#27AE60",
+       "pants": "#2C3E50",
+       "hat_style": "cap",
+       "hat": "#1E8449",
+       "hair": "#2C3E50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The entire room freezes.",
+   "delivery": "whispering secret",
+   "emph": [
+    "ENTIREROOM",
+    "FREEZES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody has ordered that since eighteen hundred.",
+   "delivery": "deadpan legend",
+   "emph": [
+    "EIGHTEENHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#7F8C8D",
+       "hat_style": "none",
+       "hair": "#E67E22",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "scared",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "left",
+     "fx": [
+      "sweat"
+     ],
+     "with": [
+      {
+       "action": "shock",
+       "expr": "scared",
+       "prop": "coffee",
+       "look": {
+        "shirt": "#E74C3C",
+        "pants": "#95A5A6",
+        "hat_style": "none",
+        "hair": "#F1C40F",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mayor Otis bursts in with a golden manual.",
+   "delivery": "escalating panic",
+   "emph": [
+    "MAYOROTIS",
+    "GOLDENMANUAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "shock",
+      "prop": "book",
+      "look": {
+       "shirt": "#8E44AD",
+       "pants": "#2C3E50",
+       "hat_style": "tophat",
+       "hat": "#5B2C6F",
+       "hair": "#ECF0F1",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He flips to page nine thousand nine hundred ninety-nine.",
+   "delivery": "rapid reading",
+   "emph": [
+    "PAGENINETHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "happy",
+      "prop": "book",
+      "look": {
+       "shirt": "#8E44AD",
+       "pants": "#2C3E50",
+       "hat_style": "tophat",
+       "hat": "#5B2C6F",
+       "hair": "#ECF0F1",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "think",
+       "expr": "neutral",
+       "look": {
+        "shirt": "#3498DB",
+        "pants": "#2C3E50",
+        "hat_style": "none",
+        "hair": "#333333",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "JOB RANK",
+    "value": "9,999"
+   }
+  },
+  {
+   "text": "My drink unlocks the highest rank in town.",
+   "delivery": "smug reveal",
+   "emph": [
+    "HIGHESTRANK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Town Supreme Boss.",
+   "delivery": "grand announcement",
+   "emph": [
+    "SUPREMEBOSS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Leo hands me his stethoscope.",
+   "delivery": "deadpan acceptance",
+   "emph": [
+    "STETHOSCOPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "crown",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "bow",
+       "expr": "sad",
+       "look": {
+        "shirt": "#FFFFFF",
+        "pants": "#7F8C8D",
+        "hat_style": "none",
+        "hair": "#E67E22",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "Maya gives me her fire hat.",
+   "delivery": "casual escalation",
+   "emph": [
+    "FIREHAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "crown",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "bow",
+       "expr": "neutral",
+       "look": {
+        "shirt": "#E74C3C",
+        "pants": "#95A5A6",
+        "hat_style": "none",
+        "hair": "#F1C40F",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "Boris offers his tiny yellow straw.",
+   "delivery": "callback payoff",
+   "emph": [
+    "YELLOWSTRAW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "crown",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "bow",
+       "expr": "happy",
+       "look": {
+        "shirt": "#16A085",
+        "pants": "#34495E",
+        "hat_style": "none",
+        "hair": "#7F8C8D",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "I sit on the cafe counter.",
+   "delivery": "calm authority",
+   "emph": [
+    "CAFECOUNTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "calm",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I declared a mandatory nap time for everyone.",
+   "delivery": "silly resolution",
+   "emph": [
+    "NAPTIME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "happy",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Tomorrow I am ordering tap water.",
+   "delivery": "deadpan ending",
+   "emph": [
+    "TAPWATER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "neutral",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#3498DB",
+       "pants": "#2C3E50",
+       "hat_style": "none",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "absurd",
+ "id": "2026-12-15-1",
+ "theme": "in this town, your coffee order decides your job for the day",
+ "model": "gemini-3.6-flash"
+}

@@ -116,7 +116,7 @@ def plan_shots(story, timeline, seed=0):
     # the narrator wears a different outfit in every story
     import sys, os
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine"))
-    hl = _hero_look(seed)
+    hl = story.get("narrator_look") if isinstance(story.get("narrator_look"), dict) else _hero_look(seed)      # a sequel keeps the narrator's outfit
     for s in shots: s["hero_look"] = hl; s["hero_seed"] = seed % 97 + 1
     # frames: accumulate rounding so total matches the audio exactly
     acc = 0.0; prev = 0

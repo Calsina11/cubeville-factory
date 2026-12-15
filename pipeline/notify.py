@@ -18,6 +18,16 @@ def tg_copy(src, dst):
     return dst
 
 
+def _narrator_look(story):
+    """The outfit plan.py gave the narrator (same seed), so a Part 2 can dress him the same."""
+    if isinstance(story.get("narrator_look"), dict): return story["narrator_look"]
+    try:
+        import zlib
+        from plan import _hero_look
+        return _hero_look(zlib.crc32(story.get("id", "x").encode()) % 10_000)
+    except Exception:
+        return None
+
 def main():
     video, story_path, run_id, idx = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
     story = json.load(open(story_path))
@@ -33,7 +43,8 @@ def main():
                        "title": story["youtube_title"], "description": story.get("description", ""),
                        "tags": story.get("tags", []), "hashtags": story.get("hashtags", []),
                        "first_comment": story.get("first_comment", ""), "share_line": story.get("share_line"),
-                       "structure": story.get("structure"), "mood": story.get("mood"), "message_id": msg["message_id"], "caption": cap,
+                       "structure": story.get("structure"), "mood": story.get("mood"),
+                       "rule": story.get("rule", ""), "cast": story.get("cast") or {}, "narrator_look": _narrator_look(story), "part": story.get("part", 1), "message_id": msg["message_id"], "caption": cap,
                        "created": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z"}
     os.makedirs(QDIR, exist_ok=True)
     json.dump(item, open(os.path.join(QDIR, f"{run_id}-{idx}.json"), "w"), indent=1)

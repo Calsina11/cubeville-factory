@@ -1,0 +1,18 @@
+[render] shard 1/4: 12 shots, 590 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s001 kitchen/profile 54f in 460s
+[render] s004 kitchen/low 54f in 435s
+[render] s005 kitchen/full 48f in 375s
+[render] s007 office/low 60f in 352s
+[render] s015 kitchen/profile 41f in 338s
+[render] s017 bedroom/closeup 42f in 251s
+[render] s022 bedroom/full 46f in 240s
+[render] s025 kitchen/low 44f in 339s
+[render] s028 park/crowd 52f in 405s
+[render] s032 stage/full 50f in 422s
+[render] s034 stage/profile 51f in 374s
+[render] s046 park/medium 48f in 307s
+[render] shard 1/4: 7.29 s/frame
+
+real	71m39.507s
+user	279m27.510s
+sys	0m50.891s

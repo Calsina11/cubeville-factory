@@ -116,6 +116,9 @@ Write ONE new story, theme hint: "{theme}".{brief} Audience: English-speaking te
 STRUCTURE "{structure_name}" (follow it, about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated):
 {structure}
 HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
+The rule must be VISIBLE in line 1's shot: its set, action, props and "with" characters SHOW people doing the thing (rule "everybody
+walks backwards" -> townspeople walking, not the hero standing still). Prefer rules about something people DO or HAVE (seen) over
+rules about something that never happens or nobody does (an absence cannot be shown: those openings were skipped far more).
 NEVER BORING: every single line adds something new (a number, a reveal, a reaction, a joke, a new place). No two calm lines in a row,
 no filler, no explanations. Escalate: each example bigger and crazier than the last. Big exaggerated numbers are good.
 SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, mogging, -maxxing, delulu, locked in, cooked), never forced.

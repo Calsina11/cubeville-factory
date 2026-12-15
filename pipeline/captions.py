@@ -100,6 +100,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             key = re.sub(r"[^A-Z0-9]", "", txt)
             is_emph = key and (key in emph.get(seg["i"], set()) or any(key.startswith(e) or e.startswith(key) for e in emph.get(seg["i"], set()) if len(e) > 2 and len(key) > 2))
             start = w["start"]
+            if seg is timeline[0] and k == 0 and start < 0.6: start = 0.0      # the hook reads in mute from frame 0 (Reels decides in ~1.4 s, >50 % no sound)
             end = ws[k + 1]["start"] if k + 1 < len(ws) else min(seg["speech_end"] + 0.25, seg["end"])
             style = "Emph" if is_emph else "Word"
             pop = r"{\fscx70\fscy70\t(0,90,\fscx112\fscy112)\t(90,160,\fscx100\fscy100)}" if is_emph else r"{\fscx86\fscy86\t(0,70,\fscx100\fscy100)}"

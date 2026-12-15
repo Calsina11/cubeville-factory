@@ -533,7 +533,7 @@ def setup_scene():
 PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
               "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
               "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-              "potato", "apple", "cookie", "bread")
+              "potato", "apple", "cookie", "bread", "sushi")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
@@ -645,6 +645,11 @@ def prop(kind, rig, side="R"):
     elif kind == "broom":
         r = empty("broom", (0, -0.3, 0.1), h)
         box("stick", (0.1, 0.1, 2.7), (0, 0, 0.1), "#C8935A", r); box("head", (0.9, 0.3, 0.45), (0, 0, -1.12), "#E0B43A", r, 0.05)
+    elif kind == "sushi":      # the rich floor's dinner: rice, salmon and a flake of gold on top
+        r = empty("sushi", (0, -0.35, 0.1), h)
+        box("rice", (0.62, 0.4, 0.3), (0, 0, 0.15), None, r, 0.1, mat("#FAFAF5", rough=0.9)); box("fish", (0.66, 0.42, 0.14), (0, 0, 0.36), None, r, 0.06, mat("#FF8C69", rough=0.4))
+        box("gold", (0.3, 0.26, 0.05), (0, 0, 0.45), None, r, 0.02, mat("#FFC93B", rough=0.2, metal=0.9)); box("nori", (0.16, 0.44, 0.34), (0, 0, 0.18), None, r, 0.02, mat("#1F2A1F", rough=0.8))
+        r.scale = (1.3, 1.3, 1.3)
     elif kind in ("potato", "apple", "cookie", "bread"):      # plain food that stories count ("three potatoes", "half a cookie")
         r = empty(kind, (0, -0.35, 0.1), h)
         if kind == "potato":

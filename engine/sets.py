@@ -881,6 +881,12 @@ def set_tower(sc, B, time="day", seed=0, opts=None):
         a = rnd.uniform(0, 6.28); r = rnd.uniform(48, 130); K.rock(B, (math.cos(a) * r, 30 + math.sin(a) * r, 0), s=rnd.uniform(1, 3), color="#A89C84")
     _sky_dressing(B, rnd, time, hills=False, n_clouds=12)
     K.mountains(B, rnd, y=230, n=7, color="#B7A58A")
+    climb = (opts or {}).get("climb")
+    if climb:      # somebody is on the facade: a rope from the roof to the ground and a small plank hanging beside the window of floor <climb>
+        k = max(1, min(8, int(climb))); rx, ry = -6.5, 30 - 11 - 0.9; z = (8 - k) * 9.0 + 2.2
+        B.box((0.16, 0.16, 74), (rx - 1.15, ry + 0.3, 37), "#C9A26B", 0.02, solid=False); B.box((0.16, 0.16, 74 - z), (rx + 1.15, ry + 0.3, z + (74 - z) / 2), "#C9A26B", 0.02, solid=False)
+        B.box((3.0, 1.5, 0.18), (rx, ry, z - 0.09), WOOD_D, 0.03, tag="plank")
+        return dict(hero=(rx, ry, z), zone=[], lanes=[], wide=(0, 30, 30.0), ambient=_amb(time), climb=True)
     return dict(hero=(0, 0, 0.1), zone=[(-12, 12, 1.0, 7.5, 0.1)], lanes=[(0, 6, 0, -6)], dive=True, wide=(0, 30, 30.0), ambient=_amb(time))
 
 

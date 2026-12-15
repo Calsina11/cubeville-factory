@@ -15,7 +15,7 @@ SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "
         "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor"]
 MIN_WORDS, MAX_WORDS = 205, 275      # ~63 s .. ~85 s of narration
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
-INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe")
+INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor")
 SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
 TIMES = ["day", "sunset", "night", "indoor"]
 ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm",
@@ -29,7 +29,7 @@ MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
          "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-         "potato", "apple", "cookie", "bread"]
+         "potato", "apple", "cookie", "bread", "sushi"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger", "giant"]
 USED_NAMES = []
 # Story skeletons, rotated per story: one fixed template for every video reads as "templated storylines" (YouTube
@@ -415,6 +415,9 @@ def sanitize(st):
             fx = [f for f in (s.get("fx") or []) if f in FX][:2]
             shot = {"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                     "move": _pick(s.get("move"), MOVES, "push"), "fx": fx}
+            if set_ == "tower" and s.get("climb"):      # somebody hangs on the facade beside the window of that floor
+                try: shot["climb"] = max(1, min(8, int(s["climb"]))); shot["crowd"] = dict(crowd, count=0)
+                except (TypeError, ValueError): pass
             if set_ == "floor":
                 # the floor the line talks about ("floor seven", "floor 2") wins; else the writer's "level"; else stay on the last floor shown
                 m = re.search(r"\bfloor\s+(one|two|three|four|five|six|seven|eight|[1-8])\b", text.lower())

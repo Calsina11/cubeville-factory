@@ -780,6 +780,7 @@ def set_cafe(sc, B, time="indoor", seed=0, opts=None):
     for (tx, ty) in tabs: K.ceiling_lamp(B, (tx, ty, H), night=night, drop=2.2, shade_col=acc, color="#FFD9A0")
     K.poster(B, (W / 2 - 0.05, 3.0, 5.0), 2.2, 2.8, axis="x", kind=seed + 3); K.clock(B, (-W / 2 + 0.08, 9.6, 6.2), axis="x", r=0.55)
     K.rug(B, (0, 1.2), 4.6, 3.4, shade(acc, 1.6))
+    for k in range(6): B.box((W, 0.45, 0.4), (0, -1.0 + k * 2.6, H - 0.2), WOOD_D, 0.03, solid=False)   # ceiling beams: low cameras see the ceiling a lot
     seat = (0, 1.5, 0.0, 0.0, 1.35)
     if (opts or {}).get("hero_sits"):
         B.cyl(0.75, 0.12, (0, -0.3, 2.0), "#F4F1EA", n=20, tag="desk"); B.cyl(0.12, 1.9, (0, -0.3, 0.95), DARK, n=8, solid=False)

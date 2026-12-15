@@ -1,0 +1,17 @@
+[render] shard 2/4: 11 shots, 518 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s002 tower/low 38f in 299s
+[render] s004 floor/medium 50f in 427s
+[render] s012 floor/medium 33f in 268s
+[render] s013 floor/high 44f in 351s
+[render] s014 floor/closeup 64f in 555s
+[render] s015 floor/wide 46f in 359s
+[render] s019 floor/dutch 43f in 359s
+[render] s020 floor/closeup 38f in 333s
+[render] s022 tower/low 56f in 505s
+[render] s032 tower/medium 69f in 601s
+[render] s038 floor/medium 37f in 290s
+[render] shard 2/4: 8.39 s/frame
+
+real	72m26.730s
+user	282m32.974s
+sys	0m47.067s

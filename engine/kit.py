@@ -564,3 +564,50 @@ def town_hall(B, loc, night=False, color="#F2E6CF", roof="#3F6FB5"):
         B.cyl(5.6, 6.0, (0, 1, 31), mat(roof, rough=0.6), r2=0.0, n=4, rot=(0, 0, math.pi / 4), solid=False)
         B.box((0.2, 0.2, 4), (0, 1, 36), "#8E95A3", 0, solid=False); B.box((2.4, 0.1, 1.4), (1.3, 1, 37.2), "#E8553A", 0, solid=False)
         B.block(-16, 16, -9, 6, 0, 14, "hall")
+
+
+SEG7 = {0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg"}
+
+
+def digit7(B, n, loc, h=3.0, color="#FFFFFF", axis="y", t=None):
+    """A big seven-segment digit made of boxes, painted flat on a wall (axis 'y': faces -Y). Floor numbers, scoreboards."""
+    w = h * 0.5; t = t or h * 0.12; x, y, z = loc; m = color if not isinstance(color, str) else mat(color, rough=0.6)
+    seg = {"a": (0, h / 2, w, t), "g": (0, 0, w, t), "d": (0, -h / 2, w, t), "f": (-w / 2, h / 4, t, h / 2), "b": (w / 2, h / 4, t, h / 2),
+           "e": (-w / 2, -h / 4, t, h / 2), "c": (w / 2, -h / 4, t, h / 2)}
+    for k in SEG7[int(n) % 10]:
+        u, v, sw, sh = seg[k]
+        if axis == "y": B.box((sw + (t if sw < sh else 0) * 0, 0.12, sh), (x + u, y, z + v), m, 0, solid=False)
+        else: B.box((0.12, sw, sh), (x, y + u, z + v), m, 0, solid=False)
+
+
+def sofa(B, loc, w=4.2, color="#3A6FE8", rz=0.0, tag="sofa"):
+    with B.at(loc, rz=rz):
+        B.box((w, 1.7, 0.9), (0, 0, 0.55), color, 0.14, tag=tag); B.box((w, 0.5, 1.5), (0, 0.6, 1.3), shade(color, 0.9), 0.14, tag=tag)
+        for sx in (-1, 1): B.box((0.5, 1.7, 1.3), (sx * (w / 2 - 0.25), 0, 0.85), shade(color, 0.85), 0.14, tag=tag)
+        for sx in (-1, 1): B.box((w * 0.42, 1.2, 0.3), (sx * w * 0.22, -0.15, 1.1), shade(color, 1.12), 0.12, solid=False)
+
+
+def skyscraper(B, loc, floors=8, w=26, d=22, fh=9.0, night=False):
+    """The whole town in ONE building: every floor is a band of its own colour (grey and cracked at the bottom, white and gold at
+    the top) with its number on the facade, so a glance tells who lives where. Floor 1 is the TOP."""
+    cols = ["#FFF1C4", "#F3E2FF", "#CFE8F7", "#D9F2D0", "#F0E0C0", "#D8C7A8", "#A9A39A", "#6E6A66"]      # floor 1 (top) .. 8 (bottom)
+    gold = mat("#FFC93B", rough=0.25, metal=0.9); lit = mat("#FFE28A", emit=3.0)
+    with B.at(loc):
+        for k in range(floors):
+            lvl = floors - k; z0 = k * fh; col = cols[min(len(cols) - 1, int((lvl - 1) * len(cols) / floors))]
+            inset = 0.0 if lvl > 1 else 1.2
+            B.box((w - inset, d - inset, fh - 0.3), (0, 0, z0 + fh / 2), mat(col, rough=0.8), 0.1, tag="tower")
+            B.box((w + 0.9, d + 0.9, 0.5), (0, 0, z0 + fh - 0.1), gold if lvl <= 2 else shade(col, 0.75), 0.05, solid=False)
+            rich = 1.0 - (lvl - 1) / max(1, floors - 1)
+            nwin = 2 + int(rich * 4); ww = (w * 0.55) / nwin * (0.55 + 0.35 * rich); wh = 2.0 + 3.6 * rich
+            glass = lit if (night or lvl <= 2) else mat("#9CCBEA" if lvl < floors - 1 else "#4A4F58", rough=0.15)
+            for i in range(nwin):
+                u = 2.5 + (i + 0.5) * (w / 2 - 3.5) / nwin
+                B.box((ww, 0.25, wh), (u, -d / 2, z0 + fh * 0.5), glass, 0, solid=False)
+            digit7(B, lvl, (-w * 0.27, -d / 2 - 0.08, z0 + fh * 0.5), h=fh * 0.55, color="#FFFFFF" if lvl > 2 else "#B8860B")
+            if lvl >= floors - 1:                    # the bottom floors: boarded windows, stains
+                for i in range(3): B.box((2.2, 0.2, 0.5), (4 + i * 3.0, -d / 2 - 0.05, z0 + 2.2 + i * 1.3), "#4A3B2E", 0, rz=0.2 - 0.2 * i, solid=False)
+        top = floors * fh
+        B.box((w * 0.5, d * 0.5, 2.5), (0, 0, top + 1.25), mat("#FFFFFF", rough=0.4), 0.1, solid=False); B.box((w * 0.56, d * 0.56, 0.4), (0, 0, top + 2.6), gold, 0.05, solid=False)
+        B.cyl(0.25, 9, (0, 0, top + 7), gold, solid=False); B.sphere(0.9, (0, 0, top + 11.8), mat("#FF5A5A", emit=4.0), solid=False)
+        B.box((5.0, 0.4, 5.6), (w * 0.2, -d / 2 - 0.1, 2.8), mat("#3A2E26", rough=0.7), 0.05, solid=False)        # the only door

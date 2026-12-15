@@ -866,14 +866,94 @@ def set_city(sc, B, time="day", seed=0, opts=None):
                 ambient=_amb(time), strolls=[(18.6, -14, 14, 0.12)], dive=True)
 
 
+def set_tower(sc, B, time="day", seed=0, opts=None):
+    """Outside the one-building town: an eight-floor tower with a numbered band per floor, alone on a wide plain.
+    The camera can dive in from far away (the whole tower in frame) and land on the hero at its foot."""
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    B.box((900, 900, 0.4), (0, 60, -0.2), tex_mat("noise", "#C9B892", "#BCA982", scale=6), 0, solid=False)
+    B.cyl(30, 0.1, (0, 16, 0.0), tex_mat("tiles", "#D6D1C8", "#CBC5BB", scale=1.6, c3="#B9B3A8"), n=36, solid=False)
+    K.skyscraper(B, (0, 30, 0), floors=8, night=night)
+    for sx in (-1, 1):
+        for k in range(3): K.lamp_post(B, (sx * (7 + k * 6), 8 + k * 3, 0), night=night)
+        K.bench(B, (sx * 9.5, 3.5, 0), rz=-sx * 0.5)
+    for k in range(14):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(48, 130); K.rock(B, (math.cos(a) * r, 30 + math.sin(a) * r, 0), s=rnd.uniform(1, 3), color="#A89C84")
+    _sky_dressing(B, rnd, time, hills=False, n_clouds=12)
+    K.mountains(B, rnd, y=230, n=7, color="#B7A58A")
+    return dict(hero=(0, 0, 0.1), zone=[(-12, 12, 1.0, 7.5, 0.1)], lanes=[(0, 6, 0, -6)], dive=True, wide=(0, 30, 30.0), ambient=_amb(time))
+
+
+FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width
+    1: ("#FFF6DC", "#F5EFE2", "#E9E0CF", 1.15, 11.0), 2: ("#F1E6FF", "#EFE7DA", "#E2D8C8", 1.1, 8.0), 3: ("#DDEEFA", "#D9B98C", "#CBA878", 1.0, 6.0),
+    4: ("#E3F2DA", "#C9A27A", "#B98F66", 0.95, 4.5), 5: ("#EADCC0", "#B98B5E", "#AC7F53", 0.85, 3.4), 6: ("#CFC2A6", "#A68762", "#987A56", 0.7, 2.6),
+    7: ("#9F988C", "#8A8378", "#7C766C", 0.5, 1.8), 8: ("#6F6B66", "#5F5C58", "#54514E", 0.34, 0.0)}
+
+
+def set_floor(sc, B, time="indoor", seed=0, opts=None):
+    """One floor of the tower. opts['level'] 1..8 decides everything: the penthouse (1) has marble, gold, a panoramic window, an indoor
+    pool and a ball pit; every floor down loses something; floor 8 is bare concrete, one mattress, one weak bulb, no window.
+    The floor number is painted huge on the back wall so the viewer always knows where we are."""
+    rnd = random.Random(seed); lvl = max(1, min(8, int((opts or {}).get("level") or 4))); W, D, H = 20, 12, 8.5
+    wall, fa, fb, key, ww = FLOOR_STYLE[lvl]; hero = (0, 1.0, 0)
+    night = K.indoor_light(sc, "night" if lvl >= 7 else time, W, D, H, hero, key=key, warm="#FFE9CC" if lvl < 7 else "#C9D6FF")
+    floor = tex_mat("tiles", fa, fb, scale=2.0, c3=shade(fb, 0.9)) if lvl <= 2 or lvl >= 7 else tex_mat("planks", fa, fb, scale=1.2)
+    gold = mat("#FFC93B", rough=0.25, metal=0.9)
+    bounds = K.room(B, W, D, H, wall=wall, floor=floor, trim="#FFC93B" if lvl <= 2 else ("#FFFFFF" if lvl <= 5 else shade(wall, 0.7)),
+                    wain=shade(wall, 0.9) if lvl in (3, 4) else None)
+    K.digit7(B, lvl, (-7.3, D - 0.08, 5.6), h=3.4, color="#B8860B" if lvl <= 2 else ("#FFFFFF" if lvl >= 6 else shade(wall, 0.62)))
+    if ww: K.window(B, (2.8 if lvl > 2 else 2.0, D - 0.05, 4.9), w=ww, h=4.6 if lvl <= 2 else 3.0, time="indoor", curtains=PAL[seed % 6] if 3 <= lvl <= 5 else None)
+    if lvl <= 3:
+        K.sofa(B, (5.6, 8.6, 0), w=5.0 if lvl == 1 else 4.2, color=("#F2D9A0", "#B79AE8", "#3A6FE8")[lvl - 1])
+        K.plant(B, (-9.0, 9.9, 0), s=1.5); K.plant(B, (9.2, 4.0, 0), s=1.2); K.rug(B, (0.3, 3.0), 7.5, 5.0, ("#C9A227", "#8F6FD6", "#F4A7C0")[lvl - 1])
+    if lvl == 1:
+        B.box((6.4, 4.2, 0.5), (-5.6, 7.8, 0.25), "#FFFFFF", 0.1, tag="pool"); B.box((5.8, 3.6, 0.12), (-5.6, 7.8, 0.5), tex_mat("water", "#3FA9DD", "#63CBE8", scale=1.2, emit=0.3), 0, solid=False)
+        B.box((3.4, 3.0, 0.9), (7.4, 1.2, 0.45), "#FF8FB0", 0.1, tag="ballpit")
+        for k in range(46): B.sphere(0.24, (7.4 + rnd.uniform(-1.4, 1.4), 1.2 + rnd.uniform(-1.2, 1.2), 0.95 + rnd.uniform(0, 0.25)), PAL[k % 6], solid=False)
+        for sx in (-3.2, 0.2, 3.6): B.cyl(0.5, 0.12, (sx, 3.5, H - 1.3), gold, solid=False); B.sphere(0.34, (sx, 3.5, H - 1.75), mat("#FFF2D6", emit=6.0), solid=False); B.cyl(0.04, 1.2, (sx, 3.5, H - 0.6), gold, solid=False)
+        for sx in (-9.3, 9.3): B.cyl(0.55, 5.2, (sx, 10.9, 2.6), "#FFFFFF", solid=False); B.box((1.5, 1.5, 0.4), (sx, 10.9, 5.4), gold, 0.05, solid=False)
+        B.box((1.0, 1.0, 1.6), (0.2, 10.6, 0.8), "#FFFFFF", 0.05, tag="plinth"); B.sphere(0.62, (0.2, 10.6, 2.2), gold, solid=False)
+    elif lvl == 2:
+        B.box((5.0, 0.25, 2.8), (-3.6, D - 0.2, 4.6), DARK, 0.04, solid=False); B.box((4.7, 0.1, 2.5), (-3.6, D - 0.34, 4.6), mat("#9FE3FF", emit=2.2), 0, solid=False)
+        K.ceiling_lamp(B, (0, 3.5, H), night=False, shade_col="#C9A227"); B.box((1.0, 1.0, 1.4), (-9.0, 4.0, 0.7), "#FFFFFF", 0.05, tag="plinth"); B.sphere(0.5, (-9.0, 4.0, 1.9), gold, solid=False)
+    elif lvl == 3:
+        B.box((3.6, 0.25, 2.1), (-3.2, D - 0.2, 4.4), DARK, 0.04, solid=False); B.box((3.3, 0.1, 1.8), (-3.2, D - 0.34, 4.4), mat("#9FE3FF", emit=2.0), 0, solid=False)
+        K.bookshelf(B, (-9.0, D - 0.5, 0), w=2.2, h=5.2, rnd=rnd); K.ceiling_lamp(B, (0, 3.5, H), night=False)
+    elif lvl == 4:
+        K.sofa(B, (5.6, 8.8, 0), w=3.8, color="#3BB273"); K.bookshelf(B, (-3.6, D - 0.5, 0), w=3.0, h=5.0, rnd=rnd); K.rug(B, (0.3, 3.0), 6.0, 4.4, "#9AD0A0")
+        K.plant(B, (9.0, 9.8, 0), s=1.1); K.ceiling_lamp(B, (0, 3.5, H), night=False)
+    elif lvl == 5:
+        K.desk(B, (5.4, 8.0, 0), w=3.0); K.chair(B, (4.4, 9.3, 0), color="#B5713A"); K.chair(B, (6.5, 9.3, 0), color="#B5713A")
+        K.bookshelf(B, (-3.8, D - 0.5, 0), w=2.4, h=4.2, rnd=rnd); K.ceiling_lamp(B, (0, 3.5, H), night=False)
+    elif lvl == 6:
+        K.desk(B, (5.6, 8.4, 0), w=2.2, color="#8A6A48"); K.chair(B, (5.6, 9.7, 0), color="#7A7468"); K.crate(B, (-4.0, 10.4, 0), s=1.2)
+        B.cyl(0.03, 1.6, (0, 3.5, H - 0.8), DARK, solid=False); B.sphere(0.26, (0, 3.5, H - 1.75), mat("#FFE9B0", emit=7.0), solid=False)
+    else:
+        B.box((5.2, 2.6, 0.45), (5.4, 9.6, 0.23), "#B9B2A2" if lvl == 7 else "#8C867B", 0.12, tag="mattress")
+        B.box((2.4, 2.4, 0.2), (4.2, 9.6, 0.55), "#7F8FA6" if lvl == 7 else "#5E5A55", 0.1, solid=False)
+        K.crate(B, (-4.2, 10.3, 0), s=1.1, color="#6B5A45"); B.cyl(0.55, 0.9, (-8.6, 3.5, 0.45), "#6C7480", r2=0.65, solid=False)
+        B.cyl(0.03, 2.0, (0, 3.5, H - 1.0), DARK, solid=False); B.sphere(0.22, (0, 3.5, H - 2.1), mat("#FFD9A0", emit=5.0 if lvl == 7 else 3.2), solid=False)
+        K.point((0, 3.5, H - 2.4), "#FFD9A0", 260 if lvl == 7 else 150, 0.3)
+        for k in range(7 if lvl == 8 else 3):      # cracks and damp stains
+            cx, cz = rnd.uniform(-9, 9), rnd.uniform(1.0, 7.0)
+            B.box((rnd.uniform(0.8, 2.4), 0.06, 0.09), (cx, D - 0.04, cz), shade(wall, 0.45), 0, rot=(0, rnd.uniform(-0.9, 0.9), 0), solid=False)
+            B.box((rnd.uniform(1.0, 2.2), 0.05, rnd.uniform(0.8, 1.8)), (rnd.uniform(-9, 9), D - 0.03, rnd.uniform(0.6, 3.0)), shade(wall, 0.78), 0, solid=False)
+        if lvl == 8:
+            B.cyl(1.3, 0.03, (-3.0, 1.5, 0.02), mat("#3E4A5A", rough=0.1), solid=False)                       # a puddle
+            for k in range(4): B.box((2.2, 0.2, 0.3), (2.8, D - 0.1, 3.4 + k * 0.6), "#4A3B2E", 0.02, rz=0.0, rot=(0, 0.12 * (k % 2 * 2 - 1), 0), solid=False)   # the boarded-up window
+    zone = [(-7.5, 7.5, 1.8, 6.6, 0.0)]
+    return dict(hero=hero, zone=zone, lanes=[(0, 6.4, 0, -1.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[], night=night)
+
+
 SETS = {
+    "tower": set_tower, "floor": set_floor,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
-INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city")
+INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor")
+OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower")
 
 
 # ---------------------------------------------------------------- mirrored layouts

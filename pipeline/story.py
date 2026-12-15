@@ -10,7 +10,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor"]
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe")
 SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
@@ -157,6 +157,9 @@ VISUALS: every line has 1-2 "shots". Use ONLY these values:
   shot where it is mentioned, so viewers SEE it. Never build a story around an object that is not in this list or in the sets.
 - fx (optional list): {fx}
 - crowd.count 0-14 (0 = hero alone), crowd.hats: "party" | "random" | "none"
+  "tower" = the outside of a town that is ONE giant building with 8 numbered floors (floor 1 at the top). "floor" = inside one of those floors: add
+  "level": 1-8 to the shot (1 = penthouse with marble, gold, an indoor pool and a ball pit; each floor down is poorer; 8 = bare concrete, one mattress,
+  one weak bulb, no window). The floor number is painted on the wall. Only use these two sets for stories about the tower.
   "city" = the whole town's main square with the town hall (good for the mayor, town announcements, big reveals).
 SHOW WHAT THE LINE SAYS (most important visual rule): whoever and whatever a line mentions must be ON SCREEN in that line's shot, in a
 place that fits. If the line is "the mayor sends his robot to marry his wife", the shot shows the mayor, the robot and the wife, not the
@@ -363,6 +366,9 @@ def sanitize(st):
             fx = [f for f in (s.get("fx") or []) if f in FX][:2]
             shot = {"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                     "move": _pick(s.get("move"), MOVES, "push"), "fx": fx}
+            if set_ == "floor":
+                try: shot["level"] = max(1, min(8, int(s.get("level") or 4)))
+                except (TypeError, ValueError): shot["level"] = 4
             if withs and hero["action"] not in ("walk", "run", "sneak", "swim", "sleep", "pushup", "fall"):
                 shot["with"] = withs
                 it = str(s.get("interact") or "").strip().lower().replace("-", "").replace(" ", "")

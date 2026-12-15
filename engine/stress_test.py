@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def random_spec(rnd, i):
     sys.path.insert(0, HERE)
-    SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop", "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe"]
+    SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop", "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor"]
     ACTS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm", "shock", "sit", "study", "sleep", "fall",
             "spin", "wave", "stare", "laugh", "phone", "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim"]
     CROWD = ["idle", "talk", "cheer", "clap", "laugh", "stare", "shock", "dance", "jump", "wave", "sit", "phone", "cry", "point", "nod", "lift", "scared", "stomp"]
@@ -24,6 +24,7 @@ def random_spec(rnd, i):
              hero=dict(action=rnd.choice(ACTS), expr="happy", prop=rnd.choice(PROPS)),
              crowd=dict(count=rnd.choice([0, 0, 2, 4, 6, 10, 14]), action=rnd.choice(CROWD), expr="happy", prop=rnd.choice(PROPS + [None] * 20), hats=rnd.choice(["random", "party"])),
              camera=rnd.choice(CAMS), move=rnd.choice(MOVES), fx=rnd.sample(["confetti", "snow", "hearts", "sweat", "exclaim", "sparkles", "music", "rain", "giant"], rnd.choice([0, 0, 1])))
+    if s["set"] == "floor": s["level"] = rnd.randint(1, 8)
     if rnd.random() < 0.2: s["hero"]["action2"] = rnd.choice(["cheer", "shock", "laugh", "point", "talk"])
     if rnd.random() < 0.3: s["hero"]["expr2"] = rnd.choice(["laugh", "shock", "smug", "cry"])
     if rnd.random() < 0.5: s["speech"] = [[round(k * 0.35, 2), round(k * 0.35 + 0.28, 2)] for k in range(rnd.randint(1, 6))]

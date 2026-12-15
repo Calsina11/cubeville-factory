@@ -1,0 +1,1546 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "rule": "everybody is born with a number over their head: what they are worth; the narrator has question marks",
+ "names": [
+  "Mia"
+ ],
+ "headline": "MY NUMBER IS ???",
+ "youtube_title": "In This Town, Your Worth Floats Over Your Head… 💰",
+ "description": "Everybody here is born with a number over their head. Dad: 500,000. My twin: 1,000,000. Me: three question marks. Until I turned eighteen.",
+ "hashtags": [
+  "#robloxstory",
+  "#twins",
+  "#plottwist",
+  "#mystery",
+  "#richvspoor",
+  "#glowup"
+ ],
+ "first_comment": "What number is floating over YOUR head: 50,000, one million or ???  👇",
+ "share_line": "Send this to the twin who thinks he is worth more 👀",
+ "tags": [
+  "roblox story",
+  "twins",
+  "plot twist",
+  "underdog",
+  "rich vs poor",
+  "mystery"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {}
+  },
+  "max": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#FFC93B",
+    "pants": "#2E2E3A",
+    "hair": "#5A3A1E",
+    "hat_style": "hair"
+   }
+  },
+  "mia": {
+   "kind": "person",
+   "look": {
+    "skin": "#F6C27E",
+    "shirt": "#FF7BAC",
+    "pants": "#7A4FD0",
+    "hair": "#C0392B",
+    "hat_style": "hair"
+   }
+  },
+  "dad": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#3A6FE8",
+    "pants": "#2E2E3A",
+    "hair": "#5A3A1E",
+    "hat_style": "hair"
+   }
+  },
+  "mom": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#2FB67C",
+    "pants": "#F2E6C4",
+    "hair": "#8A4B2A",
+    "hat_style": "hair"
+   }
+  },
+  "mayor": {
+   "kind": "elder",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#7A1F1F",
+    "pants": "#2E2E3A",
+    "hair": "#D9D9D9",
+    "hat_style": "tophat",
+    "hat": "#2E2E3A"
+   }
+  },
+  "doc": {
+   "kind": "elder",
+   "look": {
+    "skin": "#E8B48A",
+    "shirt": "#FFFFFF",
+    "pants": "#CFE8F7",
+    "hair": "#D9D9D9",
+    "hat_style": "hair"
+   }
+  },
+  "babymax": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#FFC93B",
+    "pants": "#FFFFFF",
+    "hair": "#5A3A1E",
+    "hat_style": "hair"
+   }
+  },
+  "babyme": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#CFE8F7",
+    "pants": "#FFFFFF",
+    "hair": "#5A3A1E",
+    "hat_style": "hair"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody is born with a number over their head.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "NUMBER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "street",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It's what you're worth.",
+   "delivery": "flat, cold",
+   "emph": [
+    "WORTH"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "310,000"
+   },
+   "shots": [
+    {
+     "set": "street",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "walk",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My dad. Five hundred thousand.",
+   "delivery": "listing, proud",
+   "emph": [
+    "FIVE HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "500,000"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "dad",
+      "action": "nod",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My mom. Two hundred fifty thousand.",
+   "delivery": "listing",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "250,000"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "mom",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The doctor. Fifty thousand. He hated that.",
+   "delivery": "dry, amused",
+   "emph": [
+    "FIFTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "50,000"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "doc",
+      "action": "facepalm",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then my twin brother was born. One million.",
+   "delivery": "impressed",
+   "emph": [
+    "ONE MILLION"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "1,000,000"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "babymax",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dad",
+       "action": "clap",
+       "expr": "happy",
+       "prop": null
+      },
+      {
+       "who": "mom",
+       "action": "clap",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The whole hospital clapped.",
+   "delivery": "fast",
+   "emph": [
+    "CLAPPED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "doc",
+      "action": "clap",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dad",
+       "action": "cheer",
+       "expr": "laugh",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then me. Three question marks.",
+   "delivery": "flat, confused",
+   "emph": [
+    "QUESTION"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "babyme",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The doctor checked twice.",
+   "delivery": "low",
+   "emph": [
+    "TWICE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "doc",
+      "action": "think",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "babyme",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He said we won't know until he turns eighteen.",
+   "delivery": "quoting, serious",
+   "emph": [
+    "EIGHTEEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "doc",
+      "action": "shrug",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dad",
+       "action": "shock",
+       "expr": "shock",
+       "prop": null
+      },
+      {
+       "who": "mom",
+       "action": "shock",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I grew up as a question.",
+   "delivery": "tired, small",
+   "emph": [
+    "QUESTION"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "street",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "smug",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "At school, nobody sits next to a question.",
+   "delivery": "flat",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "sit",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Thousands get invited to parties. Questions get invited to nothing.",
+   "delivery": "dry, a bit hurt",
+   "emph": [
+    "NOTHING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "80,000"
+   },
+   "shots": [
+    {
+     "set": "park",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "dance",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 7,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My brother said it at dinner.",
+   "delivery": "setting it up",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "max",
+      "action": "point",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Behind those question marks, you're hiding a zero.",
+   "delivery": "mocking, slow",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "0"
+   },
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "max",
+      "action": "laugh",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Honestly, zero would be easier. At least zero is an answer.",
+   "delivery": "tired, honest",
+   "emph": [
+    "ANSWER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mia laughed. She only talks to six digits.",
+   "delivery": "dry",
+   "emph": [
+    "SIX DIGITS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "park",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mia",
+      "action": "laugh",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "max",
+       "action": "laugh",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But here's the weird part.",
+   "delivery": "lower, leaning in",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every night, for one second, my number flickers.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "FLICKERS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "??7"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One digit. Then question marks again.",
+   "delivery": "quiet",
+   "emph": [
+    "ONE DIGIT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "sit",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I wrote every digit in a notebook. I never dared to read them in order.",
+   "delivery": "confessing",
+   "emph": [
+    "NOTEBOOK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "study",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My eighteenth birthday. The whole town came to watch.",
+   "delivery": "building up",
+   "emph": [
+    "WHOLE TOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "grin",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My brother stood in the front row. Smiling.",
+   "delivery": "bitter",
+   "emph": [
+    "SMILING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "1,000,000"
+   },
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "max",
+      "action": "wave",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "mia",
+       "action": "laugh",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Midnight.",
+   "delivery": "one word, breath held",
+   "emph": [
+    "MIDNIGHT"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One hundred million.",
+   "delivery": "slow, stunned",
+   "emph": [
+    "HUNDRED MILLION"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "100,000,000"
+   },
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "confetti",
+      "money_rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The biggest number this town has ever seen.",
+   "delivery": "proud, growing",
+   "emph": [
+    "BIGGEST"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 14,
+      "action": "bow",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Even the mayor bowed. And the mayor is worth nine million.",
+   "delivery": "amazed, fast",
+   "emph": [
+    "NINE MILLION"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "9,000,000"
+   },
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mayor",
+      "action": "bow",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "grin",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "bow",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mia suddenly remembered my name.",
+   "delivery": "deadpan, amused",
+   "emph": [
+    "MIA"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mia",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My brother said, bro, we're twins, right?",
+   "delivery": "imitating, nervous",
+   "emph": [
+    "TWINS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "max",
+      "action": "shrug",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I looked at his million. Behind that one, you're hiding six zeros.",
+   "delivery": "smug, slow payback",
+   "emph": [
+    "SIX ZEROS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "1,000,000"
+   },
+   "shots": [
+    {
+     "set": "stage",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [
+      {
+       "who": "max",
+       "action": "facepalm",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "That night I finally read the notebook, in order.",
+   "delivery": "low, serious again",
+   "emph": [
+    "IN ORDER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "study",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It wasn't nine digits. It was ten.",
+   "delivery": "slow, counting",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "?,???,???,???"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And then my number flickered again.",
+   "delivery": "whispering, grinning",
+   "emph": [
+    "AGAIN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WORTH",
+    "value": "1,000,000,000"
+   },
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  }
+ ]
+}

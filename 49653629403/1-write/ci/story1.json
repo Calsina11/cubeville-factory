@@ -1,0 +1,756 @@
+{
+ "rule": "Every floor has one job",
+ "names": [
+  "Orson",
+  "Bree",
+  "Jeb"
+ ],
+ "headline": "THE EIGHT FLOOR TOWER",
+ "youtube_title": "In this town everyone lives in one giant tower \ud83c\udfe2",
+ "description": "When you turn ten you get assigned to one floor for life. But my test gave me no floor at all.\n\n#shorts #inthistown #roblox #tower #building #factions #rules #levels #storytime #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#tower",
+  "#building",
+  "#factions",
+  "#rules",
+  "#levels",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which floor are you picking: the garden floor or the strong floor? \ud83d\udc47",
+ "share_line": "Send this to your friend who would sleep on the stairs \ud83c\udfc3",
+ "tags": [
+  "tower",
+  "building",
+  "factions",
+  "jobs",
+  "test",
+  "stairs",
+  "shorts",
+  "in this town",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "orson": {
+   "kind": "person",
+   "look": {
+    "shirt": "#3498db",
+    "pants": "#2c3e50",
+    "hat_style": "none",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "bree": {
+   "kind": "person",
+   "look": {
+    "shirt": "#e74c3c",
+    "pants": "#7f8c8d",
+    "hat_style": "chef",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "jeb": {
+   "kind": "person",
+   "look": {
+    "shirt": "#27ae60",
+    "pants": "#2c3e50",
+    "hat_style": "cap",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everyone lives in a single giant tower and at age ten you take the floor test.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "GIANT",
+    "TOWER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "You see, Bree's on the Garden floor so she grows THREE giant pumpkins every single morning.",
+   "delivery": "excited, building up",
+   "emph": [
+    "THREE",
+    "PUMPKINS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "look": {
+       "shirt": "#e74c3c",
+       "pants": "#7f8c8d",
+       "hat_style": "chef",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "level": 3
+    }
+   ],
+   "badge": {
+    "label": "FLOOR LVL",
+    "value": "3"
+   }
+  },
+  {
+   "text": "And Jeb's on the Strong floor so he carries FOUR heavy steel beams across the hallway.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FOUR",
+    "STEEL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "neutral",
+      "prop": "rock",
+      "prop_n": 4,
+      "look": {
+       "shirt": "#27ae60",
+       "pants": "#2c3e50",
+       "hat_style": "cap",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 2
+     },
+     "crowd": {
+      "count": 1,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": [],
+     "level": 2
+    }
+   ],
+   "badge": {
+    "label": "FLOOR LVL",
+    "value": "2"
+   }
+  },
+  {
+   "text": "And there is only one rule.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "ONE",
+    "RULE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "sign",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "But here's the weird part.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "WEIRD",
+    "PART"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "shock",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 3,
+      "action": "talk",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [],
+     "level": 4
+    }
+   ]
+  },
+  {
+   "text": "Nobody is allowed to cross floor boundaries or touch another floor's tools.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "NOT",
+    "ALLOWED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "angry",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 5
+    }
+   ]
+  },
+  {
+   "text": "When I took the test, I was too good at everything so the machine broke down.",
+   "delivery": "smug and proud",
+   "emph": [
+    "GOOD",
+    "EVERYTHING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "grin",
+      "prop": "book",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "FLOOR LVL",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Now everyone calls me the Stair Kid and grandma always says boots are made for walking.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "STAIR",
+    "KID"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 2,
+      "action": "laugh",
+      "expr": "smug",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [],
+     "level": 6
+    }
+   ]
+  },
+  {
+   "text": "Until a blocked water pipe flooded the middle levels and nobody could fix it.",
+   "delivery": "shocked",
+   "emph": [
+    "BLOCKED",
+    "WATER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "shock",
+      "wealth": 8,
+      "cond": "wet"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [
+      "rain"
+     ],
+     "level": 4
+    }
+   ]
+  },
+  {
+   "text": "The strong ones tried to lift the jam. It failed.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FAILED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "angry",
+      "prop": "rock",
+      "look": {
+       "shirt": "#27ae60",
+       "pants": "#2c3e50",
+       "hat_style": "cap",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 2
+     },
+     "crowd": {
+      "count": 2,
+      "action": "facepalm",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 2
+    }
+   ]
+  },
+  {
+   "text": "The garden ones tried to grow around it. It failed.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FAILED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "flower",
+      "look": {
+       "shirt": "#e74c3c",
+       "pants": "#7f8c8d",
+       "hat_style": "chef",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 2,
+      "action": "shrug",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "The counter ones tried to calculate the leak. It failed.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FAILED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "angry",
+      "prop": "book",
+      "look": {
+       "shirt": "#3498db",
+       "pants": "#2c3e50",
+       "hat_style": "none",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 5
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 5
+    }
+   ]
+  },
+  {
+   "text": "Then I realized having no floor means I belong to every single floor at once.",
+   "delivery": "excited, building up",
+   "emph": [
+    "EVERY",
+    "FLOOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "happy",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "level": 4
+    }
+   ]
+  },
+  {
+   "text": "Up, up, up.",
+   "delivery": "excited, building up",
+   "emph": [
+    "UP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "grin",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Crack!",
+   "delivery": "shocked",
+   "emph": [
+    "CRACK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "shock",
+      "prop": "rock",
+      "wealth": 8,
+      "cond": "wet"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "level": 4
+    }
+   ]
+  },
+  {
+   "text": "Silence.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "SILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [],
+     "level": 4
+    }
+   ]
+  },
+  {
+   "text": "Nobody was punished and Bree handed me her three giant pumpkins to celebrate.",
+   "delivery": "smug and proud",
+   "emph": [
+    "THREE",
+    "PUMPKINS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "confetti"
+     ],
+     "level": 3,
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#e74c3c",
+        "pants": "#7f8c8d",
+        "hat_style": "chef",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person",
+       "wealth": 3
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "Now I run all eight floors without stopping.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EIGHT",
+    "FLOORS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "grin",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 4,
+      "action": "wave",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "FLOOR LVL",
+    "value": "8"
+   }
+  },
+  {
+   "text": "Grandma's boots really walk.",
+   "delivery": "smug and proud",
+   "emph": [
+    "BOOTS",
+    "WALK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  }
+ ],
+ "structure": "world",
+ "id": "2026-12-15-1",
+ "theme": "this town is one building and every floor is a faction with one job; the narrator fits none (or all) of them",
+ "model": "gemini-flash-lite-latest",
+ "layout": "full"
+}

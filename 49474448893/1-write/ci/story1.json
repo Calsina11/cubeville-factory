@@ -1,0 +1,642 @@
+{
+ "rule": "in this town every deal must be sealed with a handshake",
+ "names": [
+  "arthur",
+  "brenda",
+  "carl"
+ ],
+ "headline": "THEY CANNOT TOUCH ME",
+ "youtube_title": "In this town my hands are too sweaty \ud83e\udd1d",
+ "description": "Twelve years of dry bread because my palms refuse to cooperate. Would you survive?\n\n#shorts #inthistown #handshake #deals #bread #sweaty #town #comedy #storytime #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#handshake",
+  "#deals",
+  "#bread",
+  "#sweaty",
+  "#town",
+  "#comedy",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What would break you first: dry bread or zero deals? \ud83d\udc47",
+ "share_line": "Send this to your friend with the clammiest hands \ud83d\udc80",
+ "tags": [
+  "handshake",
+  "deals",
+  "bread",
+  "town",
+  "story",
+  "shorts",
+  "in this town",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "arthur": {
+   "kind": "person",
+   "look": {
+    "shirt": "#4A90E2",
+    "pants": "#2C3E50",
+    "hat_style": "cap",
+    "hat": "#E74C3C",
+    "hair": "#333333",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "brenda": {
+   "kind": "person",
+   "look": {
+    "shirt": "#E67E22",
+    "pants": "#7F8C8D",
+    "hat_style": "hair",
+    "hair": "#D35400",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "carl": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#27AE60",
+    "pants": "#34495E",
+    "hat_style": "beanie",
+    "hat": "#F1C40F",
+    "hair": "#BDC3C7",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody seals every deal with a handshake.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYDEAL",
+    "HANDSHAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "prop": "money",
+       "look": {
+        "shirt": "#4A90E2",
+        "pants": "#2C3E50",
+        "hat_style": "cap",
+        "hat": "#E74C3C",
+        "hair": "#333333",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "shake"
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Arthur shakes hands for three thousand loaves.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "THREETHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "look": {
+       "shirt": "#4A90E2",
+       "pants": "#2C3E50",
+       "hat_style": "cap",
+       "hat": "#E74C3C",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "scared",
+       "narrator": true
+      }
+     ],
+     "interact": "shake"
+    }
+   ],
+   "badge": {
+    "label": "DEALS",
+    "value": "3,000"
+   }
+  },
+  {
+   "text": "Brenda shakes hands for fifty cars.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIFTYCARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "look": {
+       "shirt": "#E67E22",
+       "pants": "#7F8C8D",
+       "hat_style": "hair",
+       "hair": "#D35400",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "CARS",
+    "value": "50"
+   }
+  },
+  {
+   "text": "Carl shakes hands for one million bricks.",
+   "delivery": "excited, building up",
+   "emph": [
+    "ONEMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "prop": "rock",
+      "look": {
+       "shirt": "#27AE60",
+       "pants": "#34495E",
+       "hat_style": "beanie",
+       "hat": "#F1C40F",
+       "hair": "#BDC3C7",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "jump",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "BRICKS",
+    "value": "1,000,000"
+   }
+  },
+  {
+   "text": "Twelve years. Zero handshakes.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "TWELVEYEARS",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "YEARS",
+    "value": "12"
+   }
+  },
+  {
+   "text": "My palms are too wet.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TOOWET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "scared",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I built a towel suit.",
+   "delivery": "smug and proud",
+   "emph": [
+    "TOWELSUIT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "grin",
+      "prop": "bag"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Dry. Wipe. Squeeze.",
+   "delivery": "excited, building up",
+   "emph": [
+    "DRY",
+    "WIPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "happy",
+      "prop": "bag"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The annual Deal Festival arrived.",
+   "delivery": "excited, building up",
+   "emph": [
+    "DEALFESTIVAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Arthur stepped up first.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ARTHUR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "smug",
+       "look": {
+        "shirt": "#4A90E2",
+        "pants": "#2C3E50",
+        "hat_style": "cap",
+        "hat": "#E74C3C",
+        "hair": "#333333",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "shake"
+    }
+   ]
+  },
+  {
+   "text": "Five hundred loaves.",
+   "delivery": "shocked",
+   "emph": [
+    "FIVEHUNDRED"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "LOAVES",
+    "value": "500"
+   }
+  },
+  {
+   "text": "My palms held.",
+   "delivery": "smug and proud",
+   "emph": [
+    "PALMSHELD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Twelve years of dry bread.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "TWELVEYEARS",
+    "DRYBREAD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "YEARS",
+    "value": "12"
+   }
+  },
+  {
+   "text": "Soggy handshake.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "SOGGYHANDSHAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "rain"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "scared",
+       "look": {
+        "shirt": "#4A90E2",
+        "pants": "#2C3E50",
+        "hat_style": "cap",
+        "hat": "#E74C3C",
+        "hair": "#333333",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "shake"
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-15-1",
+ "theme": "in this town every deal, even buying bread, must be sealed with a handshake",
+ "model": "gemini-flash-lite-latest"
+}

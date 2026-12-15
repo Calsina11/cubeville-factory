@@ -34,6 +34,37 @@ KINDS = {"person": (1.0, ()), "kid": (0.66, ()), "elder": (0.93, ("glasses",)), 
 NARROW_OK = ("idle", "sit", "clap", "phone", "nod", "think", "eat", "drink", "cry", "facepalm", "wave", "stare")
 
 
+GIVE_PROPS = tuple(k for k in PROP_KINDS if k not in ("crown", "sunglasses", "headphones", "umbrella", "sign", "broom", "rod", "bigfish", "shark"))
+
+
+def _key_hidden(root, hidden_from, hidden_until, frames):
+    """Key render/viewport visibility of every mesh under a prop root: hidden on frames < hidden_until and >= hidden_from."""
+    for o in [root] + list(root.children_recursive):
+        if o.type != 'MESH': continue
+        for f in sorted({1, max(1, min(frames, hidden_until)), max(1, min(frames, hidden_from))}):
+            h = f < hidden_until or f >= hidden_from
+            o.hide_render = h; o.hide_viewport = h
+            o.keyframe_insert("hide_render", frame=f); o.keyframe_insert("hide_viewport", frame=f)
+
+
+def hand_over(src, dst, t_swap, frames, fps):
+    """Hand-over of a prop between two characters: `src` (giver's copy) is visible until the swap frame, `dst` (receiver's
+    copy) from then on. At the swap the receiver's copy starts exactly where the giver's was and glides into his grip over
+    4 frames, so the object never jumps between the two hands."""
+    if src is None or dst is None: return
+    fs = 1 + int(round(t_swap * fps))
+    if fs <= 1: _key_hidden(src, 1, 10 ** 6, frames); return                  # later camera angle: already handed over
+    if fs > frames: _key_hidden(dst, 1, 10 ** 6, frames); return              # the shot ends before the hand-over
+    _key_hidden(src, fs, 0, frames); _key_hidden(dst, 10 ** 6, fs, frames)
+    sc = bpy.context.scene; sc.frame_set(fs); bpy.context.view_layer.update()
+    loc0, rot0 = dst.location.copy(), dst.rotation_euler.copy()
+    dst.matrix_world = src.matrix_world.copy(); bpy.context.view_layer.update()
+    dst.keyframe_insert("location", frame=fs); dst.keyframe_insert("rotation_euler", frame=fs)
+    dst.location = loc0; dst.rotation_euler = rot0
+    dst.keyframe_insert("location", frame=min(frames, fs + 4)); dst.keyframe_insert("rotation_euler", frame=min(frames, fs + 4))
+    sc.frame_set(1)
+
+
 def npc_look(rnd, hats="random", festive=False):
     shirt = rnd.choice(SHIRTS); accent = rnd.choice([c for c in SHIRTS if c != shirt])
     pk = rnd.choice(PATTERNS + (["knit", "knit"] if festive else []))
@@ -199,7 +230,10 @@ def build_shot(spec):
     if act in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall"): act2 = None
     # ---------------- two-character interaction ("interact": highfive | shake with the first "with" character): the pair turn to
     # each other (3/4 to camera, upstage hands) and the companion is placed so that both hands meet at full reach
-    inter = spec.get("interact") if spec.get("interact") in AC.CONTACT else None; inter_c = None
+    inter = spec.get("interact") if spec.get("interact") in AC.CONTACT and spec.get("interact") not in AC.GIVE_PAIR.values() else None; inter_c = None
+    gprop = None
+    if inter in AC.GIVE_PAIR:       # hand-over: the object travels from the hero's active hand to the partner's (small hand props only)
+        gprop = hprop if hprop in GIVE_PROPS else "gift"
     wl0 = [x for x in (spec.get("with") or []) if isinstance(x, dict)]
     if inter and wl0 and not travel and not seated and not ots_turn and act not in ("sleep", "swim", "pushup", "fall", "sit", "study"):
         k0 = wl0[0].get("kind") if wl0[0].get("kind") in KINDS else "person"; hk0 = hs.get("kind") if hs.get("kind") in KINDS else "person"
@@ -208,14 +242,14 @@ def build_shot(spec):
             PHI = math.pi / 2 - 0.5
             def _w(v, yaw): return (v[0] * math.cos(yaw) - v[1] * math.sin(yaw), v[0] * math.sin(yaw) + v[1] * math.cos(yaw), v[2])
             gx, gy = AC.CONTACT_GAP[inter]
-            fi = AC.footprint(inter, tight=True)
+            fi = AC.footprint(inter, tight=True, prop=gprop)
             for sd, ox, oy in [(sd, sd * k, ky) for (k, ky) in ((0.0, 0.0), (-1.2, 0.0), (-2.3, 0.0), (1.0, 0.0), (-1.2, 1.0), (-3.4, 0.0), (0.0, 1.2)) for sd in rnd.sample((1, -1), 2)]:
                 yh, yc = sd * PHI, -sd * PHI; mh, mc = sd < 0, sd > 0
                 hx, hy = H[0] + ox, H[1] + oy
                 wh = _w(AC.contact_hand(inter, mh, s_h), yh); wc = _w(AC.contact_hand(inter, mc, s_c), yc)
                 cx, cy = hx + wh[0] + sd * gx - wc[0], hy + wh[1] + gy - wc[1]
                 if W.free(hx, hy, hz, yh, fi) and W.free(cx, cy, hz, yc, tuple(v * max(0.75, s_c) for v in fi)):
-                    act = inter; act2 = None; hero_yaw = yh; hprop = None; H = (hx, hy, hz)
+                    act = inter; act2 = None; hero_yaw = yh; hprop = gprop; H = (hx, hy, hz)
                     inter_c = dict(pos=(cx, cy, hz), yaw=yc, mirror=mc, hmirror=mh, kind=k0); break
         if inter_c is None: info["notes"].append(f"{inter}: no room")
     info["interact"] = inter if inter_c else None
@@ -251,7 +285,7 @@ def build_shot(spec):
             if j == 0 and inter_c:
                 ft = tuple(v * max(0.75, KINDS[inter_c["kind"]][0]) for v in AC.footprint(inter, tight=True))
                 W.add("with0", inter_c["pos"][0], inter_c["pos"][1], hz, inter_c["yaw"], ft)
-                comps.append(dict(pos=inter_c["pos"], yaw=inter_c["yaw"], action=inter, prop=None, kind=inter_c["kind"], spec=w, mirror=inter_c["mirror"])); continue
+                comps.append(dict(pos=inter_c["pos"], yaw=inter_c["yaw"], action=AC.GIVE_PAIR.get(inter, inter), prop=None, kind=inter_c["kind"], spec=w, mirror=inter_c["mirror"])); continue
             wa = w.get("action") if w.get("action") in AC.POSES and w.get("action") not in AC.TRAVEL + ("sleep", "swim", "pushup", "fall", "sit", "study", "spin") else "idle"
             wp = w.get("prop") if w.get("prop") in PROP_KINDS else None
             wk = w.get("kind") if w.get("kind") in KINDS else "person"
@@ -382,6 +416,7 @@ def build_shot(spec):
     pr = hs.get("prop") if not inter_c else None
     if act == "lift" and not pr: barbell(hero)
     elif pr in PROP_KINDS: prop(pr, hero)
+    give_from = prop(gprop, hero, side="L" if inter_c["hmirror"] else "R") if (inter_c and gprop) else None
 
     chars = {"hero": hero["root"]}; allow_map = {"hero": allow}
     # ---------------- companions animation (they pop in one after another, look at the hero and at the camera)
@@ -412,6 +447,8 @@ def build_shot(spec):
                        appear=(0.1 + 0.2 * j) if spec.get("with_in", True) and frames > 14 else None)
         key_faces(r, AC.face_track(w.get("expr", "happy"), 1, frames, fps, seed=seed * 5 + j, expr2=w.get("expr2"), talk=c["action"] == "talk"), 1, frames)
         if c["prop"]: prop(c["prop"], r)
+        if give_from is not None and j == 0:
+            hand_over(give_from, prop(gprop, r, side="L" if c.get("mirror") else "R"), AC.CONTACT_T + 0.06 - float(spec.get("act_t", 0.0)), frames, fps)
         chars[f"with{j}"] = r["root"]; allow_map[f"with{j}"] = set()
 
     # ---------------- crowd animation

@@ -1,0 +1,14 @@
+[render] shard 3/4: 8 shots, 405 frames on INTEL(R) XEON(R) PLATINUM 8573C x4
+[render] s005 park/closeup 45f in 227s
+[render] s007 city/closeup 49f in 318s
+[render] s008 kitchen/wide 47f in 248s
+[render] s010 bedroom/medium 36f in 146s
+[render] s013 shop/profile 46f in 185s
+[render] s022 stage/closeup 70f in 408s
+[render] s027 shop/wide 70f in 252s
+[render] s030 kitchen/medium 42f in 238s
+[render] shard 3/4: 4.99 s/frame
+
+real	33m41.712s
+user	132m6.174s
+sys	0m28.615s

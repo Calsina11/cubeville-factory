@@ -374,7 +374,7 @@ def a_swim(c, t):
 # hand of one touches the active hand of the other (see director: hand matching with hand_local()). The active hand is
 # always the pose's aR; the director mirrors the character whose upstage hand is the left one.
 CONTACT_T = 0.34
-CONTACT_GAP = {"highfive": (0.74, 0.0), "shake": (0.3, 0.8)}     # hand-centre offset at contact: along the pair (palm to palm) / across it (side by side)
+CONTACT_GAP = {"highfive": (0.76, 0.0), "shake": (0.3, 0.8)}     # hand-centre offset at contact: along the pair (palm to palm) / across it (side by side)
 CONTACT = {"highfive": dict(aR=(1.75, 0.12, 0.0), lean=0.11), "shake": dict(aR=(1.0, 0.1, 0.0), lean=0.07)}
 
 
@@ -382,11 +382,11 @@ def a_highfive(c, t):
     k = CONTACT["highfive"]; th = k["aR"][0]
     reach = ease_out((t - 0.08) / 0.24)                    # arm swings up-forward, no overshoot (the other hand is right there)
     wind = -0.35 * math.sin(math.pi * clamp((t - 0.0) / 0.1)) if t < 0.1 else 0.0      # tiny pull-back first = anticipation
-    hit = bell(t, CONTACT_T, 0.05)                         # the slap: both lean in for a beat (only then do the hands touch)
-    down = smooth((t - 0.46) / 0.3)                        # quick slap: the arm comes straight back down and the happy bounce takes over
+    hit = smooth((t - CONTACT_T + 0.08) / 0.07) * (1 - smooth((t - CONTACT_T - 0.14) / 0.07))   # the slap: both lean in and HOLD ~6 frames (a quick touch does not read)
+    down = smooth((t - 0.52) / 0.3)                        # quick slap: the arm comes straight back down and the happy bounce takes over
     a = (th * reach + wind) * (1 - down) + 0.05 * down
     u = c.cyc(t) * 2.2; b = max(0.0, math.sin(u * math.pi)) * smooth((t - 0.62) / 0.2)
-    return dict(hz=-0.06 * hit + 0.05 * b, dz=0.12 * c.amp * b, lean=0.06 * reach * (1 - down) + 0.05 * hit, sq=1 - 0.05 * hit + 0.03 * b,
+    return dict(hz=-0.06 * hit + 0.05 * b, dz=0.12 * c.amp * b, lean=0.06 * reach * (1 - down) + 0.046 * hit, sq=1 - 0.05 * hit + 0.03 * b,
                 aR=(a, k["aR"][1] * (1 - down) + 0.06, 0.0), aL=(0.15 + 0.25 * down * b, 0.1 + 0.15 * b, 0.0),
                 neck=(-0.05 * reach * (1 - down) + 0.08 * hit, 0.0, 0.0), roll=-0.03 * hit, loose=0.15)
 

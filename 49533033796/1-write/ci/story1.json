@@ -1,0 +1,1159 @@
+{
+ "rule": "In this town, your boss must high-five you for every finished task.",
+ "names": [
+  "Leo",
+  "Maya",
+  "Samir",
+  "Mayor Holt",
+  "Boss Hank"
+ ],
+ "headline": "FIVE HUNDRED MILLION HIGH FIVES",
+ "youtube_title": "In this town your boss must high-five every task \u270b",
+ "description": "Every finished task requires a mandatory high-five from the boss. Here is what happens when you run a system test with half a billion tasks.\n\n#shorts #inthistown #officelife #relatable #workplace #absurd #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#officelife",
+  "#relatable",
+  "#workplace",
+  "#absurd",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which employee are you: the one-word email sender or the coffee cup launcher? \ud83d\udc47",
+ "share_line": "Send this to your coworker who finishes one task and expects a trophy \ud83d\udcbc",
+ "tags": [
+  "in this town",
+  "office comedy",
+  "relatable shorts",
+  "viral story",
+  "deadpan humor",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "boss_hank": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2c3e50",
+    "pants": "#1a252f",
+    "hat_style": "tophat",
+    "hat": "#111111",
+    "hair": "#7f8c8d",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "leo": {
+   "kind": "person",
+   "look": {
+    "shirt": "#e74c3c",
+    "pants": "#7f8c8d",
+    "hat_style": "none",
+    "hair": "#d35400",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "maya": {
+   "kind": "person",
+   "look": {
+    "shirt": "#9b59b6",
+    "pants": "#34495e",
+    "hat_style": "none",
+    "hair": "#f1c40f",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "samir": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2ecc71",
+    "pants": "#34495e",
+    "hat_style": "none",
+    "hair": "#2c3e50",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor_holt": {
+   "kind": "person",
+   "look": {
+    "shirt": "#f39c12",
+    "pants": "#2c3e50",
+    "hat_style": "tophat",
+    "hat": "#f39c12",
+    "hair": "#ecf0f1",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, your boss must high-five you for every finished task.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "HIGHFIVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "huss",
+       "expr": "happy",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every worker in this office has swollen palms... except me.",
+   "delivery": "smug and proud",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cry",
+      "expr": "squeeze",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Leo typed a single word and got a loud palm slap.",
+   "delivery": "deadpan explanation",
+   "emph": [
+    "SINGLEWORD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "grin",
+      "look": {
+       "shirt": "#e74c3c",
+       "pants": "#7f8c8d",
+       "hat_style": "none",
+       "hair": "#d35400",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "clap",
+       "expr": "happy",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Maya saved an empty file and got two high-fives in a row.",
+   "delivery": "building absurdity",
+   "emph": [
+    "TWOHIGHFIVES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "laugh",
+      "look": {
+       "shirt": "#9b59b6",
+       "pants": "#34495e",
+       "hat_style": "none",
+       "hair": "#f1c40f",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "with": [
+      {
+       "action": "huss",
+       "expr": "happy",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Samir moved his coffee cup three inches and lost his keyboard.",
+   "delivery": "escalating silly visual",
+   "emph": [
+    "COFFEECUP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "shock",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#2ecc71",
+       "pants": "#34495e",
+       "hat_style": "none",
+       "hair": "#2c3e50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "with": [
+      {
+       "action": "stomp",
+       "expr": "angry",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The employee handbook ranks high-fives from gentle tap to sonic boom.",
+   "delivery": "official serious tone",
+   "emph": [
+    "SONICBOOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "calm",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Holt sends daily ice packs to every cubicle at noon.",
+   "delivery": "deadpan fact",
+   "emph": [
+    "ICEPACKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "box",
+      "look": {
+       "shirt": "#f39c12",
+       "pants": "#2c3e50",
+       "hat_style": "tophat",
+       "hat": "#f39c12",
+       "hair": "#ecf0f1",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I sat at my desk, completely locked in.",
+   "delivery": "focused internet slang",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Boss Hank handed me a black flash drive.",
+   "delivery": "setting up the conflict",
+   "emph": [
+    "FLASHDRIVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "talk",
+       "expr": "calm",
+       "prop": "box",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He asked me to run the ultimate system test.",
+   "delivery": "dramatic reveal",
+   "emph": [
+    "SYSTEMTEST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "point",
+       "expr": "smug",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The file contained five hundred million tiny micro-tasks.",
+   "delivery": "suspenseful count",
+   "emph": [
+    "MICROTASKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I opened my laptop and pressed enter.",
+   "delivery": "simple action",
+   "emph": [
+    "ENTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The whole screen turned bright green.",
+   "delivery": "instant outcome",
+   "emph": [
+    "BRIGHTGREEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Five hundred million tasks finished at once.",
+   "delivery": "peak escalation",
+   "emph": [
+    "ATONCE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "TASKS DONE",
+    "value": "500,000,000"
+   }
+  },
+  {
+   "text": "Boss Hank stared at the computer monitor and gasped.",
+   "delivery": "dramatic shock",
+   "emph": [
+    "GASPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "look": {
+       "shirt": "#2c3e50",
+       "pants": "#1a252f",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#7f8c8d",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The law demanded five hundred million high-fives right now.",
+   "delivery": "panicked realization",
+   "emph": [
+    "RIGHTNOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "look": {
+       "shirt": "#2c3e50",
+       "pants": "#1a252f",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#7f8c8d",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "point",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He unbuttoned his vest and rolled his sleeves up.",
+   "delivery": "preparing for battle",
+   "emph": [
+    "SLEEVESUP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "angry",
+      "look": {
+       "shirt": "#2c3e50",
+       "pants": "#1a252f",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#7f8c8d",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He backed up twenty yards into the hallway.",
+   "delivery": "building up wind-up",
+   "emph": [
+    "TWENTYYARDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#2c3e50",
+       "pants": "#1a252f",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#7f8c8d",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everyone in the office put on ear protection.",
+   "delivery": "tense anticipation",
+   "emph": [
+    "EARPROTECTION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "look": {
+       "shirt": "#2ecc71",
+       "pants": "#34495e",
+       "hat_style": "none",
+       "hair": "#2c3e50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "scared",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "scared",
+       "expr": "scared",
+       "look": {
+        "shirt": "#e74c3c",
+        "pants": "#7f8c8d",
+        "hat_style": "none",
+        "hair": "#d35400",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Boss Hank sprinted down the carpet at full speed.",
+   "delivery": "fast excitement",
+   "emph": [
+    "FULLSPEED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "angry",
+      "look": {
+       "shirt": "#2c3e50",
+       "pants": "#1a252f",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#7f8c8d",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He launched himself straight over my desk keyboard.",
+   "delivery": "action movie momentum",
+   "emph": [
+    "LAUNCHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "angry",
+      "look": {
+       "shirt": "#2c3e50",
+       "pants": "#1a252f",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#7f8c8d",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He swung his right arm like a baseball bat.",
+   "delivery": "maximum dramatic tension",
+   "emph": [
+    "BASEBALLBAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "angry",
+      "look": {
+       "shirt": "#2c3e50",
+       "pants": "#1a252f",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#7f8c8d",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He missed.",
+   "delivery": "whispering deadpan",
+   "emph": [
+    "MISSED"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "calm",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "shock",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He high-fived my coffee cup across the breakroom.",
+   "delivery": "callback comedic payoff",
+   "emph": [
+    "COFFEECUP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "neutral",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "exclaim"
+     ],
+     "with": [
+      {
+       "action": "point",
+       "expr": "shock",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The cup landed cleanly in the sink.",
+   "delivery": "neat clean summary",
+   "emph": [
+    "INTHESINK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My desk was declared a high-five free zone.",
+   "delivery": "calm resolution",
+   "emph": [
+    "FREEZONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Now Boss Hank just gives me a calm handshake.",
+   "delivery": "deadpan, final undercut",
+   "emph": [
+    "HANDSHAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "nod",
+       "expr": "calm",
+       "look": {
+        "shirt": "#2c3e50",
+        "pants": "#1a252f",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7f8c8d",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "absurd",
+ "id": "2026-12-15-1",
+ "theme": "in this town your boss must high-five every employee who finishes a task, even the ones sitting at their desks",
+ "model": "gemini-3.6-flash"
+}

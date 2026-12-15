@@ -1,0 +1,1174 @@
+{
+ "rule": "everybody poses for a side-hug photo every time they meet a friend",
+ "names": [
+  "Leo",
+  "Maya",
+  "Grandma Nora",
+  "Mayor Otis"
+ ],
+ "headline": "ZERO HUGS ALLOWED",
+ "youtube_title": "In this town, everybody must pose for a side-hug photo \ud83d\udcf8",
+ "description": "Everyone takes thousands of side-hug photos every day, but I have zero friends. Watch what happens when the mayor forces me onto stage!\n\n#shorts #inthistown #inhistown #sidehug #aura #nonchalant #funny #storytime #animation #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#inhistown",
+  "#sidehug",
+  "#aura",
+  "#nonchalant",
+  "#funny",
+  "#storytime",
+  "#animation",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which side-hug score would you get: 0 photos or 9,000 photos? \ud83d\udc47",
+ "share_line": "Send this to a friend who always insists on taking photos \ud83d\udcf8",
+ "tags": [
+  "in this town",
+  "sidehug",
+  "deadpan",
+  "funny shorts",
+  "storytime",
+  "shorts",
+  "animation",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "leo": {
+   "kind": "person",
+   "look": {
+    "shirt": "#3498db",
+    "pants": "#2c3e50",
+    "hat_style": "cap",
+    "hat": "#e74c3c",
+    "hair": "#2c3e50",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "maya": {
+   "kind": "person",
+   "look": {
+    "shirt": "#e67e22",
+    "pants": "#f1c40f",
+    "hat_style": "hair",
+    "hat": "#000000",
+    "hair": "#d35400",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "grandma_nora": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#9b59b6",
+    "pants": "#8e44ad",
+    "hat_style": "none",
+    "hat": "#000000",
+    "hair": "#ecf0f1",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor_otis": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2ecc71",
+    "pants": "#27ae60",
+    "hat_style": "tophat",
+    "hat": "#16a085",
+    "hair": "#95a5a6",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody poses for a side-hug photo every time they meet a friend.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "SIDEHUG",
+    "FRIEND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "phone",
+      "look": {
+       "shirt": "#3498db",
+       "pants": "#2c3e50",
+       "hat_style": "cap",
+       "hat": "#e74c3c",
+       "hair": "#2c3e50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#e67e22",
+        "pants": "#f1c40f",
+        "hat_style": "hair",
+        "hat": "#000000",
+        "hair": "#d35400",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "At the cafe, Leo and Maya hit fifty side-hugs before ordering tea.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIFTY",
+    "TEA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "prop": "phone",
+      "look": {
+       "shirt": "#3498db",
+       "pants": "#2c3e50",
+       "hat_style": "cap",
+       "hat": "#e74c3c",
+       "hair": "#2c3e50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "sit",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "right",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#e67e22",
+        "pants": "#f1c40f",
+        "hat_style": "hair",
+        "hat": "#000000",
+        "hair": "#d35400",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ],
+   "badge": {
+    "label": "POSES",
+    "value": "50"
+   }
+  },
+  {
+   "text": "In the park, Grandma Nora locked in forty-eight straight hours at her family reunion.",
+   "delivery": "excited, building up",
+   "emph": [
+    "FORTYEIGHT",
+    "REUNION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "laugh",
+      "expr": "happy",
+      "look": {
+       "shirt": "#9b59b6",
+       "pants": "#8e44ad",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#ecf0f1",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "grin",
+       "look": {
+        "shirt": "#3498db",
+        "pants": "#2c3e50",
+        "hat_style": "cap",
+        "hat": "#e74c3c",
+        "hair": "#2c3e50",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ],
+   "badge": {
+    "label": "HUG HOURS",
+    "value": "48"
+   }
+  },
+  {
+   "text": "Mayor Otis even stopped traffic on stage to pose with Pickles the cat.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TRAFFIC",
+    "CAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "prop": "cat",
+      "look": {
+       "shirt": "#2ecc71",
+       "pants": "#27ae60",
+       "hat_style": "tophat",
+       "hat": "#16a085",
+       "hair": "#95a5a6",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I have exactly zero friends.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "ZERO",
+    "FRIENDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "FRIENDS",
+    "value": "0"
+   }
+  },
+  {
+   "text": "So my side-hug total is stuck at zero.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "STUCK",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My hands stay strictly locked in my pockets.",
+   "delivery": "smug and proud",
+   "emph": [
+    "STRICTLY",
+    "POCKETS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then the town council upgraded the rule.",
+   "delivery": "excited, building up",
+   "emph": [
+    "UPGRADED",
+    "RULE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "prop": "microphone",
+      "look": {
+       "shirt": "#2ecc71",
+       "pants": "#27ae60",
+       "hat_style": "tophat",
+       "hat": "#16a085",
+       "hair": "#95a5a6",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Anyone taking fewer than ten side-hug photos a day gets fined.",
+   "delivery": "shocked",
+   "emph": [
+    "TEN",
+    "FINED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "By noon, the main street was one gigantic photo queue.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "NOON",
+    "QUEUE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "huss",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The locals snapped five thousand side-hugs in a single hour.",
+   "delivery": "excited, building up",
+   "emph": [
+    "FIVETHOUSAND",
+    "HOUR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "prop": "phone",
+      "look": {
+       "shirt": "#3498db",
+       "pants": "#2c3e50",
+       "hat_style": "cap",
+       "hat": "#e74c3c",
+       "hair": "#2c3e50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#e67e22",
+        "pants": "#f1c40f",
+        "hat_style": "hair",
+        "hat": "#000000",
+        "hair": "#d35400",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ],
+   "badge": {
+    "label": "SIDEHUGS",
+    "value": "5,000"
+   }
+  },
+  {
+   "text": "Mayor Otis caught me sitting alone in the park.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "CAUGHT",
+    "ALONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "look": {
+       "shirt": "#2ecc71",
+       "pants": "#27ae60",
+       "hat_style": "tophat",
+       "hat": "#16a085",
+       "hair": "#95a5a6",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "scared",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He dragged me to the stage for a mandatory photo.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "DRAGGED",
+    "STAGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "look": {
+       "shirt": "#2ecc71",
+       "pants": "#27ae60",
+       "hat_style": "tophat",
+       "hat": "#16a085",
+       "hair": "#95a5a6",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He threw his arm around me for the grand side-hug.",
+   "delivery": "excited, building up",
+   "emph": [
+    "ARM",
+    "GRAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "grin",
+       "prop": "phone",
+       "look": {
+        "shirt": "#2ecc71",
+        "pants": "#27ae60",
+        "hat_style": "tophat",
+        "hat": "#16a085",
+        "hair": "#95a5a6",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  },
+  {
+   "text": "I completely froze.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "COMPLETELY",
+    "FROZE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "shock",
+       "look": {
+        "shirt": "#2ecc71",
+        "pants": "#27ae60",
+        "hat_style": "tophat",
+        "hat": "#16a085",
+        "hair": "#95a5a6",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My elbow twitched.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "ELBOW",
+    "TWITCHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I accidentally knocked Mayor Otis off the platform into Pickles the cat.",
+   "delivery": "shocked",
+   "emph": [
+    "KNOCKED",
+    "CAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "shock",
+       "prop": "cat",
+       "look": {
+        "shirt": "#2ecc71",
+        "pants": "#27ae60",
+        "hat_style": "tophat",
+        "hat": "#16a085",
+        "hair": "#95a5a6",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor gasped.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "MAYOR",
+    "GASPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "look": {
+       "shirt": "#2ecc71",
+       "pants": "#27ae60",
+       "hat_style": "tophat",
+       "hat": "#16a085",
+       "hair": "#95a5a6",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The whole street went silent.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "STREET",
+    "SILENT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then Leo yelled that my nonchalant pose was pure aura.",
+   "delivery": "excited, building up",
+   "emph": [
+    "NONCHALANT",
+    "AURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "look": {
+       "shirt": "#3498db",
+       "pants": "#2c3e50",
+       "hat_style": "cap",
+       "hat": "#e74c3c",
+       "hair": "#2c3e50",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Suddenly everyone wanted a picture with the zero-hug guy.",
+   "delivery": "smug and proud",
+   "emph": [
+    "EVERYONE",
+    "PICTURE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Grandma Nora pushed to the front to grab a selfie with me.",
+   "delivery": "excited, building up",
+   "emph": [
+    "FRONT",
+    "SELFIE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "prop": "phone",
+       "look": {
+        "shirt": "#9b59b6",
+        "pants": "#8e44ad",
+        "hat_style": "none",
+        "hat": "#000000",
+        "hair": "#ecf0f1",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  },
+  {
+   "text": "Even Pickles the cat sat on my shoe for a photo.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "PICKLES",
+    "SHOE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "cat"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I took nine thousand side-hug photos before sunset.",
+   "delivery": "smug and proud",
+   "emph": [
+    "NINETHOUSAND",
+    "SUNSET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "sunset",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "prop": "phone"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#3498db",
+        "pants": "#2c3e50",
+        "hat_style": "cap",
+        "hat": "#e74c3c",
+        "hair": "#2c3e50",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ],
+   "badge": {
+    "label": "PHOTOS",
+    "value": "9,000"
+   }
+  },
+  {
+   "text": "Now, everybody poses for a side-hug photo every time they meet a friend.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODY",
+    "FRIEND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#2ecc71",
+        "pants": "#27ae60",
+        "hat_style": "tophat",
+        "hat": "#16a085",
+        "hair": "#95a5a6",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  }
+ ],
+ "structure": "loop",
+ "id": "2026-12-15-1",
+ "theme": "in this town, every time two friends meet they must pose for a photo with their arm around each other",
+ "model": "gemini-3.5-flash"
+}

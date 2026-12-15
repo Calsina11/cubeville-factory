@@ -370,7 +370,7 @@ def sanitize(st):
                 if it is None and hero["action"] in ("cheer", "clap", "laugh") and withs[0]["action"] in ("cheer", "clap", "laugh", "wave") \
                         and zlib.crc32(text.encode()) % 2 == 0: it = "highfive"      # two people celebrating together: half the time they slap hands
                 if it is None and hero.get("prop") not in (None, "crown", "sunglasses", "headphones", "umbrella", "sign", "broom", "rod", "bigfish", "shark") \
-                        and not re.search(r"\b(never|nobody|no one|refuses?|won'?t|doesn'?t|don'?t|can'?t)\b", text, re.I) and re.search(r"\b(give|gives|gave|giving|hands? (?:him|her|them|it|over)|handed|pays?|paid|delivers?|delivered)\b", text, re.I):
+                        and not re.search(r"\b(never|nobody|no one|refuses?|won'?t|doesn'?t|don'?t|can'?t)\b", text, re.I) and re.search(r"\b(give|gives|gave|giving|hands? (?:him|her|them|it|over|out)|handed|pays?|paid|delivers?|delivered)\b", text, re.I):
                     it = "give"      # the line says something changes hands and the hero is holding it: really hand it over
                 if it and hero["action"] not in ("sit", "study"): shot["interact"] = it
             shots.append(shot)

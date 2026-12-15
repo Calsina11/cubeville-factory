@@ -794,3 +794,45 @@ SETS = {
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office")
 OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city")
+
+
+# ---------------------------------------------------------------- mirrored layouts
+# Bernat (14-dic): "the same 4 frames with other colours". Half of the set seeds build the room mirrored left<->right
+# (bed, desk, counters, shelves swap sides), so the same set looks like a different place in another story.
+MIRROR_OK = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "office", "street", "park", "beach", "snow", "pool")
+
+
+def wants_mirror(set_name, seed):
+    return set_name in MIRROR_OK and (int(seed) // 7) % 2 == 1
+
+
+def mirror_set(B, A, new_objects):
+    """Reflect a freshly built set in x (before B.flush()). Geometry is truly mirrored (all pieces are plain colours or
+    object-space procedurals, no text); lights and other loose objects are reflected by S·M·S, so they keep their
+    handedness. The anchor dict A is rewritten in place. Returns A."""
+    from mathutils import Matrix
+    for vs, fs, mi in B.groups.values():
+        vs[:] = [(-v[0], v[1], v[2]) for v in vs]
+        fs[:] = [tuple(reversed(f)) for f in fs]          # keep normals pointing out after the reflection
+    B.obs[:] = [(-x1, -x0, y0, y1, z0, z1, tag) for (x0, x1, y0, y1, z0, z1, tag) in B.obs]
+    S = Matrix.Diagonal((-1.0, 1.0, 1.0, 1.0))
+    for o in new_objects:
+        if o.parent is None: o.matrix_world = S @ o.matrix_world @ S
+    P = lambda p: (-p[0],) + tuple(p[1:])
+    if A.get("hero"): A["hero"] = P(A["hero"])
+    if A.get("wide"): A["wide"] = P(A["wide"])
+    if A.get("clerk"): A["clerk"] = P(A["clerk"])
+    if A.get("spots"): A["spots"] = [P(p) for p in A["spots"]]
+    if A.get("zone"): A["zone"] = [(-x1, -x0, y0, y1, z) for (x0, x1, y0, y1, z) in A["zone"]]
+    for k in ("lanes", "swim"):
+        if A.get(k): A[k] = [(-x0, y0, -x1, y1) for (x0, y0, x1, y1) in A[k]]
+    if A.get("strolls"): A["strolls"] = [(y, -x1, -x0, z) for (y, x0, x1, z) in A["strolls"]]
+    if A.get("bounds"):
+        x0, x1, y0, y1, z1 = A["bounds"]; A["bounds"] = (-x1, -x0, y0, y1, z1)
+    seat = lambda s: (-s[0], s[1], s[2], -s[3]) + tuple(s[4:])
+    if A.get("hero_seat"): A["hero_seat"] = seat(A["hero_seat"])
+    if A.get("seats"): A["seats"] = [seat(s) for s in A["seats"]]
+    if A.get("bed"):
+        b = dict(A["bed"]); b["pos"] = P(b["pos"]); b["yaw"] = -b.get("yaw", -math.pi / 2); b["turn"] = -b.get("turn", 1.0); A["bed"] = b
+    A["mirror"] = True
+    return A

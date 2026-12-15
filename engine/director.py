@@ -14,7 +14,7 @@ import bpy
 from mathutils import Vector
 import textures as T
 from build import setup_scene, character, prop, box, cyl, mat, Batch, key_faces, HAIR_STYLES, PROP_KINDS
-from sets import SETS, INDOOR
+from sets import SETS, INDOOR, wants_mirror, mirror_set
 import actions as AC
 import camera as CAM
 import collide as CO
@@ -137,12 +137,16 @@ def build_shot(spec):
     act2 = hs.get("action2") if hs.get("action2") in AC.POSES and hs.get("action2") not in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall") else None
 
     B = Batch()
-    A = SETS[set_name](sc, B, time=tm, seed=spec.get("set_seed", seed), opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL))
+    before = set(bpy.data.objects)
+    set_seed = spec.get("set_seed", seed)
+    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL))
+    if spec.get("mirror", wants_mirror(set_name, set_seed)):       # half of the layouts left<->right (variety between stories)
+        mirror_set(B, A, [o for o in bpy.data.objects if o not in before])
     B.flush(set_name)
     festive = spec.get("festive", False) or A.get("festive", False)
     W = CO.World(B.obs, A.get("bounds"))
     H = tuple(A["hero"]); hz = H[2]
-    info = dict(set=set_name, time=tm, notes=[])
+    info = dict(set=set_name, time=tm, notes=[], mirror=bool(A.get("mirror")))
 
     # ---------------- hero placement
     kw = {}; hero_yaw = 0.0; allow = set(); travel = False; seated = False
@@ -245,7 +249,7 @@ def build_shot(spec):
         if travel:
             s = min(1.0, (f - 1) / max(1, frames - 1)); a, b = kw["start"], kw["end"]
             return (a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, hz if act != "swim" else kw["water_z"] + 0.3 - CAM.HEAD)
-        if act == "sleep": return (A["bed"]["pos"][0] + 3.9, A["bed"]["pos"][1], A["bed"]["pos"][2] + 0.5 - CAM.HEAD)
+        if act == "sleep": return (A["bed"]["pos"][0] + (-3.9 if A.get("mirror") else 3.9), A["bed"]["pos"][1], A["bed"]["pos"][2] + 0.5 - CAM.HEAD)
         if act == "pushup": return (H[0] + math.sin(hero_yaw) * 2.4, H[1] - math.cos(hero_yaw) * 2.4, hz + 1.5 - CAM.HEAD)
         return (H[0], H[1], H[2] - head_drop)
     pred = {f: hero_at(f) + (0.0,) for f in range(1, frames + 1)}

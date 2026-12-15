@@ -1,0 +1,110 @@
+{
+ "status": "pending",
+ "run_id": "49470195295",
+ "idx": "1",
+ "story_id": "2026-12-15-1",
+ "title": "In this town everybody has a secret second job \ud83d\udcbc",
+ "description": "Wait until you see what the baby does for a living. Who is your favourite worker?\n\n#shorts #inthistown #grindset #secondjob #hustle #funny #animation #storytime #worklife #cartoon #viral #fyp",
+ "tags": [
+  "story",
+  "animation",
+  "humor",
+  "jobs",
+  "town",
+  "absurd",
+  "teen",
+  "shorts",
+  "in this town",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#grindset",
+  "#secondjob",
+  "#hustle",
+  "#funny",
+  "#animation",
+  "#storytime",
+  "#worklife",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which second job would you pick: dentist dj, wrestler grandma, or baby mayor? \ud83d\udc47",
+ "share_line": "Send this to your friend who works way too many jobs \ud83d\udcbc",
+ "structure": "mystery",
+ "mood": "whimsy",
+ "rule": "in this town everybody has a second job",
+ "cast": {
+  "tariq": {
+   "kind": "person",
+   "look": {
+    "shirt": "#225588",
+    "pants": "#333333",
+    "hat_style": "cap",
+    "hat": "#112233",
+    "hair": "#442211",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "martha": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#aa4466",
+    "pants": "#553344",
+    "hat_style": "none",
+    "hair": "#cccccc",
+    "pattern": [
+     "dots",
+     "#aa4466",
+     "#ffffff"
+    ],
+    "logo": false
+   }
+  },
+  "junior": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#eecc44",
+    "pants": "#4466aa",
+    "hat_style": "party",
+    "hat": "#ff5555",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "narrator": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#44aa66",
+    "pants": "#224422",
+    "hat_style": "none",
+    "hair": "#221100",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "narrator_look": {
+  "skin": "#E9B07A",
+  "shirt": "#FFFFFF",
+  "pants": "#4A6FA5",
+  "hat": "#3BB273",
+  "hat_style": "cap",
+  "hair": "#B5541E",
+  "pattern": [
+   "checker",
+   "#FFFFFF",
+   "#E8553A"
+  ],
+  "logo": false
+ },
+ "part": 1,
+ "message_id": 22,
+ "caption": "\ud83c\udfac <b>In this town everybody has a secret second job \ud83d\udcbc</b>\nRegla: in this town everybody has a second job\n\u23f1 29s \u00b7 #1",
+ "created": "2026-12-15T06:37:20Z"
+}

@@ -1,0 +1,16 @@
+{
+ "GEMINI_API_KEY": "set",
+ "TELEGRAM_BOT_TOKEN": "set",
+ "UPLOAD_POST_API_KEY": "set",
+ "telegram_bot": "cubeville_aprobar_bot",
+ "telegram_private_chats_seen": 0,
+ "uploadpost_status": 200,
+ "uploadpost_plan": "basic",
+ "uploadpost_limit": 5,
+ "uploadpost_profiles": {
+  "default": [
+   "instagram",
+   "youtube"
+  ]
+ }
+}

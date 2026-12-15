@@ -1,0 +1,1187 @@
+{
+ "rule": "In this town, your morning coffee order decides your job for the day.",
+ "names": [
+  "Kai",
+  "Elena",
+  "Boris",
+  "Mayor Griffin"
+ ],
+ "headline": "COFFEE DECIDES YOUR ENTIRE JOB",
+ "youtube_title": "In this town, your coffee order decides your job \u2615",
+ "description": "I ordered lukewarm decaf water by mistake. Now I run the entire town.\n\n#shorts #inthistown #inhistown #absurdcomedy #coffeetok #lockedin #satire #relatable #funny #animation #storytime #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#inhistown",
+  "#absurdcomedy",
+  "#coffeetok",
+  "#lockedin",
+  "#satire",
+  "#relatable",
+  "#funny",
+  "#animation",
+  "#storytime",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which job are you getting: brain surgeon Kai or coal miner Boris? \ud83d\udc47",
+ "share_line": "Send this to someone who cannot function without their morning coffee \u2615",
+ "tags": [
+  "in this town",
+  "absurd rule",
+  "coffee order job",
+  "funny shorts",
+  "kid narrator",
+  "satire",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "kai": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2A9D8F",
+    "pants": "#264653",
+    "hat_style": "none",
+    "hair": "#E9C46A",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "elena": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1D3557",
+    "pants": "#457B9D",
+    "hat_style": "cap",
+    "hat": "#1D3557",
+    "hair": "#F4A261",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "boris": {
+   "kind": "person",
+   "look": {
+    "shirt": "#333333",
+    "pants": "#111111",
+    "hat_style": "beanie",
+    "hat": "#E76F51",
+    "hair": "#555555",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor": {
+   "kind": "person",
+   "look": {
+    "shirt": "#6A0572",
+    "pants": "#3B0033",
+    "hat_style": "tophat",
+    "hat": "#111111",
+    "hair": "#888888",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "barista": {
+   "kind": "person",
+   "look": {
+    "shirt": "#DDA15E",
+    "pants": "#BC6C25",
+    "hat_style": "chef",
+    "hat": "#FFFFFF",
+    "hair": "#283618",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, your morning coffee order decides your job for the day.",
+   "delivery": "deadpan, matter-of-fact statement",
+   "emph": [
+    "COFFEEORDER",
+    "JOB"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "drink",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everyone gets a career... except me.",
+   "delivery": "smug and confident",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Kai ordered a double espresso and became a brain surgeon.",
+   "delivery": "quick, deadpan example",
+   "emph": [
+    "DOUBLEESPRESSO",
+    "SURGEON"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "happy",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#2A9D8F",
+       "pants": "#264653",
+       "hat_style": "none",
+       "hair": "#E9C46A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Elena ordered oat milk latte and became town sheriff.",
+   "delivery": "deadpan reveal",
+   "emph": [
+    "OATMILK",
+    "SHERIFF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#1D3557",
+       "pants": "#457B9D",
+       "hat_style": "cap",
+       "hat": "#1D3557",
+       "hair": "#F4A261",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "scared",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Boris ordered dark roast and got sent to the coal mines.",
+   "delivery": "dramatic undertone",
+   "emph": [
+    "DARKROAST",
+    "MINES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "sad",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#333333",
+       "pants": "#111111",
+       "hat_style": "beanie",
+       "hat": "#E76F51",
+       "hair": "#555555",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Griffin made the barista's menu the official law.",
+   "delivery": "serious news tone",
+   "emph": [
+    "OFFICIALLAW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "prop": "sign",
+      "look": {
+       "shirt": "#6A0572",
+       "pants": "#3B0033",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "crane",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "nod",
+       "expr": "grin",
+       "prop": "coffee",
+       "look": {
+        "shirt": "#DDA15E",
+        "pants": "#BC6C25",
+        "hat_style": "chef",
+        "hat": "#FFFFFF",
+        "hair": "#283618",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nobody complains.",
+   "delivery": "ultra dry punchline",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "nod",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Until I accidentally ordered a lukewarm decaf tap water.",
+   "delivery": "suspenseful shift",
+   "emph": [
+    "LUKEWARMDECAF",
+    "TAPWATER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "squeeze",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "sit",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "calm",
+       "look": {
+        "shirt": "#DDA15E",
+        "pants": "#BC6C25",
+        "hat_style": "chef",
+        "hat": "#FFFFFF",
+        "hair": "#283618",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The whole cafe stopped chewing.",
+   "delivery": "dramatic whisper",
+   "emph": [
+    "STOPPEDCHEWING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The barista gasped and dropped his silver scoop.",
+   "delivery": "gasping sound effect tone",
+   "emph": [
+    "DROPPED",
+    "SCOOP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "look": {
+       "shirt": "#DDA15E",
+       "pants": "#BC6C25",
+       "hat_style": "chef",
+       "hat": "#FFFFFF",
+       "hair": "#283618",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "facepalm",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I had accidentally unlocked the supreme job.",
+   "delivery": "epic reveal",
+   "emph": [
+    "SUPREMEJOB"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The town officially crowned me Chief Nap Officer.",
+   "delivery": "proud and calm",
+   "emph": [
+    "CHIEFNAPOFFICER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "crown"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "bow",
+       "expr": "calm",
+       "look": {
+        "shirt": "#6A0572",
+        "pants": "#3B0033",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#888888",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My daily salary was twelve thousand glazed donuts.",
+   "delivery": "bragging, deadpan",
+   "emph": [
+    "TWELVETHOUSAND",
+    "DONUTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "box"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SALARY",
+    "value": "12,000"
+   }
+  },
+  {
+   "text": "Surgeon Kai had to hold my blanket during surgery.",
+   "delivery": "absurd escalate",
+   "emph": [
+    "HOLDMYBLANKET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "prop": "coffee",
+       "look": {
+        "shirt": "#2A9D8F",
+        "pants": "#264653",
+        "hat_style": "none",
+        "hair": "#E9C46A",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sheriff Elena arrested anyone who breathed too loud.",
+   "delivery": "escalating seriousness",
+   "emph": [
+    "ARRESTED",
+    "BREATHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "pushup",
+      "expr": "angry",
+      "look": {
+       "shirt": "#1D3557",
+       "pants": "#457B9D",
+       "hat_style": "cap",
+       "hat": "#1D3557",
+       "hair": "#F4A261",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "scared",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Boris fluffed my pillows with his coal hands.",
+   "delivery": "funny visual contrast",
+   "emph": [
+    "COALHANDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "left",
+     "fx": [],
+     "with": [
+      {
+       "action": "huss",
+       "expr": "sad",
+       "look": {
+        "shirt": "#333333",
+        "pants": "#111111",
+        "hat_style": "beanie",
+        "hat": "#E76F51",
+        "hair": "#555555",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I was totally locked in doing absolute zero.",
+   "delivery": "slang, confident deadpan",
+   "emph": [
+    "LOCKEDIN",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then Mayor Griffin ordered a triple iced matcha.",
+   "delivery": "twist revelation",
+   "emph": [
+    "TRIPLEICEDMATCHA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "happy",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#6A0572",
+       "pants": "#3B0033",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "nod",
+       "expr": "calm",
+       "look": {
+        "shirt": "#DDA15E",
+        "pants": "#BC6C25",
+        "hat_style": "chef",
+        "hat": "#FFFFFF",
+        "hair": "#283618",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Which made him my official foot masseuse.",
+   "delivery": "deadpan punchline",
+   "emph": [
+    "FOOTMASSEUSE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "huss",
+       "expr": "squeeze",
+       "look": {
+        "shirt": "#6A0572",
+        "pants": "#3B0033",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#888888",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He carried my lukewarm decaf water on a velvet tray.",
+   "delivery": "matter of fact",
+   "emph": [
+    "VELVETTRAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#6A0572",
+       "pants": "#3B0033",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But next morning, the cafe ran out of water.",
+   "delivery": "dramatic conflict",
+   "emph": [
+    "RANOUTOFWATER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "sad",
+      "look": {
+       "shirt": "#DDA15E",
+       "pants": "#BC6C25",
+       "hat_style": "chef",
+       "hat": "#FFFFFF",
+       "hair": "#283618",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The barista handed me a triple espresso instead.",
+   "delivery": "tense escalation",
+   "emph": [
+    "TRIPLEESPRESSO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "shock",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ],
+     "with": [
+      {
+       "action": "point",
+       "expr": "grin",
+       "look": {
+        "shirt": "#DDA15E",
+        "pants": "#BC6C25",
+        "hat_style": "chef",
+        "hat": "#FFFFFF",
+        "hair": "#283618",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "Suddenly, I was in charge of the entire hospital.",
+   "delivery": "panicked realization",
+   "emph": [
+    "ENTIREHOSPITAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "nod",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [],
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "happy",
+       "look": {
+        "shirt": "#2A9D8F",
+        "pants": "#264653",
+        "hat_style": "none",
+        "hair": "#E9C46A",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I do not know where the heart goes.",
+   "delivery": "dry confession",
+   "emph": [
+    "WHERETHEHEARTGOES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I prescribed everyone lukewarm decaf tap water.",
+   "delivery": "clever resolution",
+   "emph": [
+    "LUKEWARMDECAF",
+    "TAPWATER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": [],
+     "with": [
+      {
+       "action": "drink",
+       "expr": "happy",
+       "prop": "coffee",
+       "look": {
+        "shirt": "#2A9D8F",
+        "pants": "#264653",
+        "hat_style": "none",
+        "hair": "#E9C46A",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town gets twelve thousand donuts.",
+   "delivery": "final deadpan callback line",
+   "emph": [
+    "TWELVETHOUSANDDONUTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "smug",
+      "prop": "burger"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "zzz"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "calm",
+       "look": {
+        "shirt": "#6A0572",
+        "pants": "#3B0033",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#888888",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "absurd",
+ "id": "2026-12-15-1",
+ "theme": "in this town, your coffee order decides your job for the day",
+ "model": "gemini-3.6-flash"
+}

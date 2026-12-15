@@ -19,6 +19,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [x] Whoosh en el segundo 0 bajo el punch-in; coches cruzando la calle al fondo (carril reservado en colisiones).
 
 ## Pendiente (prioridad de arriba abajo)
+0. [~] PANTALLA PARTIDA (Bernat, 15-dic): hecho encuadre 9:8 (SPLIT_ZOOM) y marcador de monedas. Pendiente: comparar tasa de salto split vs línea base (our_results.md, 25-42 %); más escenarios del juego (playa, nieve, noche) y obstáculos/power-ups variados; que el gancho del segundo 0 use también la mitad de abajo (p. ej. el corredor salta en el primer corte); revisar que el titular (78 px) no tape sombreros altos en planos `full`.
 1. [ ] Guiones (14-dic: 4 estructuras rotativas underdog/loop/misterio/tierna, 'huss' opcional; vigilar en Telegram cuáles aprueba Bernat): más gracia, giros mejores; estudiar los vídeos virales del formato. Usar más los sets, acciones y fx nuevos (el prompt ya los ofrece).
 2. [x] Gancho sonoro: golpe grave al aterrizar el punch-in (0,36 s) — 14-dic. Pendiente: variar el whoosh/golpe por mood.
 3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).

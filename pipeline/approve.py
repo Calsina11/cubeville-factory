@@ -89,10 +89,9 @@ def ig_caption(item, max_tags=5):
 def upload(item, video, when, only=None):
     plats = [p for p in platforms() if (only is None or p in only)]
     if not plats: raise RuntimeError(f"none of {only} is connected in Upload-Post")
-    # hashtags in the title are visible on the Short itself; keep the title <= 100 chars
     title = item["title"].strip()
-    for h in ["#shorts"] + [h for h in item.get("hashtags", []) if h != "#shorts"][1:3]:
-        if h.lower() not in title.lower() and len(title) + len(h) + 1 <= 100: title += " " + h
+    # 15-dic: clean title, no hashtags (the Shorts that travel use "law as a fact + one emoji"; three hashtags in every
+    # title made the channel page look machine-made). Hashtags stay in the description.
     data = [("user", profile())] + [("platform[]", p) for p in plats] + [
             ("title", title[:100]), ("description", item["description"][:4900]),
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"),

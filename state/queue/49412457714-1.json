@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49412457714",
  "idx": "1",
  "story_id": "2026-12-14-1",
@@ -39,5 +39,17 @@
  "mood": "whimsy",
  "message_id": 20,
  "caption": "\ud83c\udfac <b>In this town, the ground shakes at five pm every single day \ud83c\udf0d</b>\nRegla: in this town at five pm everything shakes\n\u23f1 48s \u00b7 #1",
- "created": "2026-12-15T00:24:44Z"
+ "created": "2026-12-15T00:24:44Z",
+ "scheduled": "2026-12-15T09:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49412457714-1",
+  "job_id": "c3fe13ea94c8448b829e2129a780a595",
+  "post_id": null,
+  "success": true
+ }
 }

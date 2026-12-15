@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49412457714",
  "idx": "3",
  "story_id": "2026-12-14-3",
@@ -40,5 +40,17 @@
  "mood": "whimsy",
  "message_id": 18,
  "caption": "\ud83c\udfac <b>In this town, my level broke the scanner \ud83c\udfae</b>\nRegla: In this town, everybody has an experience level.\n\u23f1 30s \u00b7 #3",
- "created": "2026-12-15T00:23:51Z"
+ "created": "2026-12-15T00:23:51Z",
+ "scheduled": "2026-12-15T12:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "Bernat por chat 14/12 08:51: aceptar todos los v\u00eddeos hasta que diga lo contrario (prioridad volumen)",
+ "upload_response": {
+  "request_id": "cubeville-49412457714-3",
+  "job_id": "59b05049f7af4a1fbafdc5699fbfd67d",
+  "post_id": null,
+  "success": true
+ }
 }

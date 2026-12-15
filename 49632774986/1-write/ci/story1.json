@@ -1,0 +1,1038 @@
+{
+ "rule": "In this town, every job comes with a uniform you can never take off.",
+ "names": [
+  "Bram",
+  "Nia",
+  "Zane",
+  "Orla"
+ ],
+ "headline": "THE UNIFORM STAYS ON FOREVER",
+ "youtube_title": "In this town, you never take off your work uniform \ud83d\udc54",
+ "description": "Imagine sleeping in a fire helmet. Which job are you picking? \ud83d\udc47\n\n#shorts #inthistown #robloxstyle #uniform #job #funny #storytime #town #skit #animated #animation #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#robloxstyle",
+  "#uniform",
+  "#job",
+  "#funny",
+  "#storytime",
+  "#town",
+  "#skit",
+  "#animated",
+  "#animation",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which job would you keep forever: chef, doctor, cop, or firefighter? \ud83d\udc47",
+ "share_line": "Send this to your friend who takes way too long to get dressed \ud83d\udc54",
+ "tags": [
+  "uniform",
+  "job",
+  "town",
+  "funny",
+  "storytime",
+  "shorts",
+  "in this town",
+  "roblox style animation",
+  "blocky animation",
+  "animated story",
+  "animation",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "bram": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff0000",
+    "pants": "#0000ff",
+    "hat_style": "cap",
+    "hat": "#ffffff",
+    "hair": "#000000",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "nia": {
+   "kind": "person",
+   "look": {
+    "shirt": "#00ff00",
+    "pants": "#000000",
+    "hat_style": "chef",
+    "hat": "#ffffff",
+    "hair": "#333333",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "zane": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffff00",
+    "pants": "#555555",
+    "hat_style": "none",
+    "hat": "#000000",
+    "hair": "#552200",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "orla": {
+   "kind": "person",
+   "look": {
+    "shirt": "#00ffff",
+    "pants": "#111111",
+    "hat_style": "tophat",
+    "hat": "#111111",
+    "hair": "#ffaa00",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, every job comes with a uniform you can never take off.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "UNIFORM",
+    "NEVER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "smug and proud",
+   "emph": [
+    "EXCEPT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nia the chef sleeps in her tall hat.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "CHEF",
+    "HAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm",
+      "cond": "chef",
+      "look": {
+       "shirt": "#00ff00",
+       "pants": "#000000",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SLEEP HOURS",
+    "value": "8"
+   }
+  },
+  {
+   "text": "Zane the doctor gets married in his scrubs.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "DOCTOR",
+    "SCRUBS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "flower",
+      "cond": "doctor",
+      "look": {
+       "shirt": "#ffff00",
+       "pants": "#555555",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#552200",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "PATIENTS",
+    "value": "1,400"
+   }
+  },
+  {
+   "text": "And Orla the police officer showers in heavy boots.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "POLICE",
+    "BOOTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "shock",
+      "cond": "police",
+      "look": {
+       "shirt": "#00ffff",
+       "pants": "#111111",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#ffaa00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "TICKETS",
+    "value": "99,000"
+   }
+  },
+  {
+   "text": "Twelve years. Zero career changes.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "TWELVE",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "YEARS",
+    "value": "12"
+   }
+  },
+  {
+   "text": "I refuse to glue pants to my legs.",
+   "delivery": "stubborn",
+   "emph": [
+    "REFUSE",
+    "PANTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I built a secret wardrobe rocket.",
+   "delivery": "excited, building up",
+   "emph": [
+    "SECRET",
+    "ROCKET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "happy",
+      "prop": "box"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PARTS",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Wrench. Wrench. Wrench.",
+   "delivery": "fast and rhythmic",
+   "emph": [
+    "WRENCH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "neutral",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then came the Annual Fashion Gala in the town square.",
+   "delivery": "excited, building up",
+   "emph": [
+    "ANNUAL",
+    "GALA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "point",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every citizen wore three heavy jackets at once.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "THREE",
+    "JACKETS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#ff0000",
+       "pants": "#0000ff",
+       "hat_style": "cap",
+       "hat": "#ffffff",
+       "hair": "#000000",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "JACKETS",
+    "value": "3"
+   }
+  },
+  {
+   "text": "I launched my rocket right through the roof.",
+   "delivery": "excited, building up",
+   "emph": [
+    "ROCKET",
+    "ROOF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "sunset",
+     "hero": {
+      "action": "jump",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SPEED",
+    "value": "400"
+   }
+  },
+  {
+   "text": "Four hundred meters high.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FOUR",
+    "HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "METERS",
+    "value": "400"
+   }
+  },
+  {
+   "text": "Then Bram the firefighter got soaked in the rain.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIREFIGHTER",
+    "SOAKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "cond": "wet",
+      "look": {
+       "shirt": "#ff0000",
+       "pants": "#0000ff",
+       "hat_style": "cap",
+       "hat": "#ffffff",
+       "hair": "#000000",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "rain"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "HOSE",
+    "value": "50"
+   }
+  },
+  {
+   "text": "And Zane the doctor was dirty in mud.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "DOCTOR",
+    "MUD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "cond": "dirty",
+      "look": {
+       "shirt": "#ffff00",
+       "pants": "#555555",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#552200",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "laugh",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MUD",
+    "value": "100"
+   }
+  },
+  {
+   "text": "While Orla the police officer was cold in the snow.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "OFFICER",
+    "SNOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "scared",
+      "cond": "cold",
+      "look": {
+       "shirt": "#00ffff",
+       "pants": "#111111",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#ffaa00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "snow"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SNOWBALLS",
+    "value": "12"
+   }
+  },
+  {
+   "text": "Nia the chef was hurt with a bandage.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "CHEF",
+    "BANDAGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "bread",
+      "cond": "hurt",
+      "look": {
+       "shirt": "#00ff00",
+       "pants": "#000000",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PLASTERS",
+    "value": "3"
+   }
+  },
+  {
+   "text": "And I was sleepy in pyjamas.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "SLEEPY",
+    "PYJAMAS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "BEDTIME",
+    "value": "9"
+   }
+  },
+  {
+   "text": "My rocket crashed back into the square.",
+   "delivery": "excited, building up",
+   "emph": [
+    "ROCKET",
+    "CRASHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "IMPACT",
+    "value": "1"
+   }
+  },
+  {
+   "text": "Right on top of Nia's tall hat.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TOP",
+    "HAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "cond": "chef",
+      "look": {
+       "shirt": "#00ff00",
+       "pants": "#000000",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "HATS",
+    "value": "1"
+   }
+  },
+  {
+   "text": "The impact squished every single uniform.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "IMPACT",
+    "SQUISHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "UNIFORMS",
+    "value": "50"
+   }
+  },
+  {
+   "text": "Threads popped off like confetti.",
+   "delivery": "excited, building up",
+   "emph": [
+    "THREADS",
+    "POPPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "jump",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "THREADS",
+    "value": "10,000"
+   }
+  },
+  {
+   "text": "Now everyone wears pyjamas.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYONE",
+    "PYJAMAS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "happy",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PYJAMAS",
+    "value": "1,000"
+   }
+  },
+  {
+   "text": "Even the mayor.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVEN",
+    "MAYOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "cond": "sleepy",
+      "look": {
+       "shirt": "#00ffff",
+       "pants": "#111111",
+       "hat_style": "tophat",
+       "hat": "#111111",
+       "hair": "#ffaa00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MAYORS",
+    "value": "1"
+   }
+  },
+  {
+   "text": "Fifty fluffy onesies.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIFTY",
+    "ONESIES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ONESIES",
+    "value": "50"
+   }
+  }
+ ],
+ "structure": "underdog",
+ "id": "2026-12-15-1",
+ "theme": "in this town, every job comes with a uniform you can never take off",
+ "model": "gemini-3.5-flash-lite"
+}

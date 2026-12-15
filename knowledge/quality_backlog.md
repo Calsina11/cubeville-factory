@@ -142,3 +142,10 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Gemini: en el ci-test de las 23:51 UTC volvió a escribir el guion `gemini-flash-lite-latest` (los flash fallaron). Mirar story.log de la tanda de las 05:17: si los flash fallan siempre de noche, es cuota diaria.
 - [ ] (hemeroteca 15-dic) Vídeo largo: si la cuenta de Instagram tiene "Features" (horizontal hasta 90 min), publicar ep01 ahí con 3-8 Reels enlazados.
 - [ ] (hemeroteca 15-dic) Shorts Series ya es global (19-nov): agrupar "Part 2" del mismo pueblo en una serie.
+
+## Nota 2026-12-15 02:45 (ejecución programada)
+- [x] Cruces negros en la ciudad, subtítulo en el fotograma 0, regla visible en el plano 1, secuelas `sequel_of`.
+- [ ] Guion corto con flash-lite (12 frases, 30 s en el ci-test 49440524294): si el modelo es lite y salen <18 frases, reintentar con "too short, write 24-30 lines" o pedir la ampliación en una 2ª llamada.
+- [ ] Apertura "dive" a la ciudad aunque la frase 1 pase en otro set (ci-test 49440524294: regla de oficina, entrada aérea a la plaza): la dive debería aterrizar en un plano que ENSEÑE la regla (o usarse solo si el set de la frase 1 es exterior).
+- [ ] Secuela: cuando un vídeo pase de ~1.000 vistas o <25 % de salto, añadir `{"theme": "...", "sequel_of": "<story_id>"}` a requests.json (y "Part 2 is on my profile" en Instagram).
+- [ ] (hemeroteca 15-dic) Probar first_comment como elección binaria fuerte "Would you take the deal? YES or NO" en 1 de cada 3 vídeos y comparar comentarios/1.000 vistas.

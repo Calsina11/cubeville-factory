@@ -1,0 +1,4 @@
+[cancel] schedule list 200 {"scheduled_posts":[{"job_id":"9d283b9dfb4e4ca2a38f5a24a291a7a3","scheduled_date":"2026-12-15T19:37:49","post_type":"video","profile_username":"default","title":"In This Town, Your Floor Decides Your Pay\u2026 \ud83c\udfe2 #shorts #roblox #robloxstory","caption":"","description":"This whole town is 
+[cancel] matches 1 [('9d283b9dfb4e4ca2a38f5a24a291a7a3', '2026-12-15T19:37:49', 'In This Town, Your Floor Decides Your Pay… 🏢 #shor')]
+[cancel] delete 9d283b9dfb4e4ca2a38f5a24a291a7a3 200 {"success":true,"message":"Job 9d283b9dfb4e4ca2a38f5a24a291a7a3 cancelled and assets deleted.","credits_refunded":0}
+

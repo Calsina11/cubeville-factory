@@ -39,3 +39,16 @@ código ni de sus historias se copia (su motor es otro y sus mundos/nombres est�
 Reinos de fuego y agua con volcán; mar que se retira cada siglo; reino submarino tras una línea; piedra que reparte poderes
 animales; mascotas fantasma; zombis hacia una torre de radio; poderes según tu estrella; jinete sin cabeza; batalla romana;
 Titanic; llaves que abren una puerta del pueblo. Nombres: Sens, Leo, Rex, Duke, Mia, Kai, Zara, Bubbles, Tank, Finch, Nell, Bram, Pip.
+
+## Medición en YouTube, 15-dic-2026 (búsqueda "in this town roblox animation story", desde el navegador de Bernat)
+| Vídeo | Canal | Vistas | Duración |
+|---|---|---|---|
+| In This Town Nobody Steps on the Ground… 😧 | Gelo Stories | 17,5 M | 118 s |
+| In This Town Nobody Stands Still... 😧 | Cuby Bro | 2,27 M | 129 s |
+| In This Town, You Forget Everything When You Turn 12 | In This Town | 974 K | 49 s |
+| In This Town, Saying Your Name Makes You Dance 💃 | In This Town - Roblox animation | 353 K | 32 s |
+| The Line \| In This Town | inmytown | 281 K | 112 s |
+| In This Town... Roblox story | Mega 2 | 211 K | 84 s |
+- **Canales diminutos que suben HOY sacan 350-1.200 vistas en horas** (Ashwick Hollow 647, CubzyPlays 949, TownKidKip 895, Nico's Town 726). Todos llevan "roblox" en título, descripción y tags. El único sin la palabra (título "In This Town" a secas) tenía 4 vistas. **Nuestro canal (cubeville-stories, 1 suscriptor, 16 Shorts) tiene 0-14 por vídeo y no dice "roblox" en ningún sitio**: YouTube no sabe a qué público enseñárnoslo. Aplicado: tags "roblox style animation", hashtag #robloxstyle (descriptivo, no afirmamos que sea Roblox). Decisión de Bernat pendiente: usar #roblox a secas como hacen todos.
+- **Guion del de 17,5 M (resumen propio, no copiar)**: regla + 6 gags visuales encadenados en 18 s → leyenda con amenaza → el narrador es NUEVO y rompe la regla sin saberlo → el pueblo reacciona, mote → 3 señales inquietantes → un vecino cae y "se lo lleva" → el alcalde (con voz propia) lo condena → la revelación lo re-explica todo y es tierna, no cruel → el vecino estaba a salvo → coda que da la vuelta a los gags del principio + remate sobre el alcalde. ~330 palabras, 2 min, tono de misterio/miedo suave con final cálido; emoji 😧 y #sad en el título.
+- Aplicado a `world`: 300-340 palabras (el split renderiza 2-3x más rápido), narrador recién llegado, hilo de inquietud, frases dichas por otros personajes; peso 5.

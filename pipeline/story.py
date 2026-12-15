@@ -83,6 +83,9 @@ small and believable. No piles of millions. One idea per line. Never explain the
 7. Final twist, last line 2-9 words, deadpan (e.g. the scanner was upside down, or now everybody wants to be level zero).""",
     "world": """The 12-part 'one law' story (the shape shared by block-world shorts with 3.5-26 M views; see knowledge/library/reference_world_story.md).
 Keep ALL parts, each one short. Design part 9 (the reframe) FIRST, then plant its clues in parts 3, 4 and 6.
+The narrator may be a NEWCOMER ("We moved in on Sunday and nobody told us the rule") - breaking the rule by accident is the fastest way into the story.
+Between the rule and the reveal keep a thread of unease: 2-3 small eerie signs (something warm, a far rumble, a thing that moves at night) that the reveal explains.
+Let one or two other characters SPEAK a short line of their own (the mayor's order, the creature's first words) - write it as normal dialogue inside the line.
 1. Premise, ONE sentence with a picture in it: the law of this town, ideally with a trigger in time ("when you turn ten", "every first snow").
 2. How it works: start with "You see," then 2-3 tiny concrete funny examples of named locals, in parallel sentences ("Bram's ... so he ... / Pip's ... so she ...").
 3. The one rule or limit, short enough to fit on a sign ("And there's only one rule."), or a plain "Nobody knows why."
@@ -223,7 +226,7 @@ def pick_models(key):
     return [m for m in out if m != "gemini-2.5-flash"] + lite[:2] + (["gemini-2.5-flash"] if "gemini-2.5-flash" in out and not lite else [])
 
 
-STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3, "world": 2}   # owner (14-dic): loves levels + absurd
+STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "levels": 5, "absurd": 3, "world": 5}   # owner (14-dic): loves levels + absurd
 
 
 BATCH_MAX = {"levels": 2, "absurd": 2}     # owner's favourites may appear twice per batch, never back to back
@@ -260,6 +263,8 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                                                "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
+    if sname == "world":      # 15-dic: the block-town Shorts with 0.2-17 M views run 85-130 s (measured on YouTube); the split layout renders 2-3x faster, so we can afford it
+        prompt = prompt.replace("about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated", "about 36-44 short lines, 300-340 words total, ~100-115 seconds narrated")
     if avoid_open:   # the last videos opened here: a new first frame keeps the feed from looking templated
         prompt += "\nVARIETY: the FIRST shot of line 1 must NOT use these sets (recent videos opened there): " + ", ".join(avoid_open) + "\n"
     if extra: prompt += "\n" + extra + "\n"
@@ -400,17 +405,17 @@ def sanitize(st):
     st["lines"] = lines
     st["youtube_title"] = str(st.get("youtube_title") or ("In this town, " + st.get("rule", "")))[:95]
     tags = [str(t).strip("#")[:30] for t in (st.get("tags") or [])]
-    for t in ("shorts", "in this town", "animation", "storytime", "funny", "cartoon"):
+    for t in ("shorts", "in this town", "roblox style animation", "blocky animation", "animated story", "animation", "storytime", "funny", "cartoon"):
         if t not in [x.lower() for x in tags]: tags.append(t)
-    st["tags"] = tags[:12]
+    st["tags"] = tags[:14]
     desc = re.sub(r"\s*#\w+", "", str(st.get("description") or "")).strip()
     topic = []
     for h in (st.get("hashtags") or []) + re.findall(r"#\w+", str(st.get("description") or "")):
         h = "#" + re.sub(r"[^a-z0-9_]", "", str(h).lower().lstrip("#"))
         if len(h) > 2 and h not in topic: topic.append(h)
-    base = ["#shorts", "#inthistown", "#animation", "#storytime", "#funny", "#cartoon", "#viral", "#fyp"]
+    base = ["#shorts", "#inthistown", "#robloxstyle", "#animation", "#storytime", "#funny", "#cartoon", "#viral", "#fyp"]      # "roblox style" = how viewers search this genre (we never claim it IS Roblox)
     tags_all = []
-    for h in base[:2] + topic[:7] + base[2:]:
+    for h in base[:3] + topic[:7] + base[3:]:
         if h not in tags_all: tags_all.append(h)
     st["hashtags"] = tags_all[:14]
     st["description"] = (desc + "\n\n" + " ".join(st["hashtags"])).strip()[:4800]

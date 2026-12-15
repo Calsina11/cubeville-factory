@@ -37,6 +37,7 @@ def tighten(raw, tw, out):
     _run(["ffmpeg", "-y", "-i", raw, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", out])
     L = b - a
     tw2 = [(w, min(max(0.0, s0 - a), max(0.0, L - 0.05)), min(max(0.05, e0 - a), L)) for w, s0, e0 in tw] if tw else tw
+    print(f"[tts] tight {os.path.basename(raw)}: {d:.2f}s -> {L:.2f}s", flush=True)
     return out, tw2
 
 
@@ -333,11 +334,11 @@ def narrate(story, workdir, backend="espeak"):
         fast = os.path.join(workdir, f"line{i:02d}.wav")
         if pre:
             raw, tw = pre[i]
-            if TIGHT:
-                try: raw, tw = tighten(raw, tw, os.path.join(workdir, f"line{i:02d}_tight.wav"))
-                except Exception as e: print("[tts] tighten failed, keeping the raw line:", e)
         else:
             tw = tts(speakable(line["text"]), raw, backend, line.get("delivery", ""))
+        if TIGHT:      # every backend: Kokoro lines also carried ~0.8 s of silence each (ci 49653629403: 15 pauses > 0.8 s)
+            try: raw, tw = tighten(raw, tw, os.path.join(workdir, f"line{i:02d}_tight.wav"))
+            except Exception as e: print("[tts] tighten failed, keeping the raw line:", e)
         trim = "" if tw else ("silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"
                               "stop_threshold=-45dB:stop_duration=0.25,")
         # speed + pitch: asetrate raises both, atempo then gives back the speed we want, so the pitch can be set on its own

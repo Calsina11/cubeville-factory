@@ -159,7 +159,9 @@ def draw_scene(fr, sc, t):
         blit(fr, text(f"{val:,}", 168, YEL, stroke=8), 100, 270)
         pop(fr, text(v.get("suffix", "").strip().upper(), 96, WHITE, stroke=6), 120, 480, t, t0 + 0.5)
         pop(fr, text(v["label"], 40, (205, 222, 255)), 124, 600, t, t0 + 0.9)
-        notes = [(2, "0 ANIMATORS. 0 FRAMES BY HAND.", PINK), (3, "CLAUDE WROTE THE CODE: 10 VIDEOS A DAY", CYAN), (4, "FREE GUIDE IN THE DESCRIPTION", GREEN)]
+        nt = v.get("notes") or ["0 ANIMATORS. 0 FRAMES BY HAND.", "CLAUDE WROTE THE CODE: 10 VIDEOS A DAY", "FREE GUIDE IN THE DESCRIPTION"]
+        at = v.get("notes_at") or [2, 3, 4]
+        notes = [(at[k], nt[k], (PINK, CYAN, GREEN)[k % 3]) for k in range(min(len(nt), len(at)))]
         for li, s, col in notes:
             if li < len(lt): pop(fr, text(s, 46, col, stroke=5), 120, 690 + (li - 2) * 80, t, lt[li])
         for i, c in enumerate(v["clips"]):

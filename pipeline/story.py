@@ -135,6 +135,9 @@ VISUAL TRUTH (the owner's rule, it applies to EVERY story): whatever the line sa
 - A number of things somebody holds (2-6): set "prop_count" to that number ("three burgers" -> prop "burger", prop_count 3). Never say a number the picture cannot show.
 - A state of a person must be seen on the body: "state": "thin" (starving: narrow body, pale face, sunken cheeks, patched rags), "poor" (faded, patched clothes),
   "rich" (top hat, suit, gold chain), "fancy" (tie and a neat shirt). Use it on the hero and inside "with" entries. A cast member may carry "state" too and keeps it in every shot.
+  More states the engine can show: "wet" (soaked, shiny, dripping), "dirty" (mud on face and clothes), "cold" (beanie, scarf, snow on shoulders),
+  "hurt" (head bandage, plaster), "sleepy" (pyjamas and nightcap); jobs: "chef", "doctor", "police", "firefighter" (full uniform).
+  If a line says somebody is soaked / muddy / freezing / bandaged / a chef / a doctor / a cop / a firefighter, that shot MUST carry that "state".
 - In tower stories give every cast member "floor": 1-8 (the narrator too); people automatically look as rich or as poor as their floor, and the neighbours in a
   "floor" shot too. A line about a floor shows SOMEBODY WHO LIVES THERE (hero.who = that neighbour, or leave "who" null), not the narrator, unless the narrator is there.
 RHYTHM (measured on shorts with 3.5-26 M views): half of the sentences have 5-7 words, at least a quarter have 4 words or fewer, and only ONE
@@ -322,6 +325,24 @@ def _look(d):
 
 _floor_mem = {}
 STATES = {"thin": 8, "starving": 8, "hungry": 8, "poor": 7, "rich": 1, "fancy": 3}      # how somebody LOOKS (engine: director.wealth_look)
+CONDS = {"wet": "wet", "soaked": "wet", "drenched": "wet", "dirty": "dirty", "muddy": "dirty", "cold": "cold", "freezing": "cold", "frozen": "cold",
+         "hurt": "hurt", "injured": "hurt", "bandaged": "hurt", "sleepy": "sleepy", "tired": "sleepy", "pajamas": "sleepy", "pyjamas": "sleepy",
+         "chef": "chef", "cook": "chef", "doctor": "doctor", "nurse": "doctor", "police": "police", "cop": "police", "officer": "police",
+         "firefighter": "firefighter", "fireman": "firefighter"}      # what happened to somebody / their job, seen on the body (engine: director.cond_look)
+COND_WORDS = [(re.compile(r"\b(soaked|drenched|dripping wet|wet to the bone)\b"), "wet"), (re.compile(r"\b(covered in mud|muddy)\b"), "dirty"),
+              (re.compile(r"\b(freezing|frozen solid|shivering)\b"), "cold"), (re.compile(r"\b(bandages?|bandaged|broken arm|injured)\b"), "hurt"),
+              (re.compile(r"\b(pajamas|pyjamas)\b"), "sleepy")]
+
+
+def _cond(d):
+    """A visible condition/job from "state" (or "job") of a cast entry / hero / with dict."""
+    if not isinstance(d, dict): return None
+    for k in ("state", "job"):
+        v = str(d.get(k) or "").strip().lower()
+        if v in CONDS: return CONDS[v]
+    return None
+
+
 NUMW = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 
 
@@ -344,6 +365,8 @@ def sanitize(st):
             cast[str(k).strip().lower()[:24]] = {"kind": _pick(v.get("kind"), list(CHAR_KINDS), "person"), "look": _look(v.get("look") if isinstance(v.get("look"), dict) else {})}
             w_ = _wealth(v)
             if w_: cast[str(k).strip().lower()[:24]]["wealth"] = w_
+            c_ = _cond(v)
+            if c_: cast[str(k).strip().lower()[:24]]["cond"] = c_
     st["cast"] = cast
     lines = []
     tower_story = any(isinstance(sh, dict) and sh.get("set") == "floor" for ln_ in (st.get("lines") or []) if isinstance(ln_, dict) for sh in (ln_.get("shots") or []))
@@ -374,6 +397,10 @@ def sanitize(st):
             hw = _wealth(h) or (cast.get(who) or {}).get("wealth") or (narr_w if narr else None)
             if narr and narr_w and (hw or 0) > 3: hw = narr_w      # the narrator does not change body from shot to shot (he may only get rich)
             if hw: hero["wealth"] = hw
+            hc = _cond(h) or (cast.get(who) or {}).get("cond")
+            if not hc and narr:
+                hc = next((c_ for rx_, c_ in COND_WORDS if rx_.search(text.lower())), None) if (re.search(r"\b(i|i'm|i am|me|my)\b", text.lower()) and not re.search(r"\b(except|never|not)\b|n't", text.lower())) else None
+            if hc: hero["cond"] = hc
             if who in cast: hero["look"] = dict(cast[who]["look"]); hero["kind"] = cast[who]["kind"]
             elif isinstance(h.get("look"), dict): hero["look"] = _look(h["look"])
             withs = []
@@ -387,6 +414,8 @@ def sanitize(st):
                 if wv.get("prop") in PROPS: one["prop"] = wv["prop"]
                 ww = _wealth(wv) or (cast.get(wid) or {}).get("wealth")
                 if ww: one["wealth"] = ww
+                wc = _cond(wv) or (cast.get(wid) or {}).get("cond")
+                if wc: one["cond"] = wc
                 if wid in cast: one["look"] = dict(cast[wid]["look"]); one["kind"] = cast[wid]["kind"]
                 elif wid in ("narrator", "me", "hero"):
                     if not who or who in ("narrator", "me", "hero"): continue

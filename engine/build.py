@@ -369,8 +369,10 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
     if robot:      # the town's helper robots: brushed metal body in the look's shirt colour as accent, screen face, antenna
         pattern = None; logo = None; hat_style = "none"; sleeves = "long"
         skin = "#C9CED6"; pants = "#8E95A3"; shoes = "#3A3F4A"
-    shirt_m = pattern_mat(pattern) if pattern else mat(shirt, rough=0.7 if not robot else 0.35, metal=0.0 if not robot else 0.6)
-    skin_m = mat(skin, rough=0.55 if not robot else 0.3, metal=0.0 if not robot else 0.85); pants_m = mat(pants, rough=0.75 if not robot else 0.35, metal=0.0 if not robot else 0.7)
+    wet = "wet" in extras and not robot      # soaked: darker cloth (director) that shines like wet fabric
+    shirt_m = pattern_mat(pattern) if pattern else mat(shirt, rough=(0.7 if not wet else 0.22) if not robot else 0.35, metal=0.0 if not robot else 0.6, coat=0.6 if wet else 0.0)
+    skin_m = mat(skin, rough=(0.55 if not wet else 0.25) if not robot else 0.3, metal=0.0 if not robot else 0.85)
+    pants_m = mat(pants, rough=(0.75 if not wet else 0.25) if not robot else 0.35, metal=0.0 if not robot else 0.7, coat=0.6 if wet else 0.0)
     shoes = shoes or ("#F4F4F4", "#2E2E3A", "#E8553A", "#3A6FE8", "#5A3A1E")[variant % 5]
     box(name + "_body", (1.7, 0.86, 1.68), (0, 0, 0.83), None, torso, 0.1, shirt_m)
     box(name + "_belt", (1.72, 0.88, 0.2), (0, 0, 0.06), None, torso, 0.05, pants_m)
@@ -379,7 +381,8 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
     neck = empty(name + "_neck", (0, 0, 1.67), torso)
     box(name + "_head", HEAD, (0, 0, 0.69), None, neck, 0.3, skin_m)
     hs = hair_style or HAIR_STYLES[variant % len(HAIR_STYLES)]
-    hair_m = mat(hair, rough=0.8); hat_m = mat(hat, rough=0.7)
+    hair_m = mat(hair, rough=0.8 if "wet" not in extras else 0.2, coat=0.6 if "wet" in extras else 0.0)
+    hat_m = mat(hat if "wet" not in extras else shade(hat, 0.7), rough=0.7 if "wet" not in extras else 0.22, coat=0.6 if "wet" in extras else 0.0)
     W, D, Hh = HEAD
     if hat_style == "cap":
         box(name + "_cap", (W + 0.08, D + 0.08, 0.46), (0, 0, 1.36), None, neck, 0.18, hat_m)
@@ -404,6 +407,15 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
     elif hat_style == "chef":
         box(name + "_hair", (W + 0.06, D + 0.06, 0.3), (0, 0.03, 1.3), None, neck, 0.13, hair_m)
         cyl(name + "_chb", 0.66, 0.5, (0, 0, 1.68), "#FFFFFF", neck); sphere(name + "_cht", 0.78, (0, 0, 2.3), "#FFFFFF", neck, scale=(1, 1, 0.75))
+    elif hat_style == "nightcap":    # sleepy people: floppy cone that droops to one side, with a pom-pom
+        box(name + "_hair", (W + 0.06, D + 0.06, 0.3), (0, 0.03, 1.3), None, neck, 0.13, hair_m)
+        box(name + "_ncb", (W + 0.1, D + 0.1, 0.34), (0, 0, 1.42), None, neck, 0.14, mat("#FFFFFF", rough=0.9))
+        o = cyl(name + "_nc", 0.62, 1.15, (0.2, 0.05, 1.95), hat_m, neck, r2=0.06); o.rotation_euler = (0.0, 0.85, 0.0)
+        sphere(name + "_pom", 0.2, (0.95, 0.05, 1.9), "#FFFFFF", neck)
+    elif hat_style == "helmet":      # firefighters: dome + wide back brim + front shield
+        dome = sphere(name + "_helm", 1.02, (0, 0, 1.18), mat(hat, rough=0.35, coat=0.5), neck, scale=(1.0, 1.0, 0.62))
+        cyl(name + "_hbrim", 1.08, 0.08, (0, 0.12, 1.12), mat(hat, rough=0.35, coat=0.5), neck)
+        box(name + "_hshield", (0.5, 0.08, 0.5), (0, -D / 2 - 0.2, 1.5), None, neck, 0.06, mat("#FFC93B", rough=0.3, metal=0.6))
     elif hat_style == "party":
         box(name + "_hair", (W + 0.06, D + 0.06, 0.3), (0, 0.03, 1.3), None, neck, 0.13, hair_m)
         cyl(name + "_cone", 0.46, 1.0, (0, 0, 1.9), pattern_mat(pattern) if pattern else hat_m, neck, r2=0.0)
@@ -459,6 +471,72 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         for sx in (-0.5, 0.5):
             box(name + "_cheek", (0.26, 0.04, 0.44), (sx, FACE_Y - 0.02, 0.44), None, neck, 0.02, mat(shade(skin, 0.74), rough=0.8))
             box(name + "_bag", (0.3, 0.04, 0.09), (sx * 0.62, FACE_Y - 0.025, 0.68), None, neck, 0.02, mat(shade(skin, 0.66), rough=0.8))
+    if "wet" in extras:       # flat soaked hair stuck to the forehead + water drops running down the head and body
+        dm = mat("#BFE6FF", rough=0.05, coat=1.0)
+        for k, (sx, sz, pr) in enumerate(((-0.73, 0.95, neck), (0.73, 0.55, neck), (-0.4, 1.25, None), (0.45, 0.7, None))):
+            par = pr or torso; y = (FACE_Y if pr else -0.44) - 0.04
+            sphere(f"{name}_drop{k}", 0.09, (sx * (1.0 if pr else 1.0), y if not pr else 0.0, sz), dm, par, scale=(0.75, 0.75, 1.35))
+        for k, (sx, sz) in enumerate(((-0.55, 1.0), (0.6, 0.86))):      # drops running down the forehead, seen from the front
+            sphere(f"{name}_dropf{k}", 0.075, (sx, FACE_Y - 0.06, sz), dm, neck, scale=(0.75, 0.6, 1.35))
+        if hat_style == "hair":
+            for k, sx in enumerate((-0.42, -0.05, 0.32)):
+                box(f"{name}_wlock{k}", (0.26, 0.06, 0.34), (sx, FACE_Y - 0.03, 1.12), None, neck, 0.05, hair_m, rot=(0, 0.25 * (k - 1), 0))
+    if "dirty" in extras:     # mud: smudges on the face, the shirt and the trousers
+        mm = mat("#5E4630", rough=1.0)
+        for k, (sx, sz, w_, h_) in enumerate(((-0.46, 0.42, 0.3, 0.18), (0.38, 1.06, 0.22, 0.14))):
+            box(f"{name}_mudf{k}", (w_, 0.04, h_), (sx, FACE_Y - 0.022, sz), None, neck, 0.03, mm, rot=(0, 0.4 * (k - 0.5), 0))
+        for k, (sx, sz, w_, h_) in enumerate(((-0.4, 0.5, 0.52, 0.32), (0.35, 1.2, 0.36, 0.26), (0.1, 0.25, 0.3, 0.18))):
+            box(f"{name}_mudb{k}", (w_, 0.05, h_), (sx, -0.455, sz), None, torso, 0.04, mm, rot=(0, 0.5 * (k - 1), 0))
+        for side in ("L", "R"):
+            box(f"{name}_mudl{side}", (0.84, 0.84, 0.36), (0, 0, -1.06), None, legs[side], 0.06, mm)
+    if "cold" in extras:      # freezing: blue-ish cheeks, snow on the shoulders and on the hat, an icicle on the nose line
+        bm = mat("#9CC9F0", rough=0.6); sm = mat("#FFFFFF", rough=0.9)
+        for sx in (-0.5, 0.5): box(name + "_coldc", (0.3, 0.04, 0.2), (sx, FACE_Y - 0.02, 0.48), None, neck, 0.04, bm)
+        for sx in (-1, 1): box(f"{name}_snows{sx}", (0.62, 0.7, 0.12), (sx * 1.18, 0, 1.73), None, torso, 0.06, sm)
+        box(name + "_snowh", (W - 0.2, D - 0.2, 0.18), (0, 0, 1.75 if hat_style == "beanie" else 1.55), None, neck, 0.08, sm)
+        cyl(name + "_icicle", 0.07, 0.24, (0.0, FACE_Y - 0.05, 0.43), mat("#DDF4FF", rough=0.05, coat=1.0), neck, r2=0.0, n=8, rot=(math.pi, 0, 0))
+    if "hurt" in extras:      # bandaged head, sticking plaster on the cheek, bandaged forearm
+        wm = mat("#F4F1EA", rough=0.9); pm = mat("#E8B48A", rough=0.8)
+        bz = 1.1 if hat_style in ("hair", "none") else 1.0      # below the brim of a hat, tilted like a real head bandage
+        box(name + "_band", (W + 0.1, D + 0.1, 0.22), (0, 0, bz), None, neck, 0.08, wm, rot=(0, 0.0 if bz > 1.05 else 0.16, 0))
+        box(name + "_bandk", (0.2, 0.16, 0.28), (0.5, D / 2 + 0.08, bz - 0.1), None, neck, 0.05, wm)
+        box(name + "_pl1", (0.34, 0.04, 0.12), (0.44, FACE_Y - 0.022, 0.46), None, neck, 0.03, pm, rot=(0, 0.6, 0))
+        box(name + "_pl2", (0.34, 0.04, 0.12), (0.44, FACE_Y - 0.026, 0.46), None, neck, 0.03, pm, rot=(0, -0.6, 0))
+        box(name + "_bandarm", (0.74, 0.78, 0.42), (0, 0, -0.85), None, arms["L"], 0.08, wm)
+    if "sleepy" in extras:    # pyjamas come from the look; heavy eye bags
+        for sx in (-0.5, 0.5):
+            box(name + "_zbag", (0.34, 0.04, 0.1), (sx * 0.62, FACE_Y - 0.025, 0.66), None, neck, 0.02, mat(shade(skin, 0.7), rough=0.8))
+    if "apron" in extras:     # chef: long white apron with a red neckerchief
+        am = mat("#F7F7F2", rough=0.85)
+        box(name + "_apron", (1.3, 0.05, 1.3), (0, -0.455, 0.62), None, torso, 0.03, am)
+        box(name + "_aprst", (0.12, 0.05, 0.4), (0, -0.455, 1.45), None, torso, 0.02, am)
+        box(name + "_kerch", (0.7, 0.08, 0.22), (0, -0.47, 1.56), None, torso, 0.04, mat("#C0392B", rough=0.7))
+        for k in range(2): sphere(f"{name}_btn{k}", 0.06, (0.4, -0.49, 1.2 - k * 0.3), "#2E2E3A", torso)
+    if "labcoat" in extras:   # doctor: open white coat over scrubs, stethoscope, pen in the pocket
+        cm = mat("#FBFBFB", rough=0.75)
+        for sx in (-1, 1):
+            box(f"{name}_coat{sx}", (0.5, 0.06, 1.68), (sx * 0.62, -0.45, 0.83), None, torso, 0.03, cm)
+            box(f"{name}_coats{sx}", (0.06, 0.82, 1.68), (sx * 0.87, 0.0, 0.83), None, torso, 0.02, cm)
+            box(f"{name}_carm{sx}", (0.72, 0.76, 0.6), (0, 0, -0.15), None, arms["L" if sx < 0 else "R"], 0.1, cm)
+        box(name + "_cback", (1.74, 0.06, 1.68), (0, 0.45, 0.83), None, torso, 0.03, cm)
+        gm = mat("#2E2E3A", rough=0.4)
+        box(name + "_steth", (0.7, 0.06, 0.07), (0, -0.5, 1.6), None, torso, 0.03, gm)
+        for sx in (-0.33, 0.33): box(name + "_stethv", (0.07, 0.06, 0.5), (sx, -0.5, 1.36), None, torso, 0.03, gm)
+        cyl(name + "_stethd", 0.12, 0.06, (-0.33, -0.52, 1.08), mat("#C9CED6", rough=0.2, metal=0.9), torso, rot=(math.pi / 2, 0, 0), n=12)
+        box(name + "_pen", (0.06, 0.06, 0.3), (0.55, -0.5, 1.3), None, torso, 0.02, mat("#3A6FE8", rough=0.4))
+    if "badge" in extras:     # police: gold badge on the chest and on the cap, black belt with radio
+        gm = mat("#FFC93B", rough=0.25, metal=0.85)
+        cyl(name + "_badge", 0.17, 0.05, (-0.45, -0.47, 1.25), gm, torso, rot=(math.pi / 2, 0, 0), n=6)
+        box(name + "_capb", (0.26, 0.05, 0.22), (0, -D / 2 - 0.06, 1.38), None, neck, 0.04, gm)
+        box(name + "_pbelt", (1.76, 0.92, 0.22), (0, 0, 0.06), None, torso, 0.04, mat("#15151C", rough=0.5))
+        box(name + "_radio", (0.22, 0.12, 0.34), (0.45, -0.5, 1.3), None, torso, 0.03, mat("#15151C", rough=0.5))
+    if "reflect" in extras:   # firefighter: reflective bands on the coat, the sleeves and the trousers
+        rm = mat("#E9F2C8", rough=0.25, emit=0.35)
+        box(name + "_refl", (1.74, 0.9, 0.16), (0, 0, 0.45), None, torso, 0.03, rm)
+        box(name + "_refl2", (1.74, 0.9, 0.16), (0, 0, 1.25), None, torso, 0.03, rm)
+        for side in ("L", "R"):
+            box(f"{name}_refa{side}", (0.72, 0.76, 0.14), (0, 0, -0.9), None, arms[side], 0.03, rm)
+            box(f"{name}_refl{side}", (0.84, 0.84, 0.14), (0, 0, -0.95), None, legs[side], 0.03, rm)
     if "patches" in extras:
         for k, (px, pz, pc) in enumerate(((-0.42, 1.15, "#8A6A48"), (0.36, 0.55, "#5E6E86"), (0.5, 1.3, "#7A7468"))):
             box(f"{name}_patch{k}", (0.44, 0.05, 0.4), (px, -0.45, pz), None, torso, 0.02, mat(pc, rough=0.95), rot=(0, 0.2 * (k - 1), 0))

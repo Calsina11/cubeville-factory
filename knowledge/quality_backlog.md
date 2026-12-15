@@ -22,7 +22,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 1. [ ] Guiones (14-dic: 4 estructuras rotativas underdog/loop/misterio/tierna, 'huss' opcional; vigilar en Telegram cuáles aprueba Bernat): más gracia, giros mejores; estudiar los vídeos virales del formato. Usar más los sets, acciones y fx nuevos (el prompt ya los ofrece).
 2. [x] Gancho sonoro: golpe grave al aterrizar el punch-in (0,36 s) — 14-dic. Pendiente: variar el whoosh/golpe por mood.
 3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).
-4. [~] (15-dic: hechos `interact: highfive | shake` con el 1er personaje de `with`) Interacción entre personajes. Pendiente: entregar un objeto (cambio de padre del prop en el contacto), abrazo, sentarse/levantarse; romper el espejo exacto de la pareja (twinning).
+4. [~] (15-dic: hechos `interact: highfive | shake | give`; give con poses distintas dador/receptor y prop que pasa de mano a mano) Interacción entre personajes. Pendiente: abrazo, sentarse/levantarse; desfase de 2-3 fotogramas en highfive/shake para romper el twinning; plano del clímax con órbita lenta tipo trend "Avril slow motion" (héroe quieto, público en caos).
 5. [x] Transiciones whip-pan en 1-3 cambios de frase por vídeo (14-dic). Pendiente: variante vertical (tilt) y whip sincronizado con un golpe de la música.
 6. [~] (15-dic: hecho el espejo izquierda↔derecha en 12 sets según `set_seed`, `sets.mirror_set`) Siguiente: distribuciones alternativas de muebles por `set_seed` (no solo espejo y colores) y más sets: cafetería, hospital-no, cine, parque de atracciones, granja, espacio.
 7. [ ] Voz: seguir afinando la interpretación (campo `delivery`).
@@ -161,3 +161,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] Twinning: la pareja hace exactamente la misma pose en espejo; dar al compañero otra inclinación de cabeza/mano libre y 2 fotogramas de retraso en la anticipación (sin mover el contacto) — render_techniques 15-dic.
 - [ ] Stress-test: `street` + `fall` + tráfico → 'n.001' toca 'traffic' (0,4) en t032 (semilla 21); y cámara 'wide' de ciudad dentro de 'lamp' en t047 (semilla 33). Preexistentes, no de las interacciones: revisar.
 - [ ] Semana de Navidad (posting_and_growth 15-dic): reservar los mejores vídeos para 27, 28 y 31-dic; el 25 publicar temprano (7-9 h UK); 26-27 (finde) Reels 18-21 h; historias de 30-45 s esa semana.
+
+## Nota 2026-12-15 09:00 (ejecución programada)
+- [ ] YouTube: los 4 vídeos del 14-dic tarde siguen en 0 vistas a 9-15 h (Instagram 121-348). Si los de hoy también quedan en 0 a las 24 h, pedir a Bernat que revise en YouTube Studio visibilidad (público/Short) y avisos del canal.
+- [ ] Guiones: el ci-test de hoy (flash-lite) metió "Huss. Huss. Huss." y frases de relleno sin imagen ("It is the annual Morning Gift Festival"); revisar calidad cuando vuelvan los modelos flash.

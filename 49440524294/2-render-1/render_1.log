@@ -1,0 +1,10 @@
+[render] shard 1/4: 4 shots, 214 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s002 office/closeup 54f in 217s
+[render] s006 stage/closeup 53f in 265s
+[render] s012 stage/wide 65f in 289s
+[render] s015 office/dutch 42f in 160s
+[render] shard 1/4: 4.35 s/frame
+
+real	15m31.097s
+user	60m56.211s
+sys	0m12.193s

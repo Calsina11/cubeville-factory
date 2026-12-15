@@ -90,8 +90,10 @@ def upload(item, video, when, only=None):
     plats = [p for p in platforms() if (only is None or p in only)]
     if not plats: raise RuntimeError(f"none of {only} is connected in Upload-Post")
     title = item["title"].strip()
-    # 15-dic: clean title, no hashtags (the Shorts that travel use "law as a fact + one emoji"; three hashtags in every
-    # title made the channel page look machine-made). Hashtags stay in the description.
+    # hashtags in the title: every block-town Short measured on 15-dic (350 views in hours on tiny channels, up to 17 M) carries the genre
+    # tag in the TITLE; ours go "#shorts #robloxstyle + 1 topic tag" (hashtags = [#shorts, #inthistown, #robloxstyle, topic...]).
+    for h in ["#shorts"] + [h for h in item.get("hashtags", []) if h != "#shorts"][1:3]:
+        if h.lower() not in title.lower() and len(title) + len(h) + 1 <= 100: title += " " + h
     data = [("user", profile())] + [("platform[]", p) for p in plats] + [
             ("title", title[:100]), ("description", item["description"][:4900]),
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"),

@@ -1,6 +1,41 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49295638207-1",
+   "story_id": "2026-12-14-1",
+   "title": "In this town every time someone says your name you get $1 💰",
+   "published": "2026-12-14T21:00:00",
+   "structure": null,
+   "fetched_at": "2026-12-15T03:39:15+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=WENSS2MUQEI"
+    },
+    "instagram": {
+     "views": 171,
+     "likes": 2,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 118,
+     "reels_skip_rate": 20.1,
+     "url": "https://www.instagram.com/reel/Dg859RtCEk_/"
+    }
+   },
+   "mood": null,
+   "history": [
+    {
+     "t": "2026-12-15T03:39:15+00:00",
+     "youtube": 0,
+     "instagram": 171
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49295638207-4",
    "story_id": "2026-12-14-4",
    "title": "In this town, your age changes every morning 🎂",
@@ -76,23 +111,23 @@
    "title": "In this town you pay for everything with aura points ✨",
    "published": "2026-12-14T16:30:00",
    "structure": null,
-   "fetched_at": "2026-12-14T23:40:25+00:00",
+   "fetched_at": "2026-12-15T03:39:18+00:00",
    "platforms": {
     "youtube": {
-     "views": 0,
+     "views": 1,
      "likes": 0,
      "comments": 1,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=Ps5Dj4QV3eM"
     },
     "instagram": {
-     "views": 145,
+     "views": 164,
      "likes": 1,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 118,
-     "reels_skip_rate": 25.4,
+     "reach": 134,
+     "reels_skip_rate": 28.9,
      "url": "https://www.instagram.com/reel/Dg8bKP7h3iN/"
     }
    },
@@ -102,6 +137,11 @@
      "t": "2026-12-14T23:40:25+00:00",
      "youtube": 0,
      "instagram": 145
+    },
+    {
+     "t": "2026-12-15T03:39:18+00:00",
+     "youtube": 1,
+     "instagram": 164
     }
    ]
   },
@@ -151,7 +191,7 @@
    "title": "In this town, Christmas starts in November 🎄",
    "published": "2026-12-14T13:30:00",
    "structure": null,
-   "fetched_at": "2026-12-14T23:40:19+00:00",
+   "fetched_at": "2026-12-15T03:39:09+00:00",
    "platforms": {
     "youtube": {
      "views": 6,
@@ -181,6 +221,11 @@
      "t": "2026-12-14T23:40:19+00:00",
      "youtube": 6,
      "instagram": 108
+    },
+    {
+     "t": "2026-12-15T03:39:09+00:00",
+     "youtube": 6,
+     "instagram": 108
     }
    ],
    "mood": null
@@ -191,7 +236,7 @@
    "title": "In this town, everybody is a day trader at 6 AM 📈",
    "published": "2026-12-14T12:00:00",
    "structure": null,
-   "fetched_at": "2026-12-14T23:40:21+00:00",
+   "fetched_at": "2026-12-15T03:39:12+00:00",
    "platforms": {
     "youtube": {
      "views": 2,
@@ -219,6 +264,11 @@
     },
     {
      "t": "2026-12-14T23:40:21+00:00",
+     "youtube": 2,
+     "instagram": 116
+    },
+    {
+     "t": "2026-12-15T03:39:12+00:00",
      "youtube": 2,
      "instagram": 116
     }
@@ -276,23 +326,23 @@
    "title": "In this town, a stuffed monkey controls everyone 🐵",
    "published": "2026-12-14T09:00:00",
    "structure": null,
-   "fetched_at": "2026-12-14T23:40:16+00:00",
+   "fetched_at": "2026-12-15T03:39:07+00:00",
    "platforms": {
     "youtube": {
-     "views": 4,
+     "views": 5,
      "likes": 0,
      "comments": 1,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=aqfuXK0MdPE"
     },
     "instagram": {
-     "views": 149,
+     "views": 151,
      "likes": 3,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 120,
-     "reels_skip_rate": 23.8,
+     "reach": 122,
+     "reels_skip_rate": 23.4,
      "url": "https://www.instagram.com/reel/Dg7nlYvgGxX/"
     }
    },
@@ -311,6 +361,11 @@
      "t": "2026-12-14T23:40:16+00:00",
      "youtube": 4,
      "instagram": 149
+    },
+    {
+     "t": "2026-12-15T03:39:07+00:00",
+     "youtube": 5,
+     "instagram": 151
     }
    ],
    "mood": null
@@ -452,10 +507,10 @@
    "mood": null
   }
  ],
- "updated": "2026-12-15T01:38:59+00:00",
+ "updated": "2026-12-15T03:39:18+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "youtube": 47,
-  "instagram": 2862
+  "youtube": 49,
+  "instagram": 3054
  }
 }

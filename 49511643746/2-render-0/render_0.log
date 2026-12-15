@@ -1,0 +1,18 @@
+[render] shard 0/4: 12 shots, 541 frames on AMD EPYC 9V45 96-Core Processor x4
+[render] s002 cafe/medium 71f in 214s
+[render] s005 cafe/profile 49f in 143s
+[render] s006 cafe/closeup 44f in 140s
+[render] s007 street/low 48f in 183s
+[render] s010 city/profile 45f in 197s
+[render] s028 office/profile 35f in 108s
+[render] s029 office/profile 41f in 114s
+[render] s031 cafe/medium 42f in 123s
+[render] s032 cafe/profile 37f in 118s
+[render] s038 cafe/closeup 43f in 128s
+[render] s039 cafe/profile 39f in 115s
+[render] s046 city/wide 47f in 182s
+[render] shard 0/4: 3.26 s/frame
+
+real	29m25.006s
+user	114m26.614s
+sys	0m38.140s

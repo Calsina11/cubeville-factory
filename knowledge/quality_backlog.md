@@ -22,7 +22,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 1. [ ] Guiones (14-dic: 4 estructuras rotativas underdog/loop/misterio/tierna, 'huss' opcional; vigilar en Telegram cuáles aprueba Bernat): más gracia, giros mejores; estudiar los vídeos virales del formato. Usar más los sets, acciones y fx nuevos (el prompt ya los ofrece).
 2. [x] Gancho sonoro: golpe grave al aterrizar el punch-in (0,36 s) — 14-dic. Pendiente: variar el whoosh/golpe por mood.
 3. [ ] Figurantes paseando al fondo y vehículos en más sets (bus que pasa, barca en la playa). El tráfico de la calle ya reserva su carril (`traffic` en `sets.py`, `fx.traffic`).
-4. [~] (15-dic: hechos `interact: highfive | shake | give`; give con poses distintas dador/receptor y prop que pasa de mano a mano) Interacción entre personajes. Pendiente: abrazo, sentarse/levantarse; desfase de 2-3 fotogramas en highfive/shake para romper el twinning; plano del clímax con órbita lenta tipo trend "Avril slow motion" (héroe quieto, público en caos).
+4. [~] (15-dic: hechos `interact: highfive | shake | give | sidehug`; give con poses distintas dador/receptor y prop que pasa de mano a mano; desfase 0,11 s en highfive/shake; sidehug = brazo por los hombros tipo foto) Interacción entre personajes. Pendiente: abrazo de frente de verdad (los brazos-caja no rodean un torso: haría falta brazo en 2 segmentos o torso estrecho temporal), que la mano del sidehug se vea sobre el hombro (hoy queda tapada por el compañero en planos frontales), sentarse/levantarse; plano del clímax con órbita lenta tipo trend "Avril slow motion" (héroe quieto, público en caos).
 5. [x] Transiciones whip-pan en 1-3 cambios de frase por vídeo (14-dic). Pendiente: variante vertical (tilt) y whip sincronizado con un golpe de la música.
 6. [~] (15-dic: hecho el espejo izquierda↔derecha en 12 sets según `set_seed`, `sets.mirror_set`; 15-dic: set nuevo `cafe`) Siguiente: distribuciones alternativas de muebles por `set_seed` (no solo espejo y colores) y más sets: cine, parque de atracciones, granja, espacio.
 7. [ ] Voz: seguir afinando la interpretación (campo `delivery`).
@@ -178,3 +178,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [ ] (hemeroteca 15-dic) story.py: abrir UNA pregunta concreta entre la frase 3 y la mitad que solo se cierre en el remate (bucle abierto, script_patterns.md).
 - [ ] (hemeroteca 15-dic) La historia tiene que entenderse a 2x y en mudo (Shorts 2x, Clear Screen): props y acciones que cuenten el chiste.
 - [ ] Choque preexistente: zapato del héroe con el escenario en `sneak` al fotograma 1 (stress-test 15-dic).
+
+## Nota 2026-12-15 13:40 (ejecución programada)
+- [ ] (hemeroteca 15-dic) Titular corto de concepto (2-3 palabras, estilo "Love Chains" de Gneef, 10,8M) en 1 de cada 5 vídeos, manteniendo "In this town…" en la voz; comparar tasa de salto de Instagram.
+- [ ] (hemeroteca 15-dic) Descripción: añadir "roblox story" y "everyone except me" a las palabras clave (canal competidor @inthistown-rbversion-d7h las usa).
+- [ ] YouTube sigue en 0-14 vistas: comprobar si nuestros vídeos abren en el reproductor de Shorts (youtube.com/shorts/<id>); si no, la clasificación por API falló (platform_rules.md, ficha 15-dic). Necesita a Bernat desde el móvil.
+- [ ] Recopilatorio semanal de 5-6 historias (Blocky Twist / VoidCast) si cabe en ≤3 min o como vídeo largo.

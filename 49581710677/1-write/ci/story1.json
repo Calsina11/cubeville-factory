@@ -1,0 +1,720 @@
+{
+ "rule": "in this town, every time two friends meet they must pose for a photo with their arm around each other",
+ "names": [
+  "bobby",
+  "sally",
+  "mayor",
+  "luke"
+ ],
+ "headline": "ALWAYS SMILING FOR THE CAMERA",
+ "youtube_title": "In this town, friend photos never stop \ud83d\udcf8",
+ "description": "When every hug is a photo-op, someone has to blink.\n\n#shorts #inthistown #besties #posing #town #comedyshorts #satire #relatable #posingchallenge #animation #storytime #funny #cartoon #viral",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#besties",
+  "#posing",
+  "#town",
+  "#comedyshorts",
+  "#satire",
+  "#relatable",
+  "#posingchallenge",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral"
+ ],
+ "first_comment": "Which duo is more dramatic: Bobby and Sally or the Mayor? \ud83d\udc47",
+ "share_line": "Send this to your friend who takes forty photos every time you meet \ud83d\udcf8",
+ "tags": [
+  "friendship",
+  "photos",
+  "town",
+  "comedy",
+  "satire",
+  "shorts",
+  "in this town",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "bobby": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff5555",
+    "pants": "#333333",
+    "hat_style": "cap",
+    "hat": "#ffffff",
+    "hair": "#222222",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "sally": {
+   "kind": "person",
+   "look": {
+    "shirt": "#55ff55",
+    "pants": "#444444",
+    "hat_style": "none",
+    "hair": "#884422",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffcc00",
+    "pants": "#111111",
+    "hat_style": "tophat",
+    "hat": "#000000",
+    "hair": "#ffffff",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "luke": {
+   "kind": "person",
+   "look": {
+    "shirt": "#5555ff",
+    "pants": "#222222",
+    "hat_style": "none",
+    "hair": "#111111",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody poses for a photo with their arm around each other.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODY",
+    "ARMAROUND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "look": {
+       "shirt": "#ff5555",
+       "pants": "#333333",
+       "hat_style": "cap",
+       "hat": "#ffffff",
+       "hair": "#222222",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "talk",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#55ff55",
+        "pants": "#444444",
+        "hat_style": "none",
+        "hair": "#884422",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EXCEPT",
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Bobby and Sally clicked three thousand photos today.",
+   "delivery": "excited, building up",
+   "emph": [
+    "THREETHOUSAND",
+    "TODAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "phone",
+      "look": {
+       "shirt": "#ff5555",
+       "pants": "#333333",
+       "hat_style": "cap",
+       "hat": "#ffffff",
+       "hair": "#222222",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "laugh",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "prop": "phone",
+       "look": {
+        "shirt": "#55ff55",
+        "pants": "#444444",
+        "hat_style": "none",
+        "hair": "#884422",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ],
+   "badge": {
+    "label": "PHOTOS",
+    "value": "3,000"
+   }
+  },
+  {
+   "text": "Luke and the mayor did four thousand snaps.",
+   "delivery": "excited, building up",
+   "emph": [
+    "FOURTHOUSAND",
+    "SNAPS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "phone",
+      "look": {
+       "shirt": "#5555ff",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hair": "#111111",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "smug",
+       "prop": "phone",
+       "look": {
+        "shirt": "#ffcc00",
+        "pants": "#111111",
+        "hat_style": "tophat",
+        "hat": "#000000",
+        "hair": "#ffffff",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ],
+   "badge": {
+    "label": "SNAPS",
+    "value": "4,000"
+   }
+  },
+  {
+   "text": "Even the stray cat hugged a lamppost for fifteen hundred pictures.",
+   "delivery": "shocked",
+   "emph": [
+    "FIFTEENHUNDRED",
+    "PICTURES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "shock",
+      "prop": "cat"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PICTURES",
+    "value": "1,500"
+   }
+  },
+  {
+   "text": "My record is zero.",
+   "delivery": "smug and proud",
+   "emph": [
+    "RECORD",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "RECORD",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Then the camera laws got stricter.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "STRICTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "stomp",
+      "expr": "angry",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Five thousand photos minimum.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "FIVETHOUSAND",
+    "MINIMUM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "talk",
+      "expr": "angry",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MINIMUM",
+    "value": "5,000"
+   }
+  },
+  {
+   "text": "Ten thousand smiles per hour.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "TENTHOUSAND",
+    "SMILES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SMILES",
+    "value": "10,000"
+   }
+  },
+  {
+   "text": "One million flashes blinding the sun.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "ONEMILLION",
+    "BLINDING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "jump",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "FLASHES",
+    "value": "1,000,000"
+   }
+  },
+  {
+   "text": "I had to try it once.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "TRYIT",
+    "ONCE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sneak",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "We posed together.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "POSED",
+    "TOGETHER"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#ff5555",
+        "pants": "#333333",
+        "hat_style": "cap",
+        "hat": "#ffffff",
+        "hair": "#222222",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  },
+  {
+   "text": "My arm got permanently stuck around Bobby.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ARM",
+    "STUCK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "laugh",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#ff5555",
+        "pants": "#333333",
+        "hat_style": "cap",
+        "hat": "#ffffff",
+        "hair": "#222222",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  },
+  {
+   "text": "Now we do three thousand photos daily.",
+   "delivery": "smug and proud",
+   "emph": [
+    "THREETHOUSAND",
+    "DAILY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "phone"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "prop": "phone",
+       "look": {
+        "shirt": "#ff5555",
+        "pants": "#333333",
+        "hat_style": "cap",
+        "hat": "#ffffff",
+        "hair": "#222222",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ],
+   "badge": {
+    "label": "DAILY",
+    "value": "3,000"
+   }
+  },
+  {
+   "text": "Arm around each other, everybody poses for a photo in this town.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ARMAROUND",
+    "EVERYBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#ff5555",
+        "pants": "#333333",
+        "hat_style": "cap",
+        "hat": "#ffffff",
+        "hair": "#222222",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  }
+ ],
+ "structure": "loop",
+ "id": "2026-12-15-1",
+ "theme": "in this town, every time two friends meet they must pose for a photo with their arm around each other",
+ "model": "gemini-flash-lite-latest"
+}

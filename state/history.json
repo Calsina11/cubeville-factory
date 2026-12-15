@@ -21,7 +21,12 @@
   "everybody walks out of 2026 with an exit song",
   "Everybody in this town has a spicy food level and never loses their baby face",
   "In this town, everybody has a drip level.",
-  "Every letter to Santa is read out loud in the town square on December 20th."
+  "Every letter to Santa is read out loud in the town square on December 20th.",
+  "In this town, everybody shorter than the mayor gets sent to the North Pole every December.",
+  "everybody glitch-walks",
+  "everybody wears matching pajamas",
+  "In December, everything in this town must be pink.",
+  "In this town, everything almost happens"
  ],
  "names": [
   "Barnaby",
@@ -92,7 +97,26 @@
   "Nia",
   "Mayor Rex",
   "Grandma Dot",
-  "Santa"
+  "Santa",
+  "Leo",
+  "Sienna",
+  "Ollie",
+  "Mayor Gable",
+  "Officer Hank",
+  "Coach Dax",
+  "Pickles",
+  "Mayor Nora",
+  "Officer Duke",
+  "Grandma Cleo",
+  "Mayor Felix",
+  "Ezra",
+  "Anya",
+  "Mayor Knox",
+  "Inspector Hayes",
+  "Mayor Vance",
+  "Grandma Cleo",
+  "Chef Pip",
+  "Captain Jax"
  ],
  "structures": [
   "mystery",
@@ -104,6 +128,11 @@
   "heartfelt",
   "levels",
   "levels",
+  "absurd",
+  "absurd",
+  "underdog",
+  "loop",
+  "absurd",
   "absurd"
  ],
  "openers": [
@@ -116,7 +145,12 @@
   "street",
   "kitchen",
   "bleachers",
-  "snow"
+  "snow",
+  "city",
+  "street",
+  "supermarket",
+  "snow",
+  "park"
  ],
  "level_topics": [
   "experience (XP)",

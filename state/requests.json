@@ -1,35 +1,6 @@
 {
  "queue": [
   {
-   "theme": "Christmas: in this town, everybody shorter than the mayor has to report to the North Pole to work for Santa every December",
-   "brief": "One simple rule. The narrator is exactly one centimetre too tall and desperately wants to go; tries tricks to look shorter (crouching, sneaking). Snow set, gifts, candycane props. Last line deadpan and physical.",
-   "structure": "absurd",
-   "added": "2026-12-14",
-   "source": "virlo.ai report-to-the-north-pole (archived trend, idea reused as an original rule)"
-  },
-  {
-   "theme": "everybody glitch-walks",
-   "brief": "Gen Alpha slang 'glitch-walking' = walking jerkily like a lagging video-game character (grammarbook.com, 17-jun-2026). In this town everybody glitch-walks (freeze, skip forward, freeze), the bus glitches, even the dog glitches. Everybody except me: I walk smooth and nobody trusts me. Callback twist at the end with a concrete image. Flat last line."
-  },
-  {
-   "theme": "everybody wears matching pajamas except me",
-   "brief": "TikTok holiday data: 'matching pajamas' searches +150% (wersm.com 24-nov/6-dec-2026, from TikTok Newsroom). In this town in December every family, the mayor's office, even the dogs wear matching pajamas; the narrator's pajamas never match anything. Three escalating examples, third absurd. Twist: his pajama becomes the town's new pattern. Flat last line. No brands."
-  },
-  {
-   "theme": "in December everything in town must be pink",
-   "structure": "absurd",
-   "added": "2026-12-14",
-   "source": "hemeroteca",
-   "brief": "TikTok holiday data: #pinkchristmas +210% (socialmediatoday.com, 23-nov-2026). One simple rule: from December 1st everything in this town must be pink (houses, snow, the mayor's top hat, the police car). The narrator's family secretly kept one green Christmas tree; the inspector comes; logical consequences, one big number at most. Ending: the town votes for next year's colour."
-  },
-  {
-   "theme": "in this town, everything almost happens",
-   "structure": "absurd",
-   "added": "2026-12-14",
-   "source": "hemeroteca (fableclip.com, 2-dic-2026: viral de 8,0M)",
-   "brief": "Every shot is a near-disaster that saves itself at the last frame: a piano almost falls on the mayor, a car almost hits grandma, the cake almost drops, the rocket almost launches. The narrator is the exception: for him things ACTUALLY happen (he trips, the pie lands on his face). Escalate 'almost' 4-5 times with the recurring cast, crowd scared then relieved. Deadpan last line where the biggest thing 'almost' happens to the whole town and the narrator is the only one it really happens to. Make the premise visible in shot 1 (an object freezing in mid-fall right above someone)."
-  },
-  {
    "theme": "the zombie outbreak is on a schedule",
    "brief": "Trend 'animated zombie outbreak survival stories' (mean.ceo TikTok trends December 2026, 6-dec-2026). In this town the zombie outbreak happens every Tuesday at 3 pm sharp, and everybody just schedules around it: the baker closes for 20 minutes, the school does a 'zombie drill' with snacks, grandma keeps a zombie-proof umbrella. Simple rule, logical consequences (not random chaos). Everybody is calm except me, the new kid. Twist with a concrete image: the zombies are also on a schedule and they're late because of me. Flat last line. Cartoon, not gory."
   },
@@ -72,13 +43,6 @@
    "structure": "absurd",
    "added": "2026-12-15",
    "source": "virlo.ai/trending/memes 15-dic: balloon house record attempt in Temecula (11-dic), 54K views/hour"
-  },
-  {
-   "theme": "in this town, everybody has to bring one thing to the table that shows who they really are",
-   "brief": "Instagram trend 'What I bring to the table' (socialbee.com, week of 10-dec-2026): people show objects on a table that sum up their personality. In this town every dinner starts with each guest putting ONE object on the table and the town judges them by it (the mayor: a tiny crown; the gym guy: a dumbbell; grandma: a pie). The narrator panics and brings the wrong thing (a single sock?). Escalation with props, concrete callback in the last line. Original wording, no real brands.",
-   "structure": "absurd",
-   "added": "2026-12-15",
-   "source": "socialbee.com trending Instagram memes 10-dec-2026"
   }
  ],
  "done": [
@@ -194,6 +158,40 @@
    "theme": "letters to Santa are read out loud",
    "brief": "In this town, every letter to Santa is read out loud in the town square on December 20th. One simple rule, logical consequences: everybody writes very carefully (the baker asks for 'world peace and maybe a new oven'), the kid next door asks for a list that escalates item by item, the grandma's letter is just 'same as last year'. The narrator wrote his letter as a joke ('Dear Santa, I'm a size… big pizza') and only realises the rule when the mayor starts reading. Deadpan reaction of the crowd, then a twist: Santa actually delivers the giant pizza and the whole town wants one next year. Last line = a concrete image. Original characters and wording; no real songs or brands.",
    "structure": "absurd",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "Christmas: in this town, everybody shorter than the mayor has to report to the North Pole to work for Santa every December",
+   "brief": "One simple rule. The narrator is exactly one centimetre too tall and desperately wants to go; tries tricks to look shorter (crouching, sneaking). Snow set, gifts, candycane props. Last line deadpan and physical.",
+   "structure": "absurd",
+   "added": "2026-12-14",
+   "source": "virlo.ai report-to-the-north-pole (archived trend, idea reused as an original rule)",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "everybody glitch-walks",
+   "brief": "Gen Alpha slang 'glitch-walking' = walking jerkily like a lagging video-game character (grammarbook.com, 17-jun-2026). In this town everybody glitch-walks (freeze, skip forward, freeze), the bus glitches, even the dog glitches. Everybody except me: I walk smooth and nobody trusts me. Callback twist at the end with a concrete image. Flat last line.",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "everybody wears matching pajamas except me",
+   "brief": "TikTok holiday data: 'matching pajamas' searches +150% (wersm.com 24-nov/6-dec-2026, from TikTok Newsroom). In this town in December every family, the mayor's office, even the dogs wear matching pajamas; the narrator's pajamas never match anything. Three escalating examples, third absurd. Twist: his pajama becomes the town's new pattern. Flat last line. No brands.",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "in December everything in town must be pink",
+   "structure": "absurd",
+   "added": "2026-12-14",
+   "source": "hemeroteca",
+   "brief": "TikTok holiday data: #pinkchristmas +210% (socialmediatoday.com, 23-nov-2026). One simple rule: from December 1st everything in this town must be pink (houses, snow, the mayor's top hat, the police car). The narrator's family secretly kept one green Christmas tree; the inspector comes; logical consequences, one big number at most. Ending: the town votes for next year's colour.",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "in this town, everything almost happens",
+   "structure": "absurd",
+   "added": "2026-12-14",
+   "source": "hemeroteca (fableclip.com, 2-dic-2026: viral de 8,0M)",
+   "brief": "Every shot is a near-disaster that saves itself at the last frame: a piano almost falls on the mayor, a car almost hits grandma, the cake almost drops, the rocket almost launches. The narrator is the exception: for him things ACTUALLY happen (he trips, the pie lands on his face). Escalate 'almost' 4-5 times with the recurring cast, crowd scared then relieved. Deadpan last line where the biggest thing 'almost' happens to the whole town and the narrator is the only one it really happens to. Make the premise visible in shot 1 (an object freezing in mid-fall right above someone).",
    "used": "2026-12-15"
   }
  ]

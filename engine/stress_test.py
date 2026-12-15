@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def random_spec(rnd, i):
     sys.path.insert(0, HERE)
-    SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop", "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city"]
+    SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop", "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe"]
     ACTS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm", "shock", "sit", "study", "sleep", "fall",
             "spin", "wave", "stare", "laugh", "phone", "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim"]
     CROWD = ["idle", "talk", "cheer", "clap", "laugh", "stare", "shock", "dance", "jump", "wave", "sit", "phone", "cry", "point", "nod", "lift", "scared", "stomp"]

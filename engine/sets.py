@@ -1,4 +1,4 @@
-"""Cubeville set library (15 sets). Each builder fills a Batch with scenery, sets up lighting and returns anchors.
+"""Cubeville set library (17 sets). Each builder fills a Batch with scenery, sets up lighting and returns anchors.
 
 Conventions: the camera looks towards +Y, the hero stands near the origin facing -Y, the crowd is behind/around him.
 Vertical 9:16 framing means only ~7 units of width are visible at the hero's depth, so sets are dressed in depth and
@@ -712,6 +712,84 @@ def set_office(sc, B, time="indoor", seed=0, opts=None):
 
 
 
+def set_cafe(sc, B, time="indoor", seed=0, opts=None):
+    """Corner coffee shop: espresso bar with a pastry case and glowing menu boards behind the hero, little round tables with
+    seated regulars on both sides, a big street window. Fits coffee/breakfast/dates/waiting/gossip/ordering lines."""
+    rnd = random.Random(seed); W, D, H = 20, 13, 7.8
+    hero = (0, 1.5, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero, warm="#FFE2BC")
+    acc = ("#2F6B4F", "#8C3B2E", "#2E4A7A", "#B5713A")[seed % 4]
+    wall = ("#F6E7D2", "#EFE4F2", "#E4F0EA", "#FBE9DF")[(seed // 4) % 4]
+    bounds = K.room(B, W, D, H, wall=wall, floor=tex_mat("planks", "#B98457", "#A8734A", scale=0.7, c3="#8E5E3A"), wain=acc)
+    # espresso bar along the back
+    y = D - 2.6
+    with B.at((1.5, y, 0)):
+        B.box((10.0, 1.9, 2.2), (0, 0, 1.1), acc, 0.07, tag="counter"); B.box((10.4, 2.2, 0.2), (0, 0, 2.3), "#3A2A22", 0.07, solid=False)
+        for k in range(9): B.box((0.08, 0.06, 1.7), (-4.4 + k * 1.1, -0.97, 1.05), shade(acc, 1.35), 0, solid=False)   # fluted front
+        with B.at((-2.6, 0, 2.4)):   # pastry case
+            B.box((3.2, 1.6, 0.12), (0, 0, 0.06), "#EDE6DA", 0.03, solid=False)
+            B.box((3.2, 0.12, 1.1), (0, 0.74, 0.67), mat("#FFF4E0", emit=0.6), 0, solid=False)          # lit back panel
+            B.box((3.3, 1.7, 0.08), (0, 0, 1.24), mat("#E8F6FF", rough=0.05, emit=0.15), 0.02, solid=False)  # glass top
+            for sx in (-1.6, 1.6): B.box((0.08, 1.6, 1.1), (sx, 0, 0.67), mat("#E8F6FF", rough=0.05, emit=0.15), 0, solid=False)
+            B.box((3.1, 1.4, 0.05), (0, 0, 0.66), "#EDE6DA", 0, solid=False)                           # middle shelf
+            for r_, zz in enumerate((0.2, 0.76)):
+                for k in range(5):
+                    c = ("#E0A85A", "#F4A7C0", "#8B5A2B", "#FFE7A8", "#C8553D")[(k + r_ + seed) % 5]
+                    B.cyl(0.22, 0.16, (-1.2 + k * 0.6, -0.2, zz), c, n=10, solid=False)
+                    if (k + r_) % 2: B.sphere(0.12, (-1.2 + k * 0.6, -0.2, zz + 0.14), ("#FFFFFF", "#C8323C")[k % 2], solid=False, n=8)
+        with B.at((1.8, 0.1, 2.4)):  # espresso machine
+            B.box((2.2, 1.2, 1.5), (0, 0, 0.75), mat("#C9CED6", rough=0.25, metal=0.9), 0.07, solid=False)
+            B.box((2.0, 0.08, 0.5), (0, -0.62, 1.15), mat("#B8322F" if seed % 2 else "#2E2E3A", rough=0.3), 0.03, solid=False)
+            for sx in (-0.5, 0.5):
+                B.box((0.18, 0.5, 0.18), (sx, -0.8, 0.55), DARK, 0.03, solid=False); B.cyl(0.14, 0.2, (sx, -0.95, 0.2), "#FFFFFF", n=10, solid=False)
+            for k in range(4): B.cyl(0.16, 0.22, (-0.75 + k * 0.5, 0, 1.61), "#FFFFFF", n=10, solid=False)
+        B.box((0.9, 0.7, 0.7), (4.0, 0, 2.75), DARK, 0.07, solid=False); B.box((0.7, 0.1, 0.5), (4.0, -0.3, 3.2), mat("#7CE38B", emit=1.6), 0.03, rot=(-0.3, 0, 0), solid=False)
+        for k in range(3): B.cyl(0.22, 0.6 + 0.1 * k, (-0.2 + k * 0.5, 0.4, 2.7 + 0.05 * k), ("#F4F1EA", "#3A2A22", "#C9CED6")[k], n=10, solid=False)
+    # back wall: menu boards, cup shelves, neon cup sign
+    for k, x in enumerate((-1.8, 1.5, 4.8)):
+        B.box((3.0, 0.12, 1.9), (x, D - 0.07, 5.3), "#2B2B30", 0.03, solid=False)
+        for j in range(4):
+            B.box((rnd.uniform(1.2, 2.3), 0.16, 0.12), (x - 0.25, D - 0.1, 5.9 - j * 0.42), mat(("#FFFFFF", "#FFD43B", "#9FE3FF")[(j + k) % 3], emit=0.8), 0, solid=False)
+            B.box((0.35, 0.16, 0.12), (x + 1.05, D - 0.1, 5.9 - j * 0.42), mat("#FFD43B", emit=0.8), 0, solid=False)
+    for zz in (3.4, 4.2):
+        B.box((7.0, 0.5, 0.1), (1.5, D - 0.3, zz), WOOD_D, 0.03, solid=False)
+        for k in range(9): B.cyl(0.18, 0.3, (-1.6 + k * 0.78, D - 0.3, zz + 0.2), PAL[(k + seed) % 8] if k % 3 else "#FFFFFF", n=10, solid=False)
+    B.cyl(0.55, 0.12, (-6.6, D - 0.1, 5.6), mat("#FF8C3A", emit=3.0), n=16, rot=(math.pi / 2, 0, 0), solid=False)
+    B.box((0.3, 0.14, 0.5), (-6.0, D - 0.1, 5.6), mat("#FF8C3A", emit=3.0), 0.03, solid=False)
+    B.box((1.6, 0.14, 0.2), (-6.6, D - 0.1, 6.5), mat("#FFFFFF", emit=2.0), 0.03, solid=False)
+    # big street window on the left wall, door + plants
+    K.window(B, (-W / 2 + 0.05, 4.5, 4.4), w=6.0, h=3.8, axis="x", time=time)
+    B.box((0.2, 2.6, 5.2), (W / 2 - 0.08, 9.0, 2.6), WOOD_D, 0.03, solid=False); B.box((0.24, 1.6, 3.2), (W / 2 - 0.1, 9.0, 3.0), mat("#CFEBFF", emit=1.2 if not night else 0.3), 0, solid=False)
+    K.plant(B, (-W / 2 + 1.0, D - 1.0, 0), 1.4, pot="#3A2A22"); K.plant(B, (W / 2 - 1.0, 6.6, 0), 1.2, pot=acc)
+    # round tables with chairs behind them (regulars face the room)
+    seats = []
+    # tables are tagged 'desk': seated people rest their hands on them (same allowance as office desks)
+    # one small table per pair of chairs; seated people need ~3.5 m side to side and 1 m of knee room (collision footprints)
+    tabs = [(-6.4, 3.0), (-6.4, 6.6), (6.4, 3.0)]
+    for (tx, ty) in tabs:
+        B.cyl(0.8, 0.12, (tx, ty, 2.0), "#F4F1EA" if seed % 2 else "#3A2A22", n=20, tag="desk"); B.cyl(0.12, 1.9, (tx, ty, 0.95), DARK, n=8, solid=False)
+        B.cyl(0.55, 0.06, (tx, ty, 0.03), DARK, n=12, solid=False)
+        B.block(tx - 0.8, tx + 0.8, ty - 0.8, ty + 0.8, 0.0, 2.1, "desk")
+        for sx in (-1.8, 1.8):
+            K.chair(B, (tx + sx, ty + 1.85, 0), color=rnd.choice(("#E8553A", "#3A6FE8", "#FFD43B", "#3BB273", acc)))
+            seats.append((tx + sx, ty + 1.85, 0.0, 0.0, 1.35))
+            B.cyl(0.17, 0.26, (tx + sx * 0.3, ty + 0.2, 2.19), "#FFFFFF", n=10, solid=False); B.cyl(0.13, 0.02, (tx + sx * 0.3, ty + 0.2, 2.33), "#6B3E22", n=10, solid=False)
+        if rnd.random() < 0.6: B.cyl(0.32, 0.05, (tx, ty - 0.3, 2.1), "#FFFFFF", n=12, solid=False); B.sphere(0.2, (tx, ty - 0.3, 2.25), "#E0A85A", scale=(1.4, 0.8, 0.6), solid=False, n=8)
+    seats.sort(key=lambda s: abs(s[0]) * 0.3 + s[1])
+    for k in range(4): K.ceiling_lamp(B, (-3.0 + k * 3.0, y - 0.4, H), night=night, drop=1.6, shade_col=("#2E2E3A", acc)[k % 2], color="#FFD9A0")
+    for (tx, ty) in tabs: K.ceiling_lamp(B, (tx, ty, H), night=night, drop=2.2, shade_col=acc, color="#FFD9A0")
+    K.poster(B, (W / 2 - 0.05, 3.0, 5.0), 2.2, 2.8, axis="x", kind=seed + 3); K.clock(B, (-W / 2 + 0.08, 9.6, 6.2), axis="x", r=0.55)
+    K.rug(B, (0, 1.2), 4.6, 3.4, shade(acc, 1.6))
+    seat = (0, 1.5, 0.0, 0.0, 1.35)
+    if (opts or {}).get("hero_sits"):
+        B.cyl(0.75, 0.12, (0, -0.3, 2.0), "#F4F1EA", n=20, tag="desk"); B.cyl(0.12, 1.9, (0, -0.3, 0.95), DARK, n=8, solid=False)
+        B.cyl(0.17, 0.26, (0.3, -0.2, 2.19), "#FFFFFF", n=10, solid=False); B.cyl(0.13, 0.02, (0.3, -0.2, 2.33), "#6B3E22", n=10, solid=False)
+        K.chair(B, (0, 1.5, 0), color=acc, tag="hero_seat")
+    zone = [(-5.2, 5.4, 2.4, 8.4, 0.0)]
+    return dict(hero=hero, seats=seats, zone=zone, hero_seat=seat, clerk=(1.5, D - 1.2, 0), lanes=[(0, 8.4, 0, -1.5)], bounds=bounds,
+                indoor=True, wide=(0, 6, 3.0), ambient=[])
+
+
 def set_city(sc, B, time="day", seed=0, opts=None):
     """The whole town seen from its main square: a long avenue (the camera can dive in along it from the sky), life-size houses
     in blocks, the town hall with its clock tower, apartment towers, a river with a bridge, hills. Hero stands in the square."""
@@ -791,16 +869,16 @@ SETS = {
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
-    "pool": set_pool, "office": set_office, "city": set_city,
+    "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
-INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office")
+INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe")
 OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city")
 
 
 # ---------------------------------------------------------------- mirrored layouts
 # Bernat (14-dic): "the same 4 frames with other colours". Half of the set seeds build the room mirrored left<->right
 # (bed, desk, counters, shelves swap sides), so the same set looks like a different place in another story.
-MIRROR_OK = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "office", "street", "park", "beach", "snow", "pool")
+MIRROR_OK = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "office", "cafe", "street", "park", "beach", "snow", "pool")
 
 
 def wants_mirror(set_name, seed):

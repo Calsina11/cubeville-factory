@@ -1,0 +1,11 @@
+[render] shard 2/4: 5 shots, 251 frames on AMD EPYC 9V74 80-Core Processor x4
+[render] s001 city/medium 44f in 273s
+[render] s004 kitchen/closeup 56f in 373s
+[render] s009 bedroom/profile 64f in 263s
+[render] s011 gym/medium 46f in 289s
+[render] s016 office/closeup 41f in 249s
+[render] shard 2/4: 5.76 s/frame
+
+real	24m6.049s
+user	94m30.228s
+sys	0m18.308s

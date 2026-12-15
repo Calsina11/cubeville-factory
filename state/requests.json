@@ -1,14 +1,6 @@
 {
  "queue": [
   {
-   "theme": "this whole town is ONE building with 8 floors, and the floor you live on decides how much you earn",
-   "structure": "mystery",
-   "added": "2026-12-15",
-   "source": "Bernat",
-   "script": "tower_rope.json",
-   "brief": "Hand-written script in state/scripts/tower_rope.json (used as is)."
-  },
-  {
    "theme": "this town is one building and every floor is a faction with one job; the narrator fits none (or all) of them",
    "structure": "world",
    "added": "2026-12-15",

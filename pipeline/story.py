@@ -13,7 +13,7 @@ PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemin
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
         "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor"]
-MIN_WORDS, MAX_WORDS = 205, 275      # ~63 s .. ~85 s of narration
+MIN_WORDS, MAX_WORDS = 268, 350      # ~62 s .. ~83 s of narration at ~4.1 words/s (tight pauses since 15-dic)
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor")
 SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
@@ -121,7 +121,7 @@ THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "w
 PROMPT = """You write viral YouTube Shorts in the "In this town" format: a deadpan kid narrator describes a town with one absurd rule, and how HE is the exception.
 Write ONE new story, theme hint: "{theme}".{brief} Audience: English-speaking teens/young adults. Family-friendly: no violence, romance, real people, real brands, politics, religion, drugs or the word "Roblox".
 
-STRUCTURE "{structure_name}" (follow it, about 26-32 short lines, 225-265 words total, 68-82 seconds narrated (GOLDEN RULE: never under 215 words, never over 275)):
+STRUCTURE "{structure_name}" (follow it, about 32-40 short lines, 285-330 words total, 66-80 seconds narrated FAST with no dead air (GOLDEN RULE: never under 270 words, never over 345)):
 {structure}
 HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
 The rule must be VISIBLE in line 1's shot: its set, action, props and "with" characters SHOW people doing the thing (rule "everybody
@@ -274,7 +274,7 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
     if sname == "world":      # the longest we allow: Bernat's golden rule is 61-85 s for every video
-        prompt = prompt.replace("about 26-32 short lines, 225-265 words total, 68-82 seconds narrated (GOLDEN RULE: never under 215 words, never over 275)", "about 30-36 short lines, 245-275 words total, 75-85 seconds narrated (GOLDEN RULE: never under 230 words, never over 275)")
+        prompt = prompt.replace("about 32-40 short lines, 285-330 words total, 66-80 seconds narrated FAST with no dead air (GOLDEN RULE: never under 270 words, never over 345)", "about 36-42 short lines, 295-330 words total, 72-82 seconds narrated FAST with no dead air (GOLDEN RULE: never under 285 words, never over 345)")
     if avoid_open:   # the last videos opened here: a new first frame keeps the feed from looking templated
         prompt += "\nVARIETY: the FIRST shot of line 1 must NOT use these sets (recent videos opened there): " + ", ".join(avoid_open) + "\n"
     if extra: prompt += "\n" + extra + "\n"
@@ -560,14 +560,14 @@ def main():
                 nw = sum(len(str(x.get("text", "")).split()) for x in (st.get("lines") or []) if isinstance(x, dict))
                 # GOLDEN RULE (Bernat, 15-dic): every video lasts 61-85 s. Narration runs ~0.31 s per word -> 205..275 words.
                 if (nl < MIN_LINES or nw < MIN_WORDS or nw > MAX_WORDS) and attempt < 2 and short is None and i not in scripts:
-                    print(f"[story] {model} wrote {nl} lines / {nw} words (~{nw * 0.31:.0f} s), asking again for 225-265 words", flush=True)
+                    print(f"[story] {model} wrote {nl} lines / {nw} words (~{nw * 0.245:.0f} s), asking again for 275-325 words", flush=True)
                     short = (st, model); structure = structure or st.get("structure")
-                    extra = (f"LENGTH CHECK: a previous draft of this story had {nw} words (~{nw * 0.31:.0f} seconds) and was rejected: the video must last 61-85 seconds. "
-                             f"Write 26-32 lines and 225-265 words: every beat of the structure gets its lines; add concrete examples and one more obstacle, never filler.")
+                    extra = (f"LENGTH CHECK: a previous draft of this story had {nw} words (~{nw * 0.235:.0f} seconds) and was rejected: the video must last 61-85 seconds. "
+                             f"Write 32-40 lines and 275-325 words: every beat of the structure gets its lines; add concrete examples and one more obstacle, never filler.")
                     continue
                 if short:      # keep whichever draft is closer to the 61-85 s window
                     w2 = sum(len(str(x.get("text", "")).split()) for x in (short[0].get("lines") or []) if isinstance(x, dict))
-                    if abs(w2 - 240) < abs(nw - 240): st, model = short
+                    if abs(w2 - 305) < abs(nw - 305): st, model = short
                 if i in sequels:      # Part 2: the same characters with the same looks, the same narrator, "Part N" in the title
                     prev = sequels[i]; st["cast"] = {**(st.get("cast") if isinstance(st.get("cast"), dict) else {}), **(prev.get("cast") or {})}
                 st = sanitize(st)

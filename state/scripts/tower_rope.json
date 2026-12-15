@@ -18,7 +18,7 @@
   "#richvspoor",
   "#creepy"
  ],
- "first_comment": "Would you climb the rope: yes and take the hat, or no and keep the potato? 👇",
+ "first_comment": "Who wrote the note: Nan, Bo… or the last Mr. Gold? 👇",
  "share_line": "Send this to the friend who would climb the rope 🪢",
  "tags": [
   "roblox story",
@@ -595,6 +595,57 @@
    ]
   },
   {
+   "text": "Nan gets one piece. Little Bo gets one. I get the smallest.",
+   "delivery": "flat, counting pieces",
+   "emph": [
+    "SMALLEST"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "potato",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "nan",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null
+      },
+      {
+       "who": "bo",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
    "text": "There are no stairs in this building. There never were.",
    "delivery": "low, uneasy",
    "emph": [
@@ -675,6 +726,53 @@
    ]
   },
   {
+   "text": "Nan says, don't answer the wall. She has said it for sixty years.",
+   "delivery": "quoting, uneasy",
+   "emph": [
+    "SIXTY YEARS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "nan",
+      "action": "no",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
    "text": "One night I went outside to look. A rope. Hanging from the very top.",
    "delivery": "slow, amazed",
    "emph": [
@@ -714,7 +812,134 @@
    ]
   },
   {
-   "text": "So I climbed.",
+   "text": "First night, I fell at floor seven.",
+   "delivery": "quick, embarrassed",
+   "emph": [
+    "FELL"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 7
+    }
+   ]
+  },
+  {
+   "text": "Second night, floor four. My arms just quit.",
+   "delivery": "tired, breathless",
+   "emph": [
+    "QUIT"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cry",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 4
+    }
+   ]
+  },
+  {
+   "text": "Third night, I ate my whole potato first. Sorry, Bo.",
+   "delivery": "guilty, quick",
+   "emph": [
+    "WHOLE POTATO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "eat",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "potato",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "bo",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then I climbed. All the way.",
    "delivery": "quiet, decided",
    "emph": [
     "CLIMBED"
@@ -1099,7 +1324,127 @@
    ]
   },
   {
-   "text": "Then I found something inside the hat. A name.",
+   "text": "The first plate, I sent down the food lift. To floor eight.",
+   "delivery": "warm, proud",
+   "emph": [
+    "FLOOR EIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "sushi",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It came back empty. With a note. One word.",
+   "delivery": "slower, puzzled",
+   "emph": [
+    "ONE WORD"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Run.",
+   "delivery": "one word, cold",
+   "emph": [
+    "RUN"
+   ],
+   "silence": false,
+   "pause_after": 0.5,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I looked inside the hat. There was a name.",
    "delivery": "curious, slowing down",
    "emph": [
     "A NAME"

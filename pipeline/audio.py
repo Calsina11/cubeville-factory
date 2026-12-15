@@ -4,7 +4,40 @@ import numpy as np
 
 SR = 44100
 SPEEDUP = float(os.environ.get("CUBE_SPEEDUP", "1.22"))   # narrator sped up + pitched up together (asetrate)
-GAP = 0.10              # seconds between lines
+GAP = float(os.environ.get("CUBE_LINE_GAP", "0.14"))     # seconds between lines
+# 15-dic, Bernat + the two script skills: the hits talk at 3.5-4.7 words/s with no dead air. Our voice already speaks at ~5 w/s,
+# but every line kept ~0.8 s of silence around it (a third of the narration was silence: 3.3 w/s overall). Each line is now
+# trimmed to the sound itself (TIGHT) and the only pause is GAP (+ pause_after / silent beats, which stay).
+TIGHT = os.environ.get("CUBE_TIGHT", "1") == "1"
+LEAD_KEEP, TAIL_KEEP = 0.03, 0.09
+
+
+def sound_span(wav, thr="-40dB"):
+    """(first, last) second with sound in a wav, from ffmpeg silencedetect; (0, duration) when nothing is found."""
+    d = _dur(wav)
+    try:
+        err = subprocess.run(["ffmpeg", "-i", wav, "-af", f"silencedetect=n={thr}:d=0.08", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+    except Exception:
+        return 0.0, d
+    st = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", err)]
+    en = [float(x) for x in re.findall(r"silence_end: (-?[\d.]+)", err)]
+    a, b = 0.0, d
+    if st and st[0] <= 0.02 and en: a = en[0]
+    if st and (len(en) < len(st) or en[-1] >= d - 0.02): b = st[-1]
+    if b - a < 0.2: return 0.0, d
+    return max(0.0, a), min(d, b)
+
+
+def tighten(raw, tw, out):
+    """Cut the silence before and after a line; word stamps move with it."""
+    a, b = sound_span(raw); d = _dur(raw)
+    a = max(0.0, a - LEAD_KEEP); b = min(d, b + TAIL_KEEP)
+    if a < 0.02 and b > d - 0.02: return raw, tw
+    _run(["ffmpeg", "-y", "-i", raw, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", out])
+    L = b - a
+    tw2 = [(w, min(max(0.0, s0 - a), max(0.0, L - 0.05)), min(max(0.05, e0 - a), L)) for w, s0, e0 in tw] if tw else tw
+    return out, tw2
 
 
 def _run(cmd):
@@ -300,6 +333,7 @@ def narrate(story, workdir, backend="espeak"):
         fast = os.path.join(workdir, f"line{i:02d}.wav")
         if pre:
             raw, tw = pre[i]
+            if TIGHT: raw, tw = tighten(raw, tw, os.path.join(workdir, f"line{i:02d}_tight.wav"))
         else:
             tw = tts(speakable(line["text"]), raw, backend, line.get("delivery", ""))
         trim = "" if tw else ("silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:"

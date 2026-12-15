@@ -6,11 +6,14 @@ import zlib, os, sys, json, random, re, time, datetime, urllib.request, urllib.e
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "state", "history.json")
+try: CONFIG_ = json.load(open(os.path.join(ROOT, "config.json")))
+except Exception: CONFIG_ = {}
 API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
         "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor"]
+MIN_WORDS, MAX_WORDS = 205, 275      # ~63 s .. ~85 s of narration
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe")
 SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
@@ -118,7 +121,7 @@ THEMES = ["school", "sleep", "food", "phones and screens", "sports", "money", "w
 PROMPT = """You write viral YouTube Shorts in the "In this town" format: a deadpan kid narrator describes a town with one absurd rule, and how HE is the exception.
 Write ONE new story, theme hint: "{theme}".{brief} Audience: English-speaking teens/young adults. Family-friendly: no violence, romance, real people, real brands, politics, religion, drugs or the word "Roblox".
 
-STRUCTURE "{structure_name}" (follow it, about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated):
+STRUCTURE "{structure_name}" (follow it, about 26-32 short lines, 225-265 words total, 68-82 seconds narrated (GOLDEN RULE: never under 215 words, never over 275)):
 {structure}
 HOOK: the first line must make people stop scrolling within 2 seconds: state the absurd rule immediately, no intro.
 The rule must be VISIBLE in line 1's shot: its set, action, props and "with" characters SHOW people doing the thing (rule "everybody
@@ -270,8 +273,8 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                                                "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
-    if sname == "world":      # 15-dic: the block-town Shorts with 0.2-17 M views run 85-130 s (measured on YouTube); the split layout renders 2-3x faster, so we can afford it
-        prompt = prompt.replace("about 24-30 short lines, 210-250 words total, ~65-80 seconds narrated", "about 36-44 short lines, 300-340 words total, ~100-115 seconds narrated")
+    if sname == "world":      # the longest we allow: Bernat's golden rule is 61-85 s for every video
+        prompt = prompt.replace("about 26-32 short lines, 225-265 words total, 68-82 seconds narrated (GOLDEN RULE: never under 215 words, never over 275)", "about 30-36 short lines, 245-275 words total, 75-85 seconds narrated (GOLDEN RULE: never under 230 words, never over 275)")
     if avoid_open:   # the last videos opened here: a new first frame keeps the feed from looking templated
         prompt += "\nVARIETY: the FIRST shot of line 1 must NOT use these sets (recent videos opened there): " + ", ".join(avoid_open) + "\n"
     if extra: prompt += "\n" + extra + "\n"
@@ -417,7 +420,8 @@ def sanitize(st):
                 m = re.search(r"\bfloor\s+(one|two|three|four|five|six|seven|eight|[1-8])\b", text.lower())
                 fp_ = re.search(r"\b(i|me|my|we|us|our)\b", text.lower())
                 there = re.search(r"(^(on|by|at)\s+floor\s|\b(doors of|reached|into|onto|up to|down to|arrived at)\s+floor\s)", text.lower())
-                if m and not there and "lvl" in _floor_mem and (fp_ or (who in cast and not narr)): m = None      # "I told him floor eight cooks..." is said wherever the narrator already is
+                if m and not there and "lvl" in _floor_mem and (fp_ or (who in cast and not narr)): m = None
+                if st.get("exact") and s.get("level"): m = None      # hand-written scripts say exactly where each shot happens      # "I told him floor eight cooks..." is said wherever the narrator already is
                 if m: lvl = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}.get(m.group(1)) or int(m.group(1))
                 else:
                     try: lvl = int(s.get("level"))
@@ -521,6 +525,10 @@ def main():
     req = json.load(open(reqf)) if os.path.exists(reqf) else {"queue": [], "done": []}
     take = req["queue"][:n]; sequels = {}
     if os.environ.get("STORY_SKIP_REQUESTS"): take = []
+    scripts = {}      # requests that carry a finished script (state/scripts/<file>.json, written by a Claude session): used as is, no model call
+    for k, r in enumerate(take):
+        sp = os.path.join(ROOT, "state", "scripts", str(r.get("script") or "-"))
+        if r.get("script") and os.path.exists(sp): scripts[k] = sp
     for k, r in enumerate(take):
         themes[k] = (r["theme"], r.get("brief", ""), r.get("structure"))
         prev = find_episode(r.get("sequel_of")) if r.get("sequel_of") else None
@@ -535,7 +543,9 @@ def main():
         for attempt in range(3):
             try:
                 try:
-                    st, model = generate(key, theme, hist["rules"], models, brief, structure,
+                    if i in scripts:
+                        st, model = json.load(open(scripts[i])), "claude-script"; st.setdefault("structure", structure)
+                    else: st, model = generate(key, theme, hist["rules"], models, brief, structure,
                                          recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])), extra=extra)
                 except Exception:
                     if not short: raise
@@ -543,13 +553,17 @@ def main():
                 # 15-dic: the flash-lite fallback (night quota) wrote 12 lines / 30 s although the prompt asks for 24-30.
                 # Too short -> one more draft with an explicit length order; keep the longer of the two.
                 nl = len([x for x in (st.get("lines") or []) if isinstance(x, dict)])
-                if nl < MIN_LINES and attempt < 2 and short is None:
-                    print(f"[story] {model} wrote only {nl} lines, asking again for 24-30", flush=True)
+                nw = sum(len(str(x.get("text", "")).split()) for x in (st.get("lines") or []) if isinstance(x, dict))
+                # GOLDEN RULE (Bernat, 15-dic): every video lasts 61-85 s. Narration runs ~0.31 s per word -> 205..275 words.
+                if (nl < MIN_LINES or nw < MIN_WORDS or nw > MAX_WORDS) and attempt < 2 and short is None and i not in scripts:
+                    print(f"[story] {model} wrote {nl} lines / {nw} words (~{nw * 0.31:.0f} s), asking again for 225-265 words", flush=True)
                     short = (st, model); structure = structure or st.get("structure")
-                    extra = (f"LENGTH CHECK: a previous draft of this story had only {nl} lines (~{nl * 2.5:.0f} seconds) and was rejected. "
-                             f"Write 24-30 lines (210-250 words): every beat of the structure gets its lines; do not merge beats.")
+                    extra = (f"LENGTH CHECK: a previous draft of this story had {nw} words (~{nw * 0.31:.0f} seconds) and was rejected: the video must last 61-85 seconds. "
+                             f"Write 26-32 lines and 225-265 words: every beat of the structure gets its lines; add concrete examples and one more obstacle, never filler.")
                     continue
-                if short and nl < len([x for x in (short[0].get("lines") or []) if isinstance(x, dict)]): st, model = short
+                if short:      # keep whichever draft is closer to the 61-85 s window
+                    w2 = sum(len(str(x.get("text", "")).split()) for x in (short[0].get("lines") or []) if isinstance(x, dict))
+                    if abs(w2 - 240) < abs(nw - 240): st, model = short
                 if i in sequels:      # Part 2: the same characters with the same looks, the same narrator, "Part N" in the title
                     prev = sequels[i]; st["cast"] = {**(st.get("cast") if isinstance(st.get("cast"), dict) else {}), **(prev.get("cast") or {})}
                 st = sanitize(st)
@@ -561,6 +575,12 @@ def main():
                 if st.get("level_topic"): hist.setdefault("level_topics", []).append(st["level_topic"])
                 if opener_set(st): hist.setdefault("openers", []).append(opener_set(st))
                 st["id"] = f"{today}-{i + 1}"; st["theme"] = theme; st["model"] = model
+                # 15-dic, Bernat: 1 of every 2 videos with the runner gameplay below, each with ONE kind of run (A/B test in metrics)
+                mix = CONFIG_.get("layout_mix")
+                if mix == "alternate":
+                    k_ = len(hist.get("rules", []))
+                    st["layout"] = "split" if k_ % 2 == 0 else "full"
+                    if st["layout"] == "split": st["runner_style"] = ("perfect", "crash", "police", "nocoins", "caught")[(k_ // 2) % 5]
                 json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)
                 hist["rules"].append(st.get("rule", "")); made += 1
                 hist.setdefault("names", []).extend([str(x)[:20] for x in (st.get("names") or [])][:8])

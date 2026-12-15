@@ -22,5 +22,6 @@
     "instagram"
   ],
   "fps": 30,
-  "layout": "split"
+  "layout": "split",
+  "layout_mix": "alternate"
 }

@@ -1,5 +1,5 @@
 """Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
-import os, glob, subprocess, json, random
+import os, sys, glob, subprocess, json, random
 from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, _dur
 from layout import split as _split
 
@@ -23,15 +23,18 @@ def runner_hud(pieces, total, out_ass):
     the caption on the seam, the level badges (centre) and the platforms' buttons (right edge and bottom)."""
     import sys
     sys.path.insert(0, os.path.join(ROOT, "engine"))
-    from runner_plan import coin_frames
-    times = []
+    from runner_plan import coin_frames, stop_frames
+    times = []; resets = []
     for (clip, t0, off, seg) in pieces:
         sd = _runner_seed(clip)
         if sd is None: continue
         for f in coin_frames(sd, 90):
             tc = (f - 1) / 30.0
             if off <= tc < off + seg: times.append(t0 + tc - off)
-    times = sorted(t for t in times if t < total)
+        for (_f0, f1) in stop_frames(sd, 90):      # the run restarts: the counter goes back to 0
+            tc = (f1 - 1) / 30.0
+            if off <= tc < off + seg: resets.append(t0 + tc - off)
+    times = sorted(t for t in times if t < total); resets = sorted(t for t in resets if t < total)
     def ts(t):
         t = max(0.0, t); return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
     font = "Luckiest Guy"
@@ -71,13 +74,20 @@ def runner_bottom(total, seed, workdir):
     library."""
     clips = sorted(glob.glob(os.path.join(RUNNER_DIR, "*.mp4")))
     if not clips: return None, None
+    sys.path.insert(0, os.path.join(ROOT, "engine"))
+    from runner_plan import style_of
+    want = os.environ.get("CV_RUNNER_STYLE")      # one kind of run per video (perfect / crash / police / nocoins / caught): an A/B test
+    mine = [c for c in clips if _runner_seed(c) is not None and style_of(_runner_seed(c)) == want] if want else []
+    styled = bool(mine)
+    if styled: clips = mine
     rnd = random.Random(seed * 31 + 7)
     durs = {c: _dur(c) for c in clips}
     d = os.path.join(workdir, "runner"); os.makedirs(d, exist_ok=True)
     parts, pieces, t, last = [], [], 0.0, None
     while t < total + 0.5:
         c = rnd.choice([x for x in clips if x != last] or clips); last = c
-        seg = min(rnd.uniform(4.0, 9.0), total + 0.6 - t) if total + 0.6 - t > 2.5 else total + 0.6 - t
+        lo_, hi_ = (10.0, 18.0) if styled and want != "perfect" else (4.0, 9.0)      # long enough to see the trip, the chase or the restart
+        seg = min(rnd.uniform(lo_, hi_), total + 0.6 - t) if total + 0.6 - t > 2.5 else total + 0.6 - t
         seg = max(seg, 1.0)
         off = rnd.uniform(0, max(0.0, durs[c] - seg - 0.1))
         out = os.path.join(d, f"p{len(parts):03d}.mp4")

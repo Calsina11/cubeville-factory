@@ -7,6 +7,20 @@
 """
 import sys, os, json, subprocess, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+def _story_layout():
+    """Per-story layout ("layout": split | full in the story json). It must be in the environment BEFORE captions / assemble /
+    the director import their layout constants; every phase of one story runs in its own process."""
+    try:
+        p = sys.argv[2] if sys.argv[1] in ("prepare", "all") else os.path.join(sys.argv[2], "story.json")
+        st = json.load(open(p)); lay = st.get("layout")
+        if lay in ("split", "full") and not os.environ.get("CV_LAYOUT"): os.environ["CV_LAYOUT"] = lay
+        if st.get("runner_style") and not os.environ.get("CV_RUNNER_STYLE"): os.environ["CV_RUNNER_STYLE"] = st["runner_style"]
+    except Exception: pass
+
+
+_story_layout()
 from audio import narrate
 from plan import plan_shots, shard
 from captions import build_ass

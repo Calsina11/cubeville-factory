@@ -35,11 +35,15 @@ def main():
     small = tg_copy(video, video.replace(".mp4", "_tg.mp4"))
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
     key = f"{run_id}:{idx}"
+    # GOLDEN RULE (Bernat, 15-dic): nothing is published under 61 s or over 85 s. The video is still sent to Telegram so the
+    # owner sees it, but it is queued as "too_short"/"too_long": no button, no auto-approval, never uploaded.
+    bad = "too_short" if dur < 61.0 else ("too_long" if dur > 85.5 else None)
     cap = (f"🎬 <b>{story['youtube_title']}</b>\n"
            f"Regla: {story.get('rule', '')}\n⏱ {dur:.0f}s · #{idx}")
-    msg = tg.send_video(st, small, cap, buttons=[[{"text": "✅ Publicar", "callback_data": f"ok|{key}"},
+    if bad: cap += f"\n\n⛔ <b>No se publica</b>: dura {dur:.0f}s y la regla es 61-85s."
+    msg = tg.send_video(st, small, cap, buttons=None if bad else [[{"text": "✅ Publicar", "callback_data": f"ok|{key}"},
                                                   {"text": "❌ Descartar", "callback_data": f"no|{key}"}]])
-    item = {"status": "pending", "run_id": run_id, "idx": idx, "story_id": story.get("id"),
+    item = {"status": bad or "pending", "duration": round(dur, 1), "layout": story.get("layout"), "runner_style": story.get("runner_style"), "model": story.get("model"), "run_id": run_id, "idx": idx, "story_id": story.get("id"),
                        "title": story["youtube_title"], "description": story.get("description", ""),
                        "tags": story.get("tags", []), "hashtags": story.get("hashtags", []),
                        "first_comment": story.get("first_comment", ""), "share_line": story.get("share_line"),

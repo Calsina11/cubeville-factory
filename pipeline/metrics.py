@@ -81,6 +81,8 @@ def collect():
                     print("[metrics] cached", rid, str(e)[:100])
             v["platforms"] = plats
             v["mood"] = it.get("mood")
+            for k_ in ("layout", "runner_style", "duration", "model"):
+                if it.get(k_) is not None: v[k_] = it.get(k_)
             v.setdefault("history", []).append({"t": v["fetched_at"], **{n: x.get("views") for n, x in plats.items()}})
             v["history"] = v["history"][-40:]
         except Exception as e:

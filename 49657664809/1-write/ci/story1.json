@@ -1,0 +1,1504 @@
+{
+ "rule": "Every floor in the tower has one job and nobody can cross floor lines",
+ "names": [
+  "Koby",
+  "Otis",
+  "Nala",
+  "Arlo",
+  "Grandma Alma"
+ ],
+ "headline": "I HAVE NO FLOOR",
+ "youtube_title": "In this town, every floor has ONE job \ud83c\udfe2",
+ "description": "When you have no floor assignment, the whole tower is your hallway! Which floor job would you fail instantly?\n\n#shorts #inthistown #roblox #faction #tower #shortstories #dystopian #storytelling #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#faction",
+  "#tower",
+  "#shortstories",
+  "#dystopian",
+  "#storytelling",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which floor would you get assigned to: Strong floor or Counter floor? \ud83d\udc47",
+ "share_line": "Send this to your friend who can't do one job properly \ud83c\udfe2",
+ "tags": [
+  "in this town",
+  "shorts",
+  "story",
+  "tower",
+  "factions",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "koby": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2e7d32",
+    "pants": "#1b5e20",
+    "hat_style": "cap",
+    "hat": "#4caf50",
+    "hair": "#3e2723",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "otis": {
+   "kind": "person",
+   "look": {
+    "shirt": "#b71c1c",
+    "pants": "#212121",
+    "hat_style": "none",
+    "hair": "#212121",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "nala": {
+   "kind": "person",
+   "look": {
+    "shirt": "#e65100",
+    "pants": "#3e2723",
+    "hat_style": "none",
+    "hair": "#f57c00",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "arlo": {
+   "kind": "person",
+   "look": {
+    "shirt": "#0d47a1",
+    "pants": "#1a237e",
+    "hat_style": "none",
+    "hair": "#424242",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "grandma_alma": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#8e24aa",
+    "pants": "#4a148c",
+    "hat_style": "none",
+    "hair": "#b0bec5",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "When you turn ten in our tower, a machine tests you and assigns your floor for life.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TEN",
+    "TOWER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "You see, level one grows food, so Koby only eats red apples.",
+   "delivery": "deadpan explanation",
+   "emph": [
+    "LEVELONE",
+    "APPLES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "apple",
+      "look": {
+       "shirt": "#2e7d32",
+       "pants": "#1b5e20",
+       "hat_style": "cap",
+       "hat": "#4caf50",
+       "hair": "#3e2723",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 1
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 1
+    }
+   ]
+  },
+  {
+   "text": "Level two carries furniture, so Otis lifts heavy sofas all day.",
+   "delivery": "casual, deadpan",
+   "emph": [
+    "LEVELTWO",
+    "SOFAS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#b71c1c",
+       "pants": "#212121",
+       "hat_style": "none",
+       "hair": "#212121",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 2
+     },
+     "crowd": {
+      "count": 1,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": [],
+     "level": 2
+    }
+   ]
+  },
+  {
+   "text": "Level three fixes things, so Nala holds three flashlights at once.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "LEVELTHREE",
+    "FLASHLIGHTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "flashlight",
+      "prop_n": 3,
+      "look": {
+       "shirt": "#e65100",
+       "pants": "#3e2723",
+       "hat_style": "none",
+       "hair": "#f57c00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "Level four counts stuff, so Arlo counts two thousand tiles daily.",
+   "delivery": "deadpan humor",
+   "emph": [
+    "LEVELFOUR",
+    "TILES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#0d47a1",
+       "pants": "#1a237e",
+       "hat_style": "none",
+       "hair": "#424242",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 4
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "pull",
+     "fx": [],
+     "level": 4
+    }
+   ],
+   "badge": {
+    "label": "TILES",
+    "value": "2,000"
+   }
+  },
+  {
+   "text": "And level five sings songs to keep everyone calm.",
+   "delivery": "lighthearted",
+   "emph": [
+    "LEVELFIVE",
+    "SING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "microphone",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 3,
+      "action": "clap",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "music"
+     ],
+     "level": 5
+    }
+   ]
+  },
+  {
+   "text": "The rule is simple: nobody may step onto another floor.",
+   "delivery": "serious, warning",
+   "emph": [
+    "NOBODY",
+    "ANOTHERFLOOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "happy",
+      "prop": "sign",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "But here is the weird part.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "WEIRDPART"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "Nobody guards the central stairwell.",
+   "delivery": "intense whisper",
+   "emph": [
+    "STAIRWELL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "sneak",
+      "expr": "neutral",
+      "prop": "flashlight",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "At night, warm air hums down the steps while everyone sleeps.",
+   "delivery": "mysterious",
+   "emph": [
+    "WARMAIR",
+    "SLEEPS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "calm",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "When I took the floor test, my scores were completely equal.",
+   "delivery": "smug, proud",
+   "emph": [
+    "COMPLETELYEQUAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 2,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ],
+     "level": 4
+    }
+   ]
+  },
+  {
+   "text": "The test gave me zero floors.",
+   "delivery": "flat, deadpan",
+   "emph": [
+    "ZEROFLOORS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "I got no apartment, no emblem, and three wooden crates for a bed.",
+   "delivery": "deadpan specifics",
+   "emph": [
+    "THREEWOODENCRATES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "box",
+      "prop_n": 3,
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "Now everyone calls me Stair Boy.",
+   "delivery": "tired, deadpan",
+   "emph": [
+    "STAIRBOY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "squeeze",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 2,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "My grandma said, \"A kid with no floor owns the whole building.\"",
+   "delivery": "imitating grandma",
+   "emph": [
+    "OWNSTHEWHOLEBUILDING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "look": {
+       "shirt": "#8e24aa",
+       "pants": "#4a148c",
+       "hat_style": "none",
+       "hair": "#b0bec5",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [],
+     "level": 8,
+     "with": [
+      {
+       "action": "nod",
+       "expr": "neutral",
+       "narrator": true,
+       "wealth": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then came Tuesday.",
+   "delivery": "dramatic turn",
+   "emph": [
+    "TUESDAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "A giant apple crate from level one smashed level three's water pipe.",
+   "delivery": "fast, urgent",
+   "emph": [
+    "APPLECRATE",
+    "WATERPIPE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "prop": "box",
+      "look": {
+       "shirt": "#2e7d32",
+       "pants": "#1b5e20",
+       "hat_style": "cap",
+       "hat": "#4caf50",
+       "hair": "#3e2723",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 2,
+      "action": "scared",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "Water spouted twenty feet into the air.",
+   "delivery": "dramatic chaos",
+   "emph": [
+    "TWENTYFEET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "scared",
+      "expr": "squeeze",
+      "cond": "wet",
+      "look": {
+       "shirt": "#e65100",
+       "pants": "#3e2723",
+       "hat_style": "none",
+       "hair": "#f57c00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 2,
+      "action": "scared",
+      "expr": "squeeze",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "Otis tried to lift the crate.",
+   "delivery": "building excitement",
+   "emph": [
+    "OTIS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "squeeze",
+      "look": {
+       "shirt": "#b71c1c",
+       "pants": "#212121",
+       "hat_style": "none",
+       "hair": "#212121",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 2
+     },
+     "crowd": {
+      "count": 1,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 2
+    }
+   ]
+  },
+  {
+   "text": "But stepping onto level three meant breaking the law.",
+   "delivery": "deadpan roadblock",
+   "emph": [
+    "BREAKINGTHELAW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "angry",
+      "look": {
+       "shirt": "#b71c1c",
+       "pants": "#212121",
+       "hat_style": "none",
+       "hair": "#212121",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 2
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "level": 2
+    }
+   ]
+  },
+  {
+   "text": "It failed.",
+   "delivery": "deadpan short punchline",
+   "emph": [
+    "FAILED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "look": {
+       "shirt": "#b71c1c",
+       "pants": "#212121",
+       "hat_style": "none",
+       "hair": "#212121",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 2
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [],
+     "level": 2
+    }
+   ]
+  },
+  {
+   "text": "Nala tried reaching across with long iron tools.",
+   "delivery": "desperate effort",
+   "emph": [
+    "IRONTOOLS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "squeeze",
+      "prop": "broom",
+      "look": {
+       "shirt": "#e65100",
+       "pants": "#3e2723",
+       "hat_style": "none",
+       "hair": "#f57c00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "But she was not strong enough to move five hundred pounds.",
+   "delivery": "flat facts",
+   "emph": [
+    "FIVEHUNDREDPOUNDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "fall",
+      "expr": "sad",
+      "look": {
+       "shirt": "#e65100",
+       "pants": "#3e2723",
+       "hat_style": "none",
+       "hair": "#f57c00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ],
+   "badge": {
+    "label": "WEIGHT",
+    "value": "500"
+   }
+  },
+  {
+   "text": "It failed.",
+   "delivery": "deadpan short punchline",
+   "emph": [
+    "FAILED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "look": {
+       "shirt": "#e65100",
+       "pants": "#3e2723",
+       "hat_style": "none",
+       "hair": "#f57c00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "Arlo just counted ninety spouting gallons per minute.",
+   "delivery": "absurd deadpan",
+   "emph": [
+    "NINETYGALLONS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#0d47a1",
+       "pants": "#1a237e",
+       "hat_style": "none",
+       "hair": "#424242",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "wealth": 4
+     },
+     "crowd": {
+      "count": 1,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 4
+    }
+   ],
+   "badge": {
+    "label": "GALLONS",
+    "value": "90"
+   }
+  },
+  {
+   "text": "That was when I realized the truth.",
+   "delivery": "epiphany, lightbulb moment",
+   "emph": [
+    "THETRUTH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "grin",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "I had no floor emblem on my shirt.",
+   "delivery": "proud realization",
+   "emph": [
+    "NOFLOOREMBLEM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "The law bound everyone else, but I belonged to no floor.",
+   "delivery": "confident, clear",
+   "emph": [
+    "NOFLOOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "I was the only person who could walk everywhere.",
+   "delivery": "triumphant statement",
+   "emph": [
+    "WALKEVERYWHERE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "happy",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "I ran down the stairwell.",
+   "delivery": "fast action",
+   "emph": [
+    "STAIRWELL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "level": 8
+    }
+   ]
+  },
+  {
+   "text": "My left foot hit level one and my right foot hit level three.",
+   "delivery": "precise, action beat",
+   "emph": [
+    "LEFTFOOT",
+    "RIGHTFOOT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "squeeze",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 2,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "I tied Otis's rope to Nala's wrench.",
+   "delivery": "fast physical beat",
+   "emph": [
+    "ROPE",
+    "WRENCH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "squeeze",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 1,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "Pull, pull, pull!",
+   "delivery": "rhythmic strain",
+   "emph": [
+    "PULL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "Crack!",
+   "delivery": "sharp punch line",
+   "emph": [
+    "CRACK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "grin",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "The pipe sealed, the crate lifted, and ninety people went silent.",
+   "delivery": "satisfying finish",
+   "emph": [
+    "SILENT"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [],
+     "level": 3
+    }
+   ]
+  },
+  {
+   "text": "Otis did not yell at me.",
+   "delivery": "relieved deadpan",
+   "emph": [
+    "DIDNOTYELL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 1,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "level": 3,
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#b71c1c",
+        "pants": "#212121",
+        "hat_style": "none",
+        "hair": "#212121",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person",
+       "wealth": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He smiled and gave me a high five right on the landing.",
+   "delivery": "warm, friendly",
+   "emph": [
+    "HIGHFIVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ],
+     "level": 3,
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "look": {
+        "shirt": "#b71c1c",
+        "pants": "#212121",
+        "hat_style": "none",
+        "hair": "#212121",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person",
+       "wealth": 3
+      }
+     ],
+     "interact": "highfive"
+    }
+   ]
+  },
+  {
+   "text": "Now I manage stair delivery for all thirty floors.",
+   "delivery": "present tense coda, proud",
+   "emph": [
+    "ALLTHIRTYFLOORS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "bag",
+      "wealth": 8
+     },
+     "crowd": {
+      "count": 3,
+      "action": "wave",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And I still sleep on three crates, but now they have silk pillows.",
+   "delivery": "deadpan payoff joke",
+   "emph": [
+    "SILKPILLOWS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "floor",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "box",
+      "prop_n": 3,
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "hearts"
+     ],
+     "level": 8
+    }
+   ]
+  }
+ ],
+ "structure": "world",
+ "id": "2026-12-15-1",
+ "theme": "this town is one building and every floor is a faction with one job; the narrator fits none (or all) of them",
+ "model": "gemini-3.6-flash",
+ "layout": "full"
+}

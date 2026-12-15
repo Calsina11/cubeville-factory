@@ -13,7 +13,7 @@ PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemin
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
         "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor"]
-MIN_WORDS, MAX_WORDS = 268, 350      # ~62 s .. ~83 s of narration at ~4.1 words/s (tight pauses since 15-dic)
+MIN_WORDS, MAX_WORDS = 262, 345      # ~64 s .. ~84 s: measured 0.243 s per word (ci 49657664809: 334 words = 81.2 s) at ~4.1 words/s (tight pauses since 15-dic)
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor")
 SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")

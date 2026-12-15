@@ -200,7 +200,7 @@ Return ONLY JSON:
   "lines": [{{"text": "...", "delivery": "<how the narrator says it, 2-6 words: e.g. 'deadpan, matter-of-fact', 'excited, building up', 'whispering a secret', 'shocked', 'smug and proud', 'tired and dramatic'>",
              "emph": ["1-2 KEY WORDS from this line in CAPS"], "silence": false, "pause_after": 0,
              "badge": null or {{"label": "<1-2 WORDS, what is measured, e.g. SWORD LVL, AURA, RIZZ>", "value": "<digits, e.g. 200X, 15,000, 10M, 999,999,999, INFINITY, ???>"}},
-             "shots": [{{"set": "...", "time": "...", "hero": {{"who": "narrator", "action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}}, "with": [], "interact": null,
+             "shots": [{{"set": "...", "level": null, "time": "...", "hero": {{"who": "narrator", "action": "...", "expr": "...", "expr2": null, "action2": null, "prop": null}}, "with": [], "interact": null,
                         "crowd": {{"count": 0, "action": "...", "expr": "...", "hats": "random"}}, "camera": "...", "move": "...", "fx": []}}]}}]}}
 """
 
@@ -313,6 +313,9 @@ def _look(d):
     return lk
 
 
+_floor_mem = {}
+
+
 def sanitize(st):
     """Force every value into the engine's vocabulary so a creative model can't break a render."""
     cast = {}
@@ -372,8 +375,13 @@ def sanitize(st):
             shot = {"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                     "move": _pick(s.get("move"), MOVES, "push"), "fx": fx}
             if set_ == "floor":
-                try: shot["level"] = max(1, min(8, int(s.get("level") or 4)))
-                except (TypeError, ValueError): shot["level"] = 4
+                # the floor the line talks about ("floor seven", "floor 2") wins; else the writer's "level"; else stay on the last floor shown
+                m = re.search(r"\bfloor\s+(one|two|three|four|five|six|seven|eight|[1-8])\b", text.lower())
+                if m: lvl = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}.get(m.group(1)) or int(m.group(1))
+                else:
+                    try: lvl = int(s.get("level"))
+                    except (TypeError, ValueError): lvl = _floor_mem.get("lvl", 8)
+                shot["level"] = _floor_mem["lvl"] = max(1, min(8, lvl))
             if withs and hero["action"] not in ("walk", "run", "sneak", "swim", "sleep", "pushup", "fall"):
                 shot["with"] = withs
                 it = str(s.get("interact") or "").strip().lower().replace("-", "").replace(" ", "")

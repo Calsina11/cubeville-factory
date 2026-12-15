@@ -1,6 +1,6 @@
 {
   "stories_per_day": 5,
-  "render_shards": 4,
+  "render_shards": 6,
   "tts": "gemini",
   "upload_post_profile": "auto",
   "post_timezone": "America/New_York",

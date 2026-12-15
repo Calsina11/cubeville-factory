@@ -1,28 +1,6 @@
 {
  "queue": [
   {
-   "theme": "everybody has a second job",
-   "brief": "December 2026 TikTok trend 'But I'm also…' (Epidemic Sound, 11-dec-2026). In this town everybody has a secret second job: the dentist is also the DJ, the grandma is also a wrestler, even the baby is also the mayor. Everybody except me. Three escalating reveals, third absurd. The narrator finally finds a second job... twist with a concrete image. Flat last line. Original characters, no brands."
-  },
-  {
-   "theme": "everybody leaves 2026 with an exit song",
-   "brief": "Year-end trend 'My 2026 exit song' (Virlo, Fresh +5400% week of 7-13 dec 2026). In this town, on the last day of the year everybody walks out of 2026 with their own exit song playing behind them (neighbours, the mayor, the dog). Everybody except me: my song never starts. Three attempts, third absurd. Twist: total silence (music cuts) and then something tiny and funny plays. Post before 31-dec. No real songs or lyrics."
-  },
-  {
-   "theme": "nobody loses their baby face",
-   "brief": "TikTok trend 'Losing our baby faces together' (Virlo, Fresh, peak 8-dec-2026). In this town nobody ever loses their baby face: 80-year-old bankers, firefighters and the mayor all have chubby baby faces. Everybody except me: I woke up with a full adult beard at age 10 (keep it light, no real people). Funny consequences, big day, concrete final image."
-  },
-  {
-   "theme": "aura battles",
-   "brief": "In this town, every argument is settled with an aura battle: neighbours form a circle in the street and two people pose, stare and 'aura farm' while level badges show their aura going up (exaggerated numbers). Everybody has huge aura except me (aura -500). Escalating battles (grandma vs mailman, baby vs mayor), then the narrator's battle against the town champion, won with something absurd and tiny. Final line: a new absurd rule. No real people or brands.",
-   "structure": "levels"
-  },
-  {
-   "theme": "letters to Santa are read out loud",
-   "brief": "In this town, every letter to Santa is read out loud in the town square on December 20th. One simple rule, logical consequences: everybody writes very carefully (the baker asks for 'world peace and maybe a new oven'), the kid next door asks for a list that escalates item by item, the grandma's letter is just 'same as last year'. The narrator wrote his letter as a joke ('Dear Santa, I'm a size… big pizza') and only realises the rule when the mayor starts reading. Deadpan reaction of the crowd, then a twist: Santa actually delivers the giant pizza and the whole town wants one next year. Last line = a concrete image. Original characters and wording; no real songs or brands.",
-   "structure": "absurd"
-  },
-  {
    "theme": "Christmas: in this town, everybody shorter than the mayor has to report to the North Pole to work for Santa every December",
    "brief": "One simple rule. The narrator is exactly one centimetre too tall and desperately wants to go; tries tricks to look shorter (crouching, sneaking). Snow set, gifts, candycane props. Last line deadpan and physical.",
    "structure": "absurd",
@@ -155,6 +133,33 @@
    "theme": "brr baskets",
    "brief": "December 2026 TikTok trend 'brr basket' (que.es 1-dic-2026: #burrbasket 39,500 videos, winter gift baskets). Rule: in this town, when it gets cold everybody must give a 'brr basket' to the person they like least, and the baskets keep getting more absurd (a basket of ice cubes, a snowman in a basket, a basket containing a smaller basket). Everybody except me. Twist at the end. No brands.",
    "used": "2026-12-14"
+  },
+  {
+   "theme": "everybody has a second job",
+   "brief": "December 2026 TikTok trend 'But I'm also…' (Epidemic Sound, 11-dec-2026). In this town everybody has a secret second job: the dentist is also the DJ, the grandma is also a wrestler, even the baby is also the mayor. Everybody except me. Three escalating reveals, third absurd. The narrator finally finds a second job... twist with a concrete image. Flat last line. Original characters, no brands.",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "everybody leaves 2026 with an exit song",
+   "brief": "Year-end trend 'My 2026 exit song' (Virlo, Fresh +5400% week of 7-13 dec 2026). In this town, on the last day of the year everybody walks out of 2026 with their own exit song playing behind them (neighbours, the mayor, the dog). Everybody except me: my song never starts. Three attempts, third absurd. Twist: total silence (music cuts) and then something tiny and funny plays. Post before 31-dec. No real songs or lyrics.",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "nobody loses their baby face",
+   "brief": "TikTok trend 'Losing our baby faces together' (Virlo, Fresh, peak 8-dec-2026). In this town nobody ever loses their baby face: 80-year-old bankers, firefighters and the mayor all have chubby baby faces. Everybody except me: I woke up with a full adult beard at age 10 (keep it light, no real people). Funny consequences, big day, concrete final image.",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "aura battles",
+   "brief": "In this town, every argument is settled with an aura battle: neighbours form a circle in the street and two people pose, stare and 'aura farm' while level badges show their aura going up (exaggerated numbers). Everybody has huge aura except me (aura -500). Escalating battles (grandma vs mailman, baby vs mayor), then the narrator's battle against the town champion, won with something absurd and tiny. Final line: a new absurd rule. No real people or brands.",
+   "structure": "levels",
+   "used": "2026-12-15"
+  },
+  {
+   "theme": "letters to Santa are read out loud",
+   "brief": "In this town, every letter to Santa is read out loud in the town square on December 20th. One simple rule, logical consequences: everybody writes very carefully (the baker asks for 'world peace and maybe a new oven'), the kid next door asks for a list that escalates item by item, the grandma's letter is just 'same as last year'. The narrator wrote his letter as a joke ('Dear Santa, I'm a size… big pizza') and only realises the rule when the mayor starts reading. Deadpan reaction of the crowd, then a twist: Santa actually delivers the giant pizza and the whole town wants one next year. Last line = a concrete image. Original characters and wording; no real songs or brands.",
+   "structure": "absurd",
+   "used": "2026-12-15"
   }
  ]
 }

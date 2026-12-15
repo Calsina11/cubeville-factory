@@ -16,7 +16,12 @@
   "in this town to earn your title you must catch a fish over twenty kilos",
   "In this town, everybody has an experience level.",
   "the town shrinks one centimeter every single day",
-  "When it gets cold, everybody gives a brr basket to the person they like least"
+  "When it gets cold, everybody gives a brr basket to the person they like least",
+  "in this town everybody has a second job",
+  "everybody walks out of 2026 with an exit song",
+  "Everybody in this town has a spicy food level and never loses their baby face",
+  "In this town, everybody has a drip level.",
+  "Every letter to Santa is read out loud in the town square on December 20th."
  ],
  "names": [
   "Barnaby",
@@ -67,13 +72,38 @@
   "Astrid",
   "Jamal",
   "Poppy",
-  "Mayor Vance"
+  "Mayor Vance",
+  "tariq",
+  "martha",
+  "junior",
+  "narrator",
+  "charlie",
+  "mayor",
+  "luna",
+  "Barnaby",
+  "Chef Pip",
+  "Grandma Dot",
+  "Mayor Vance",
+  "jax",
+  "fin",
+  "mayor rex",
+  "grandma dot",
+  "Bram",
+  "Nia",
+  "Mayor Rex",
+  "Grandma Dot",
+  "Santa"
  ],
  "structures": [
   "mystery",
   "underdog",
   "levels",
   "world",
+  "absurd",
+  "mystery",
+  "heartfelt",
+  "levels",
+  "levels",
   "absurd"
  ],
  "openers": [
@@ -81,9 +111,16 @@
   "beach",
   "street",
   "city",
+  "snow",
+  "office",
+  "street",
+  "kitchen",
+  "bleachers",
   "snow"
  ],
  "level_topics": [
-  "experience (XP)"
+  "experience (XP)",
+  "spicy food",
+  "drip"
  ]
 }

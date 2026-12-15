@@ -367,6 +367,10 @@ def sanitize(st):
             if w_: cast[str(k).strip().lower()[:24]]["wealth"] = w_
             c_ = _cond(v)
             if c_: cast[str(k).strip().lower()[:24]]["cond"] = c_
+    alltext = " ".join(str(l.get("text", "")) for l in (st.get("lines") or []) if isinstance(l, dict)).lower()
+    for k in cast:      # "Nia the chef", "Orla the police officer": the job is worn in every shot of that character
+        m_ = re.search(r"\b" + re.escape(k) + r",?\s+(?:is\s+)?the\s+(chef|cook|doctor|nurse|police|cop|officer|firefighter|fireman)\b", alltext)
+        if m_ and not cast[k].get("cond"): cast[k]["cond"] = CONDS[m_.group(1)]
     st["cast"] = cast
     lines = []
     tower_story = any(isinstance(sh, dict) and sh.get("set") == "floor" for ln_ in (st.get("lines") or []) if isinstance(ln_, dict) for sh in (ln_.get("shots") or []))

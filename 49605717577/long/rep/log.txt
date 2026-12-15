@@ -1,0 +1,109 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[tts] gemini model: gemini-3.8-flash-tts | available: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+[tts] heard: A Roblox style animation short hit 18 million views this year. One studio making these says it gets millions of views a day, and it is hiring animators. I don't have animators, I can't animate. I didn't touch a single frame of these. Claude wrote the code that builds every one of them in 3D, and now it makes 10 new videos a day while I sleep. In the next five minutes, I'll show you the whole system, step by step, and the free guide is in the link below.
+[tts] aligned 86/89 words
+[tts] gemini single-call OK: 30.0s audio, 90 words heard / 89 script
+[long] scene hook: 90 words heard / 89 script (take 1)
+[tts] heard: First, the honest money math, because most videos lie about it. Lively and expressive, never monotone. First, the honest money math, because most videos lie about it. Shorts typically pay 3 to 10 cents per thousand views, so 100 million views is roughly 3 to 10 thousand dollars. That means one video will not change your life. A machine that makes 10 a day might...
+[tts] aligned 43/50 words
+[tts] gemini single-call OK: 23.7s audio, 65 words heard / 50 script
+[long] scene money: 65 words heard / 50 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] heard: First, the honest money math because most videos lie about it. Shorts typically pay 3 to 10 cents per thousand views, so a short beat between lines. Perline acting cues, clear enough beat, clear enough beat, clear enough beat, clear enough beat. First, the honest money math because most videos lie about it. Shorts typically pay 3 to 10 cents per thousand views. So 100 million views is roughly 3 to 10 thousand dollars. That means one video will not change your life. A machine that makes 10 a day might.
+[tts] aligned 44/50 words
+[tts] gemini single-call OK: 30.7s audio, 91 words heard / 50 script
+[long] scene money: 91 words heard / 50 script (take 2)
+[tts] heard: Every one of these videos uses the same format, a town with one absurd rule. In this town, everybody has a dance level. A deadpan kid tells the story, and the twist is always the same. He is the exception. Short sentences, a new shot on almost every line, and big numbers flying on screen. That is what keeps people watching to the end.
+[tts] aligned 64/64 words
+[tts] gemini single-call OK: 23.5s audio, 64 words heard / 64 script
+[long] scene format: 64 words heard / 64 script (take 1)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 113.6 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 3 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 4 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini story failed, falling back to kokoro: gemini tts failed: HTTP Error 429: Too Many Requests
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+[long] scene noai: 60 words heard / 60 script (take 1)
+[tts] heard: Here is everything you need. Clawed to build the factory and keep improving it. A free GitHub account to store the code and render the videos. A free AI key for the daily scripts and the voice. And a posting tool to schedule the uploads. That's it. No editing software.
+[tts] aligned 49/50 words
+[tts] gemini single-call OK: 16.7s audio, 50 words heard / 50 script
+[long] scene need: 50 words heard / 50 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 3 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 4 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini story failed, falling back to kokoro: gemini tts failed: HTTP Error 429: Too Many Requests
+[long] scene step1: 71 words heard / 71 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 3 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 4 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini story failed, falling back to kokoro: gemini tts failed: HTTP Error 429: Too Many Requests
+[long] scene engine: 89 words heard / 89 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 3 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 4 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini story failed, falling back to kokoro: gemini tts failed: HTTP Error 429: Too Many Requests
+[long] scene step2: 69 words heard / 69 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 3 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 4 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini story failed, falling back to kokoro: gemini tts failed: HTTP Error 429: Too Many Requests
+[long] scene step3: 62 words heard / 62 script (take 1)
+[tts] heard: Step 4. The Edit. One word on screen at a time. A whoosh on every camera whip. A ding when a number lands. The music drops out right before the punchline. And every video opens differently. Like this dive into the city.
+[tts] aligned 41/42 words
+[tts] gemini single-call OK: 15.7s audio, 42 words heard / 42 script
+[long] scene step4: 42 words heard / 42 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 3 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 4 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini story failed, falling back to kokoro: gemini tts failed: HTTP Error 429: Too Many Requests
+[long] scene step5: 54 words heard / 54 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 3 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 4 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini story failed, falling back to kokoro: gemini tts failed: HTTP Error 429: Too Many Requests
+[long] scene mistakes: 72 words heard / 72 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 3 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 4 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini story failed, falling back to kokoro: gemini tts failed: HTTP Error 429: Too Many Requests
+[long] scene loop: 46 words heard / 46 script (take 1)
+[tts] heard: So that's the system. One prompt, one formula, one engine, zero animators. The free guide with the prompts, the story formula, and the full checklist is in the link below. And if you want to see how the 3D engine works inside, subscribe, that's the next video.
+[tts] aligned 47/47 words
+[tts] gemini single-call OK: 15.8s audio, 47 words heard / 47 script
+[long] scene cta: 47 words heard / 47 script (take 1)
+[long] narration 319.8s, 865 words
+[long] frame 0/9592
+[long] frame 900/9592
+[long] frame 1800/9592
+[long] frame 2700/9592
+[long] frame 3600/9592
+[long] frame 4500/9592
+[long] frame 5400/9592
+[long] frame 6300/9592
+[long] frame 7200/9592
+[long] frame 8100/9592
+[long] frame 9000/9592
+[long] done out/long/longform.mp4

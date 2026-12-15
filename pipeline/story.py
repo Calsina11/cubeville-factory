@@ -548,7 +548,7 @@ def main():
     # owner requests (state/requests.json) go first
     reqf = os.path.join(ROOT, "state", "requests.json")
     req = json.load(open(reqf)) if os.path.exists(reqf) else {"queue": [], "done": []}
-    take = req["queue"][:n]; sequels = {}
+    take = [r for r in req["queue"] if str(r.get("not_before") or "") <= today][:n]; sequels = {}      # dated themes (New Year...) wait for their day
     if os.environ.get("STORY_SKIP_REQUESTS"): take = []
     for k, r in enumerate(take):
         themes[k] = (r["theme"], r.get("brief", ""), r.get("structure"))
@@ -599,7 +599,7 @@ def main():
             except Exception as e:
                 print(f"[story] attempt {attempt + 1} failed: {e}")
     if take:
-        req["queue"] = req["queue"][len(take):]
+        req["queue"] = [r for r in req["queue"] if not any(r is t for t in take)]
         req["done"] = (req.get("done", []) + [dict(r, used=today) for r in take])[-100:]
         json.dump(req, open(reqf, "w"), indent=1, ensure_ascii=False)
     hist["rules"] = hist["rules"][-300:]; hist["names"] = hist.get("names", [])[-200:]

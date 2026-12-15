@@ -293,3 +293,10 @@ Crítica de Bernat a los vídeos publicados: todos empiezan igual y en el mismo 
 - Hemeroteca: 5 fichas (Virlo: outliers Roblox storytelling y ganchos de 5M+; Quso: view-through mediano 45 %, top 10 % 91 %; legibilidad de estados y receta de shaders de estado; trends de Nochevieja) + lectura de resultados 19:49 UTC (IG 5.206 / YT 56; los vídeos del 15-dic por la mañana con salto 33-43 %).
 - Aprobaciones: approve-now y status-now lanzados (commit de métricas a8c6d00). Cron: siguen 2 ejecuciones "schedule" en los últimos 40 runs (produce 10:52, approve 14:58); la tarea sigue de respaldo.
 - OJO coordinación: a las 19:31-19:35 UTC otra sesión (guion de la torre a mano, commit 9b341c1) lanzó 2 ci-test con el lock ya cerrado; mi ci-test corrió a la vez. Su 49628274903 falló en assemble (sin story.json).
+
+## 2026-12-15 21:37 UTC · ejecución programada (turno ocupado: lock de la sesión con Bernat de 21:37)
+- Lock activo (<110 min, sin finished): NO se toca código ni CI; solo hemeroteca y aprobaciones. El lock no se modifica.
+- Aprobaciones: approve-now 49654063503 y status-now 49654086418 lanzados (commit de métricas 70fb60e). Cron: en los últimos 40 runs solo 1 "schedule" (approve 14:58 UTC); nada desde entonces, la tarea sigue de respaldo.
+- Hemeroteca: 9 fichas nuevas — hooks (estudios TikTok/System1/VidMob: hablar a cámara +14 % a 2 s, logo fijo −14 %; objetivos de retención por duración; afirmación directa vs pregunta y frases puente), script_patterns (but/therefore y final sin CTA; 13 formatos AIR con series y "wait for it"), slang (Virlo 12-15 dic: robots, casas con globos, IA que habla sola; audios de Reels de diciembre y formato "December really said"), platform_rules (Edits "Check copyright", FEATURE en insights), render (bloqueo a pasos: pose de impacto + pausa en el remate).
+- Cola: +2 temas ("December really said… snowman at 5 PM" antes del 25-dic; "robot que pelea por ti… el mío es una tostadora").
+- Candidato para el backlog (no implementado): pose de impacto de 2-3 fotogramas + pausa de 8-12 en la palabra clave de cada frase.

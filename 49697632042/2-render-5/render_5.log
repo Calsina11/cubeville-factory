@@ -1,0 +1,16 @@
+[render] shard 5/6: 10 shots, 440 frames on Intel(R) Xeon(R) 6973P-C x4
+[render] s000 tower/medium 62f in 239s
+[render] s004 floor/closeup 40f in 168s
+[render] s005 floor/low 46f in 180s
+[render] s007 floor/medium 64f in 236s
+[render] s008 floor/closeup 41f in 167s
+[render] s034 floor/closeup 21f in 80s
+[render] s043 floor/profile 38f in 144s
+[render] s046 floor/medium 21f in 76s
+[render] s051 tower/full 48f in 177s
+[render] s053 floor/medium 59f in 211s
+[render] shard 5/6: 3.81 s/frame
+
+real	27m57.575s
+user	109m27.661s
+sys	0m26.928s

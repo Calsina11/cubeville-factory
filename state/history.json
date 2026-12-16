@@ -33,7 +33,8 @@
   "Everybody in this town has a rizz level.",
   "In this town, every pet ignores its owner... except mine.",
   "a 100-plank bridge over a canyon of fog; one coin per plank, one coin is a day of carrying stones; nobody has ever crossed twice; the keeper's booth sits at plank 50 and has two windows",
-  "on Christmas Eve everybody gets to relive one memory for one minute, except me"
+  "on Christmas Eve everybody gets to relive one memory for one minute, except me",
+  "the whole town is one building and your floor decides your pay; the top floor is reached by a rope"
  ],
  "names": [
   "Barnaby",
@@ -141,7 +142,10 @@
   "Mateo",
   "Priya",
   "Uncle Silas",
-  "Mr. Henderson"
+  "Mr. Henderson",
+  "Mr. Gold",
+  "Nan",
+  "Bo"
  ],
  "structures": [
   "mystery",
@@ -165,7 +169,8 @@
   "levels",
   "underdog",
   "mystery",
-  "heartfelt"
+  "heartfelt",
+  "mystery"
  ],
  "openers": [
   "kitchen",
@@ -189,7 +194,8 @@
   "street",
   "park",
   "bridge",
-  "city"
+  "city",
+  "tower"
  ],
  "level_topics": [
   "experience (XP)",

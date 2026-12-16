@@ -1,13 +1,6 @@
 {
  "queue": [
   {
-   "theme": "the whole town is one building and your floor decides your pay",
-   "structure": "mystery",
-   "script": "tower_rope.json",
-   "source": "Bernat 16-dic 21:51: rehacer la torre a pantalla completa",
-   "added": "2026-12-16"
-  },
-  {
    "theme": "the sun is a lamp on a giant clock hand; your birth month is your street; February gets 20 minutes",
    "structure": "mystery",
    "script": "sun_hand.json",
@@ -318,6 +311,14 @@
    "not_before": "",
    "source": "hemeroteca 16-dic (Virlo dic-2026: POV nostálgico 'The Night We Met' en Peaking)",
    "brief": "Publish before 25-Dec. Show other people's memories as bright little scenes (snow, a dog, a first bike). The narrator gets none; twist: his minute is today, he is inside somebody else's memory.",
+   "used": "2026-12-16"
+  },
+  {
+   "theme": "the whole town is one building and your floor decides your pay",
+   "structure": "mystery",
+   "script": "tower_rope.json",
+   "source": "Bernat 16-dic 21:51: rehacer la torre a pantalla completa",
+   "added": "2026-12-16",
    "used": "2026-12-16"
   }
  ]

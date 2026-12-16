@@ -23,7 +23,7 @@ jobs:
         run: |
           pip install -q opencv-python-headless
           mkdir -p out/long
-          python longform/make.py longform/ep01.json out/long 2>&1 | tee out/long/log.txt
+          python longform/make.py longform/$(cat longform/CURRENT 2>/dev/null || echo ep01).json out/long 2>&1 | tee out/long/log.txt
           mkdir -p out/rep && cp out/long/longform.mp4 out/long/timeline.json out/long/log.txt out/rep/ 2>/dev/null || true
           cp out/long/narration.wav out/rep/ 2>/dev/null || true
       - name: Report

@@ -890,6 +890,85 @@ def set_tower(sc, B, time="day", seed=0, opts=None):
     return dict(hero=(0, 0, 0.1), zone=[(-12, 12, 1.0, 7.5, 0.1)], lanes=[(0, 6, 0, -6)], dive=True, wide=(0, 30, 30.0), ambient=_amb(time))
 
 
+def _peg_person(B, loc, s=1.0, color="#8E8F94", lean=0.0, ang=0.0):
+    """One of the posts of the hill (Bernat 16-dic: "tubos horizontales que salgan para fuera y puedan girar sobre sí para empujar"):
+    a stone roller sticking straight out of the slope, with a face carved on its tip and two stubby arms as paddles. `lean` is how far
+    it has turned around its own axis (every post is caught at a different angle, so the board reads as spinning)."""
+    st = mat(color, rough=0.95); x, y, z = loc; Lp = 3.0 * s
+    with B.at((x, y, z), rot=(ang - math.pi / 2, 0, 0)):          # local +z = out of the slope, towards the camera
+        with B.at((0, 0, 0), rz=lean * 3.0):
+            B.cyl(0.62 * s, Lp, (0, 0, Lp / 2), st, n=12, tag="peg")
+            B.cyl(0.7 * s, 0.35 * s, (0, 0, Lp), mat(shade(color, 1.1), rough=0.95), n=12, solid=False)      # the head: a cap on the tip
+            for sx in (-1, 1):
+                B.box((1.15 * s, 0.34 * s, 0.5 * s), (sx * 1.0 * s, 0, Lp * 0.62), st, 0.06, solid=False)      # paddles = arms
+                B.box((0.16 * s, 0.1 * s, 0.05), (sx * 0.24 * s, 0.12 * s, Lp + 0.19 * s), "#2B2B30", 0, solid=False)      # eyes on the tip
+            B.box((0.34 * s, 0.07 * s, 0.05), (0, -0.22 * s, Lp + 0.19 * s), "#2B2B30", 0, solid=False)       # a flat mouth
+
+
+def set_hill(sc, B, time="day", seed=0, opts=None):
+    """The Drop: a steep grass slope studded with stone people (the posts of a giant plinko board). At the foot, three fates:
+    a hay barn on the left, ONE red armchair on a gold plinth in the middle, and black rocks everywhere else. A launch platform on top.
+    opts['spot']: None/'foot' (plaza, crowd, the whole hill behind) | 'top' (on the platform, looking down) | 'slope' (hanging from a post
+    half-way) | 'hay' | 'chair' | 'rocks' | 'wall' (the training wall of wood and sticks, away from the hill)."""
+    rnd = random.Random(seed); night = time == "night"; spot = (opts or {}).get("spot") or "foot"
+    K.outdoor_light(sc, time)
+    B.box((900, 900, 0.4), (0, 60, -0.2), tex_mat("noise", "#7CC46A", "#6DB65E", scale=7), 0, solid=False)
+    Y0, Y1, ZT, HW = 16.0, 58.0, 44.0, 24.0            # foot of the slope, top, height, half width
+    L = math.hypot(Y1 - Y0, ZT); ang = math.atan2(ZT, Y1 - Y0)
+    def on(u, x, lift=0.0):                             # point on the slope: u 0 (foot) .. 1 (top)
+        return (x, Y0 + (Y1 - Y0) * u - math.sin(ang) * lift, ZT * u + math.cos(ang) * lift)
+    B.box((HW * 2, L, 1.2), (0, (Y0 + Y1) / 2 + math.sin(ang) * 0.6, ZT / 2 - math.cos(ang) * 0.6), tex_mat("noise", "#8FD07A", "#7FC46C", scale=3), 0, rot=(ang, 0, 0), solid=False, tag="slope")
+    for sx in (-1, 1):                                  # rocky shoulders so the slope reads as a mountain, not a ramp
+        for k in range(9): K.rock(B, on(k / 8.5, sx * (HW + 1.5 + rnd.uniform(0, 3))), s=rnd.uniform(3.5, 6.5), color="#8C8676")
+    B.box((HW * 2 + 14, 30, ZT), (0, Y1 + 15, ZT / 2), tex_mat("noise", "#8C8676", "#7E7869", scale=4), 0, solid=False)   # the mountain body behind
+    rows = 9
+    for r in range(rows):                               # staggered rows of stone people
+        u = 0.1 + r * 0.095; n = 8 if r % 2 else 7
+        for k in range(n):
+            x = (k - (n - 1) / 2) * 5.6 + rnd.uniform(-0.3, 0.3)
+            _peg_person(B, on(u, x), s=rnd.uniform(1.0, 1.25), color=("#8E8F94", "#85868C", "#9A9BA1")[(r + k) % 3], lean=rnd.uniform(-0.5, 0.5), ang=ang)
+    # launch platform + gate on top
+    B.box((9, 5, 0.6), (0, Y1 + 1.5, ZT + 0.3), WOOD, 0.06, tag="platform")
+    for sx in (-1, 1): B.box((0.6, 0.6, 5.5), (sx * 4.0, Y1 + 0.5, ZT + 3.3), WOOD_D, 0.05, solid=False)
+    B.box((9.2, 0.7, 1.3), (0, Y1 + 0.5, ZT + 6.4), "#E8262A", 0.08, solid=False); K.digit7(B, 1, (-1.4, Y1 + 0.1, ZT + 5.9), h=1.0, color="#FFFFFF"); K.digit7(B, 8, (0.2, Y1 + 0.1, ZT + 5.9), h=1.0, color="#FFFFFF")
+    # the three fates at the foot (y ~ 11): hay barn (wide), the armchair (narrow), rocks (everything else)
+    FY = 11.5
+    K.house(B, (-15.5, FY + 3.5, 0), w=8, d=5, h=4.2, wall="#C8553D", roof="#7A2E22", night=night, rnd=rnd)
+    for k in range(7): B.box((2.0, 1.5, 1.2), (-17.5 + (k % 4) * 2.1, FY - 1.2 - (k // 4) * 0.2, 0.6 + (k // 4) * 1.15), tex_mat("noise", "#F2CF55", "#E2BC42", scale=1.0), 0.12, tag="hay")
+    gold = mat("#FFC93B", rough=0.25, metal=0.9)
+    B.box((4.6, 3.6, 0.7), (0, FY, 0.35), gold, 0.08, tag="plinth"); K.sofa(B, (0, FY + 0.1, 0.7), w=2.6, color="#D7263D", tag="chair")
+    B.box((7.5, 4.5, 0.06), (0, FY - 3.6, 0.04), "#B3122A", 0, solid=False)                                # red carpet towards the camera
+    for sx in (-1, 1): B.cyl(0.14, 2.6, (sx * 2.9, FY - 1.6, 1.3), gold, n=10, solid=False)
+    for k in range(46):                                 # the rocks: black, sharp, everywhere else
+        x = rnd.uniform(-HW, HW)
+        if -21.5 < x < -8.5 or abs(x) < 4.2: continue
+        K.rock(B, (x, FY + rnd.uniform(-1.6, 3.2), 0), s=rnd.uniform(1.3, 2.6), color="#3B3A40")
+        if k % 3 == 0: B.cyl(0.55, 2.4 + rnd.uniform(0, 1.6), (x + 0.6, FY + rnd.uniform(0, 2.5), 1.2), mat("#2E2D33", rough=0.9), r2=0.05, n=6, solid=False)
+    for sx in (-1, 1): K.fence(B, sx * 26, sx * 9, 3.2, color="#FFFFFF")
+    _sky_dressing(B, rnd, time, hills=False, n_clouds=11); K.mountains(B, rnd, y=240, n=7, color="#8FA3C4")
+    wide = (0, 34, 20.0)
+    if spot == "top":
+        return dict(hero=(0, Y1 + 1.2, ZT + 0.62), zone=[], lanes=[], wide=wide, ambient=_amb(time), climb=True)
+    if spot == "slope":                                 # half-way down, standing on a plank wedged between two posts
+        hx, hy, hz = on(0.52, 1.4, 1.3); B.box((2.6, 1.5, 0.18), (hx, hy, hz - 0.09), WOOD_D, 0.03, tag="plank")
+        return dict(hero=(hx, hy, hz), zone=[], lanes=[], wide=wide, ambient=_amb(time), climb=True)
+    if spot == "hay":   return dict(hero=(-13.5, FY - 3.6, 0.1), zone=[(-24, -8, 1.0, 6.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time))
+    if spot == "chair": return dict(hero=(0, FY - 3.4, 0.1), zone=[(-9, 9, 0.5, 5.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time))
+    if spot == "rocks": return dict(hero=(11.5, FY - 3.4, 0.1), zone=[], lanes=[], wide=wide, ambient=_amb(time))
+    if spot == "wall":                                  # the training wall, far to the side: planks, sticks to grab, chalk marks, a hay bale to land on
+        wx = 70.0
+        B.box((11, 0.5, 9), (wx, 4.2, 4.5), tex_mat("planks", "#B5803F", "#A27035", scale=1.3), 0.04, tag="wall")
+        for r in range(5):                              # the same rollers, in wood: they stick out and she spins them by hand
+            for k in range(5 if r % 2 else 4):
+                px, pz = wx + (k - (1.5 if r % 2 == 0 else 2)) * 2.1, 1.5 + r * 1.6
+                B.cyl(0.3, 1.9, (px, 3.0, pz), WOOD_D, n=10, rot=(math.pi / 2, 0, 0), solid=False)
+                B.box((1.3, 0.22, 0.3), (px, 2.5, pz), WOOD, 0.04, rot=(0, rnd.uniform(-1.2, 1.2), 0), solid=False)
+        B.box((2.4, 1.6, 1.1), (wx + 3.6, 1.6, 0.55), tex_mat("noise", "#F2CF55", "#E2BC42", scale=1.0), 0.12, tag="hay")
+        K.tree(B, (wx - 9, 7, 0), s=1.5, rnd=rnd); K.house(B, (wx + 13, 12, 0), w=6, d=5, h=4.2, night=night, rnd=rnd)
+        return dict(hero=(wx, 0.4, 0.1), zone=[], lanes=[], wide=(wx, 4, 4.5), ambient=_amb(time))
+    return dict(hero=(0, 0, 0.1), zone=[(-13, 13, 1.0, 6.5, 0.1)], lanes=[(0, 5, 0, -5)], dive=True, wide=wide, ambient=_amb(time))
+
+
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width
     1: ("#FFF6DC", "#F5EFE2", "#E9E0CF", 1.15, 11.0), 2: ("#F1E6FF", "#EFE7DA", "#E2D8C8", 1.1, 8.0), 3: ("#DDEEFA", "#D9B98C", "#CBA878", 1.0, 6.0),
     4: ("#E3F2DA", "#C9A27A", "#B98F66", 0.95, 4.5), 5: ("#EADCC0", "#B98B5E", "#AC7F53", 0.85, 3.4), 6: ("#CFC2A6", "#A68762", "#987A56", 0.7, 2.6),
@@ -1038,14 +1117,14 @@ def set_hospital(sc, B, time="indoor", seed=0, opts=None):
 
 SETS = {
     "hospital": set_hospital,
-    "tower": set_tower, "floor": set_floor,
+    "tower": set_tower, "floor": set_floor, "hill": set_hill,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower")
+OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill")
 
 
 # ---------------------------------------------------------------- mirrored layouts

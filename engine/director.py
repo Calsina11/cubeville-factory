@@ -174,7 +174,7 @@ def make_char(name, look, loc, expr, seed=0, size=1.0, extras=(), kind="person")
     logo = T.save(T.chest_logo("cubeville"), "logo_cubeville") if look.get("logo") else None
     return character(name, loc=loc, skin=look["skin"], shirt=look["shirt"], pants=look["pants"], hat=look.get("hat", "#E8553A"),
                      hat_style=look.get("hat_style", "hair"), hair=look.get("hair", "#2B1B12"), pattern=pat, logo=logo, expr=expr,
-                     sleeves=look.get("sleeves", "long"), variant=seed, size=size, extras=extras, kind="robot" if kind == "robot" else "person")
+                     sleeves=look.get("sleeves", "long"), hair_style=look.get("hair_style"), variant=seed, size=size, extras=extras, kind="robot" if kind == "robot" else "person")
 
 
 def barbell(rig):
@@ -270,7 +270,7 @@ def build_shot(spec):
     B = Batch()
     before = set(bpy.data.objects)
     set_seed = spec.get("set_seed", seed)
-    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL, level=spec.get("level"), climb=spec.get("climb")))
+    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot")))
     if spec.get("mirror", wants_mirror(set_name, set_seed)):       # half of the layouts left<->right (variety between stories)
         mirror_set(B, A, [o for o in bpy.data.objects if o not in before])
     B.flush(set_name)

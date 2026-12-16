@@ -12,7 +12,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill"]
 MIN_WORDS, MAX_WORDS = 262, 345      # ~64 s .. ~84 s: measured 0.243 s per word (ci 49657664809: 334 words = 81.2 s) at ~4.1 words/s (tight pauses since 15-dic)
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
@@ -317,8 +317,9 @@ def _pick(v, allowed, default):
 
 def _look(d):
     """Clean a character look dict (colours, hat, pattern)."""
-    lk = {k: v for k, v in (d or {}).items() if k in ("shirt", "pants", "hat_style", "hat", "hair", "pattern", "logo")}
-    for k in ("shirt", "pants", "hat", "hair"):
+    lk = {k: v for k, v in (d or {}).items() if k in ("shirt", "pants", "hat_style", "hat", "hair", "pattern", "logo", "skin", "hair_style")}
+    if lk.get("hair_style") not in ("short", "long", "bun", "spiky", "ponytail", "flat", "curly"): lk.pop("hair_style", None)
+    for k in ("shirt", "pants", "hat", "hair", "skin"):
         if k in lk and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(lk[k])): lk.pop(k)
     if lk.get("hat_style") not in HATS: lk.pop("hat_style", None)
     p = lk.get("pattern")
@@ -469,6 +470,9 @@ def sanitize(st):
             fx = [f for f in (s.get("fx") or []) if f in FX][:2]
             shot = {"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                     "move": _pick(s.get("move"), MOVES, "push"), "fx": fx}
+            if set_ == "hill":      # the plinko mountain: where on it this shot happens
+                sp = str(s.get("spot") or "foot").lower(); shot["spot"] = sp if sp in ("foot", "top", "slope", "hay", "chair", "rocks", "wall") else "foot"
+                if shot["spot"] in ("top", "slope", "wall", "rocks"): shot["crowd"] = dict(crowd, count=0)
             if set_ == "tower" and s.get("climb"):      # somebody hangs on the facade beside the window of that floor
                 try: shot["climb"] = max(1, min(8, int(s["climb"]))); shot["crowd"] = dict(crowd, count=0)
                 except (TypeError, ValueError): pass
@@ -639,6 +643,7 @@ def main():
                 if mix == "alternate":
                     k_ = len(hist.get("rules", []))
                     st["layout"] = "split" if k_ % 2 == 0 else "full"
+                    if st.get("force_layout") in ("split", "full"): st["layout"] = st["force_layout"]      # a hand-written world story built around a big set asks for the full frame
                     st["tease"] = (k_ // 2) % 2 == 1      # 16-dic: flash-forward hook in half the videos, balanced over split/full (A/B)
                     if st["layout"] == "split": st["runner_style"] = ("perfect", "crash", "police", "nocoins", "caught")[(k_ // 2) % 5]
                 json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)

@@ -1,0 +1,1669 @@
+{
+ "exact": true,
+ "force_layout": "full",
+ "structure": "mystery",
+ "rule": "at eighteen everybody jumps off a mountain of stone posts; hay 15% normal life, red chair 5% noble, rocks 80%: you become a post",
+ "names": [
+  "Ivy"
+ ],
+ "headline": "JUMP DAY",
+ "youtube_title": "In This Town, You Jump Off a Mountain at 18… ⛰️",
+ "description": "At eighteen you jump. Hay: a normal life. The red chair: nobility. The rocks: you never come home. Everybody says your family will catch you on the way down. Ivy had no family, so she built a wall.",
+ "hashtags": [
+  "#robloxstory",
+  "#plottwist",
+  "#mystery",
+  "#storytime",
+  "#animation"
+ ],
+ "first_comment": "Hay, chair or rocks: where would YOU land? 👇",
+ "share_line": "Send this to the friend who would hit the rocks 💀",
+ "tags": [
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "animated story",
+  "in this town"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#3A6FE8",
+    "pants": "#D9C7A0",
+    "hair": "#8A4B2A",
+    "hat_style": "hair",
+    "hair_style": "spiky"
+   }
+  },
+  "ivy": {
+   "kind": "person",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#FF8A3D",
+    "pants": "#3A4A7A",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "hair_style": "long"
+   }
+  },
+  "mom": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#B565D9",
+    "pants": "#F2E6C4",
+    "hair": "#8A4B2A",
+    "hat_style": "hair",
+    "hair_style": "bun"
+   }
+  },
+  "mompost": {
+   "kind": "person",
+   "look": {
+    "skin": "#A3A4AA",
+    "shirt": "#8E8F94",
+    "pants": "#85868C",
+    "hair": "#7B7C82",
+    "hat_style": "hair",
+    "hair_style": "bun"
+   }
+  },
+  "bro": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#FFC93B",
+    "pants": "#3A6FE8",
+    "hair": "#5A3A1E",
+    "hat_style": "hair"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, on your eighteenth birthday, you jump off a mountain.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "EIGHTEENTH"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "foot",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Where you land decides your whole life.",
+   "delivery": "flat",
+   "emph": [
+    "WHOLE LIFE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "top",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "fall",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Land in the hay. Fifteen percent. You get a normal life.",
+   "delivery": "listing, quick",
+   "emph": [
+    "HAY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "HAY",
+    "value": "15%"
+   },
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "hay",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Land on the red chair. Five percent. You become a noble.",
+   "delivery": "listing, impressed",
+   "emph": [
+    "RED CHAIR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "RED CHAIR",
+    "value": "5%"
+   },
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "chair",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "bow",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everything else is rocks. Eighty percent.",
+   "delivery": "colder",
+   "emph": [
+    "ROCKS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "ROCKS",
+    "value": "80%"
+   },
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "rocks",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And nobody who hits the rocks ever comes home.",
+   "delivery": "low",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "foot",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "cry",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "On the way down there are posts. Hundreds of stone posts.",
+   "delivery": "curious",
+   "emph": [
+    "POSTS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "You bounce off them. Left. Right. Like a coin in a machine.",
+   "delivery": "fast, rhythmic",
+   "emph": [
+    "BOUNCE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My mom hit the rocks when I was six.",
+   "delivery": "quiet, factual",
+   "emph": [
+    "SIX"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "rocks",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mom",
+      "action": "fall",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They say everyone who falls becomes a post.",
+   "delivery": "lowering voice",
+   "emph": [
+    "BECOMES A POST"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mompost",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And a post never forgets its family.",
+   "delivery": "warm, hopeful",
+   "emph": [
+    "FAMILY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "foot",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So on your day, your own blood passes you along. Hand to hand. Straight to the chair.",
+   "delivery": "explaining the legend, confident",
+   "emph": [
+    "HAND TO HAND"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "mompost",
+       "action": "point",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "hill",
+     "spot": "chair",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "sit",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "That's what every kid here believes. I believed it too.",
+   "delivery": "honest",
+   "emph": [
+    "BELIEVED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "foot",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "nod",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My friend Ivy has no family on that mountain. Nobody to catch her.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "IVY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "foot",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "ivy",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So she built a wall. Wood and sticks.",
+   "delivery": "intrigued",
+   "emph": [
+    "A WALL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "wall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "ivy",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every night, she jumps. Grabs. Swings. Falls.",
+   "delivery": "fast beats",
+   "emph": [
+    "GRABS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "ivy",
+      "action": "cheer",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    },
+    {
+     "set": "hill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "ivy",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Three hundred nights. Her hands look like rope.",
+   "delivery": "dry",
+   "emph": [
+    "THREE HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "NIGHTS",
+    "value": "300"
+   },
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "ivy",
+      "action": "stare",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I told her, you're wasting your time. My mom will catch me.",
+   "delivery": "cocky",
+   "emph": [
+    "MY MOM"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "wall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "ivy",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "She said, then why does nobody's mom ever catch them?",
+   "delivery": "quoting, sharp",
+   "emph": [
+    "NOBODY'S MOM"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "wall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "ivy",
+      "action": "point",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I didn't have an answer.",
+   "delivery": "small",
+   "emph": [
+    "ANSWER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "wall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "We turned eighteen the same week.",
+   "delivery": "tense, building",
+   "emph": [
+    "SAME WEEK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "top",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "ivy",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Ivy jumped first. Grab. Swing. Grab.",
+   "delivery": "fast, punchy",
+   "emph": [
+    "GRAB"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "top",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "ivy",
+      "action": "run",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    },
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "ivy",
+      "action": "cheer",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "She landed on the red chair like she was sitting down for dinner.",
+   "delivery": "amazed, amused",
+   "emph": [
+    "RED CHAIR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "chair",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "ivy",
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then me.",
+   "delivery": "one breath",
+   "emph": [
+    "ME"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "top",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Third row. A stone hand caught my arm.",
+   "delivery": "fast, relieved",
+   "emph": [
+    "STONE HAND"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "mompost",
+       "action": "point",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It was my mom. I knew her face.",
+   "delivery": "soft",
+   "emph": [
+    "MY MOM"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mompost",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I smiled. She didn't.",
+   "delivery": "slow, chill",
+   "emph": [
+    "SHE DIDN'T"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "mompost",
+       "action": "stare",
+       "expr": "angry",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "She threw me. Hard. Straight at the rocks.",
+   "delivery": "shocked, fast",
+   "emph": [
+    "THE ROCKS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mompost",
+      "action": "point",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    },
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "fall",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Because here is what nobody tells you.",
+   "delivery": "low, serious",
+   "emph": [
+    "NOBODY TELLS YOU"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "rocks",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "A post only gets out when its own blood hits the rocks.",
+   "delivery": "slow, cold reveal",
+   "emph": [
+    "ITS OWN BLOOD"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mompost",
+      "action": "stare",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I did the only thing I knew. I did what Ivy does.",
+   "delivery": "urgent",
+   "emph": [
+    "IVY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Grab. Swing. Let go.",
+   "delivery": "three hard beats",
+   "emph": [
+    "LET GO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Hay. Fifteen percent. I have never been so happy to be normal.",
+   "delivery": "relieved, laughing",
+   "emph": [
+    "NORMAL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "HAY",
+    "value": "15%"
+   },
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "hay",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ivy waved from her chair.",
+   "delivery": "warm",
+   "emph": [
+    "IVY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "chair",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "ivy",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My mom is still up there. Still stone. Still waiting.",
+   "delivery": "quiet dread",
+   "emph": [
+    "STILL WAITING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "slope",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "mompost",
+      "action": "stare",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And my little brother turns eighteen in March.",
+   "delivery": "flat, ominous",
+   "emph": [
+    "MARCH"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "spot": "foot",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "bro",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  }
+ ]
+}

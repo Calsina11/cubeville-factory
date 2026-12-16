@@ -1,6 +1,13 @@
 {
  "queue": [
   {
+   "theme": "at eighteen everybody jumps off a mountain of stone posts (plinko): hay 15%, red chair 5%, rocks 80%",
+   "structure": "mystery",
+   "script": "hill_drop.json",
+   "source": "Bernat",
+   "added": "2026-12-16"
+  },
+  {
    "theme": "in this town, on Christmas Eve everybody gets to relive one memory for a minute... except me",
    "structure": "heartfelt",
    "added": "2026-12-16",

@@ -17,7 +17,7 @@ Pose keys (all optional, radians / units):
   sq      squash & stretch (1 = normal) look  head-tracking weight 0..1    loose  how much arms/head overlap 0..1
   flat    1 = shoes stay flat on the floor while the legs swing (and crouches spread the legs instead of sinking), 0 = feet follow the legs
 """
-import math, random
+import math, os, random
 
 HIPS_Z = 1.6
 LEG = 1.6
@@ -575,6 +575,7 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
     dt = 0.06
     seat_over = kw.get("seated"); pop = kw.get("pop"); tight = kw.get("tight"); appear = kw.get("appear")
     beats = [w[0] for w in (kw.get("speech") or [])]      # narrator: tiny head nods on the words he is saying
+    smear = os.environ.get("CV_SMEAR", "1") != "0"
 
     def pose_at(t):
         if delay > 0 and action not in TRAVEL:
@@ -656,7 +657,10 @@ def animate(rig, action, f0, f1, fps=24, seed=0, vary=0.0, t0=0.0, delay=0.0, ac
         sz = rig.get("size", 1.0)
         if appear is not None:         # pops into the scene (0 before `appear` seconds, then scales up with an overshoot)
             sz *= max(0.001, back((t - appear) / 0.22, 2.2)) if t >= appear else 0.001
-        k = sz / math.sqrt(max(0.5, p["sq"])); root.scale = (k, k, p["sq"] * sz)
+        sq = p["sq"]
+        if "seat" not in p and smear:  # motion stretch ("smear", Sprite Fright / SMEAR): fast take-offs and falls stretch along the move
+            sq *= 1 + clamp(0.024 * abs((p["dz"] - pv["dz"]) / dt) - 0.012, 0.0, 0.16)
+        k = sz / math.sqrt(max(0.5, sq)); root.scale = (k, k, sq * sz)
         hips.location = (0, 0, (p["seat"] + 0.25 + (p["hz"] if seat_over is not None else 0.0)) if "seat" in p else HIPS_Z + hz)
         torso.rotation_euler = (lean, p["roll"] * m, p["twist"] * m)
         rig["armL"].rotation_euler = (-aL[0], aL[1], aL[2]); rig["armR"].rotation_euler = (-aR[0], -aR[1], -aR[2])

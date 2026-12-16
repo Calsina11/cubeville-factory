@@ -1,0 +1,170 @@
+{
+ "status": "scheduled",
+ "duration": 79.6,
+ "layout": "full",
+ "runner_style": null,
+ "model": "claude-script",
+ "run_id": "49729935951",
+ "idx": "3",
+ "story_id": "2026-12-16-3",
+ "title": "In This Town, One Test Picks Your Floor\u2026 \ud83d\udcdd",
+ "description": "At ten you take one test. It gives you a uniform and a floor for life: Cooks, Doctors, Firefighters, Guards. Nobody crosses floors. Mine came back blank.\n\nWhich floor would the test give YOU? \ud83d\udc47\n\n#shorts #inthistown #roblox #robloxstory #plottwist #mystery #school #animation #storytime #funny #cartoon #viral #fyp",
+ "tags": [
+  "roblox story",
+  "in this town",
+  "plot twist",
+  "test",
+  "underdog",
+  "shorts",
+  "roblox",
+  "roblox animation",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#plottwist",
+  "#mystery",
+  "#school",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Cook, Doctor, Firefighter, Guard\u2026 or BLANK? Which one are you? \ud83d\udc47",
+ "share_line": "Send this to the friend who stares out the window in every class \ud83e\ude9f",
+ "structure": "world",
+ "mood": "tense",
+ "rule": "the whole town is one building; at ten you take one test that gives you a uniform and a floor for life, and nobody crosses floors; the narrator's test came back blank",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FF8C3A",
+    "pants": "#3A3A48",
+    "hat": "#3A6FE8",
+    "hat_style": "beanie",
+    "hair": "#2B1B12",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "sal": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#2E2E3A",
+    "hair": "#2B1B12",
+    "hat_style": "chef",
+    "hat": "#FFFFFF",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "quill": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#6B3FA0",
+    "pants": "#2E2E3A",
+    "hair": "#D9D9D9",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "cook": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#2E2E3A",
+    "hair": "#8A4B2A",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "cond": "chef"
+  },
+  "doctor": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#CFE8F7",
+    "hair": "#5A3A1E",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "cond": "doctor"
+  },
+  "fireman": {
+   "kind": "person",
+   "look": {
+    "shirt": "#C0392B",
+    "pants": "#2E2E3A",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "cond": "firefighter"
+  },
+  "guard": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1F3A93",
+    "pants": "#1F1F2B",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "cond": "police"
+  },
+  "kid": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#2FB67C",
+    "pants": "#7A4FD0",
+    "hair": "#C0392B",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "narrator_look": {
+  "skin": "#C98B5A",
+  "shirt": "#FF8C3A",
+  "pants": "#3A3A48",
+  "hat": "#3A6FE8",
+  "hat_style": "beanie",
+  "hair": "#2B1B12",
+  "pattern": null,
+  "logo": false
+ },
+ "part": 1,
+ "message_id": 34,
+ "caption": "\ud83c\udfac <b>In This Town, One Test Picks Your Floor\u2026 \ud83d\udcdd</b>\nRegla: the whole town is one building; at ten you take one test that gives you a uniform and a floor for life, and nobody crosses floors; the narrator's test came back blank\n\u23f1 80s \u00b7 #3",
+ "created": "2026-12-16T07:37:00Z",
+ "scheduled": "2026-12-16T16:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "chat 16-dic 08:53: publica los 3 buenos de la tanda de hoy (solo esta vez)",
+ "upload_response": {
+  "request_id": "cubeville-49729935951-3",
+  "job_id": "e1ad35ab1e9345bb99c2f7ac6f96ffca",
+  "post_id": null,
+  "success": true
+ }
+}

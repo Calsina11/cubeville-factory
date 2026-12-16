@@ -1,0 +1,116 @@
+{
+ "status": "too_short",
+ "duration": 25.4,
+ "layout": "split",
+ "runner_style": "perfect",
+ "model": "gemini-flash-lite-latest",
+ "run_id": "49729935951",
+ "idx": "4",
+ "story_id": "2026-12-16-4",
+ "title": "In this town, my rizz level was zero \ud83d\ude2d",
+ "description": "My rizz level was literally zero while everyone else had millions. Then the scanner broke.\n\n#shorts #inthistown #roblox #rizz #level #glowup #storytime #comedy #animation #trend #funny #cartoon #viral #fyp",
+ "tags": [
+  "rizz",
+  "level",
+  "glowup",
+  "storytime",
+  "humor",
+  "shorts",
+  "in this town",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "funny",
+  "cartoon"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#rizz",
+  "#level",
+  "#glowup",
+  "#storytime",
+  "#comedy",
+  "#animation",
+  "#trend",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which rizz level are you: Tobias at 200X or Grandma Dot whose scanner exploded? \ud83d\udc47",
+ "share_line": "Send this to your friend with negative rizz \ud83d\udc80",
+ "structure": "levels",
+ "mood": "whimsy",
+ "rule": "Everybody in this town has a rizz level.",
+ "cast": {
+  "tobias": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#3498db",
+    "pants": "#2c3e50",
+    "hat_style": "cap",
+    "hat": "#e74c3c",
+    "hair": "#4a2306",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "brenda": {
+   "kind": "person",
+   "look": {
+    "shirt": "#e67e22",
+    "pants": "#d35400",
+    "hat_style": "none",
+    "hair": "#f39c12",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2ecc71",
+    "pants": "#27ae60",
+    "hat_style": "tophat",
+    "hat": "#111111",
+    "hair": "#bdc3c7",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "grandma": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#9b59b6",
+    "pants": "#8e44ad",
+    "hat_style": "none",
+    "hair": "#ecf0f1",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "narrator_look": {
+  "skin": "#8D5A3B",
+  "shirt": "#3BB273",
+  "pants": "#2F4A7A",
+  "hat": "#E8553A",
+  "hat_style": "beanie",
+  "hair": "#2B1B12",
+  "pattern": [
+   "stars",
+   "#3BB273",
+   "#E8553A"
+  ],
+  "logo": false
+ },
+ "part": 1,
+ "message_id": 32,
+ "caption": "\ud83c\udfac <b>In this town, my rizz level was zero \ud83d\ude2d</b>\nRegla: Everybody in this town has a rizz level.\n\u23f1 25s \u00b7 #4\n\n\u26d4 <b>No se publica</b>: dura 25s y la regla es 61-85s.",
+ "created": "2026-12-16T07:35:53Z"
+}

@@ -1,0 +1,28 @@
+pack	Store on asmr-assets	﻿2026-12-16T10:56:35.7186711Z ##[group]Run git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+pack	Store on asmr-assets	2026-12-16T10:56:35.7187538Z ^[[36;1mgit config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"^[[0m
+pack	Store on asmr-assets	2026-12-16T10:56:35.7188051Z ^[[36;1mmkdir pack && cp ball_vs_ice.mp4 pack/ && cd pack^[[0m
+pack	Store on asmr-assets	2026-12-16T10:56:35.7188516Z ^[[36;1mgit init -q -b asmr-assets && git add . && git commit -qm "ball vs ice (run 49757066737)"^[[0m
+pack	Store on asmr-assets	2026-12-16T10:56:35.7191427Z ^[[36;1mgit push -f "***github.com/Calsina11/cubeville-factory.git" asmr-assets^[[0m
+pack	Store on asmr-assets	2026-12-16T10:56:35.7209223Z shell: /usr/bin/bash -e {0}
+pack	Store on asmr-assets	2026-12-16T10:56:35.7209550Z env:
+pack	Store on asmr-assets	2026-12-16T10:56:35.7209859Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+pack	Store on asmr-assets	2026-12-16T10:56:35.7210275Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+pack	Store on asmr-assets	2026-12-16T10:56:35.7210805Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+pack	Store on asmr-assets	2026-12-16T10:56:35.7211307Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+pack	Store on asmr-assets	2026-12-16T10:56:35.7211651Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+pack	Store on asmr-assets	2026-12-16T10:56:35.7212048Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+pack	Store on asmr-assets	2026-12-16T10:56:35.7212360Z ##[endgroup]
+pack	Store on asmr-assets	2026-12-16T10:56:36.7459227Z Author identity unknown
+pack	Store on asmr-assets	2026-12-16T10:56:36.7459638Z 
+pack	Store on asmr-assets	2026-12-16T10:56:36.7459746Z *** Please tell me who you are.
+pack	Store on asmr-assets	2026-12-16T10:56:36.7459982Z 
+pack	Store on asmr-assets	2026-12-16T10:56:36.7460089Z Run
+pack	Store on asmr-assets	2026-12-16T10:56:36.7460232Z 
+pack	Store on asmr-assets	2026-12-16T10:56:36.7460745Z   git config --global user.email "you@example.com"
+pack	Store on asmr-assets	2026-12-16T10:56:36.7461146Z   git config --global user.name "Your Name"
+pack	Store on asmr-assets	2026-12-16T10:56:36.7461372Z 
+pack	Store on asmr-assets	2026-12-16T10:56:36.7461545Z to set your account's default identity.
+pack	Store on asmr-assets	2026-12-16T10:56:36.7461939Z Omit --global to set the identity only in this repository.
+pack	Store on asmr-assets	2026-12-16T10:56:36.7462197Z 
+pack	Store on asmr-assets	2026-12-16T10:56:36.7462499Z fatal: empty ident name (for <runner@ip-10-0-141-10.us-west-2.compute.internal>) not allowed
+pack	Store on asmr-assets	2026-12-16T10:56:36.7473449Z ##[error]Process completed with exit code 128.

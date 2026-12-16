@@ -639,6 +639,7 @@ def main():
                 if mix == "alternate":
                     k_ = len(hist.get("rules", []))
                     st["layout"] = "split" if k_ % 2 == 0 else "full"
+                    st["tease"] = (k_ // 2) % 2 == 1      # 16-dic: flash-forward hook in half the videos, balanced over split/full (A/B)
                     if st["layout"] == "split": st["runner_style"] = ("perfect", "crash", "police", "nocoins", "caught")[(k_ // 2) % 5]
                 json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)
                 hist["rules"].append(st.get("rule", "")); made += 1

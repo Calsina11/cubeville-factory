@@ -177,6 +177,21 @@ def zoom_at(i, F, s, ZF):
     return None
 
 
+def tease_source(shots, timeline, renders_dir, n):
+    """Flash-forward hook (16-dic, hemeroteca 'micro-avance'): the first ~0.4 s show n frames of the climax -- the shot
+    on screen in the middle of the second-to-last line, so the punchline itself is never spoiled -- before the video
+    rewinds into shot 1. Returns the frame paths, or None if there is no usable climax shot."""
+    if len(timeline) < 4 or len(shots) < 4: return None
+    t = (timeline[-2]["start"] + timeline[-2]["speech_end"]) / 2
+    cands = [s for s in shots[2:] if s["start"] <= t]
+    for s in reversed(cands or shots[2:]):
+        fr = sorted(glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg")))
+        if len(fr) >= n:
+            a = (len(fr) - n) // 2
+            return fr[a:a + n]
+    return None
+
+
 def impact_times(story, timeline, gap=1.4, t_min=0.8):
     """One 'hit' per line on its first emphasised word (the yellow caption word): t of the word start.
     Skips the first 0.8 s (the hook punch-in already hits there) and keeps hits >= 1.4 s apart."""
@@ -268,7 +283,13 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     missing = [s["id"] for s in shots if not glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg"))]
     if len(missing) > max(2, len(shots) // 5):
         raise RuntimeError(f"too many missing shots: {missing}")
-    for s in shots:
+    TN = max(6, round(fps_i * 0.42))      # flash-forward length (frames); the last 4 smear like a rewind into shot 1
+    tease = None
+    tz = os.environ.get("CUBE_TEASE", "1")      # 0 = never, force = always (ci-test), else the story's A/B flag
+    if (story.get("tease") or tz == "force") and tz != "0" and shots and shots[0]["frames"] > TN + 8:
+        tease = tease_source(shots, timeline, renders_dir, TN)
+        print(f"[assemble] flash-forward hook: {'%d frames' % TN if tease else 'no climax shot, skipped'}")
+    for si, s in enumerate(shots):
         frames = sorted(glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg")))
         if not frames:  # a shot failed to render: hold a neighbouring frame instead of losing the video
             nxt = next((sorted(glob.glob(os.path.join(renders_dir, o["id"], "f_*.jpg"))) for o in shots
@@ -286,8 +307,13 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
                 frames[j] = done[fr]
         for i, fr in enumerate(frames):
             k += 1; dst = os.path.join(seq, f"{k:06d}.jpg")
+            if si == 0 and tease and i < TN:          # flash-forward: climax frames, slight push-in, rewind smear at the end
+                r = i - (TN - 4)
+                if r >= 0: _smear(tease[i], dst, ((r + 1) / 4) ** 1.5)
+                else: _impact(tease[i], dst, 1.06 + 0.012 * i / TN, 0, 0)
+                continue
             amt = 0.0     # whip-pan smear strength: ramps up into the cut and back down after it
-            if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
+            if si == 0 and tease and i < TN + 3: amt = (1 - (i - TN + 1) / 4) ** 2     # ...and lands in shot 1            if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
             if s.get("whip_in") and i < WF: amt = max(amt, (1 - i / WF) ** 2)
             zm = zoom_at(i, F, s, ZF) if amt <= 0.05 else None
             hit = _impact_at((k - 1) / fps_i, hits, final=fin) if amt <= 0.05 and not zm else None
@@ -315,7 +341,9 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     events += [(max(0.0, t - ZF / fps_i), wh, 0.6) for t in zoom_t]      # zoom-through: swish into the cut...
     events += [(t, os.path.join(workdir, "punch.wav"), 0.45) for t in zoom_t]   # ...and a soft thump as it lands
     events.append((0.0, wh, 0.5))      # sound hook: whoosh under the camera punch-in of the very first shot...
-    events.append((0.36, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
+    t_land = TN / fps_i if tease else 0.36      # with the flash-forward the thump lands on the rewind into shot 1
+    events.append((t_land, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
+    if tease: events.append((max(0.0, t_land - 0.16), wh, 0.6))                   # rewind swish
     pu2 = os.path.join(workdir, "punch.wav")
     events += [(t, pu2, 0.32) for t in hits]     # soft thump under every impact punch (key word)
     if fin is not None:                          # punchline slam: deep boom + thump, in the music drop-out

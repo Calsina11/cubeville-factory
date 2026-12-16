@@ -43,19 +43,42 @@ def fall(kind, frames, center, rnd, fps=24, count=None, t0=0.0, ceiling=None, ar
             _key(o, frames, (x - sw * 0.5, y, z0 - drop), (r0[0] + 9, r0[1] + 6, r0[2] + 1))
 
 
+_FONT = {}
+
+
+def font():
+    """Lilita One (the chunky caption font in assets/fonts): Blender's built-in Bfont draws "1" as a bare bar that reads
+    as "I" on the floating numbers. Loaded once per scene; None (= Bfont) if no font file is found."""
+    if "f" not in _FONT:
+        import os
+        here = os.path.dirname(os.path.abspath(__file__))
+        _FONT["f"] = None
+        for p in (os.path.join(here, "..", "assets", "fonts", "LilitaOne-Regular.ttf"), "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+            if not os.path.exists(p): continue
+            try: _FONT["f"] = bpy.data.fonts.load(os.path.abspath(p), check_existing=True); break
+            except Exception: pass
+    f = _FONT["f"]
+    if f is None: return None
+    try: f.name
+    except Exception: _FONT.pop("f", None); return font()     # the datablock was freed by a scene reset
+    return f
+
+
 def _text(body, size, color, emit=0.6):
     cu = bpy.data.curves.new("txt", 'FONT'); cu.body = body; cu.size = size; cu.extrude = 0.06; cu.align_x = 'CENTER'
+    if font(): cu.font = font()
     o = bpy.data.objects.new("txt", cu); bpy.context.scene.collection.objects.link(o)
     cu.materials.append(mat(color, emit=emit)); o.rotation_euler.x = math.pi / 2
     return o
 
 
-def floaters(kind, frames, rig, rnd, fps=24):
-    """Cartoon symbols around the hero's head. They ride on the neck so they follow the character."""
+def floaters(kind, frames, rig, rnd, fps=24, tagged=False):
+    """Cartoon symbols around the hero's head. They ride on the neck so they follow the character.
+    tagged: a number plate floats right over the head, so the symbols move out to the sides and stay below it."""
     n = rig["neck"]
     if kind in ("exclaim", "question"):
-        o = _text("!" if kind == "exclaim" else "?", 1.5, "#FFD43B" if kind == "exclaim" else "#FFFFFF", 1.2); o.parent = n
-        o.location = (0.0, 0.0, 2.35)
+        o = _text("!" if kind == "exclaim" else "?", 1.5 if not tagged else 1.2, "#FFD43B" if kind == "exclaim" else "#FFFFFF", 1.2); o.parent = n
+        o.location = (0.0, 0.0, 2.35) if not tagged else (1.55, 0.0, 1.35)
         _key(o, 1, scale=0.01); _key(o, 4, scale=1.35); _key(o, 7, scale=1.0)
         _key(o, min(frames, 30), scale=1.0);
         if frames > 34: _key(o, min(frames, 34), scale=0.01)
@@ -85,6 +108,11 @@ def floaters(kind, frames, rig, rnd, fps=24):
         else:  # sparkles
             o = cyl("spark", 0.2, 0.06, (0, 0, 0), mat("#FFF3A0", emit=6.0), r2=0.0, n=4); o.rotation_euler = (math.pi / 2, 0, 0)
             ang = i * 0.9; a = Vector((1.5 * math.cos(ang), -0.3, 0.7 + 1.3 * math.sin(ang))); b = a * 1.15
+        if tagged:      # keep clear of the number plate (|x| < ~1.5, z 1.9-3.0 over the neck): out to the sides
+            def _clear(v, i=i):
+                sx = 1 if (v.x > 0.05 or (abs(v.x) <= 0.05 and i % 2)) else -1
+                return Vector((sx * max(abs(v.x), 1.75), v.y, v.z))
+            a = _clear(a); b = _clear(b)
         o.parent = n
         f0 = 1 + delay; f1 = min(frames, f0 + int((1.3 if kind != "sparkles" else 0.5) * fps))
         if f0 >= frames: f0 = max(1, frames - 4); f1 = frames
@@ -168,13 +196,18 @@ def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False):
     mystery = "?" in text
     neg = text.startswith("-") or text in ("0", "$0")
     fg = "#FFFFFF" if mystery else ("#FF6B6B" if neg else "#FFE14D")
+    cu = bpy.data.curves.new("tagtxt", 'FONT'); cu.body = text; cu.size = 0.6 * s; cu.extrude = 0.02
+    if font(): cu.font = font()
+    cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    o = bpy.data.objects.new("tagtxt", cu); bpy.context.scene.collection.objects.link(o)
     w = (0.34 * len(text) - 0.1 * text.count(",") + 0.5) * s
+    try:      # plate width from the real glyphs (DejaVu digits are wider than Bfont's)
+        bpy.context.view_layer.update(); tw = o.dimensions.x
+        if tw > 0.05: w = tw + 0.42 * s
+    except Exception: pass
     plate = box("tagplate", (w, 0.1, 0.7 * s), (0, 0, 0), None, e, 0.06, mat("#1B1B26", rough=0.6, emit=0.15))
     rim = box("tagrim", (w + 0.12 * s, 0.06, 0.82 * s), (0, 0.03, 0), None, e, 0.06, mat(fg, rough=0.5, emit=0.6))
     pin = box("tagpin", (0.12 * s, 0.06, 0.32 * s), (0, 0.0, -0.5 * s), None, e, 0.0, mat(fg, rough=0.5, emit=0.6))
-    cu = bpy.data.curves.new("tagtxt", 'FONT'); cu.body = text; cu.size = 0.6 * s; cu.extrude = 0.02
-    cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
-    o = bpy.data.objects.new("tagtxt", cu); bpy.context.scene.collection.objects.link(o)
     cu.materials.append(mat(fg, emit=1.1)); o.parent = e; o.location = (0, -0.075, 0); o.rotation_euler = (math.pi / 2, 0, 0)
     for ob in (plate, rim, pin, o):
         try: ob.visible_shadow = False

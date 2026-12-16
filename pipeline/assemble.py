@@ -118,6 +118,26 @@ def _smear(src, dst, amt):
     Image.fromarray(np.clip(out[:, :a.shape[1]], 0, 255).astype(np.uint8)).save(dst, quality=94)
 
 
+TILT_CAMS = ("wide", "high")       # establishing / high-angle shots get the miniature ("toy town") look
+
+
+def _tilt(src, dst, centre=0.53, sharp=0.17, ramp=0.30, sigma=0.011, sat=1.07):
+    """Fake tilt-shift (miniature faking): a sharp horizontal band around `centre` (fraction of the height), blur that
+    grows towards the top and bottom edges, slightly richer colour. Wide and high shots of the blocky town then read as
+    a toy diorama. Blur radius = sigma * height (~8 px at 720p); the band covers the characters in those framings."""
+    import numpy as np
+    from PIL import Image, ImageFilter, ImageEnhance
+    im = Image.open(src).convert("RGB"); w, h = im.size
+    bl = im.filter(ImageFilter.GaussianBlur(max(1.0, sigma * h)))
+    y = (np.arange(h, dtype=np.float32) / h - centre)
+    d = np.clip((np.abs(y) - sharp) / ramp, 0.0, 1.0); m = d * d * (3 - 2 * d)        # smoothstep: sharp band -> full blur
+    a = np.asarray(im, dtype=np.float32); b = np.asarray(bl, dtype=np.float32)
+    out = a + (b - a) * m[:, None, None]
+    o = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+    if sat != 1.0: o = ImageEnhance.Color(o).enhance(sat)
+    o.save(dst, quality=94)
+
+
 def _impact(src, dst, z, dx, dy):
     """Impact punch on a key word: quick zoom-in (z > 1) plus a few pixels of shake, same frame size."""
     from PIL import Image
@@ -257,6 +277,13 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
             print(f"[assemble] WARNING shot {s['id']} missing, holding a frame")
         frames = (frames + [frames[-1]] * s["frames"])[: s["frames"]]
         F = len(frames)
+        tilt = s.get("camera") in TILT_CAMS and os.environ.get("CUBE_TILT", "1") != "0"
+        if tilt:      # miniature look baked into a copy of the shot's frames (whips / zooms / hits then work on top of it)
+            td = os.path.join(workdir, "tilt", s["id"]); os.makedirs(td, exist_ok=True); done = {}
+            for j, fr in enumerate(frames):
+                if fr not in done:
+                    done[fr] = os.path.join(td, os.path.basename(fr)); _tilt(fr, done[fr])
+                frames[j] = done[fr]
         for i, fr in enumerate(frames):
             k += 1; dst = os.path.join(seq, f"{k:06d}.jpg")
             amt = 0.0     # whip-pan smear strength: ramps up into the cut and back down after it

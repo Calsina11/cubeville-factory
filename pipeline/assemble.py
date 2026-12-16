@@ -313,7 +313,8 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
                 else: _impact(tease[i], dst, 1.06 + 0.012 * i / TN, 0, 0)
                 continue
             amt = 0.0     # whip-pan smear strength: ramps up into the cut and back down after it
-            if si == 0 and tease and i < TN + 3: amt = (1 - (i - TN + 1) / 4) ** 2     # ...and lands in shot 1            if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
+            if si == 0 and tease and i < TN + 3: amt = (1 - (i - TN + 1) / 4) ** 2     # ...and lands in shot 1
+            if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
             if s.get("whip_in") and i < WF: amt = max(amt, (1 - i / WF) ** 2)
             zm = zoom_at(i, F, s, ZF) if amt <= 0.05 else None
             hit = _impact_at((k - 1) / fps_i, hits, final=fin) if amt <= 0.05 and not zm else None

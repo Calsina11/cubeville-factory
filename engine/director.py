@@ -257,6 +257,43 @@ def render_settings(sc, preview=False):
 
 
 # ---------------------------------------------------------------- main
+RIM = {"day": (520, "#FFF1DC"), "sunset": (650, "#FFB878"), "night": (850, "#B8D2FF")}
+
+
+def char_rim(sc, roots, track, cam_at, frames, tm, indoor, info):
+    """Edge light for the cast only (Cycles light linking): an area light behind the hero, opposite the lens and a bit to
+    the side, that lights ONLY the hero and his companions. At night or on a busy set the block silhouette no longer melts
+    into the background (1/4-size review 16-dic: purple narrator on a navy sky). No shadows, so walls never block it;
+    the set, the crowd and the sky are untouched, cost ~0. It follows hero and camera every 3 frames."""
+    objs = []
+    for r in roots:
+        objs += [o for o in [r] + list(r.children_recursive) if o.type == "MESH"]
+    if not objs or not track: return
+    coll = bpy.data.collections.new("cv_rim_cast")
+    for o in objs:
+        try: coll.objects.link(o)
+        except Exception: pass
+    e, col = RIM.get(tm if tm in RIM else "day")
+    d = bpy.data.lights.new("cast_rim", "AREA"); d.energy = e; d.size = 1.6; d.color = tuple(int(col[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    try: d.use_shadow = False
+    except Exception: pass
+    L = bpy.data.objects.new("cast_rim", d); sc.collection.objects.link(L)
+    for a_ in ("visible_camera", "visible_glossy", "visible_transmission", "visible_volume_scatter"):      # the lamp itself never shows
+        try: setattr(L, a_, False)
+        except Exception: pass
+    L.light_linking.receiver_collection = coll
+    side = 1 if (hash(tuple(round(v, 1) for v in cam_at(1))) & 1) else -1
+    for f in list(range(1, frames + 1, 3)) + [frames]:
+        hx, hy, hz_ = track[min(frames, max(1, f))][:3]; head = Vector((hx, hy, hz_ + CAM.HEAD))
+        c = Vector(cam_at(f)); v = Vector((hx - c.x, hy - c.y, 0.0))
+        v = v.normalized() if v.length > 1e-3 else Vector((0, 1, 0))
+        sd = Vector((-v.y, v.x, 0.0)) * side
+        L.location = head + v * 3.2 + sd * 2.0 + Vector((0, 0, 2.2))
+        L.rotation_euler = (head - L.location).to_track_quat("-Z", "Y").to_euler()
+        L.keyframe_insert("location", frame=f); L.keyframe_insert("rotation_euler", frame=f)
+    info["rim"] = round(e)
+
+
 def build_shot(spec):
     seed = spec.get("seed", 0); rnd = random.Random(seed)
     frames = int(spec["frames"]); fps = int(spec.get("fps") or FPS); dur = frames / fps
@@ -652,6 +689,8 @@ def build_shot(spec):
         chars[f"walker{i}"] = r["root"]; allow_map[f"walker{i}"] = set()
 
     cam = CAM.build(sc, cp, focus_fn=hero_head if cp["kind"] not in ("crowd", "wide") else None)
+    if not A.get("hide_hero") and os.environ.get("CV_RIM", "1") != "0":
+        char_rim(sc, [chars[k] for k in chars if k == "hero" or k.startswith("with")], track, cam_at, frames, tm, set_name in INDOOR, info)
     if crowd_tag_req:
         kept_, info["tags_dropped"] = declutter_tags(tag_req, crowd_tag_req, cam, cp["kind"] in ("closeup", "low"), frames)
         tag_req = tag_req + kept_

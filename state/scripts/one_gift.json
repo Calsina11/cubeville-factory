@@ -1,0 +1,1708 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "rule": "there is only one Christmas gift for the whole town and every Christmas Eve the town votes who gets it; you cannot vote for yourself",
+ "names": [
+  "Juno"
+ ],
+ "headline": "ONE GIFT. 40 HOUSES.",
+ "youtube_title": "In This Town, There Is Only One Gift… 🎁",
+ "description": "One Christmas gift for the whole town. Every Christmas Eve we vote who gets it. The mayor has won eleven years in a row, and nobody who wins ever says what's inside the box.\n\nWhat would YOU put in the box for next year's winner? 👇",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#inthistown",
+  "#christmas",
+  "#plottwist",
+  "#mystery"
+ ],
+ "first_comment": "Who gets your vote: the kid, the mayor… or the dog? 🐶👇",
+ "share_line": "Send this to the person who is getting a potato from you this year 🥔",
+ "tags": [
+  "roblox story",
+  "in this town",
+  "christmas",
+  "plot twist",
+  "mystery"
+ ],
+ "festive": true,
+ "mood": "whimsy",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FF8C3A",
+    "pants": "#3A3A48",
+    "hat": "#3A6FE8",
+    "hat_style": "beanie",
+    "hair": "#2B1B12"
+   }
+  },
+  "mayor": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#7A1F1F",
+    "pants": "#2E2E3A",
+    "hair": "#D9D9D9",
+    "hat_style": "tophat",
+    "hat": "#2E2E3A"
+   }
+  },
+  "juno": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#2FB67C",
+    "pants": "#7A4FD0",
+    "hair": "#8A4B2A",
+    "hat_style": "beanie",
+    "hat": "#C0392B"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, there is only ONE Christmas gift.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "mayor",
+       "action": "idle",
+       "expr": "sad",
+       "prop": "gift"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One. For the whole town.",
+   "delivery": "flat",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mayor",
+      "action": "idle",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So every Christmas Eve, we vote on who gets it.",
+   "delivery": "explaining, quick",
+   "emph": [
+    "VOTE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "letter"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "You can't vote for yourself. That's the only rule.",
+   "delivery": "a warning",
+   "emph": [
+    "YOURSELF"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "no",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "idle",
+       "expr": "sad",
+       "prop": "letter"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The mayor has won eleven years in a row.",
+   "delivery": "dry, a little bitter",
+   "emph": [
+    "ELEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WINS",
+    "value": "11"
+   },
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mayor",
+      "action": "wave",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He stopped smiling around year three.",
+   "delivery": "low, a strange detail",
+   "emph": [
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mayor",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And nobody who wins ever says what's inside the box.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "INSIDE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mayor",
+      "action": "no",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "point",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They just go quiet. For a whole year.",
+   "delivery": "low, eerie",
+   "emph": [
+    "QUIET"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mayor",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Me? Twelve Christmases. Zero votes.",
+   "delivery": "flat, counting",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "VOTES",
+    "value": "0"
+   },
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Not even from my little sister, Juno. She votes for the dog.",
+   "delivery": "deadpan",
+   "emph": [
+    "DOG"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "juno",
+      "action": "cheer",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "dog",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "facepalm",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So this year, I ran a campaign.",
+   "delivery": "decided",
+   "emph": [
+    "CAMPAIGN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "stomp",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "juno",
+       "action": "laugh",
+       "expr": "laugh",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I baked forty cookies. One for every house.",
+   "delivery": "proud, building up",
+   "emph": [
+    "FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "COOKIES",
+    "value": "40"
+   },
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "cookie",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "juno",
+       "action": "eat",
+       "expr": "happy",
+       "prop": "cookie"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody ate them. Everybody voted for the mayor.",
+   "delivery": "deadpan",
+   "emph": [
+    "MAYOR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mayor",
+      "action": "eat",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "cookie",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "cookie"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I swept the snow off every doorstep. All forty.",
+   "delivery": "tired, grinding",
+   "emph": [
+    "FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [
+      "snow",
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor took a photo with my broom.",
+   "delivery": "deadpan",
+   "emph": [
+    "MY BROOM"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mayor",
+      "action": "idle",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "angry",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I made a sign. Vote for me. Juno fixed my spelling. In red.",
+   "delivery": "embarrassed",
+   "emph": [
+    "RED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "sign",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "juno",
+       "action": "point",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Christmas Eve. The whole town stood in the square.",
+   "delivery": "building up",
+   "emph": [
+    "CHRISTMAS EVE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mayor",
+      "action": "idle",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 14,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I had given up. I voted for the dog.",
+   "delivery": "flat",
+   "emph": [
+    "DOG"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "juno",
+       "action": "cheer",
+       "expr": "grin",
+       "prop": "dog"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then the mayor stood up. \"This year,\" he said, \"I vote for the kid.\"",
+   "delivery": "an old mayor, slow and clear",
+   "emph": [
+    "THE KID"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mayor",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "shock",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And he looked at everybody. One by one. Until they did too.",
+   "delivery": "low, a little eerie",
+   "emph": [
+    "ONE BY ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mayor",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "left",
+     "fx": []
+    },
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "point",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Thirty-eight votes for me. Two for the dog.",
+   "delivery": "stunned, counting",
+   "emph": [
+    "THIRTY-EIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "VOTES",
+    "value": "38"
+   },
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "juno",
+       "action": "cheer",
+       "expr": "happy",
+       "prop": "dog"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The dog looked robbed.",
+   "delivery": "deadpan",
+   "emph": [
+    "ROBBED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "stomp",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": "dog",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The mayor handed me the box. He was smiling. First time in years.",
+   "delivery": "uneasy",
+   "emph": [
+    "SMILING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mayor",
+      "action": "idle",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "idle",
+       "expr": "scared",
+       "prop": "gift"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "That scared me more than anything.",
+   "delivery": "small",
+   "emph": [
+    "SCARED"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I carried the box home. Something rolled around inside.",
+   "delivery": "hushed, curious",
+   "emph": [
+    "ROLLED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I opened it alone. In my room. Like every winner does.",
+   "delivery": "hushed",
+   "emph": [
+    "ALONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "A potato.",
+   "delivery": "flat, stunned",
+   "emph": [
+    "POTATO"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "potato",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One. Single. Potato.",
+   "delivery": "confused, counting to one",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "potato",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And a note.",
+   "delivery": "low",
+   "emph": [
+    "NOTE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"Nobody sends this box. Last year's winner fills it.\"",
+   "delivery": "reading slowly",
+   "emph": [
+    "WINNER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "study",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Eleven years. The mayor had been buying his own present.",
+   "delivery": "it lands, slow",
+   "emph": [
+    "HIS OWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mayor",
+      "action": "idle",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "gift",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Year one, he bought himself a trophy.",
+   "delivery": "dry",
+   "emph": [
+    "TROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "mayor",
+      "action": "cheer",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "trophy",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "By year eleven, he was out of ideas.",
+   "delivery": "deadpan",
+   "emph": [
+    "ELEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mayor",
+      "action": "shrug",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "potato",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He just wanted somebody else to open it.",
+   "delivery": "soft, never sweet",
+   "emph": [
+    "SOMEBODY ELSE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "snow",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "mayor",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "wave",
+       "expr": "happy",
+       "prop": "gift"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So next year, I fill the box.",
+   "delivery": "calm, present tense",
+   "emph": [
+    "I"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "box",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I have twelve months. And one potato.",
+   "delivery": "deadpan",
+   "emph": [
+    "TWELVE",
+    "POTATO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bedroom",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "potato",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "This morning, Juno baked forty cookies.",
+   "delivery": "suspicious",
+   "emph": [
+    "FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "juno",
+      "action": "cheer",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "cookie",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The dog is still ahead.",
+   "delivery": "deadpan",
+   "emph": [
+    "DOG"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "juno",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "dog",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "narrator_look": {
+  "skin": "#C98B5A",
+  "shirt": "#FF8C3A",
+  "pants": "#3A3A48",
+  "hat": "#3A6FE8",
+  "hat_style": "beanie",
+  "hair": "#2B1B12",
+  "pattern": null,
+  "logo": false
+ }
+}

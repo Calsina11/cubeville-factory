@@ -1,0 +1,1880 @@
+{
+ "exact": true,
+ "structure": "world",
+ "rule": "the whole town is one building; at ten you take one test that gives you a uniform and a floor for life, and nobody crosses floors; the narrator's test came back blank",
+ "names": [
+  "Sal",
+  "Mrs. Quill"
+ ],
+ "headline": "MY TEST CAME BACK BLANK",
+ "youtube_title": "In This Town, One Test Picks Your Floor… 📝",
+ "description": "At ten you take one test. It gives you a uniform and a floor for life: Cooks, Doctors, Firefighters, Guards. Nobody crosses floors. Mine came back blank.\n\nWhich floor would the test give YOU? 👇",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#inthistown",
+  "#plottwist",
+  "#mystery",
+  "#school"
+ ],
+ "first_comment": "Cook, Doctor, Firefighter, Guard… or BLANK? Which one are you? 👇",
+ "share_line": "Send this to the friend who stares out the window in every class 🪟",
+ "tags": [
+  "roblox story",
+  "in this town",
+  "plot twist",
+  "test",
+  "underdog"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FF8C3A",
+    "pants": "#3A3A48",
+    "hat": "#3A6FE8",
+    "hat_style": "beanie",
+    "hair": "#2B1B12"
+   }
+  },
+  "sal": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#2E2E3A",
+    "hair": "#2B1B12",
+    "hat_style": "chef",
+    "hat": "#FFFFFF"
+   }
+  },
+  "quill": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#6B3FA0",
+    "pants": "#2E2E3A",
+    "hair": "#D9D9D9",
+    "hat_style": "hair"
+   }
+  },
+  "cook": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#2E2E3A",
+    "hair": "#8A4B2A",
+    "hat_style": "hair"
+   },
+   "state": "chef"
+  },
+  "doctor": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#CFE8F7",
+    "hair": "#5A3A1E",
+    "hat_style": "hair"
+   },
+   "state": "doctor"
+  },
+  "fireman": {
+   "kind": "person",
+   "look": {
+    "shirt": "#C0392B",
+    "pants": "#2E2E3A",
+    "hair": "#2B1B12",
+    "hat_style": "hair"
+   },
+   "state": "firefighter"
+  },
+  "guard": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1F3A93",
+    "pants": "#1F1F2B",
+    "hair": "#2B1B12",
+    "hat_style": "hair"
+   },
+   "state": "police"
+  },
+  "kid": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#2FB67C",
+    "pants": "#7A4FD0",
+    "hair": "#C0392B",
+    "hat_style": "hair"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, one test decides your whole life.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ONE TEST"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "study",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "You take it at ten. It gives you a uniform. And a floor.",
+   "delivery": "fast, listing",
+   "emph": [
+    "UNIFORM",
+    "FLOOR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "quill",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "kid",
+       "action": "idle",
+       "expr": "scared",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Because this whole town is ONE building.",
+   "delivery": "deadpan",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Floor one cooks. Every meal.",
+   "delivery": "fast, listing",
+   "emph": [
+    "COOKS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "cook",
+      "action": "talk",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "sal",
+       "action": "eat",
+       "expr": "happy",
+       "prop": "cookie"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Floor two heals. Every cough. Every bump.",
+   "delivery": "fast, listing",
+   "emph": [
+    "HEALS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hospital",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "doctor",
+      "action": "nod",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "box",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Floor three fights fires. Mostly birthday candles.",
+   "delivery": "dry, amused",
+   "emph": [
+    "CANDLES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "fireman",
+      "action": "stomp",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And the Guards stand on every floor. Nobody crosses. Ever.",
+   "delivery": "serious, a warning",
+   "emph": [
+    "NOBODY",
+    "EVER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "guard",
+      "action": "no",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "cook",
+       "action": "idle",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "One old lady marks every test. Mrs. Quill. Sixty years. Never wrong.",
+   "delivery": "respectful, a little scared",
+   "emph": [
+    "SIXTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "quill",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody knows which floor she's from.",
+   "delivery": "low, a strange detail",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "quill",
+      "action": "walk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "stare",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My best friend Sal got Cook. He cried. Happy tears.",
+   "delivery": "warm, quick",
+   "emph": [
+    "COOK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "sal",
+      "action": "cheer",
+      "expr": "cry",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "clap",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mine came back blank.",
+   "delivery": "flat",
+   "emph": [
+    "BLANK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "To be fair, I spent the whole test staring out the window.",
+   "delivery": "deadpan, admitting it",
+   "emph": [
+    "WINDOW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "No uniform. No floor. The kids call me Blank.",
+   "delivery": "flat, counting",
+   "emph": [
+    "BLANK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "sal",
+       "action": "idle",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I sleep outside. By the front door.",
+   "delivery": "tired",
+   "emph": [
+    "OUTSIDE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sal sneaks me bread. Three slices. Every night.",
+   "delivery": "warm, a secret",
+   "emph": [
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "sal",
+      "action": "sneak",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "sal",
+      "action": "idle",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "cheer",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": "give",
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then one night, Sal burned his hand. Badly.",
+   "delivery": "sudden, worried",
+   "emph": [
+    "BURNED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "sal",
+      "action": "shock",
+      "expr": "cry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The Doctors were one floor up. Doctors don't cross.",
+   "delivery": "tense",
+   "emph": [
+    "DON'T"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hospital",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "doctor",
+      "action": "no",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So the Cooks fixed it. With frosting. It got worse.",
+   "delivery": "deadpan",
+   "emph": [
+    "FROSTING",
+    "WORSE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "cook",
+      "action": "point",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "sal",
+       "action": "cry",
+       "expr": "cry",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They begged the Guard. He said one word. \"Rules.\"",
+   "delivery": "dry, the guard is bored",
+   "emph": [
+    "RULES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "guard",
+      "action": "no",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "cook",
+       "action": "bow",
+       "expr": "sad",
+       "prop": null
+      },
+      {
+       "who": "sal",
+       "action": "cry",
+       "expr": "cry",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They gave him a whole cake. He ate it. \"Rules.\"",
+   "delivery": "deadpan, same bored guard",
+   "emph": [
+    "RULES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "cook",
+      "action": "idle",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "guard",
+       "action": "idle",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": "give",
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "guard",
+      "action": "eat",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then he looked at me. No uniform. He checked his little book.",
+   "delivery": "slow, something is changing",
+   "emph": [
+    "BOOK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "guard",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "idle",
+       "expr": "scared",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"Huh. There's no rule for you.\"",
+   "delivery": "a guard, honestly surprised",
+   "emph": [
+    "NO RULE"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "guard",
+      "action": "shrug",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I walked right past him.",
+   "delivery": "quiet, decided",
+   "emph": [
+    "PAST"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "guard",
+       "action": "stare",
+       "expr": "shock",
+       "prop": "book"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Floor two. Every Doctor stared.",
+   "delivery": "hushed",
+   "emph": [
+    "STARED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hospital",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"We can't go down,\" one said. \"Then teach me,\" I said.",
+   "delivery": "fast, two voices",
+   "emph": [
+    "TEACH"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hospital",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "doctor",
+      "action": "no",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "point",
+       "expr": "angry",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Ten minutes. One box of bandages.",
+   "delivery": "quick, focused",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hospital",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "doctor",
+      "action": "talk",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "box",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "nod",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": "give",
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I went back down. I wrapped Sal's hand myself.",
+   "delivery": "careful",
+   "emph": [
+    "MYSELF"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "box",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "sal",
+       "action": "idle",
+       "expr": "scared",
+       "prop": null,
+       "state": "hurt"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It worked.",
+   "delivery": "relieved, short",
+   "emph": [
+    "WORKED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "sal",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "hurt"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody clapped. Everybody stared at the Guard. The Guard stared at his book.",
+   "delivery": "low, deadpan",
+   "emph": [
+    "GUARD",
+    "BOOK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "guard",
+      "action": "think",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "cook",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Next morning, Mrs. Quill came for me.",
+   "delivery": "uneasy",
+   "emph": [
+    "QUILL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "quill",
+      "action": "walk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "bag",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Trouble, I thought.",
+   "delivery": "small",
+   "emph": [
+    "TROUBLE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She pulled out her own test. Sixty years old. Blank.",
+   "delivery": "slow, the reveal",
+   "emph": [
+    "BLANK"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "quill",
+      "action": "point",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "shock",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"Blank doesn't mean no floor, kid. It means every floor.\"",
+   "delivery": "an old lady, calm and sure",
+   "emph": [
+    "EVERY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "quill",
+      "action": "talk",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"I never read the tests. I watch who stares out the window.\"",
+   "delivery": "an old lady, a wink in it",
+   "emph": [
+    "WINDOW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "quill",
+      "action": "talk",
+      "expr": "wink",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then she handed me her bag. \"Your turn. My knees are done.\"",
+   "delivery": "dry, tired old lady",
+   "emph": [
+    "YOUR TURN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "quill",
+      "action": "idle",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "bag",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "idle",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": "give",
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Now I carry bread up and medicine down.",
+   "delivery": "content, present tense",
+   "emph": [
+    "UP",
+    "DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hospital",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "wave",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    },
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "box",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "wave",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Sal still sneaks me three slices.",
+   "delivery": "warm",
+   "emph": [
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "kitchen",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "sal",
+      "action": "idle",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 3,
+      "state": "hurt"
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "laugh",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": "give",
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And tomorrow, I mark my first tests.",
+   "delivery": "calm",
+   "emph": [
+    "FIRST"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "bag",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "One kid hasn't written a word. She's staring out the window.",
+   "delivery": "quiet, a small smile",
+   "emph": [
+    "WINDOW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "kid",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "classroom",
+     "level": null,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "nod",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "kid",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": "letter"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "narrator_look": {
+  "skin": "#C98B5A",
+  "shirt": "#FF8C3A",
+  "pants": "#3A3A48",
+  "hat": "#3A6FE8",
+  "hat_style": "beanie",
+  "hair": "#2B1B12",
+  "pattern": null,
+  "logo": false
+ }
+}

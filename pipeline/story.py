@@ -12,7 +12,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill", "bridge"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill", "bridge", "clock"]
 MIN_WORDS, MAX_WORDS = 262, 345      # ~64 s .. ~84 s: measured 0.243 s per word (ci 49657664809: 334 words = 81.2 s) at ~4.1 words/s (tight pauses since 15-dic)
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
@@ -29,7 +29,7 @@ MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
          "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-         "potato", "apple", "cookie", "bread", "sushi"]
+         "potato", "apple", "cookie", "bread", "sushi", "file"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger", "giant"]
 USED_NAMES = []
 # Story skeletons, rotated per story: one fixed template for every video reads as "templated storylines" (YouTube
@@ -276,7 +276,7 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
         stext = stext.replace("has a {level_topic}", ("has an " if topic[0] in "aeiouAEIOU" else "has a ") + topic).replace("{level_topic}", topic)
         theme = f"{topic} level"
     prompt = PROMPT.format(structure_name=sname, structure=stext, names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
-                                               "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(x for x in SETS if x != "bridge"), times=", ".join(TIMES),
+                                               "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(x for x in SETS if x not in ("bridge", "clock")), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
     if sname == "world":      # the longest we allow: Bernat's golden rule is 61-85 s for every video
@@ -336,7 +336,7 @@ CONDS = {"wet": "wet", "soaked": "wet", "drenched": "wet", "dirty": "dirty", "mu
          "hurt": "hurt", "injured": "hurt", "bandaged": "hurt", "sleepy": "sleepy", "tired": "sleepy", "pajamas": "sleepy", "pyjamas": "sleepy",
          "chef": "chef", "cook": "chef", "doctor": "doctor", "nurse": "doctor", "police": "police", "cop": "police", "officer": "police",
          "firefighter": "firefighter", "fireman": "firefighter", "teacher": "teacher", "lifeguard": "lifeguard",
-         "astronaut": "astronaut", "spaceman": "astronaut"}      # what happened to somebody / their job, seen on the body (engine: director.cond_look)
+         "astronaut": "astronaut", "spaceman": "astronaut", "pale": "pale"}      # what happened to somebody / their job, seen on the body (engine: director.cond_look)
 COND_WORDS = [(re.compile(r"\b(soaked|drenched|dripping wet|wet to the bone)\b"), "wet"), (re.compile(r"\b(covered in mud|muddy)\b"), "dirty"),
               (re.compile(r"\b(freezing|frozen solid|shivering)\b"), "cold"), (re.compile(r"\b(bandages?|bandaged|broken arm|injured)\b"), "hurt"),
               (re.compile(r"\b(pajamas|pyjamas)\b"), "sleepy")]
@@ -477,6 +477,14 @@ def sanitize(st):
                 sp = str(s.get("spot") or "gate").lower(); shot["spot"] = sp if sp in ("gate", "far", "plank", "booth", "roof", "other") else "gate"
                 shot["fog"] = s.get("fog") is not False
                 if shot["spot"] in ("far", "plank", "roof"): shot["crowd"] = dict(crowd, count=0)
+            if set_ == "clock":     # the sun clock (sun_hand.json): which street / roof / the hand / the gears, where the sun is
+                months = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+                sp = str(s.get("spot") or "feb").lower()[:5]; sp = sp[:3] if sp[:3] in months else sp
+                shot["spot"] = sp if sp in months + ("far", "roof", "hand", "gears") else "feb"
+                sn = str(s.get("sun") or "").lower()[:3]; shot["sun"] = sn if sn in months else None
+                shot["lit"] = bool(s.get("lit")); shot["wheat"] = bool(s.get("wheat"))
+                shot["jam"] = bool(s.get("jam")) or (shot["spot"] == "gears" and "between the gears" in text.lower())
+                if shot["spot"] in ("far", "roof", "hand", "gears"): shot["crowd"] = dict(crowd, count=0)
             if set_ == "tower" and s.get("climb"):      # somebody hangs on the facade beside the window of that floor
                 try: shot["climb"] = max(1, min(8, int(s["climb"]))); shot["crowd"] = dict(crowd, count=0)
                 except (TypeError, ValueError): pass

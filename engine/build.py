@@ -655,7 +655,7 @@ def setup_scene():
 PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
               "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
               "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-              "potato", "apple", "cookie", "bread", "sushi")
+              "potato", "apple", "cookie", "bread", "sushi", "file")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
@@ -815,6 +815,11 @@ def prop(kind, rig, side="R"):
     elif kind == "box":      # cardboard package
         r = empty("box", (0, -0.4, 0.1), h)
         box("carton", (0.95, 0.8, 0.75), (0, 0, 0.2), "#C8935A", r, 0.02); box("tape", (0.97, 0.2, 0.77), (0, 0, 0.2), "#E0B43A", r)
+    elif kind == "file":     # a metal file with a wooden handle (sun_hand: grandpa files the teeth of the February gear)
+        r = empty("file", (0, -0.2, 0.05), h); r.rotation_euler.x = -0.25
+        box("grip", (0.2, 0.2, 0.55), (0, 0, 0), "#8A5A33", r, 0.04); box("ferrule", (0.22, 0.22, 0.08), (0, 0, 0.31), "#C9A646", r, 0.01)
+        box("blade", (0.22, 0.07, 1.05), (0, 0, 0.86), None, r, 0.01, mat("#9EA3AB", rough=0.45, metal=0.8))
+        for k in range(7): box("cut", (0.23, 0.08, 0.025), (0, 0, 0.45 + k * 0.13), "#6E737B", r, 0)
     elif kind == "candycane":
         r = empty("cane", (0, -0.2, 0.1), h)
         for k in range(6): box("seg", (0.13, 0.13, 0.25), (0, 0, k * 0.24), "#E8553A" if k % 2 else "#FFFFFF", r, 0.03)

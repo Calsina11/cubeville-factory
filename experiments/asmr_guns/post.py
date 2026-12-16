@@ -13,6 +13,7 @@ W, H, FPS = P.W, P.H, T.FPS
 text, pop = P.text, P.pop
 GOLD = (255, 212, 59); DARK = (20, 16, 24, 215); RED = (255, 70, 50); WHITE = (255, 255, 255); ICE = (190, 236, 255)
 GUN_COL = [(255, 255, 255), (214, 222, 235), (255, 190, 120), (255, 150, 90), (255, 110, 80), (255, 60, 50)]
+SHORT = ["9 mm", ".50 AE", "SMG", "AK-47", ".308", ".50 BMG"]
 PUFF = {"s": ((240, 246, 252), 1.0), "g": ((176, 172, 168), 0.9), "d": ((214, 184, 138), 0.9), "r": ((196, 16, 30), 1.1)}
 
 
@@ -36,8 +37,13 @@ def spray(img, puffs):
 
 def hud(img, t):
     st = T.state(t); L = st["L"]; p = st["phase"]; d = ImageDraw.Draw(img); lvl = L["i"] + 1; col = GUN_COL[L["i"]]
-    d.rounded_rectangle((W / 2 - 150, 92, W / 2 + 150, 160), radius=34, fill=(20, 16, 24))
-    text(d, (W / 2, 128), f"LEVEL {lvl}/6", 46, fill=GOLD, stroke=0)
+    # fixed bar with the six levels: done ones show their bottle count, the current one is lit
+    cw, gp = 162, 10; x0 = (W - 6 * cw - 5 * gp) / 2
+    for j, Lj in enumerate(T.TL):
+        xa = x0 + j * (cw + gp); cur = j == L["i"]; past = j < L["i"] or (cur and p in ("D", "E", "W"))
+        d.rounded_rectangle((xa, 70, xa + cw, 166), radius=22, fill=GOLD if cur else ((34, 92, 60, 235) if past else (20, 16, 24, 215)), outline=WHITE if cur else None, width=4)
+        text(d, (xa + cw / 2, 96), SHORT[j], 30, fill=(20, 16, 24) if cur else (WHITE if past else (150, 150, 160)), stroke=0)
+        text(d, (xa + cw / 2, 136), (str(Lj["n"]) if past else (str(st["done"]) if cur else str(j + 1))), 44, fill=(20, 16, 24) if cur else (GOLD if past else (110, 110, 120)), stroke=0, path=P.NUM)
     text(d, (W / 2, 232), L["name"], 100 if len(L["name"]) < 13 else 84, fill=col, stroke=12)
     d.rounded_rectangle((52, 318, 452, 470), radius=28, fill=DARK)
     text(d, (252, 352), "CALIBER", 40, fill=(255, 190, 120), stroke=0); text(d, (252, 420), L["cal"], 62, stroke=0, path=P.NUM)

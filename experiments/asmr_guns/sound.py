@@ -148,6 +148,24 @@ def main(out):
             S.add(buf, ((np.sin(2 * np.pi * 1320 * t_) + 0.6 * np.sin(2 * np.pi * 1980 * t_)) * S.env_exp(Ld, 0.25)).astype(np.float32), L["tw"] + 0.3, 0.07)
     x = np.tanh(buf * 1.3) / 1.3
     x = x * (0.13 / (np.sqrt(np.mean(x ** 2)) + 1e-12))
+    # a fast, light music bed under everything (the factory's own synth); quieter and duller in slow motion
+    try:
+        import tempfile
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "pipeline"))
+        import audio as A
+        mp = os.path.join(tempfile.mkdtemp(), "bed.wav"); A.music(T.DURATION + 1.0, mp, seed=7, bpm=150, mood="upbeat")
+        m, sr = sf.read(mp, dtype="float32", always_2d=True); m = signal.resample_poly(m, SR, sr, axis=0).astype(np.float32).T[:, :N]
+        m = np.pad(m, ((0, 0), (0, N - m.shape[1])))
+        slow = np.zeros(N, np.float32)
+        for L in T.TL: slow[int(L["ts"] * SR): int((L["tw"] if L["final"] else L["te"]) * SR)] = 1.0
+        k = int(0.25 * SR); slow = np.convolve(slow, np.ones(k, np.float32) / k, mode="same")
+        dull = np.stack([S.lp(m[0], 900), S.lp(m[1], 900)]).astype(np.float32)
+        m = m * (1 - slow) + dull * slow * 0.8
+        m *= 0.036 / (np.sqrt(np.mean(m ** 2)) + 1e-12)
+        fade = np.clip((T.DURATION + 0.6 - tt) / 1.2, 0, 1)
+        x = x + m * fade
+    except Exception as e:
+        print("no music bed:", e)
     pk = np.abs(x).max()
     if pk > 0.97: x = np.tanh(x / 0.97 * 1.2) / np.tanh(1.2) * 0.97 if pk < 2.5 else x * 0.97 / pk
     sf.write(out, x.T, SR, subtype="PCM_16"); print("audio", out, "%.1f s" % (N / SR), "peak %.2f" % np.abs(x).max())

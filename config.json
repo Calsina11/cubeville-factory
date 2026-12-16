@@ -1,27 +1,27 @@
 {
-  "stories_per_day": 2,
-  "render_shards": 6,
-  "tts": "gemini",
-  "upload_post_profile": "auto",
-  "post_timezone": "America/New_York",
-  "post_slots": [
-    "09:00",
-    "10:30",
-    "12:00",
-    "13:30",
-    "15:00",
-    "16:30",
-    "18:00",
-    "19:30",
-    "21:00",
-    "22:30"
-  ],
-  "stories_per_run": 2,
-  "platforms": [
-    "youtube",
-    "instagram"
-  ],
-  "fps": 30,
-  "layout": "split",
-  "layout_mix": "alternate"
+ "stories_per_day": 2,
+ "render_shards": 6,
+ "tts": "gemini",
+ "upload_post_profile": "auto",
+ "post_timezone": "America/New_York",
+ "post_slots": [
+  "09:00",
+  "10:30",
+  "12:00",
+  "13:30",
+  "15:00",
+  "16:30",
+  "18:00",
+  "19:30",
+  "21:00",
+  "22:30"
+ ],
+ "stories_per_run": 2,
+ "platforms": [
+  "instagram"
+ ],
+ "fps": 30,
+ "layout": "split",
+ "layout_mix": "alternate",
+ "platforms_note": "16-dic 14:32 Bernat cambia de canal de YouTube: 'youtube' vuelve a esta lista cuando confirme que el canal nuevo está conectado en Upload-Post"
 }

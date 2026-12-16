@@ -182,17 +182,19 @@ def traffic(tr, frames, fps=24, t0=0.0):
 TAG_NUMS = ("5,000", "12,000", "25,000", "40,000", "80,000", "120,000", "250,000", "310,000", "500,000", "75,000", "8,000", "150,000")
 
 
-def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False):
+def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False, close=False):
     """A number floating over somebody's head (what they are worth, their score, their level...).
     It rides on the neck (so it follows walks, bows and jumps) but stays upright and always turns its face to the camera
     (Track To with world-Z up), bobs gently and casts no shadow. Text: digits / , . ? + - $ (max 13 chars)."""
     text = str(text)[:13] or "?"
-    e = empty("tag", (0.0, 0.0, (2.95 if tall else 2.42) * size))
+    # close: close-up / low angle. The plate would sit right under the headline at the top of the frame
+    # (ci 49688301126): smaller and lower, just over the hair; a tall hat would hide it, so then it floats in front of the crown.
+    e = empty("tag", (0.0, 0.0, (2.08 if close else (2.95 if tall else 2.42)) * size))
     c = e.constraints.new('COPY_LOCATION'); c.target = rig["neck"]; c.use_offset = True
     t = e.constraints.new('TRACK_TO'); t.target = cam; t.track_axis = 'TRACK_NEGATIVE_Y'; t.up_axis = 'UP_Z'
     try: t.use_target_z = False
     except Exception: pass
-    s = 0.62 + 0.38 * min(1.0, size)
+    s = (0.62 + 0.38 * min(1.0, size)) * (0.72 if close else 1.0)
     mystery = "?" in text
     neg = text.startswith("-") or text in ("0", "$0")
     fg = "#FFFFFF" if mystery else ("#FF6B6B" if neg else "#FFE14D")
@@ -210,6 +212,7 @@ def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False):
     pin = box("tagpin", (0.12 * s, 0.06, 0.32 * s), (0, 0.0, -0.5 * s), None, e, 0.0, mat(fg, rough=0.5, emit=0.6))
     cu.materials.append(mat(fg, emit=1.1)); o.parent = e; o.location = (0, -0.075, 0); o.rotation_euler = (math.pi / 2, 0, 0)
     for ob in (plate, rim, pin, o):
+        if close and tall: ob.location.y -= 0.9      # -Y faces the camera (Track To)
         try: ob.visible_shadow = False
         except Exception: pass
     import random as _r

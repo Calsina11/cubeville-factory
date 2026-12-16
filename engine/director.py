@@ -588,7 +588,7 @@ def build_shot(spec):
 
     cam = CAM.build(sc, cp, focus_fn=hero_head if cp["kind"] not in ("crowd", "wide") else None)
     for k_, (rig_, txt_, sz_, tall_) in enumerate(tag_req):
-        FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_)
+        FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_, close=cp["kind"] in ("closeup", "low"))
     info["tags"] = len(tag_req)
 
     # ---------------- effects

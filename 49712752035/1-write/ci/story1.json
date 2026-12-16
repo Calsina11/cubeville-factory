@@ -1,0 +1,968 @@
+{
+ "rule": "In this town your job is printed as a number over your head the day you are born",
+ "names": [
+  "milo",
+  "clara",
+  "brant",
+  "oliver",
+  "elena",
+  "hugo"
+ ],
+ "headline": "MY JOB NUMBER IS ZERO",
+ "youtube_title": "In this town your job number is your destiny \ud83d\udd22",
+ "description": "My number says zero and everybody is freaking out. What would your number be? \ud83d\udc47\n\n#shorts #inthistown #roblox #numbers #jobs #lifeguard #astronaut #teacher #school #town #animation #storytime #funny #cartoon",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#numbers",
+  "#jobs",
+  "#lifeguard",
+  "#astronaut",
+  "#teacher",
+  "#school",
+  "#town",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon"
+ ],
+ "first_comment": "What number would you want over your head: zero, ten thousand, or one million? \ud83d\udc47",
+ "share_line": "Send this to your friend who would get zero on their first day \ud83d\udd22",
+ "tags": [
+  "jobs",
+  "numbers",
+  "destiny",
+  "town",
+  "kids",
+  "school",
+  "zero",
+  "shorts",
+  "in this town",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "animation"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "milo": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#223344",
+    "pants": "#111111",
+    "hat_style": "none",
+    "hair": "#442211",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "clara": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff5555",
+    "pants": "#333333",
+    "hat_style": "chef",
+    "hat": "#ffffff",
+    "hair": "#222222",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "brant": {
+   "kind": "person",
+   "look": {
+    "shirt": "#3377ff",
+    "pants": "#222222",
+    "hat_style": "cap",
+    "hat": "#2255cc",
+    "hair": "#553311",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "oliver": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffcc00",
+    "pants": "#444444",
+    "hat_style": "none",
+    "hair": "#996633",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, your JOB is printed as a number over your head.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "JOB",
+    "NUMBER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "JOB CODE",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Every baby gets their destiny flashing in neon digits.",
+   "delivery": "excited, building up",
+   "emph": [
+    "DESTINY",
+    "NEON"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "NEON LVL",
+    "value": "999"
+   }
+  },
+  {
+   "text": "Clara wears four hundred as a state teacher in room ten.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "FOURHUNDRED",
+    "TEACHER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "neutral",
+      "prop": "book",
+      "cond": "teacher",
+      "look": {
+       "shirt": "#ff5555",
+       "pants": "#333333",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#222222",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "TEACHER",
+    "value": "400"
+   }
+  },
+  {
+   "text": "Brant carries nine thousand as a lifeguard by the big pool.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "NINETHOUSAND",
+    "LIFEGUARD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "cond": "lifeguard",
+      "look": {
+       "shirt": "#3377ff",
+       "pants": "#222222",
+       "hat_style": "cap",
+       "hat": "#2255cc",
+       "hair": "#553311",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "LIFEGUARD",
+    "value": "9,000"
+   }
+  },
+  {
+   "text": "And Oliver rocks seventy five thousand as a space astronaut.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "SEVENTYFIVETHOUSAND",
+    "ASTRONAUT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "happy",
+      "cond": "astronaut",
+      "look": {
+       "shirt": "#ffcc00",
+       "pants": "#444444",
+       "hat_style": "none",
+       "hair": "#996633",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ASTRONAUT",
+    "value": "75,000"
+   }
+  },
+  {
+   "text": "Firefighters strut with twelve million glowing right above their hats.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TWELVEMILLION",
+    "HATS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "shock",
+      "cond": "firefighter"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "FIRE CREW",
+    "value": "12,000,000"
+   }
+  },
+  {
+   "text": "Master chefs flip burgers showing eight hundred thousand.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "EIGHTHUNDREDTHOUSAND",
+    "CHEFS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "burger",
+      "prop_n": 3,
+      "cond": "chef",
+      "look": {
+       "shirt": "#ff5555",
+       "pants": "#333333",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#222222",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "CHEF",
+    "value": "800,000"
+   }
+  },
+  {
+   "text": "Everybody in town wears their number like a shiny badge.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODY",
+    "BADGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "crane",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "TOWN",
+    "value": "100"
+   }
+  },
+  {
+   "text": "Except me, because my floating digits only say zero.",
+   "delivery": "shocked",
+   "emph": [
+    "EXCEPTME",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "MY LVL",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Zero means I have no job and no destiny assigned.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "ZERO",
+    "NOJOB"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "sad",
+      "prop": "coffee"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "drink",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "STATUS",
+    "value": "EMPTY"
+   }
+  },
+  {
+   "text": "For fourteen days I tried to find a hidden clue.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "FOURTEENDAYS",
+    "CLUE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "sneak",
+      "expr": "neutral",
+      "prop": "flashlight"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DAYS",
+    "value": "14"
+   }
+  },
+  {
+   "text": "I checked three hundred lockers at the town hall.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "THREEHUNDRED",
+    "LOCKERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "LOCKERS",
+    "value": "300"
+   }
+  },
+  {
+   "text": "I read five dusty registers in the basement.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIVEDUSTY",
+    "REGISTERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "neutral",
+      "prop": "book",
+      "prop_n": 5
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "BOOKS",
+    "value": "5"
+   }
+  },
+  {
+   "text": "I measured six doorways to see if my head fits.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "SIXDOORWAYS",
+    "FITS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "sunset",
+     "hero": {
+      "action": "jump",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DOORS",
+    "value": "6"
+   }
+  },
+  {
+   "text": "Then four grumpy guards nearly caught me sneaking past.",
+   "delivery": "shocked",
+   "emph": [
+    "FOURGRUMPY",
+    "GUARDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "night",
+     "hero": {
+      "action": "sneak",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "point",
+      "expr": "angry",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "GUARDS",
+    "value": "4"
+   }
+  },
+  {
+   "text": "Absolute silence filled the dark hallway.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "ABSOLUTESILENCE",
+    "DARKHALLWAY"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "tower",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SOUND",
+    "value": "0 DB"
+   }
+  },
+  {
+   "text": "I pressed my back against the main server room wall.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "SERVERROOM",
+    "WALL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ROOM",
+    "value": "1"
+   }
+  },
+  {
+   "text": "That is when I found the giant control panel.",
+   "delivery": "excited, building up",
+   "emph": [
+    "GIANTCONTROL",
+    "PANEL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "PANEL",
+    "value": "ON"
+   }
+  },
+  {
+   "text": "Three glowing screens blinked with bright letters.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "THREEGLOWING",
+    "SCREENS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "SCREENS",
+    "value": "3"
+   }
+  },
+  {
+   "text": "The numbers are not destiny or magic skills.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "NOTDESTINY",
+    "MAGIC"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "no",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MYTH",
+    "value": "BUSTED"
+   }
+  },
+  {
+   "text": "They are just random high score points from a town arcade game.",
+   "delivery": "smug and proud",
+   "emph": [
+    "HIGHSCORE",
+    "ARCADEGAME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "controller"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "GAME",
+    "value": "ARCADE"
+   }
+  },
+  {
+   "text": "Zero simply means I never pressed start.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ZERO",
+    "NEVERPRESSEDSTART"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "shrug",
+      "expr": "happy",
+      "prop": "controller"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "START",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Now I hold two thousand extra tokens.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TWOTHOUSAND",
+    "TOKENS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "money",
+      "prop_n": 2
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "TOKENS",
+    "value": "2,000"
+   }
+  },
+  {
+   "text": "Two thousand tokens.",
+   "delivery": "smug and proud",
+   "emph": [
+    "TWOTHOUSAND",
+    "TOKENS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "grin",
+      "prop": "money",
+      "prop_n": 2
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "FINAL",
+    "value": "2,000"
+   }
+  }
+ ],
+ "structure": "mystery",
+ "id": "2026-12-16-1",
+ "theme": "in this town your job is printed as a number over your head the day you are born: teachers, lifeguards, astronauts, firefighters, chefs; everybody in town wears their number, mine says 0",
+ "model": "gemini-flash-lite-latest",
+ "layout": "full"
+}

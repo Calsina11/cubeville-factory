@@ -116,7 +116,7 @@ def upload(item, video, when, only=None):
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"),
             ("categoryId", "24"), ("defaultLanguage", "en"), ("defaultAudioLanguage", "en"),
             ("scheduled_date", when.strftime("%Y-%m-%dT%H:%M:%S")), ("timezone", CONFIG["post_timezone"]),
-            ("async_upload", "true"), ("request_id", f"cubeville-{item['run_id']}-{item['idx']}{'-' + '-'.join(plats) if only else ''}")]
+            ("async_upload", "true"), ("request_id", f"cubeville-{item['run_id']}-{item['idx']}{'-' + '-'.join(plats) if only else ''}{'-r' + str(item['resend']) if item.get('resend') else ''}")]
     if item.get("first_comment"):
         data.append(("first_comment", item["first_comment"][:300]))
     if "instagram" in plats:
@@ -127,7 +127,7 @@ def upload(item, video, when, only=None):
     with open(video, "rb") as f:
         r = requests.post("https://api.upload-post.com/api/upload",
                           headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}",
-                                   "Idempotency-Key": f"cubeville-{item['run_id']}-{item['idx']}{'-' + '-'.join(plats) if only else ''}"},
+                                   "Idempotency-Key": f"cubeville-{item['run_id']}-{item['idx']}{'-' + '-'.join(plats) if only else ''}{'-r' + str(item['resend']) if item.get('resend') else ''}"},
                           data=data, files={"video": ("video.mp4", f, "video/mp4")}, timeout=600)
     try: j = r.json()
     except Exception: j = {"raw": r.text[:500]}
@@ -210,6 +210,8 @@ def autoapprove(st, q):
             video = fetch_video(item["run_id"], item["idx"])
             if item.get("retime"): video = retime(video, item["retime"])
             when = next_slot(q)
+            if item.get("slot"):      # owner picked the hour in chat: "YYYY-MM-DDTHH:MM" in post_timezone
+                when = datetime.datetime.fromisoformat(item["slot"]).replace(tzinfo=TZ)
             res = upload(item, video, when)
             item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=platforms(),
                         auto_approved=cfg.get("by", "chat"),

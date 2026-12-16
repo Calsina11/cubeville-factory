@@ -1,3 +1,4 @@
+import math
 """Long-form (16:9) explainer builder: narrated slides + clips of our own Shorts.
 
   python longform/make.py longform/ep01.json out/long [--fake] [--stills]
@@ -286,7 +287,7 @@ def narration(ep, out, fake):
         else:
             import audio
             audio.GEM_SPEED = 1.0; audio.GEM_PITCH = 1.0; audio.SPEEDUP = 1.0      # explainer voice: natural speed (the Shorts narrator is sped up)
-            story = {"lines": [{"text": ln, "delivery": "clear and upbeat"} for ln in sc["lines"]]}
+            story = {"lines": [{"text": ln, "delivery": sc.get("delivery") or "clear and upbeat"} for ln in sc["lines"]]}      # 16-dic: tone/pace change per scene
             nw = sum(len(ln.split()) for ln in sc["lines"])
             import time
             if k: time.sleep(float(os.environ.get("LONG_TTS_GAP", "25")))      # one call per scene, spaced out: the TTS quota is per minute
@@ -336,19 +337,33 @@ def main():
                 return (f.astype(np.uint16) * 150 // 256).astype(np.uint8)
             th = "dark"
         if th not in bgs: bgs[th] = background(th)
-        return bgs[th].copy()
+        dx = int(60 * math.sin(t * 0.35)) ; dy = int(34 * math.cos(t * 0.27))      # the glows drift: the screen is never still
+        return np.roll(np.roll(bgs[th], dx, axis=1), dy, axis=0)
+
+    def punch(fr, z):      # zoom into the centre by factor z (1.0 = nothing)
+        if z <= 1.002: return fr
+        w2, h2 = int(W / z), int(H / z); x0, y0 = (W - w2) // 2, (H - h2) // 2
+        return cv2.resize(fr[y0:y0 + h2, x0:x0 + w2], (W, H), interpolation=cv2.INTER_LINEAR)
 
     def frame(t):
         sc = next((s for s in scenes if s["t0"] <= t < s["t1"]), scenes[-1]); fr = scene_bg(sc, t)
         draw_scene(fr, sc, t); chrome(fr, sc, t, total); caption(fr, words, t)
-        k = t - sc["t0"]
-        if k < 0.2 and sc is not scenes[0]:      # quick white flash-wipe between scenes
-            a = 1 - k / 0.2; fr[:] = (fr.astype(np.uint16) * int(256 * (1 - 0.6 * a)) // 256 + int(255 * 0.6 * a)).clip(0, 255).astype(np.uint8)
+        k = t - sc["t0"]; idx = scenes.index(sc)
+        kl = min([t - x for x in sc.get("line_t", []) if 0 <= t - x] or [9.0])      # seconds since the current line started
+        if 0.02 < kl < 0.22 and k > 0.3: fr = punch(fr, 1.0 + 0.035 * (1 - kl / 0.22))      # a small punch-in on every new sentence: a "cut" without leaving the scene
+        if k < 0.28 and sc is not scenes[0]:
+            a = 1 - k / 0.28; kind = idx % 3
+            if kind == 0:      # white flash
+                fr[:] = (fr.astype(np.uint16) * int(256 * (1 - 0.6 * a)) // 256 + int(255 * 0.6 * a)).clip(0, 255).astype(np.uint8)
+            elif kind == 1:    # zoom punch from 1.18
+                fr = punch(fr, 1.0 + 0.18 * a * a)
+            else:              # a yellow bar sweeps across
+                x = int(W * (1 - a)); x0 = max(0, x - 260); fr[:, x0:x] = YEL; fr[:, min(W, x):] = (fr[:, min(W, x):].astype(np.uint16) * 90 // 256).astype(np.uint8)
         return fr
 
     if stills:
         for s in scenes:
-            Image.fromarray(frame(s["t0"] + (s["t1"] - s["t0"]) * 0.85)).save(os.path.join(out, f"still_{s['id']}.jpg"), quality=88)
+            Image.fromarray(frame(s["t0"] + (float(os.environ["LONG_STILL_AT"]) if os.environ.get("LONG_STILL_AT") else (s["t1"] - s["t0"]) * 0.85))).save(os.path.join(out, f"still_{s['id']}.jpg"), quality=88)
         return
     mus = os.path.join(out, "music.wav"); extra = []
     try:

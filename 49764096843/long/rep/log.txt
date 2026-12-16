@@ -1,0 +1,134 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[tts] gemini model: gemini-3.8-flash-tts | available: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+[tts] heard: You spend hours on a short, you upload it sure that this is the one, and it dies at 14 views. Then you open YouTube and a video that looks worse than yours has 17 million. How is that possible? That was me yesterday. 16 shorts all built in 3D by Claude. My best one had 14 views. My channel had one subscriber. In the same search, on the same day, one story in my exact format had 17 .5 million views. So I stopped uploading and I measured everything. My videos against the hits, second by second. The secret was not the animation. It was 7 small mistakes, and I bet you are making at least 3 of them. In this video I show you all 7, with my real numbers and how I fixed each one in a single day. And at the end, I give you the exact checklist my system now runs before any video goes out. Free!
+[tts] aligned 153/164 words
+[tts] gemini single-call OK: 55.7s audio, 162 words heard / 164 script
+[tts] tight line01_raw.wav: 4.44s -> 4.28s
+[tts] tight line02_raw.wav: 1.06s -> 0.86s
+[tts] tight line03_raw.wav: 8.92s -> 8.77s
+[tts] tight line04_raw.wav: 7.32s -> 7.27s
+[tts] tight line05_raw.wav: 6.06s -> 6.00s
+[tts] tight line06_raw.wav: 6.20s -> 6.01s
+[tts] tight line07_raw.wav: 5.40s -> 5.19s
+[tts] tight line08_raw.wav: 5.68s -> 5.49s
+[long] scene hook: 162 words heard / 164 script (take 1)
+[tts] heard: First, the proof, because I want you to see this is not luck. I searched my own format. The top result had 17 .5 million views. The next one, over 2 million. Fine, those are big channels. So I looked at tiny channels that uploaded that same day. They had between 350 and 1200 views. Mine had between 0 and 14. Same format, same day, same kind of blocky characters. Up to 80 times more views than me on channels just as small. So the format works. I was the problem. Here is where.
+[tts] aligned 86/99 words
+[tts] gemini single-call OK: 42.5s audio, 94 words heard / 99 script
+[tts] tight line01_raw.wav: 8.40s -> 8.33s
+[tts] tight line02_raw.wav: 9.44s -> 9.25s
+[tts] tight line03_raw.wav: 3.39s -> 2.92s
+[tts] tight line04_raw.wav: 9.43s -> 8.99s
+[tts] tight line05_raw.wav: 4.24s -> 4.14s
+[long] scene proof: 94 words heard / 99 script (take 1)
+[tts] heard: The Mistake One. I answered the question too early. A creator called Argo analyzed 750 shorts from 22 faceless channels. Same channel, same style, one video at 50 ,000 views, the next one over a million. His finding? The difference is the moment you give the answer. If your first line is a fact, the viewer understands it by second four. There is nothing left to know, so peace wipes. The hits open with something you do not understand yet, and they keep that question open until the last seconds. My old scripts explained everything up front, so I changed the rule. Every script is now written backwards. The last line first, then the first line, then the middle. And my system runs a stopwatch test. If the opening question is answered before the last quarter of the video, the script goes back.
+[tts] aligned 135/145 words
+[tts] gemini single-call OK: 50.8s audio, 143 words heard / 145 script
+[tts] tight line01_raw.wav: 12.02s -> 11.90s
+[tts] tight line02_raw.wav: 3.54s -> 3.27s
+[tts] tight line03_raw.wav: 6.01s -> 5.88s
+[tts] tight line05_raw.wav: 9.24s -> 9.02s
+[tts] tight line06_raw.wav: 6.80s -> 6.72s
+[long] scene m1: 143 words heard / 145 script (take 1)
+[tts] heard: Mistake 2. Dead air. This one hurt. The hits in this niche talk fast. Between 3 and a half and almost 5 words per second, with no pause longer than 8 tenths of a second. I measured my own narration. 68 .8 seconds long. 23 of those seconds were pure silence. One third of my video was nobody saying anything. 22 pauses longer than 8 tenths of a second. The voice itself was already fast. The gaps between the lines were killing it. I asked Claude to trim every line down to the sound itself. Same voice, same words. It went from 3 .3 to 4 .1 words per second. Nobody will ever notice that edit. They will just not leave.
+[tts] aligned 108/127 words
+[tts] gemini single-call OK: 47.0s audio, 121 words heard / 127 script
+[tts] tight line02_raw.wav: 7.02s -> 6.84s
+[tts] tight line04_raw.wav: 4.44s -> 4.18s
+[tts] tight line05_raw.wav: 8.92s -> 8.78s
+[tts] tight line06_raw.wav: 3.86s -> 3.74s
+[long] scene m2: 121 words heard / 127 script (take 1)
+[tts] heard: Mistake 3. My videos were too short to tell a story. I thought shorter was safer. Mine ran 55 seconds. Some only 40. But in the measured hits, the middle video is about 100 seconds long. The range goes from 56 seconds to 3 minutes. Because a hit is not a list of weird things. It is a whole story. A rule, a hero, three tries that fail, one big moment, an ending that flips the start. The trick is that something new happens every 10 to 15 seconds. The stakes go up. Something gets worse. And when you think it is over, there is one more door. Before writing, I now note three or four twists. If I cannot find them, the idea is not a one minute story. I pick another idea. My new rule? No video leaves the factory under 61 seconds. The system blocks it.
+[tts] aligned 139/154 words
+[tts] gemini single-call OK: 52.1s audio, 149 words heard / 154 script
+[tts] tight line01_raw.wav: 4.86s -> 4.43s
+[tts] tight line02_raw.wav: 7.25s -> 7.13s
+[tts] tight line03_raw.wav: 10.56s -> 10.39s
+[tts] tight line04_raw.wav: 9.58s -> 9.45s
+[tts] tight line05_raw.wav: 7.18s -> 6.96s
+[tts] tight line06_raw.wav: 5.48s -> 5.30s
+[long] scene m3: 149 words heard / 154 script (take 1)
+[tts] heard: Mistake 4. I jumped to a new place on almost every cut. It felt dynamic. The data says the opposite. In the hits, between 49 and 83 % of the cuts stay in the same place. In the week videos, only 18 to 33%. A few places visited again and again. Each one full of its own people. That is what makes a town feel real. And one more number from that same study. In 11 of 12 hits, a character is big and readable on screen within 1 .5 seconds. In the week videos, 0 of 5. So now every story gets three or four places at most. And the first frame is always a face.
+[tts] aligned 103/123 words
+[tts] gemini single-call OK: 40.9s audio, 117 words heard / 123 script
+[tts] tight line01_raw.wav: 2.84s -> 2.73s
+[tts] tight line02_raw.wav: 8.23s -> 8.16s
+[tts] tight line03_raw.wav: 7.21s -> 6.50s
+[tts] tight line04_raw.wav: 10.95s -> 10.27s
+[tts] tight line05_raw.wav: 5.83s -> 5.64s
+[long] scene m4: 117 words heard / 123 script (take 1)
+[tts] heard: Mistake 5. The picture did not show what the voice said. The narrator said he was starving, on screen a perfectly healthy guy. He said three cookies, you saw one. You may not notice it consciously, but it reads as fake, and fake gets swiped. So this became law in my system. If the line says three, you see three. If he is hungry, he is thin and pale. If he is rich, there is gold on his sushi. The test is simple. Watch your video with the sound off. If you cannot follow the story, the edit is not done.
+[tts] aligned 99/102 words
+[tts] gemini single-call OK: 33.7s audio, 101 words heard / 102 script
+[tts] tight line02_raw.wav: 5.16s -> 5.00s
+[tts] tight line04_raw.wav: 6.64s -> 6.59s
+[long] scene m5: 101 words heard / 102 script (take 1)
+[tts] heard: Mistake 6. And I want to be honest, this one is a hypothesis. Not a proof. Every one of those small channels with hundreds of views had the name of the genre in the title, the description, and the tags. The only one I found without it had four views. Mine did not have it either. A short has no thumbnail to click. The title and tags are how the system knows who to show it to. I was hiding my videos from the exact people who watch this format. It is one word. I added it.
+[tts] aligned 96/97 words
+[tts] gemini single-call OK: 31.0s audio, 97 words heard / 97 script
+[tts] tight line01_raw.wav: 6.76s -> 6.71s
+[tts] tight line03_raw.wav: 9.64s -> 9.53s
+[tts] tight line04_raw.wav: 2.54s -> 2.30s
+[long] scene m6: 97 words heard / 97 script (take 1)
+[tts] gemini attempt 1 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] gemini attempt 2 failed (HTTP Error 429: Too Many Requests); retry in 65s
+[tts] heard: Mistake 7. I uploaded too much. My factory made 10 videos a day and I was proud of that number. Then the same day I tried to publish my best video, YouTube stopped me. The channel had reached its daily upload limit. My best work sat in a queue for hours. Volume without learning is just noise. 10 week videos teach you nothing and they bury the good one. Now every video carries its own data. Which layout, which pace, which script, so the system can compare and change one thing at a time.
+[tts] aligned 90/94 words
+[tts] gemini single-call OK: 36.2s audio, 94 words heard / 94 script
+[tts] tight line02_raw.wav: 10.64s -> 10.52s
+[long] scene m7: 94 words heard / 94 script (take 1)
+[tts] heard: And now the honest part because most videos like this skip it. I do not know yet if this works. I fixed all seven mistakes in one day. The new videos are going out right now on the same channel in the same format. That makes it a fair test. And the same study that gave me those numbers has a warning. The same channel with the same look got 140 ,000 likes for one story and 5 ,000 for the next. The baseline does not make a video go viral. The story does. Missing the baseline just makes a good story fail. So I will show you the real numbers. Good or bad in the next video.
+[tts] aligned 113/120 words
+[tts] gemini single-call OK: 37.8s audio, 118 words heard / 120 script
+[tts] tight line00_raw.wav: 2.92s -> 2.85s
+[tts] tight line01_raw.wav: 2.00s -> 1.81s
+[tts] tight line02_raw.wav: 8.60s -> 8.50s
+[tts] tight line03_raw.wav: 10.24s -> 10.14s
+[tts] tight line04_raw.wav: 7.16s -> 6.71s
+[tts] tight line05_raw.wav: 4.12s -> 3.97s
+[long] scene counter: 118 words heard / 120 script (take 1)
+[tts] heard: Quick, because people ask, how do you fix seven things in one day? I did not edit a single video by hand. Every video in my channel is built by code that Claude wrote. Sets, characters, camera, voice, captions. So a mistake is not something I repair in one video. It becomes a rule in the code and every future video obeys it. I gave Claude the two studies and my own videos. It measured the gap, wrote the rules, and tested them on one video before shipping. It even runs a script writer on a schedule now. Twice a day it studies how viral scripts are built, the structure, never the idea, and writes new ones.
+[tts] aligned 117/117 words
+[tts] gemini single-call OK: 39.3s audio, 117 words heard / 117 script
+[tts] tight line01_raw.wav: 10.12s -> 10.02s
+[tts] tight line02_raw.wav: 6.92s -> 6.70s
+[tts] tight line03_raw.wav: 7.56s -> 7.29s
+[tts] tight line04_raw.wav: 8.34s -> 8.22s
+[long] scene how: 117 words heard / 117 script (take 1)
+[tts] heard: Here is the whole thing in 30 seconds. 1. Open a question and answer it in the last quarter. 2. No dead air. 3 .5 to almost 5 words per second. 3. 61 seconds or more with something new every 10 to 15 seconds. 4. Few places and a readable face in the first second and a half. 5. Show exactly what you say. It has to work with the sound off. 6. Name your genre in the title, the description, and the tags. 7. Upload less and measure everyone. Take your last three shorts and run them through these seven. I would bet you find the leak in 10 minutes.
+[tts] aligned 95/115 words
+[tts] gemini single-call OK: 38.5s audio, 111 words heard / 115 script
+[tts] tight line01_raw.wav: 3.35s -> 3.23s
+[tts] tight line02_raw.wav: 3.98s -> 3.81s
+[tts] tight line03_raw.wav: 4.57s -> 4.15s
+[tts] tight line04_raw.wav: 3.94s -> 3.73s
+[tts] tight line05_raw.wav: 4.47s -> 4.25s
+[tts] tight line06_raw.wav: 3.98s -> 3.75s
+[tts] tight line07_raw.wav: 3.70s -> 3.40s
+[tts] tight line08_raw.wav: 5.10s -> 4.71s
+[long] scene recap: 111 words heard / 115 script (take 1)
+[tts] heard: The checklist, the story formula, and the prompts I use are in the free guide. The link is in the description. And if you want to see whether 14 views turns into something real, the next video has the numbers. Whatever they are. Yesterday I did not know why my videos died. Today, I know 7 reasons. That is already a better place to start.
+[tts] aligned 63/65 words
+[tts] gemini single-call OK: 21.0s audio, 65 words heard / 65 script
+[tts] tight line01_raw.wav: 6.88s -> 6.71s
+[tts] tight line02_raw.wav: 7.36s -> 7.16s
+[long] scene cta: 65 words heard / 65 script (take 1)
+[long] narration 492.6s, 1522 words
+[long] frame 0/14776
+[long] frame 900/14776
+[long] frame 1800/14776
+[long] frame 2700/14776
+[long] frame 3600/14776
+[long] frame 4500/14776
+[long] frame 5400/14776
+[long] frame 6300/14776
+[long] frame 7200/14776
+[long] frame 8100/14776
+[long] frame 9000/14776
+[long] frame 9900/14776
+[long] frame 10800/14776
+[long] frame 11700/14776
+[long] frame 12600/14776
+[long] frame 13500/14776
+[long] frame 14400/14776
+[long] done out/long/longform.mp4

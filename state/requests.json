@@ -1,6 +1,12 @@
 {
  "queue": [
   {
+   "theme": "TEST pin leader (fog_bridge with tags)",
+   "structure": "mystery",
+   "script": "pin_test.json",
+   "source": "test"
+  },
+  {
    "theme": "the sun is a lamp on a giant clock hand; your birth month is your street; February gets 20 minutes",
    "structure": "mystery",
    "script": "sun_hand.json",

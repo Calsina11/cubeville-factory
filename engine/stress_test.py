@@ -39,9 +39,9 @@ def random_spec(rnd, i):
                           look={"shirt": "#3A6FE8", "hat_style": rnd.choice(["hair", "tophat", "veil", "chef", "cap"])}) for _ in range(rnd.choice([1, 2]))]
         if rnd.random() < 0.3: s["with"][0] = dict(narrator=True, action="idle", expr="happy")
         if rnd.random() < float(os.environ.get("CV_STRESS_INTERACT", "0.35")): s["interact"] = rnd.choice(["highfive", "shake", "give", "sidehug"])
-    if rnd.random() < float(os.environ.get("CV_STRESS_COND", "0.25")): s["hero"]["cond"] = rnd.choice(["wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter"])
+    if rnd.random() < float(os.environ.get("CV_STRESS_COND", "0.25")): s["hero"]["cond"] = rnd.choice(["wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter", "teacher", "lifeguard", "astronaut"])
     for w in s.get("with") or []:
-        if rnd.random() < float(os.environ.get("CV_STRESS_COND", "0.25")): w["cond"] = rnd.choice(["wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter"])
+        if rnd.random() < float(os.environ.get("CV_STRESS_COND", "0.25")): w["cond"] = rnd.choice(["wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter", "teacher", "lifeguard", "astronaut"])
     if rnd.random() < 0.25: s["hero"]["kind"] = rnd.choice(["kid", "elder", "robot"])
     return s
 

@@ -37,6 +37,45 @@ NARROW_OK = ("idle", "sit", "clap", "phone", "nod", "think", "eat", "drink", "cr
 GIVE_PROPS = tuple(k for k in PROP_KINDS if k not in ("crown", "sunglasses", "headphones", "umbrella", "sign", "broom", "rod", "bigfish", "shark"))
 
 
+def declutter_tags(lead, crowd, cam, close, frames):
+    """Screen-space label decluttering (context-responsive labeling, Koeppel et al.): the hero's and companions' plates are
+    always kept; bystanders' plates are placed greedily nearest-to-camera first and dropped when their on-screen rectangle
+    would touch a plate already placed (wide park shot, 16-dec: crowd numbers piled up on the hero's) or when off screen.
+    The rectangle comes from the same sizes fx.tag uses, projected at the first, middle and last frame."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene
+    fr = sorted({1, max(1, frames // 2), max(1, frames)})
+    def rects(item):
+        rig, text, size, tall = item; text = str(text)[:13] or "?"
+        s = (0.62 + 0.38 * min(1.0, size)) * (0.72 if close else 1.0)
+        w = (0.34 * len(text) - 0.1 * text.count(",") + 0.5) * s + 0.2 * s; h = 0.82 * s + 0.12 * s
+        dz = (2.08 if close else (2.95 if tall else 2.42)) * size
+        out = []
+        for f in fr:
+            sc.frame_set(f)
+            c = rig["neck"].matrix_world.translation + Vector((0, 0, dz))
+            m = cam.matrix_world; right = m.col[0].xyz.normalized(); up = Vector((0, 0, 1))
+            pts = [world_to_camera_view(sc, cam, c + right * (sx * w / 2) + up * (sy * h / 2)) for sx in (-1, 1) for sy in (-1, 1)]
+            if min(p_.z for p_ in pts) <= 0.05: out.append(None); continue
+            xs = [p_.x for p_ in pts]; ys = [p_.y for p_ in pts]
+            out.append((min(xs), min(ys), max(xs), max(ys), sum(p_.z for p_ in pts) / 4))
+        return out
+    def hit(a, b):
+        return a and b and a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+    placed = [rects(it) for it in lead]
+    cand = []
+    for it in crowd:
+        rr = rects(it)
+        if any(r_ is None or r_[2] < -0.02 or r_[0] > 1.02 or r_[3] < -0.02 or r_[1] > 1.02 for r_ in rr): continue
+        cand.append((sum(r_[4] for r_ in rr) / len(rr), it, rr))
+    kept = []
+    for _, it, rr in sorted(cand, key=lambda t_: t_[0]):
+        if any(hit(a, b) for pl in placed for a, b in zip(rr, pl)): continue
+        placed.append(rr); kept.append(it)
+    sc.frame_set(1)
+    return kept, len(crowd) - len(kept)
+
+
 def _key_hidden(root, hidden_from, hidden_until, frames):
     """Key render/viewport visibility of every mesh under a prop root: hidden on frames < hidden_until and >= hidden_from."""
     for o in [root] + list(root.children_recursive):
@@ -82,12 +121,12 @@ def wealth_look(level, rnd, look=None):
     return lk, ex
 
 
-CONDS = ("wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter")
+CONDS = ("wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter", "teacher", "lifeguard", "astronaut")
 
 
 def cond_look(cond, look):
     """What happened to somebody / what they work as, seen on the body (VISUAL TRUTH): soaked, muddy, freezing, bandaged,
-    in pyjamas; chef, doctor, police, firefighter. Returns (look, extras) for build.character."""
+    in pyjamas; chef, doctor, police, firefighter, teacher, lifeguard, astronaut. Returns (look, extras) for build.character."""
     lk = dict(look); c = str(cond or "")
     dark = lambda h, k: "#%02x%02x%02x" % tuple(int(int(h[i:i + 2], 16) * k) for i in (1, 3, 5))
     def solid(h): return h if isinstance(h, str) and h.startswith("#") else "#888888"
@@ -107,6 +146,14 @@ def cond_look(cond, look):
     if c == "doctor": lk.update(shirt="#8FC9C3", pants="#8FC9C3", pattern=None, sleeves="short"); return lk, ["labcoat"]
     if c == "police": lk.update(shirt="#1F3A93", pants="#1B2340", pattern=None, hat_style="cap", hat="#1B2340", sleeves="short"); return lk, ["badge"]
     if c == "firefighter": lk.update(shirt="#D9A21B", pants="#D9A21B", pattern=None, hat_style="helmet", hat="#C0392B"); return lk, ["reflect"]
+    if c == "teacher":      # cardigan over a shirt, glasses, lanyard with an ID card, a chalk-dusted pocket
+        lk.update(shirt="#F2EEE3", pants="#4A4E5C", pattern=None, sleeves="long")
+        if lk.get("hat_style") not in ("beanie", "hair"): lk["hat_style"] = "hair"      # no caps in class (the narrator keeps his beanie)
+        return lk, ["glasses", "teacher"]
+    if c == "lifeguard":    # red vest with a white cross, red shorts look, whistle on a cord, yellow cap, sun cream on the nose
+        lk.update(shirt="#D7263D", pants="#D7263D", pattern=None, sleeves="short", hat_style="cap", hat="#FFD43B"); return lk, ["lifeguard"]
+    if c == "astronaut":    # white suit, open-face helmet with the gold visor flipped up, chest control box, life-support pack
+        lk.update(shirt="#EEF0F4", pants="#EEF0F4", pattern=None, sleeves="long", hat_style="space", hat="#F7F8FA"); return lk, ["space"]
     return lk, []
 
 
@@ -351,7 +398,8 @@ def build_shot(spec):
     hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=hex_, kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
     tag_req = []      # (rig, text, size, tall): numbers floating over heads, made once the camera exists
-    if hs.get("tag"): tag_req.append((hero, hs["tag"], KINDS[hkind][0] * (1.5 if hkind == "baby" else 1.0), look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
+    crowd_tag_req = []      # bystanders' numbers: dropped if they would overlap a more important plate on screen
+    if hs.get("tag"): tag_req.append((hero, hs["tag"], KINDS[hkind][0] * (1.5 if hkind == "baby" else 1.0), look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
     head_drop = (1 - KINDS[hkind][0]) * CAM.HEAD       # a kid's face is lower: the camera and everybody's eyes follow
 
     # ---------------- companions: the other characters this line talks about stand next to the hero ("with")
@@ -514,7 +562,7 @@ def build_shot(spec):
                       seed=int(spec.get("hero_seed", 1)) if w.get("narrator") else _z.crc32(json.dumps(w.get("look") or j, sort_keys=True).encode()) % 97,
                       size=KINDS[c["kind"]][0], extras=wex, kind=c["kind"])
         r["root"].rotation_euler.z = c["yaw"]
-        if w.get("tag"): tag_req.append((r, w["tag"], KINDS[c["kind"]][0] * (1.5 if c["kind"] == "baby" else 1.0), lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
+        if w.get("tag"): tag_req.append((r, w["tag"], KINDS[c["kind"]][0] * (1.5 if c["kind"] == "baby" else 1.0), lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
         sw_f = rnd.randint(frames // 3, max(frames // 3 + 1, 2 * frames // 3))
         def wlook(f, sw_f=sw_f, j=j):
             if (f < sw_f) == (j % 2 == 0): return cam_at(f)
@@ -558,7 +606,7 @@ def build_shot(spec):
         near_cam = min(math.hypot(q[0] - c["pos"][0], q[1] - c["pos"][1]) for q in cam_pos[::4] + [cam_pos[-1]])
         if ctags and near_cam > 7.5:      # everybody in this town wears a number (not the ones brushing the lens: a giant tag would fill the frame)
             tv = ctags[i % len(ctags)] if isinstance(ctags, list) else random.Random(seed * 41 + i).choice(FX.TAG_NUMS)
-            tag_req.append((r, tv, c_sz, lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
+            crowd_tag_req.append((r, tv, c_sz, lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
         r["root"].rotation_euler.z = c["yaw"]
         glance = rnd.random() < 0.3; g0 = rnd.randint(4, max(5, frames - 8)); g1 = g0 + rnd.randint(8, 16)
         offs = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.2, 0.3))
@@ -587,6 +635,9 @@ def build_shot(spec):
         chars[f"walker{i}"] = r["root"]; allow_map[f"walker{i}"] = set()
 
     cam = CAM.build(sc, cp, focus_fn=hero_head if cp["kind"] not in ("crowd", "wide") else None)
+    if crowd_tag_req:
+        kept_, info["tags_dropped"] = declutter_tags(tag_req, crowd_tag_req, cam, cp["kind"] in ("closeup", "low"), frames)
+        tag_req = tag_req + kept_
     for k_, (rig_, txt_, sz_, tall_) in enumerate(tag_req):
         FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_, close=cp["kind"] in ("closeup", "low"))
     info["tags"] = len(tag_req)

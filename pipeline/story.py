@@ -139,8 +139,8 @@ VISUAL TRUTH (the owner's rule, it applies to EVERY story): whatever the line sa
 - A state of a person must be seen on the body: "state": "thin" (starving: narrow body, pale face, sunken cheeks, patched rags), "poor" (faded, patched clothes),
   "rich" (top hat, suit, gold chain), "fancy" (tie and a neat shirt). Use it on the hero and inside "with" entries. A cast member may carry "state" too and keeps it in every shot.
   More states the engine can show: "wet" (soaked, shiny, dripping), "dirty" (mud on face and clothes), "cold" (beanie, scarf, snow on shoulders),
-  "hurt" (head bandage, plaster), "sleepy" (pyjamas and nightcap); jobs: "chef", "doctor", "police", "firefighter" (full uniform).
-  If a line says somebody is soaked / muddy / freezing / bandaged / a chef / a doctor / a cop / a firefighter, that shot MUST carry that "state".
+  "hurt" (head bandage, plaster), "sleepy" (pyjamas and nightcap); jobs: "chef", "doctor", "police", "firefighter", "teacher" (cardigan, glasses, ID lanyard), "lifeguard" (red vest with white cross, whistle), "astronaut" (white suit, helmet, life-support pack) (full uniform).
+  If a line says somebody is soaked / muddy / freezing / bandaged / a chef / a doctor / a cop / a firefighter / a teacher / a lifeguard / an astronaut, that shot MUST carry that "state".
 - In tower stories give every cast member "floor": 1-8 (the narrator too); people automatically look as rich or as poor as their floor, and the neighbours in a
   "floor" shot too. A line about a floor shows SOMEBODY WHO LIVES THERE (hero.who = that neighbour, or leave "who" null), not the narrator, unless the narrator is there.
 - A number that FLOATS over people's heads (their worth, score, level, days left, likes...): give a cast member "tag": "500,000" (digits, commas, ?, $, + or -;
@@ -334,7 +334,8 @@ STATES = {"thin": 8, "starving": 8, "hungry": 8, "poor": 7, "rich": 1, "fancy": 
 CONDS = {"wet": "wet", "soaked": "wet", "drenched": "wet", "dirty": "dirty", "muddy": "dirty", "cold": "cold", "freezing": "cold", "frozen": "cold",
          "hurt": "hurt", "injured": "hurt", "bandaged": "hurt", "sleepy": "sleepy", "tired": "sleepy", "pajamas": "sleepy", "pyjamas": "sleepy",
          "chef": "chef", "cook": "chef", "doctor": "doctor", "nurse": "doctor", "police": "police", "cop": "police", "officer": "police",
-         "firefighter": "firefighter", "fireman": "firefighter"}      # what happened to somebody / their job, seen on the body (engine: director.cond_look)
+         "firefighter": "firefighter", "fireman": "firefighter", "teacher": "teacher", "lifeguard": "lifeguard",
+         "astronaut": "astronaut", "spaceman": "astronaut"}      # what happened to somebody / their job, seen on the body (engine: director.cond_look)
 COND_WORDS = [(re.compile(r"\b(soaked|drenched|dripping wet|wet to the bone)\b"), "wet"), (re.compile(r"\b(covered in mud|muddy)\b"), "dirty"),
               (re.compile(r"\b(freezing|frozen solid|shivering)\b"), "cold"), (re.compile(r"\b(bandages?|bandaged|broken arm|injured)\b"), "hurt"),
               (re.compile(r"\b(pajamas|pyjamas)\b"), "sleepy")]
@@ -384,7 +385,7 @@ def sanitize(st):
             if t_: cast[str(k).strip().lower()[:24]]["tag"] = t_
     alltext = " ".join(str(l.get("text", "")) for l in (st.get("lines") or []) if isinstance(l, dict)).lower()
     for k in cast:      # "Nia the chef", "Orla the police officer": the job is worn in every shot of that character
-        m_ = re.search(r"\b" + re.escape(k) + r",?\s+(?:is\s+)?the\s+(chef|cook|doctor|nurse|police|cop|officer|firefighter|fireman)\b", alltext)
+        m_ = re.search(r"\b" + re.escape(k) + r",?\s+(?:is\s+)?the\s+(chef|cook|doctor|nurse|police|cop|officer|firefighter|fireman|teacher|lifeguard|astronaut)\b", alltext)
         if m_ and not cast[k].get("cond"): cast[k]["cond"] = CONDS[m_.group(1)]
     st["cast"] = cast
     lines = []

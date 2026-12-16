@@ -1,5 +1,5 @@
 {
- "status": "scheduled",
+ "status": "pending",
  "duration": 72.5,
  "layout": "split",
  "runner_style": "caught",
@@ -7,8 +7,8 @@
  "run_id": "49729935951",
  "idx": "2",
  "story_id": "2026-12-16-2",
- "title": "In this town, my twin is worth 1,000,000. I'm worth ??? \ud83d\udcb0",
- "description": "Everybody in this town is born with a number over their head. My twin got one million. I got three question marks. Then, at midnight on my eighteenth birthday, it finally showed.\n\nWhat happens to a MINUS in this town? \ud83d\udc47\n\n#shorts #inthistown #roblox #robloxstory #plottwist #twins #mystery #animation #storytime #funny #cartoon #viral #fyp",
+ "title": "In this town, my twin is worth 1,000,000. I'm worth ??? 💰",
+ "description": "Everybody in this town is born with a number over their head. My twin got one million. I got three question marks. Then, at midnight on my eighteenth birthday, it finally showed.\n\nWhat happens to a MINUS in this town? 👇\n\n#shorts #inthistown #roblox #robloxstory #plottwist #twins #mystery #animation #storytime #funny #cartoon #viral #fyp",
  "tags": [
   "roblox story",
   "in this town",
@@ -40,8 +40,8 @@
   "#viral",
   "#fyp"
  ],
- "first_comment": "Would you rather be worth ZERO or ??? \ud83d\udc47",
- "share_line": "Send this to your twin (or the friend who acts like one) \ud83d\udc6f",
+ "first_comment": "Would you rather be worth ZERO or ??? 👇",
+ "share_line": "Send this to your twin (or the friend who acts like one) 👯",
  "structure": "mystery",
  "mood": "tense",
  "rule": "everybody is born with a number over their head: what they are worth; the narrator has three question marks until he turns eighteen",
@@ -170,13 +170,13 @@
  },
  "part": 1,
  "message_id": 35,
- "caption": "\ud83c\udfac <b>In This Town, Your Worth Floats Over Your Head\u2026 \ud83d\udcb0</b>\nRegla: everybody is born with a number over their head: what they are worth; the narrator has three question marks until he turns eighteen\n\u23f1 73s \u00b7 #2",
+ "caption": "🎬 <b>In This Town, Your Worth Floats Over Your Head… 💰</b>\nRegla: everybody is born with a number over their head: what they are worth; the narrator has three question marks until he turns eighteen\n⏱ 73s · #2",
  "created": "2026-12-16T07:37:19Z",
  "platforms": [
   "youtube",
   "instagram"
  ],
- "auto_approved": "chat 16-dic 13:56: sube Your Worth (t\u00edtulo nuevo) y December pink",
+ "auto_approved": "chat 16-dic 13:56: sube Your Worth (título nuevo) y December pink",
  "upload_response": {
   "request_id": "cubeville-49729935951-2-r1",
   "job_id": "88ffd761692b434e9dc816dc2a54bcba",
@@ -185,7 +185,10 @@
  },
  "held_from": "2026-12-16T18:00:00",
  "slot": "2026-12-16T18:00",
- "resend": 1,
- "old_title": "In This Town, Your Worth Floats Over Your Head\u2026 \ud83d\udcb0",
- "scheduled": "2026-12-16T18:00:00"
+ "resend": 2,
+ "old_title": "In This Town, Your Worth Floats Over Your Head… 💰",
+ "only": [
+  "instagram"
+ ],
+ "youtube_pending": "canal nuevo (Bernat 16-dic 14:32): subir a YouTube cuando esté conectado"
 }

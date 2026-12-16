@@ -212,8 +212,8 @@ def autoapprove(st, q):
             when = next_slot(q)
             if item.get("slot"):      # owner picked the hour in chat: "YYYY-MM-DDTHH:MM" in post_timezone
                 when = datetime.datetime.fromisoformat(item["slot"]).replace(tzinfo=TZ)
-            res = upload(item, video, when)
-            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=platforms(),
+            res = upload(item, video, when, only=item.get("only"))
+            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=item.get("only") or platforms(),
                         auto_approved=cfg.get("by", "chat"),
                         upload_response={k: res.get(k) for k in ("request_id", "job_id", "post_id", "success")})
             local = when.astimezone(ZoneInfo("Europe/Madrid"))

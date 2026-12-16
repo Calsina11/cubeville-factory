@@ -1,9 +1,9 @@
 {
- "status": "scheduled",
+ "status": "pending",
  "run_id": "49554383055",
  "idx": "4",
  "story_id": "2026-12-15-4",
- "title": "In this town, December is 100% pink \ud83d\udc96",
+ "title": "In this town, December is 100% pink 💖",
  "description": "Would you survive a town where non-pink items are illegal?\n\n#shorts #inthistown #pinkchristmas #absurd #comedy #townrules #holidayseason #animation #storytime #funny #cartoon #viral #fyp",
  "tags": [
   "pink christmas",
@@ -33,8 +33,8 @@
   "#viral",
   "#fyp"
  ],
- "first_comment": "Which pink rule violation would get you caught first: green socks or a secret tree? \ud83d\udc47",
- "share_line": "Send this to your friend who takes Christmas decorating way too far \ud83c\udf84",
+ "first_comment": "Which pink rule violation would get you caught first: green socks or a secret tree? 👇",
+ "share_line": "Send this to your friend who takes Christmas decorating way too far 🎄",
  "structure": "absurd",
  "mood": "whimsy",
  "rule": "In December, everything in this town must be pink.",
@@ -100,13 +100,13 @@
  },
  "part": 1,
  "message_id": 31,
- "caption": "\ud83c\udfac <b>In this town, December is 100% pink \ud83d\udc96</b>\nRegla: In December, everything in this town must be pink.\n\u23f1 73s \u00b7 #4",
+ "caption": "🎬 <b>In this town, December is 100% pink 💖</b>\nRegla: In December, everything in this town must be pink.\n⏱ 73s · #4",
  "created": "2026-12-15T16:11:07Z",
  "platforms": [
   "youtube",
   "instagram"
  ],
- "auto_approved": "chat 16-dic 13:56: sube Your Worth (t\u00edtulo nuevo) y December pink",
+ "auto_approved": "chat 16-dic 13:56: sube Your Worth (título nuevo) y December pink",
  "upload_response": {
   "request_id": "cubeville-49554383055-4-r1",
   "job_id": "1979144b0407456da83028981bfbf769",
@@ -115,6 +115,9 @@
  },
  "held_from": "2026-12-16T12:00:00",
  "slot": "2026-12-16T16:30",
- "resend": 1,
- "scheduled": "2026-12-16T16:30:00"
+ "resend": 2,
+ "only": [
+  "instagram"
+ ],
+ "youtube_pending": "canal nuevo (Bernat 16-dic 14:32): subir a YouTube cuando esté conectado"
 }

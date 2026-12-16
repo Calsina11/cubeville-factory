@@ -1,6 +1,65 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49729935951-2-instagram-r3",
+   "story_id": "2026-12-16-2",
+   "title": "In this town, my twin is worth 1,000,000. I'm worth ??? 💰",
+   "published": "2026-12-16T10:30:00",
+   "structure": "mystery",
+   "fetched_at": "2026-12-16T17:40:19+00:00",
+   "platforms": {
+    "instagram": {
+     "views": 157,
+     "likes": 1,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 64,
+     "reels_skip_rate": 16.0,
+     "url": "https://www.instagram.com/reel/DhA7dWZxu5I/"
+    }
+   },
+   "mood": "tense",
+   "layout": "split",
+   "runner_style": "caught",
+   "duration": 72.5,
+   "model": "claude-script",
+   "history": [
+    {
+     "t": "2026-12-16T17:40:19+00:00",
+     "instagram": 157
+    }
+   ]
+  },
+  {
+   "request_id": "cubeville-49729935951-2yt-youtube",
+   "story_id": "2026-12-16-2",
+   "title": "In this town, my twin is worth 1,000,000. I'm worth ??? 💰",
+   "published": "2026-12-16T10:30:00",
+   "structure": "mystery",
+   "fetched_at": "2026-12-16T17:40:20+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 464,
+     "likes": 10,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=AMRjLTrAdoY"
+    }
+   },
+   "mood": "tense",
+   "layout": "split",
+   "runner_style": "caught",
+   "duration": 72.5,
+   "model": "claude-script",
+   "history": [
+    {
+     "t": "2026-12-16T17:40:20+00:00",
+     "youtube": 464
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49554383055-5",
    "story_id": "2026-12-15-5",
    "title": "In this town, everything almost happens 😬",
@@ -1713,10 +1772,10 @@
    "mood": null
   }
  ],
- "updated": "2026-12-16T16:25:07+00:00",
+ "updated": "2026-12-16T17:40:20+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "instagram": 7046,
-  "youtube": 72
+  "instagram": 7203,
+  "youtube": 536
  }
 }

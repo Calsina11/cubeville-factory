@@ -1,0 +1,1479 @@
+{
+ "rule": "Everybody wakes up at seven in the morning at the exact same second.",
+ "names": [
+  "Penny",
+  "Officer Ross",
+  "Chef Hugo",
+  "Arlo",
+  "Mayor Briggs"
+ ],
+ "headline": "EVERYONE WAKES UP TOGETHER",
+ "youtube_title": "In this town, everybody wakes up at seven sharp \u23f0",
+ "description": "Imagine waking up at seven zero zero sharp every day. Who would survive this town's alarm system?\n\n#shorts #inthistown #roblox #relatable #morningroutine #nonchalant #lockedin #funny #animation #storytime #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#relatable",
+  "#morningroutine",
+  "#nonchalant",
+  "#lockedin",
+  "#funny",
+  "#animation",
+  "#storytime",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which morning villain are you: the 7:00 AM pushup guy or the 7:07 sleeper? \ud83d\udc47",
+ "share_line": "Send this to your friend who slumps through five alarm clocks every morning \u23f0",
+ "tags": [
+  "shorts",
+  "in this town",
+  "animation",
+  "humor",
+  "relatable",
+  "morning",
+  "alarm",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "mayor_briggs": {
+   "kind": "person",
+   "look": {
+    "shirt": "#4a154b",
+    "pants": "#1a1a1a",
+    "hat_style": "tophat",
+    "hat": "#1a1a1a",
+    "hair": "#888888",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "penny": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff69b4",
+    "pants": "#222222",
+    "hat_style": "none",
+    "hat": "#ffffff",
+    "hair": "#f4c430",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "officer_ross": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1e3d59",
+    "pants": "#17252a",
+    "hat_style": "cap",
+    "hat": "#1e3d59",
+    "hair": "#333333",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "chef_hugo": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffffff",
+    "pants": "#333333",
+    "hat_style": "chef",
+    "hat": "#ffffff",
+    "hair": "#552200",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "arlo": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff9900",
+    "pants": "#336699",
+    "hat_style": "none",
+    "hat": "#ffffff",
+    "hair": "#663300",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody wakes up at seven in the morning at the exact same second.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODY",
+    "EXACTSAME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "coffee",
+      "cond": "sleepy",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#f4c430",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person",
+      "action2": "jump",
+      "expr2": "shock"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "jump",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "At six fifty-nine, four thousand townspeople are still fast asleep in bed.",
+   "delivery": "building mystery",
+   "emph": [
+    "FOURTHOUSAND",
+    "ASLEEP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "cond": "sleepy",
+      "look": {
+       "shirt": "#ff9900",
+       "pants": "#336699",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#663300",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then seven zero zero hits on the clock, and boom.",
+   "delivery": "excited burst",
+   "emph": [
+    "SEVENZEROZERO",
+    "BOOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#f4c430",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Penny snaps awake in bed holding a warm mug of coffee.",
+   "delivery": "fast example",
+   "emph": [
+    "PENNY",
+    "COFFEE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "drink",
+      "expr": "happy",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#f4c430",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Officer Ross wakes up mid-air while doing ten full pushups.",
+   "delivery": "energetic proof",
+   "emph": [
+    "OFFICERROSS",
+    "PUSHUPS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "squeeze",
+      "cond": "police",
+      "look": {
+       "shirt": "#1e3d59",
+       "pants": "#17252a",
+       "hat_style": "cap",
+       "hat": "#1e3d59",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "left",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even Chef Hugo wakes up in his kitchen flipping five golden cookies.",
+   "delivery": "absurd reveal",
+   "emph": [
+    "CHEFHUGO",
+    "FIVECOOKIES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "cookie",
+      "prop_n": 5,
+      "cond": "chef",
+      "look": {
+       "shirt": "#ffffff",
+       "pants": "#333333",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#552200",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "COOKIES",
+    "value": "5"
+   }
+  },
+  {
+   "text": "But my brain runs on a completely nonchalant schedule.",
+   "delivery": "smug confidence",
+   "emph": [
+    "NONCHALANT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sleep",
+      "expr": "smug",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I wake up at seven zero seven.",
+   "delivery": "deadpan fact",
+   "emph": [
+    "SEVENZEROSEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "WAKE TIME",
+    "value": "707"
+   }
+  },
+  {
+   "text": "Seven minutes late.",
+   "delivery": "punchy countdown",
+   "emph": [
+    "SEVENMINUTES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "calm"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every. Single. Day.",
+   "delivery": "staccato emphasis",
+   "emph": [
+    "EVERYSINGLEDAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "nod",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "That makes me the town villain with zero aura.",
+   "delivery": "dramatic comedy",
+   "emph": [
+    "ZEROAURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "AURA",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Because around here, total synchronization is the law.",
+   "delivery": "strict narrator voice",
+   "emph": [
+    "THELAW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "wealth": 3,
+      "look": {
+       "shirt": "#4a154b",
+       "pants": "#1a1a1a",
+       "hat_style": "tophat",
+       "hat": "#1a1a1a",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "nod",
+      "expr": "squeeze",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "If you wake up two seconds late, Mayor Briggs assigns extra chores.",
+   "delivery": "escalating rules",
+   "emph": [
+    "TWOSECONDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "angry",
+      "prop": "file",
+      "wealth": 3,
+      "look": {
+       "shirt": "#4a154b",
+       "pants": "#1a1a1a",
+       "hat_style": "tophat",
+       "hat": "#1a1a1a",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "scared",
+       "expr": "scared",
+       "narrator": true
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "LATE SECONDS",
+    "value": "2"
+   }
+  },
+  {
+   "text": "If you wake up ten seconds late, you lose coffee privileges for a year.",
+   "delivery": "stricter warning",
+   "emph": [
+    "TENSECONDS",
+    "FORAYEAR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "cry",
+      "expr": "cry",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#f4c430",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "no",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "LATE SECONDS",
+    "value": "10"
+   }
+  },
+  {
+   "text": "Last Tuesday, Arlo woke up four seconds late.",
+   "delivery": "anecdote setup",
+   "emph": [
+    "ARLO",
+    "FOURSECONDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "look": {
+       "shirt": "#ff9900",
+       "pants": "#336699",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#663300",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ARLO LATE",
+    "value": "4"
+   }
+  },
+  {
+   "text": "They forced him to sweep the entire main street with a tiny broom.",
+   "delivery": "funny visual proof",
+   "emph": [
+    "TINYBROOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "huss",
+      "expr": "sad",
+      "prop": "broom",
+      "wealth": 7,
+      "look": {
+       "shirt": "#ff9900",
+       "pants": "#336699",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#663300",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So Mayor Briggs decided to fix my morning routine personally.",
+   "delivery": "turning point",
+   "emph": [
+    "MAYORBRIGGS",
+    "PERSONALLY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "angry",
+      "prop": "flashlight",
+      "prop_n": 3,
+      "wealth": 3,
+      "look": {
+       "shirt": "#4a154b",
+       "pants": "#1a1a1a",
+       "hat_style": "tophat",
+       "hat": "#1a1a1a",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "calm",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He placed three loud alarm clocks directly beside my bed.",
+   "delivery": "building tension",
+   "emph": [
+    "THREE",
+    "ALARMCLOCKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "flashlight",
+      "prop_n": 3,
+      "wealth": 3,
+      "look": {
+       "shirt": "#4a154b",
+       "pants": "#1a1a1a",
+       "hat_style": "tophat",
+       "hat": "#1a1a1a",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ALARMS",
+    "value": "3"
+   }
+  },
+  {
+   "text": "He set every single clock to seven zero zero sharp.",
+   "delivery": "suspenseful",
+   "emph": [
+    "SEVENZEROZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "nod",
+      "expr": "grin",
+      "wealth": 3,
+      "look": {
+       "shirt": "#4a154b",
+       "pants": "#1a1a1a",
+       "hat_style": "tophat",
+       "hat": "#1a1a1a",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Half the town gathered outside my window to count down.",
+   "delivery": "big crowd scene",
+   "emph": [
+    "HALFTHETOWN",
+    "COUNTDOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "cond": "police",
+      "look": {
+       "shirt": "#1e3d59",
+       "pants": "#17252a",
+       "hat_style": "cap",
+       "hat": "#1e3d59",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The clock struck seven.",
+   "delivery": "sharp, dramatic",
+   "emph": [
+    "SEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#f4c430",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three alarm clocks blasted noise at maximum volume.",
+   "delivery": "loud climax",
+   "emph": [
+    "MAXIMUMVOLUME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sleep",
+      "expr": "squeeze",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everyone outside jumped high into the air in total unison.",
+   "delivery": "exaggerated chaos",
+   "emph": [
+    "TOTALUNISON"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "shock",
+      "cond": "chef",
+      "look": {
+       "shirt": "#ffffff",
+       "pants": "#333333",
+       "hat_style": "chef",
+       "hat": "#ffffff",
+       "hair": "#552200",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "jump",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sleep",
+      "expr": "calm",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I just pulled the heavy blanket over my face and snored.",
+   "delivery": "deadpan punchline",
+   "emph": [
+    "SNORED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sleep",
+      "expr": "smug",
+      "cond": "sleepy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The massive sonic vibration shook the entire neighborhood.",
+   "delivery": "escalating result",
+   "emph": [
+    "SONICVIBRATION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "shock",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#f4c430",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It knocked Penny's warm mug of coffee straight out of her hand.",
+   "delivery": "callback payoff 1",
+   "emph": [
+    "COFFEE",
+    "OUTOFHERHAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#f4c430",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The hot coffee flew through the sky and splashed right onto Mayor Briggs.",
+   "delivery": "callback payoff 2",
+   "emph": [
+    "SPLASHED",
+    "MAYORBRIGGS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "cond": "wet",
+      "look": {
+       "shirt": "#4a154b",
+       "pants": "#1a1a1a",
+       "hat_style": "tophat",
+       "hat": "#1a1a1a",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor gasped in shock and collapsed straight onto the lawn fast asleep.",
+   "delivery": "funny conclusion",
+   "emph": [
+    "FASTASLEEP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "cond": "sleepy",
+      "look": {
+       "shirt": "#4a154b",
+       "pants": "#1a1a1a",
+       "hat_style": "tophat",
+       "hat": "#1a1a1a",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The town realized that waking up early was making everyone miserable.",
+   "delivery": "wholesome resolution",
+   "emph": [
+    "MISERABLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "nod",
+      "expr": "happy",
+      "look": {
+       "shirt": "#1e3d59",
+       "pants": "#17252a",
+       "hat_style": "cap",
+       "hat": "#1e3d59",
+       "hair": "#333333",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "nod",
+       "expr": "happy",
+       "look": {
+        "shirt": "#ffffff",
+        "pants": "#333333",
+        "hat_style": "chef",
+        "hat": "#ffffff",
+        "hair": "#552200",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  },
+  {
+   "text": "Now everybody locked in and sleeps until seven zero seven.",
+   "delivery": "triumphant twist",
+   "emph": [
+    "LOCKEDIN",
+    "SEVENZEROSEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "happy",
+       "look": {
+        "shirt": "#ff9900",
+        "pants": "#336699",
+        "hat_style": "none",
+        "hat": "#ffffff",
+        "hair": "#663300",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "highfive"
+    }
+   ],
+   "badge": {
+    "label": "NEW WAKE TIME",
+    "value": "707"
+   }
+  },
+  {
+   "text": "In this town, nobody wakes up at seven in the morning at the exact same second.",
+   "delivery": "flipped first line for seamless loop",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "cond": "sleepy",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#222222",
+       "hat_style": "none",
+       "hat": "#ffffff",
+       "hair": "#f4c430",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nobody... except Mayor Briggs.",
+   "delivery": "deadpan final punchline",
+   "emph": [
+    "EXCEPTMAYORBRIGGS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "angry",
+      "cond": "sleepy",
+      "look": {
+       "shirt": "#4a154b",
+       "pants": "#1a1a1a",
+       "hat_style": "tophat",
+       "hat": "#1a1a1a",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "loop",
+ "id": "2026-12-16-1",
+ "theme": "in this town, everybody wakes up at the exact same second",
+ "model": "gemini-3.6-flash",
+ "tease": true
+}

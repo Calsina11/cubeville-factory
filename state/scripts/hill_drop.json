@@ -230,7 +230,7 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": "rich"
+      "state": null
      },
      "with": [],
      "interact": null,
@@ -581,7 +581,7 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": "rich"
+      "state": null
      },
      "with": [],
      "interact": null,

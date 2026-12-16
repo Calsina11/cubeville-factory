@@ -1,0 +1,1596 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "rule": "everybody is born with a number over their head: what they are worth; the narrator has question marks",
+ "names": [
+  "Mia"
+ ],
+ "headline": "MY NUMBER IS ???",
+ "youtube_title": "In This Town, Your Worth Floats Over Your Head\u2026 \ud83d\udcb0",
+ "description": "Everybody here is born with a number over their head. Dad: 500,000. My twin: 1,000,000. Me: three question marks. Until I turned eighteen.\n\n#shorts #inthistown #roblox #robloxstory #twins #plottwist #mystery #richvspoor #glowup #animation #storytime #funny #cartoon #viral",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#twins",
+  "#plottwist",
+  "#mystery",
+  "#richvspoor",
+  "#glowup",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral"
+ ],
+ "first_comment": "What number is floating over YOUR head: 50,000, one million or ???  \ud83d\udc47",
+ "share_line": "Send this to the twin who thinks he is worth more \ud83d\udc40",
+ "tags": [
+  "roblox story",
+  "twins",
+  "plot twist",
+  "underdog",
+  "rich vs poor",
+  "mystery",
+  "shorts",
+  "in this town",
+  "roblox",
+  "roblox animation",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "pattern": null,
+    "logo": false,
+    "hat_style": "hair"
+   },
+   "tag": "???"
+  },
+  "max": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFC93B",
+    "pants": "#2E2E3A",
+    "hair": "#5A3A1E",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "1,000,000"
+  },
+  "mia": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FF7BAC",
+    "pants": "#7A4FD0",
+    "hair": "#C0392B",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "400,000"
+  },
+  "dad": {
+   "kind": "person",
+   "look": {
+    "shirt": "#3A6FE8",
+    "pants": "#2E2E3A",
+    "hair": "#5A3A1E",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "500,000"
+  },
+  "mom": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2FB67C",
+    "pants": "#F2E6C4",
+    "hair": "#8A4B2A",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "250,000"
+  },
+  "mayor": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#7A1F1F",
+    "pants": "#2E2E3A",
+    "hair": "#D9D9D9",
+    "hat_style": "tophat",
+    "hat": "#2E2E3A",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "9,000,000"
+  },
+  "doc": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#CFE8F7",
+    "hair": "#D9D9D9",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "50,000"
+  },
+  "babymax": {
+   "kind": "baby",
+   "look": {
+    "shirt": "#FFC93B",
+    "pants": "#FFFFFF",
+    "hair": "#5A3A1E",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "1,000,000"
+  },
+  "babyme": {
+   "kind": "baby",
+   "look": {
+    "shirt": "#CFE8F7",
+    "pants": "#FFFFFF",
+    "hair": "#5A3A1E",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "???"
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody is born with a number over their head.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "NUMBER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It's what you're worth.",
+   "delivery": "flat, cold",
+   "emph": [
+    "WORTH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "tag": "310,000"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My dad. Five hundred thousand.",
+   "delivery": "listing, proud",
+   "emph": [
+    "FIVEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "nod",
+      "expr": "smug",
+      "tag": "500,000",
+      "look": {
+       "shirt": "#3A6FE8",
+       "pants": "#2E2E3A",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My mom. Two hundred fifty thousand.",
+   "delivery": "listing",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "tag": "250,000",
+      "look": {
+       "shirt": "#2FB67C",
+       "pants": "#F2E6C4",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The doctor. Fifty thousand. He hated that.",
+   "delivery": "dry, amused",
+   "emph": [
+    "FIFTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "angry",
+      "tag": "50,000",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#CFE8F7",
+       "hair": "#D9D9D9",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then my twin brother was born. One million.",
+   "delivery": "impressed",
+   "emph": [
+    "ONEMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "tag": "1,000,000",
+      "look": {
+       "shirt": "#FFC93B",
+       "pants": "#FFFFFF",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "baby"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "with": [
+      {
+       "action": "clap",
+       "expr": "happy",
+       "tag": "500,000",
+       "look": {
+        "shirt": "#3A6FE8",
+        "pants": "#2E2E3A",
+        "hair": "#5A3A1E",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      },
+      {
+       "action": "clap",
+       "expr": "happy",
+       "tag": "250,000",
+       "look": {
+        "shirt": "#2FB67C",
+        "pants": "#F2E6C4",
+        "hair": "#8A4B2A",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "highfive"
+    }
+   ]
+  },
+  {
+   "text": "The whole hospital clapped.",
+   "delivery": "fast",
+   "emph": [
+    "CLAPPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "clap",
+      "expr": "shock",
+      "tag": "50,000",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#CFE8F7",
+       "hair": "#D9D9D9",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "laugh",
+       "tag": "500,000",
+       "look": {
+        "shirt": "#3A6FE8",
+        "pants": "#2E2E3A",
+        "hair": "#5A3A1E",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "highfive"
+    }
+   ]
+  },
+  {
+   "text": "Then me. Three question marks.",
+   "delivery": "flat, confused",
+   "emph": [
+    "QUESTION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral",
+      "tag": "???",
+      "look": {
+       "shirt": "#CFE8F7",
+       "pants": "#FFFFFF",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "baby"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The doctor checked twice.",
+   "delivery": "low",
+   "emph": [
+    "TWICE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "scared",
+      "tag": "50,000",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#CFE8F7",
+       "hair": "#D9D9D9",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "tag": "???",
+       "look": {
+        "shirt": "#CFE8F7",
+        "pants": "#FFFFFF",
+        "hair": "#5A3A1E",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "baby"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He said we won't know until he turns eighteen.",
+   "delivery": "quoting, serious",
+   "emph": [
+    "EIGHTEEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hospital",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "scared",
+      "tag": "50,000",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#CFE8F7",
+       "hair": "#D9D9D9",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "tag": "500,000",
+       "look": {
+        "shirt": "#3A6FE8",
+        "pants": "#2E2E3A",
+        "hair": "#5A3A1E",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      },
+      {
+       "action": "shock",
+       "expr": "sad",
+       "tag": "250,000",
+       "look": {
+        "shirt": "#2FB67C",
+        "pants": "#F2E6C4",
+        "hair": "#8A4B2A",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I grew up as a question.",
+   "delivery": "tired, small",
+   "emph": [
+    "QUESTION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "sad",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "smug",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "At school, nobody sits next to a question.",
+   "delivery": "flat",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "sad",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Thousands get invited to parties. Questions get invited to nothing.",
+   "delivery": "dry, a bit hurt",
+   "emph": [
+    "NOTHING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "happy",
+      "tag": "80,000"
+     },
+     "crowd": {
+      "count": 7,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My brother said it at dinner.",
+   "delivery": "setting it up",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "tag": "1,000,000",
+      "look": {
+       "shirt": "#FFC93B",
+       "pants": "#2E2E3A",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "tag": "???",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Behind those question marks, you're hiding a zero.",
+   "delivery": "mocking, slow",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "laugh",
+      "expr": "laugh",
+      "tag": "1,000,000",
+      "look": {
+       "shirt": "#FFC93B",
+       "pants": "#2E2E3A",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "tag": "???",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Honestly, zero would be easier. At least zero is an answer.",
+   "delivery": "tired, honest",
+   "emph": [
+    "ANSWER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mia laughed. She only talks to six digits.",
+   "delivery": "dry",
+   "emph": [
+    "SIXDIGITS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "laugh",
+      "expr": "laugh",
+      "tag": "400,000",
+      "look": {
+       "shirt": "#FF7BAC",
+       "pants": "#7A4FD0",
+       "hair": "#C0392B",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "smug",
+       "tag": "1,000,000",
+       "look": {
+        "shirt": "#FFC93B",
+        "pants": "#2E2E3A",
+        "hair": "#5A3A1E",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "highfive"
+    }
+   ]
+  },
+  {
+   "text": "But here's the weird part.",
+   "delivery": "lower, leaning in",
+   "emph": [],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every night, for one second, my number flickers.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "FLICKERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "shock",
+      "tag": "??7",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One digit. Then question marks again.",
+   "delivery": "quiet",
+   "emph": [
+    "ONEDIGIT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sit",
+      "expr": "scared",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I wrote every digit in a notebook. I never dared to read them in order.",
+   "delivery": "confessing",
+   "emph": [
+    "NOTEBOOK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "scared",
+      "prop": "book",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My eighteenth birthday. The whole town came to watch.",
+   "delivery": "building up",
+   "emph": [
+    "WHOLETOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "grin",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My brother stood in the front row. Smiling.",
+   "delivery": "bitter",
+   "emph": [
+    "SMILING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "wave",
+      "expr": "smug",
+      "tag": "1,000,000",
+      "look": {
+       "shirt": "#FFC93B",
+       "pants": "#2E2E3A",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "smug",
+       "tag": "400,000",
+       "look": {
+        "shirt": "#FF7BAC",
+        "pants": "#7A4FD0",
+        "hair": "#C0392B",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Midnight.",
+   "delivery": "one word, breath held",
+   "emph": [
+    "MIDNIGHT"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "tag": "???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One hundred million.",
+   "delivery": "slow, stunned",
+   "emph": [
+    "HUNDREDMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "wealth": 1,
+      "tag": "100,000,000",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "confetti",
+      "money_rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The biggest number this town has ever seen.",
+   "delivery": "proud, growing",
+   "emph": [
+    "BIGGEST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "wealth": 1,
+      "tag": "100,000,000",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "bow",
+      "expr": "shock",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Even the mayor bowed. And the mayor is worth nine million.",
+   "delivery": "amazed, fast",
+   "emph": [
+    "NINEMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "bow",
+      "expr": "shock",
+      "tag": "9,000,000",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "bow",
+      "expr": "shock",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "grin",
+       "tag": "100,000,000",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mia suddenly remembered my name.",
+   "delivery": "deadpan, amused",
+   "emph": [
+    "MIA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "tag": "400,000",
+      "look": {
+       "shirt": "#FF7BAC",
+       "pants": "#7A4FD0",
+       "hair": "#C0392B",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "hearts"
+     ],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "smug",
+       "tag": "100,000,000",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "My brother said, bro, we're twins, right?",
+   "delivery": "imitating, nervous",
+   "emph": [
+    "TWINS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "shrug",
+      "expr": "scared",
+      "tag": "1,000,000",
+      "look": {
+       "shirt": "#FFC93B",
+       "pants": "#2E2E3A",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "smug",
+       "tag": "100,000,000",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I looked at his million. Behind that one, you're hiding six zeros.",
+   "delivery": "smug, slow payback",
+   "emph": [
+    "SIXZEROS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "wealth": 1,
+      "tag": "100,000,000",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "facepalm",
+       "expr": "sad",
+       "tag": "1,000,000",
+       "look": {
+        "shirt": "#FFC93B",
+        "pants": "#2E2E3A",
+        "hair": "#5A3A1E",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "That night I finally read the notebook, in order.",
+   "delivery": "low, serious again",
+   "emph": [
+    "INORDER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "shock",
+      "prop": "book",
+      "wealth": 1,
+      "tag": "100,000,000",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It wasn't nine digits. It was ten.",
+   "delivery": "slow, counting",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "book",
+      "wealth": 1,
+      "tag": "?,???,???,???",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And then my number flickered again.",
+   "delivery": "whispering, grinning",
+   "emph": [
+    "AGAIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "grin",
+      "wealth": 1,
+      "tag": "1,000,000,000",
+      "look": {
+       "pattern": null,
+       "logo": false,
+       "hat_style": "hair"
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  }
+ ],
+ "crowd_tags": "random",
+ "id": "2026-12-16-1",
+ "theme": "everybody is born with a number over their head: what they are worth",
+ "model": "claude-script",
+ "layout": "full"
+}

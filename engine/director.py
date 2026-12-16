@@ -555,7 +555,8 @@ def build_shot(spec):
         c_sz = 1.0 if c["seat"] else rnd.uniform(0.88, 1.03)
         r = make_char(f"npc{i}", lk, c["pos"], expr, seed=rnd.randint(0, 9999), size=c_sz, extras=ex)
         ctags = cs.get("tags")
-        if ctags:      # everybody in this town wears a number: a list from the script, or "random" plausible amounts
+        near_cam = min(math.hypot(q[0] - c["pos"][0], q[1] - c["pos"][1]) for q in cam_pos[::4] + [cam_pos[-1]])
+        if ctags and near_cam > 7.5:      # everybody in this town wears a number (not the ones brushing the lens: a giant tag would fill the frame)
             tv = ctags[i % len(ctags)] if isinstance(ctags, list) else random.Random(seed * 41 + i).choice(FX.TAG_NUMS)
             tag_req.append((r, tv, c_sz, lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
         r["root"].rotation_euler.z = c["yaw"]

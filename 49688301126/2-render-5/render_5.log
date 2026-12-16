@@ -1,0 +1,13 @@
+[render] shard 5/6: 7 shots, 320 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s006 hospital/low 57f in 289s
+[render] s007 hospital/medium 34f in 190s
+[render] s010 hospital/medium 57f in 301s
+[render] s013 park/medium 51f in 369s
+[render] s017 kitchen/closeup 42f in 246s
+[render] s020 bedroom/closeup 34f in 294s
+[render] s034 stage/low 45f in 361s
+[render] shard 5/6: 6.41 s/frame
+
+real	34m11.220s
+user	132m53.556s
+sys	0m29.343s

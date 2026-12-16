@@ -141,6 +141,16 @@ jobs:
           name: video-${{ matrix.story }}
           path: out/cubeville_${{ matrix.story }}.mp4
           retention-days: 14
+      - name: Copy for review in chat (ci-results/<run_id>/review-N/)      # 16-dic: Bernat reviews every video in the Claude chat before it is published
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/review
+          ffmpeg -v error -y -i out/cubeville_${{ matrix.story }}.mp4 -vf scale=720:-2 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 96k out/review/video_${{ matrix.story }}.mp4
+          cp out/prep/story${{ matrix.story }}.json out/review/ 2>/dev/null || cp out/story${{ matrix.story }}.json out/review/ 2>/dev/null || true
+          .github/scripts/report.sh review-${{ matrix.story }} out/review/video_${{ matrix.story }}.mp4 out/review/story${{ matrix.story }}.json
       - name: Send to Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

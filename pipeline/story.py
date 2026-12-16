@@ -599,7 +599,7 @@ def main():
     made = 0
     for i, (theme, brief, structure) in enumerate(themes):
         short = None; extra = ""
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 try:
                     if i in scripts:
@@ -614,9 +614,13 @@ def main():
                 nl = len([x for x in (st.get("lines") or []) if isinstance(x, dict)])
                 nw = sum(len(str(x.get("text", "")).split()) for x in (st.get("lines") or []) if isinstance(x, dict))
                 # GOLDEN RULE (Bernat, 15-dic): every video lasts 61-85 s. Narration runs ~0.31 s per word -> 205..275 words.
-                if (nl < MIN_LINES or nw < MIN_WORDS or nw > MAX_WORDS) and attempt < 2 and short is None and i not in scripts:
+                # 16-dic: one retry was not enough (flash-lite wrote a 25 s story twice and it was rendered for nothing):
+                # up to 4 drafts, keeping the one closest to the window, and only giving up after the last one.
+                if (nl < MIN_LINES or nw < MIN_WORDS or nw > MAX_WORDS) and attempt < 3 and i not in scripts:
                     print(f"[story] {model} wrote {nl} lines / {nw} words (~{nw * 0.245:.0f} s), asking again for 275-325 words", flush=True)
-                    short = (st, model); structure = structure or st.get("structure")
+                    if short is None or abs(nw - 305) < abs(sum(len(str(x.get("text", "")).split()) for x in (short[0].get("lines") or []) if isinstance(x, dict)) - 305):
+                        short = (st, model)
+                    structure = structure or st.get("structure")
                     extra = (f"LENGTH CHECK: a previous draft of this story had {nw} words (~{nw * 0.235:.0f} seconds) and was rejected: the video must last 61-85 seconds. "
                              f"Write 32-40 lines and 275-325 words: every beat of the structure gets its lines; add concrete examples and one more obstacle, never filler.")
                     continue

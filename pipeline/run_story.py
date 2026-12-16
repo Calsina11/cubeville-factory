@@ -38,6 +38,17 @@ def prepare(story_path, wd, tts="espeak"):
     story = json.load(open(story_path)); os.makedirs(wd, exist_ok=True)
     json.dump(story, open(os.path.join(wd, "story.json"), "w"), indent=1)
     nar, timeline, total = narrate(story, os.path.join(wd, "audio"), backend=tts)
+    # GOLDEN RULE (Bernat): every video lasts 61-85 s, and notify.py never uploads one outside it. 16-dic: a story that lands
+    # a little outside (55-61 s or 85-95 s) is re-narrated a bit slower/faster to land inside instead of being thrown away.
+    if 55.0 <= total < 61.5 or 84.5 < total <= 95.0:
+        import audio as _au
+        f = total / (63.0 if total < 61.5 else 83.0)
+        _au.SPEEDUP *= f; _au.GEM_SPEED *= f
+        print(f"[prepare] narration {total:.1f}s is outside 61-85 s: re-narrating at x{f:.3f}", flush=True)
+        try:
+            nar, timeline, total = narrate(story, os.path.join(wd, "audio"), backend=tts)
+        except Exception as e:
+            print("[prepare] re-narration failed, keeping the first one:", e)
     import zlib
     shots = plan_shots(story, timeline, seed=zlib.crc32(story.get("id", "x").encode()) % 10_000)
     json.dump(shots, open(os.path.join(wd, "shots.json"), "w"), indent=1)

@@ -21,7 +21,8 @@
     "notes_at": [
      3,
      4
-    ]
+    ],
+    "bg": "dark"
    },
    "lines": [
     "You spend hours on a Short. You upload it, sure that this is the one. And it dies at fourteen views.",
@@ -56,7 +57,8 @@
       "0 - 14",
       "views"
      ]
-    ]
+    ],
+    "bg": "purple"
    },
    "lines": [
     "First, the proof, because I want you to see this is not luck.",
@@ -84,7 +86,8 @@
      "A question stays open",
      "The answer comes last"
     ],
-    "clip": "tower_open"
+    "clip": "tower_open",
+    "bg": "red"
    },
    "lines": [
     "Mistake one. I answered the question too early.",
@@ -117,7 +120,8 @@
       "4.1 words/s",
       "was 3.3"
      ]
-    ]
+    ],
+    "bg": "teal"
    },
    "lines": [
     "Mistake two. Dead air. This one hurt.",
@@ -142,7 +146,8 @@
      "Three tries that fail",
      "One last door",
      "Then the answer"
-    ]
+    ],
+    "bg": "clip:tower_climb"
    },
    "lines": [
     "Mistake three. My videos were too short to tell a story.",
@@ -175,7 +180,8 @@
       "FEW PLACES",
       "revisited"
      ]
-    ]
+    ],
+    "bg": "green"
    },
    "lines": [
     "Mistake four. I jumped to a new place on almost every cut.",
@@ -198,7 +204,8 @@
      "Hungry means thin and pale",
      "Rich means gold, top to bottom",
      "Readable with the sound off"
-    ]
+    ],
+    "bg": "clip:tower_sushi"
    },
    "lines": [
     "Mistake five. The picture did not show what the voice said.",
@@ -219,7 +226,8 @@
      "The one without it: 4 views",
      "I can not prove it is the cause",
      "It costs nothing to fix"
-    ]
+    ],
+    "bg": "orange"
    },
    "lines": [
     "Mistake six, and I want to be honest: this one is a hypothesis, not a proof.",
@@ -246,7 +254,8 @@
      "Measure each one",
      "Change one thing"
     ],
-    "clip": "tower_rich"
+    "clip": "tower_rich",
+    "bg": "pink"
    },
    "lines": [
     "Mistake seven. I uploaded too much.",
@@ -267,7 +276,8 @@
      "The new videos are going out now",
      "Same channel, same format: a fair test",
      "Results, good or bad, in the next video"
-    ]
+    ],
+    "bg": "dark"
    },
    "lines": [
     "Now the honest part, because most videos like this skip it.",
@@ -282,15 +292,15 @@
    "id": "how",
    "chapter": "How Claude fixed it in a day",
    "visual": {
-    "type": "flow",
-    "title": "One day, seven fixes",
-    "nodes": [
-     "Measure my videos",
-     "Compare with the hits",
-     "Turn each gap into a rule",
-     "Write the rule into the code",
-     "Test one video",
-     "Ship it"
+    "type": "chat",
+    "prompt": "Here are my 16 Shorts and two studies of viral Shorts. Measure the gap between them and fix it in the code.",
+    "reply": [
+     "I measured your videos against the hits. 7 gaps:",
+     "1. The opening question is answered too early",
+     "2. 23.1 s of silence inside a 68.8 s narration",
+     "3. Videos end before the story can land",
+     "4. A new place on almost every cut",
+     "Each one is now a rule in the code. Testing one video."
     ]
    },
    "lines": [
@@ -316,7 +326,8 @@
      "NAME THE GENRE  -  title and tags",
      "FEWER UPLOADS  -  measure every one"
     ],
-    "clip": "tower_end"
+    "clip": "tower_end",
+    "bg": "blue"
    },
    "lines": [
     "Here is the whole thing in thirty seconds.",
@@ -345,7 +356,8 @@
      "tower_climb",
      "tower_sushi",
      "dance_hook"
-    ]
+    ],
+    "bg": "clip:tower_end"
    },
    "lines": [
     "The checklist, the story formula and the prompts I use are in the free guide. The link is in the description.",

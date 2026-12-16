@@ -84,12 +84,26 @@ def pop(fr, rgba, x, y, t, t0, dur=0.38, dy=46):
     e = ease((t - t0) / dur); blit(fr, rgba, x, y + dy * (1 - e), e)
 
 
-def background():
+THEMES = {      # Bernat 16-dic: "todo el rato el mismo fondo azul aburrido: más colores, cambio de pantalla". top, bottom, three glows
+    "blue":   ((18, 26, 72), (30, 92, 190), ((70, 60, 190), (40, 170, 230), (120, 70, 200))),
+    "purple": ((40, 14, 78), (128, 44, 170), ((200, 60, 190), (90, 60, 220), (240, 110, 160))),
+    "green":  ((6, 48, 44), (22, 140, 104), ((40, 200, 140), (20, 120, 160), (150, 220, 90))),
+    "orange": ((92, 30, 10), (226, 112, 26), ((250, 170, 40), (220, 70, 50), (255, 200, 90))),
+    "red":    ((70, 8, 20), (190, 34, 52), ((240, 80, 70), (150, 20, 80), (255, 140, 90))),
+    "dark":   ((10, 12, 18), (28, 34, 48), ((40, 70, 120), (20, 110, 100), (90, 50, 130))),
+    "pink":   ((86, 16, 60), (224, 70, 140), ((255, 130, 170), (170, 60, 200), (255, 180, 120))),
+    "teal":   ((6, 40, 64), (16, 132, 160), ((60, 210, 220), (30, 90, 190), (120, 230, 180))),
+}
+THEME_ORDER = ("blue", "purple", "green", "orange", "teal", "red", "dark", "pink")
+
+
+def background(theme="blue"):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     g = yy / H; img = np.zeros((H, W, 3), np.float32)
-    top, bot = np.array([18, 26, 72], np.float32), np.array([30, 92, 190], np.float32)
+    tp, bt, glows = THEMES.get(theme, THEMES["blue"])
+    top, bot = np.array(tp, np.float32), np.array(bt, np.float32)
     img[:] = top * (1 - g[..., None]) + bot * g[..., None]
-    for cx, cy, r, col in ((300, 200, 520, (70, 60, 190)), (1650, 880, 620, (40, 170, 230)), (1500, 120, 380, (120, 70, 200))):
+    for (cx, cy, r), col in zip(((300, 200, 520), (1650, 880, 620), (1500, 120, 380)), glows):
         d = np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * r * r)))
         img += d[..., None] * np.array(col, np.float32) * 0.45
     v = 1 - 0.35 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / 2
@@ -202,9 +216,9 @@ def draw_scene(fr, sc, t):
                 pop(fr, text(r, 40, INK, maxw=500), x + 76, 440 + i * 140, t, st + 0.35 + 0.3 * i)
         e2 = back(rel / 0.5); CL.card(fr, v["clip"], rel, 1440, 230 + (1 - e2) * 100, 380, 676, min(1.0, rel / 0.3))
     elif ty == "chat":
-        blit(fr, text(sc["chapter"].upper(), 72, WHITE, stroke=6), 110, 110)
-        blit(fr, panel(1500, 720, 36, (250, 249, 245), 250), 210, 215)
-        blit(fr, panel(1500, 78, 36, (232, 228, 218), 255), 210, 215)
+        fr[:] = (250, 249, 245); fr[:96] = (232, 228, 218)      # the whole screen IS the chat window (16-dic: "que eso sea lo que se vea en la pantalla")
+        blit(fr, panel(1500, 720, 36, (255, 255, 255), 255, border=(225, 220, 208)), 210, 215)
+        blit(fr, panel(1500, 78, 36, (240, 236, 226), 255), 210, 215)
         blit(fr, text("Claude", 40, (60, 50, 40), FONT_T), 250, 231)
         blit(fr, text("chat recreated for this video", 26, (130, 120, 110)), 1330, 241)
         st = lt[min(1, len(lt) - 1)]
@@ -309,10 +323,23 @@ def main():
     nar, total, words = narration(ep, out, fake)
     json.dump({"total": total, "scenes": [{k: s[k] for k in ("id", "t0", "t1", "line_t")} for s in ep["scenes"]], "words": words}, open(os.path.join(out, "timeline.json"), "w"), indent=1)
     print(f"[long] narration {total:.1f}s, {len(words)} words", flush=True)
-    bg = background(); scenes = ep["scenes"]
+    scenes = ep["scenes"]; bgs = {}
+    for i, s_ in enumerate(scenes): s_["_bg"] = s_["visual"].get("bg") or THEME_ORDER[i % len(THEME_ORDER)]
+    clipsbg = Clips()
+
+    def scene_bg(sc, t):
+        th = sc["_bg"]
+        if th.startswith("clip:"):      # the clip itself, blown up and blurred, is the screen: a real change of picture, not a new tint
+            f = clipsbg.frame(th[5:], t - sc["t0"], W // 8, H // 8)
+            if f is not None:
+                f = cv2.GaussianBlur(f, (0, 0), 3); f = cv2.resize(f, (W, H), interpolation=cv2.INTER_LINEAR)
+                return (f.astype(np.uint16) * 150 // 256).astype(np.uint8)
+            th = "dark"
+        if th not in bgs: bgs[th] = background(th)
+        return bgs[th].copy()
 
     def frame(t):
-        sc = next((s for s in scenes if s["t0"] <= t < s["t1"]), scenes[-1]); fr = bg.copy()
+        sc = next((s for s in scenes if s["t0"] <= t < s["t1"]), scenes[-1]); fr = scene_bg(sc, t)
         draw_scene(fr, sc, t); chrome(fr, sc, t, total); caption(fr, words, t)
         k = t - sc["t0"]
         if k < 0.2 and sc is not scenes[0]:      # quick white flash-wipe between scenes

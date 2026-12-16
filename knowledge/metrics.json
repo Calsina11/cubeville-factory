@@ -1,6 +1,76 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49470195295-5",
+   "story_id": "2026-12-15-5",
+   "title": "In this town, all Santa letters are read out loud 🎅",
+   "published": "2026-12-15T19:30:00",
+   "structure": "absurd",
+   "fetched_at": "2026-12-16T01:40:21+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=s3SiTmw8Mnk"
+    },
+    "instagram": {
+     "views": 146,
+     "likes": 3,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 126,
+     "reels_skip_rate": 28.8,
+     "url": "https://www.instagram.com/reel/Dg_Uc9Cog9R/"
+    }
+   },
+   "mood": "whimsy",
+   "history": [
+    {
+     "t": "2026-12-16T01:40:21+00:00",
+     "youtube": 0,
+     "instagram": 146
+    }
+   ]
+  },
+  {
+   "request_id": "cubeville-49470195295-2",
+   "story_id": "2026-12-15-2",
+   "title": "In this town, every year ends with a song 🎵",
+   "published": "2026-12-15T18:00:00",
+   "structure": "heartfelt",
+   "fetched_at": "2026-12-16T01:40:13+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=YE9SQK_ely8"
+    },
+    "instagram": {
+     "views": 152,
+     "likes": 0,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 130,
+     "reels_skip_rate": 24.6,
+     "url": "https://www.instagram.com/reel/Dg_KKNmxq_2/"
+    }
+   },
+   "mood": "whimsy",
+   "history": [
+    {
+     "t": "2026-12-16T01:40:13+00:00",
+     "youtube": 0,
+     "instagram": 152
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49470195295-3",
    "story_id": "2026-12-15-3",
    "title": "In this town, my baby face vanished 🌶️",
@@ -41,17 +111,17 @@
    "title": "In this town, everyone has a drip level 🥶",
    "published": "2026-12-15T15:00:00",
    "structure": "levels",
-   "fetched_at": "2026-12-15T21:40:08+00:00",
+   "fetched_at": "2026-12-16T01:40:18+00:00",
    "platforms": {
     "youtube": {},
     "instagram": {
-     "views": 146,
+     "views": 147,
      "likes": 3,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 115,
-     "reels_skip_rate": 36.8,
+     "reach": 116,
+     "reels_skip_rate": 36.4,
      "url": "https://www.instagram.com/reel/Dg-1kD1g_Nt/"
     }
    },
@@ -61,6 +131,11 @@
      "t": "2026-12-15T21:40:08+00:00",
      "youtube": null,
      "instagram": 146
+    },
+    {
+     "t": "2026-12-16T01:40:18+00:00",
+     "youtube": null,
+     "instagram": 147
     }
    ]
   },
@@ -1148,10 +1223,10 @@
    "mood": null
   }
  ],
- "updated": "2026-12-15T23:41:01+00:00",
+ "updated": "2026-12-16T01:40:22+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
   "youtube": 60,
-  "instagram": 5766
+  "instagram": 6065
  }
 }

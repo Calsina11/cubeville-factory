@@ -1,1 +1,36 @@
-{"kind": "status", "request_id": "cubeville-hill49768403961-1-r1", "job_id": "728019c6303347299e56486c75e54480", "note": "plinko: se queda hoy 21:00 (la cancelación se anuló antes de ejecutarse)"}
+{
+ "video": "49612750431/3-assemble/cubeville_test.mp4",
+ "kind": "short",
+ "platforms": [
+  "youtube"
+ ],
+ "request_id": "tower-49612750431-qb2",
+ "when": "2026-12-17T10:30",
+ "cancel_ids": [
+  "de81a25ab2944138812133945fc026d0"
+ ],
+ "title": "In This Town, Your Floor Decides Your Pay… 🏢",
+ "description": "This whole town is one building. Floor 1 earns $2,000 an hour. Floor 8 earns $1. One night, floor 8 found a rope. Would you climb up?\n\n#shorts #inthistown #roblox #robloxstory #animation #storytime #tower #underdog #plottwist #funny #cartoon",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#animation",
+  "#storytime"
+ ],
+ "tags": [
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "in this town",
+  "animated story",
+  "storytime",
+  "animation",
+  "funny",
+  "shorts"
+ ],
+ "first_comment": "Which floor are you surviving on: floor 1 with a pool or floor 8 with a potato? 👇",
+ "note": "Bernat 16-dic 21:47: la torre mañana a las 16:30 España (YouTube)"
+}

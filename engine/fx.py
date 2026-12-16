@@ -179,6 +179,32 @@ def traffic(tr, frames, fps=24, t0=0.0):
             prev = x
 
 
+def spinners(items, frames, fps=24, t0=0.0, maker=None):
+    """Rollers that turn around their own axis (set_hill). One prototype mesh per colour, shared by every roller (cheap), each
+    roller = a root empty with the slope orientation + a child empty that spins about local Z. The angle depends on story time
+    (t0), so a roller keeps turning continuously across cuts. 2 keyframes per roller (linear)."""
+    from build import Batch
+    import sets as S
+    protos = {}
+    for i, it in enumerate(items):
+        col = it["color"]
+        if col not in protos:
+            B = Batch(); (maker or S._peg_person)(B, (0, 0, 0), s=1.0, color=col, lean=0.0, ang=math.pi / 2)
+            obs = B.flush(f"roller{len(protos)}"); protos[col] = obs
+            for o in obs: bpy.context.scene.collection.objects.unlink(o)       # prototypes are only mesh holders
+        root = empty("roller", it["loc"]); root.rotation_euler = it["rot"]; root.scale = (it["s"],) * 3
+        hub = empty("roller_spin", (0, 0, 0), parent=root)
+        for po in protos[col]:
+            o = bpy.data.objects.new("roller_part", po.data); bpy.context.scene.collection.objects.link(o); o.parent = hub
+            for md in po.modifiers:
+                m2 = o.modifiers.new(md.name, md.type)
+                for a in ("width", "segments", "limit_method", "angle_limit", "harden_normals"):
+                    try: setattr(m2, a, getattr(md, a))
+                    except Exception: pass
+        a0 = it["phase"] + it["speed"] * t0
+        _key(hub, 1, rot=(0, 0, a0)); _key(hub, frames, rot=(0, 0, a0 + it["speed"] * (frames - 1) / fps))
+
+
 TAG_NUMS = ("5,000", "12,000", "25,000", "40,000", "80,000", "120,000", "250,000", "310,000", "500,000", "75,000", "8,000", "150,000")
 
 

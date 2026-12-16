@@ -22,6 +22,10 @@ def main():
         except Exception: jobs = []
         hit = [j for j in jobs if isinstance(j, dict) and job.get("match") and (job["match"].lower() in json.dumps(j).lower())]
         print("[cancel] matches", len(hit), [(j.get("job_id"), j.get("scheduled_date"), str(j.get("title"))[:50]) for j in hit], flush=True)
+        for j in jobs:
+            if isinstance(j, dict): print("[cancel] listed", j.get("job_id"), j.get("scheduled_date"), j.get("platforms"), str(j.get("title"))[:70], "| src", j.get("source_filename"), flush=True)
+        if job.get("platform"):      # every scheduled post that would go to this platform (owner changes the YouTube account, 16-dic)
+            hit += [j for j in jobs if isinstance(j, dict) and job["platform"] in (j.get("platforms") or []) and j not in hit]
         hit += [{"job_id": x} for x in job.get("job_ids", []) if x not in {str(j.get("job_id")) for j in hit}]      # exact ids from state/queue
         for j in hit:
             if j.get("job_id"):

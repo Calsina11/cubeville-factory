@@ -680,6 +680,7 @@ def build_shot(spec):
         if amb == "snow" and "snow" in fxs: continue
         FX.ambient(amb, frames, (H[0], H[1], hz), random.Random(spec.get("set_seed", seed)), fps, t0=t0, bounds=A.get("bounds"))
     if A.get("traffic"): FX.traffic(A["traffic"], frames, fps, t0)
+    if A.get("spin"): FX.spinners(A["spin"], frames, fps, t0)
     sc["cv_info"] = json.dumps(info)
     return sc, dict(chars=chars, obs=B.obs, allow=allow_map, info=info, cam=cam, world=W, track=track)
 

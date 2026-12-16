@@ -930,12 +930,17 @@ def set_hill(sc, B, time="day", seed=0, opts=None):
     for k, (px, ph, pw) in enumerate(((-27, 26, 32), (3, 40, 40), (30, 22, 30))):      # peaks above the platform, the middle one with snow
         B.cyl(pw / 2, ph, (px, Y1 + 22, ZT + ph / 2), mat("#7E7869", rough=0.95), r2=0.6, n=6, solid=False)
         if k == 1: B.cyl(pw * 0.2, ph * 0.36, (px, Y1 + 22, ZT + ph * 0.84), "#FFFFFF", r2=0.5, n=6, solid=False)
-    rows = 15
+    rows = 15; spin = []
     for r in range(rows):                               # staggered rows of stone rollers
         u = 0.07 + r * 0.06; n = 12 if r % 2 else 11
         for k in range(n):
             x = (k - (n - 1) / 2) * 6.2 + rnd.uniform(-0.3, 0.3)
-            _peg_person(B, on(u, x), s=rnd.uniform(1.15, 1.45), color=("#A2A3A9", "#96979D", "#ADAEB4")[(r + k) % 3], lean=rnd.uniform(-0.5, 0.5), ang=ang)
+            sp = rnd.uniform(1.15, 1.45); col = ("#A2A3A9", "#96979D", "#ADAEB4")[(r + k) % 3]; ph = rnd.uniform(-1.5, 1.5)
+            with B.at(on(u, x), rot=(ang - math.pi / 2, 0, 0)):          # its collision volume stays in the static set (it spins in place)
+                B.block(-0.72 * sp, 0.72 * sp, -0.72 * sp, 0.72 * sp, 0, 3.0 * sp + 0.35 * sp, tag="peg")
+            # Bernat 16-dic: "que puedan girar sobre sí para empujar" -> every roller is a real spinning object (fx.spinners), rows
+            # alternate the direction like the gears of one machine and each one has its own speed, so the slope is alive in every shot.
+            spin.append(dict(loc=on(u, x), rot=(ang - math.pi / 2, 0, 0), s=sp, color=col, phase=ph, speed=(1 if r % 2 else -1) * rnd.uniform(0.55, 1.05)))
     B.box((11, 6, 0.6), (0, Y1 + 2.0, ZT + 0.3), WOOD, 0.06, tag="platform")
     for sx in (-1, 1): B.box((0.7, 0.7, 6.5), (sx * 5.0, Y1 + 0.5, ZT + 3.8), WOOD_D, 0.05, solid=False)
     B.box((11.4, 0.8, 1.6), (0, Y1 + 0.5, ZT + 7.4), "#E8262A", 0.08, solid=False); K.digit7(B, 1, (-1.6, Y1 + 0.05, ZT + 6.8), h=1.2, color="#FFFFFF"); K.digit7(B, 8, (0.3, Y1 + 0.05, ZT + 6.8), h=1.2, color="#FFFFFF")
@@ -965,15 +970,15 @@ def set_hill(sc, B, time="day", seed=0, opts=None):
     _sky_dressing(B, rnd, time, hills=False, n_clouds=12); K.mountains(B, rnd, y=330, n=8, color="#8FA3C4")
     wide = (0, 50, 36.0)
     if spot == "far":                                   # the whole machine in one frame and nobody in it: the hero stands unseen far in front
-        return dict(hero=(0, -34, 24.0), zone=[], lanes=[], wide=wide, ambient=_amb(time), hide_hero=True, climb=True)
+        return dict(hero=(0, -34, 24.0), zone=[], lanes=[], wide=wide, ambient=_amb(time), spin=spin, hide_hero=True, climb=True)
     if spot == "top":
-        return dict(hero=(0, Y1 + 1.6, ZT + 0.62), zone=[], lanes=[], wide=wide, ambient=_amb(time), climb=True)
+        return dict(hero=(0, Y1 + 1.6, ZT + 0.62), zone=[], lanes=[], wide=wide, ambient=_amb(time), spin=spin, climb=True)
     if spot == "slope":
         hx, hy, hz = on(0.5, 1.6, 1.3); B.box((2.6, 1.5, 0.18), (hx, hy, hz - 0.09), WOOD_D, 0.03, tag="plank")
-        return dict(hero=(hx, hy, hz), zone=[], lanes=[], wide=wide, ambient=_amb(time), climb=True)
-    if spot == "hay":   return dict(hero=(cxs[3], FY - 4.2, 0.1), zone=[(cxs[3] - 9, cxs[3] + 9, 0.5, 5.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time))
-    if spot == "chair": return dict(hero=(0, FY - 3.6, 0.1), zone=[(-9, 9, 0.5, 5.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time))
-    if spot == "rocks": return dict(hero=(cxs[6], FY - 4.8, 0.1), zone=[], lanes=[], wide=wide, ambient=_amb(time))
+        return dict(hero=(hx, hy, hz), zone=[], lanes=[], wide=wide, ambient=_amb(time), spin=spin, climb=True)
+    if spot == "hay":   return dict(hero=(cxs[3], FY - 4.2, 0.1), zone=[(cxs[3] - 9, cxs[3] + 9, 0.5, 5.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time), spin=spin)
+    if spot == "chair": return dict(hero=(0, FY - 3.6, 0.1), zone=[(-9, 9, 0.5, 5.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time), spin=spin)
+    if spot == "rocks": return dict(hero=(cxs[6], FY - 4.8, 0.1), zone=[], lanes=[], wide=wide, ambient=_amb(time), spin=spin)
     if spot == "wall":
         wx = 130.0
         B.box((11, 0.5, 9), (wx, 4.2, 4.5), tex_mat("planks", "#B5803F", "#A27035", scale=1.3), 0.04, tag="wall")
@@ -985,7 +990,7 @@ def set_hill(sc, B, time="day", seed=0, opts=None):
         B.box((2.4, 1.6, 1.1), (wx + 3.6, 1.6, 0.55), hay_m, 0.12, tag="hay")
         K.tree(B, (wx - 9, 7, 0), s=1.5, rnd=rnd); K.house(B, (wx + 13, 12, 0), w=6, d=5, h=4.2, night=night, rnd=rnd)
         return dict(hero=(wx, 0.4, 0.1), zone=[], lanes=[], wide=(wx, 4, 4.5), ambient=_amb(time))
-    return dict(hero=(0, 0, 0.1), zone=[(-13, 13, 1.0, 6.5, 0.1)], lanes=[(0, 5, 0, -5)], wide=wide, ambient=_amb(time))
+    return dict(hero=(0, 0, 0.1), zone=[(-13, 13, 1.0, 6.5, 0.1)], lanes=[(0, 5, 0, -5)], wide=wide, ambient=_amb(time), spin=spin)
 
 
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width

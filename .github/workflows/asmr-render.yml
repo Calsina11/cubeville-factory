@@ -3,7 +3,7 @@ name: asmr-render
 # Runs on push to the experiment branch when the commit message contains [render]; frames come back as artifacts.
 on:
   push:
-    branches: [claude/project-thread-lmq5nx]
+    branches: [claude/project-thread-lmq5nx, claude/project-thread-qyi8fr]
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,7 +26,8 @@ jobs:
           N=$(python3 -c "import sys; import os,sys; sys.path.insert(0,'experiments/'+os.environ['EXP']); import timeline; print(timeline.FRAMES)")
           per=$(( (N + 19) / 20 )); lo=$(( ${{ matrix.shard }} * per + 1 )); hi=$(( lo + per - 1 )); [ $hi -gt $N ] && hi=$N
           echo "frames $lo-$hi of $N"
-          python experiments/$EXP/scene.py out --frames $lo-$hi --res 720 --samples 10 2>&1 | grep -E "^frame|Error|error" | tail -200
+          ARGS=$(cat experiments/$EXP/render_args.txt 2>/dev/null || echo "--res 720 --samples 10")
+          python experiments/$EXP/scene.py out --frames $lo-$hi $ARGS 2>&1 | grep -E "^frame|Error|error" | tail -200
           ls out | wc -l
       - uses: actions/upload-artifact@v4
         with:

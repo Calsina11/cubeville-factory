@@ -1,0 +1,2271 @@
+{
+ "exact": true,
+ "force_layout": "full",
+ "structure": "mystery",
+ "needs_set": "clock",
+ "rule": "the sun is a lamp on a giant clock hand over twelve month-streets; you live on your birth month; every street gets 2 hours of sun and 1 coin per minute, February gets 20 minutes, December 3 h 40",
+ "names": [
+  "Juno",
+  "Grandpa Leap"
+ ],
+ "headline": "20 MINUTES OF SUN",
+ "youtube_title": "In This Town, Your Birth Month Decides Your Sun\u2026 \u2600\ufe0f #roblox",
+ "description": "The sun is a lamp on a giant clock hand. Twelve streets, one per month, two hours of light each. February gets twenty minutes. December gets three hours forty. One kid from February jumped on the hand to find out why.\n\n#shorts #inthistown #roblox #robloxstory #plottwist #mystery #storytime #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#plottwist",
+  "#mystery",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What month were YOU born? That's your street. Should February give the sun back? \ud83d\udc47",
+ "share_line": "Send this to someone born in February \u2600\ufe0f",
+ "tags": [
+  "roblox",
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "in this town",
+  "animated story",
+  "shorts",
+  "roblox animation",
+  "roblox shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#EADCD2",
+  "shirt": "#7A6FB0",
+  "pants": "#2F3440",
+  "hat": "#D9D2C5",
+  "hat_style": "beanie",
+  "hair": "#3B2A20",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#7A6FB0",
+    "pants": "#2F3440",
+    "hat": "#D9D2C5",
+    "hat_style": "beanie",
+    "hair": "#3B2A20",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "juno": {
+   "kind": "person",
+   "look": {
+    "skin": "#B9743F",
+    "shirt": "#FFC93B",
+    "pants": "#3E7C4A",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "hair_style": "ponytail",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "leap": {
+   "kind": "elder",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#6E6A78",
+    "pants": "#3A3A44",
+    "hair": "#E6E6E6",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "dec": {
+   "kind": "person",
+   "look": {
+    "skin": "#F0B98A",
+    "shirt": "#B3202A",
+    "pants": "#F2E6C4",
+    "hat": "#B3202A",
+    "hat_style": "tophat",
+    "hair": "#5A3A1E",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 1
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, the sun is a lamp on a giant clock hand.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "LAMP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": "jan",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far",
+     "sun": "jan",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Twelve streets. One for every month.",
+   "delivery": "counting, flat",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "orbit",
+     "fx": [],
+     "spot": "far",
+     "sun": "aug",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "You live on the street of the month you were born.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "BORN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "skin": "#B9743F",
+       "shirt": "#FFC93B",
+       "pants": "#3E7C4A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "spot": "jul",
+     "sun": "jul",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "The hand goes around once a day.",
+   "delivery": "explaining",
+   "emph": [
+    "ONCE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": [],
+     "spot": "far",
+     "sun": "sep",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Every street gets two hours of sun.",
+   "delivery": "fair, simple",
+   "emph": [
+    "TWOHOURS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "look": {
+       "skin": "#B9743F",
+       "shirt": "#FFC93B",
+       "pants": "#3E7C4A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "jul",
+     "sun": "jul",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ],
+   "badge": {
+    "label": "SUN",
+    "value": "2 H"
+   }
+  },
+  {
+   "text": "No sun, no work. One coin for every minute of light.",
+   "delivery": "quick, listing",
+   "emph": [
+    "ONECOIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [],
+     "spot": "jul",
+     "sun": "aug",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "grin",
+      "prop": "money",
+      "prop_n": 3,
+      "look": {
+       "skin": "#B9743F",
+       "shirt": "#FFC93B",
+       "pants": "#3E7C4A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "jul",
+     "sun": "jul",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ],
+   "badge": {
+    "label": "COINS A DAY",
+    "value": "120"
+   }
+  },
+  {
+   "text": "My friend Juno is July. Two hours. Sunflowers taller than her house.",
+   "delivery": "fond, a bit jealous",
+   "emph": [
+    "JUNO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "laugh",
+      "expr": "happy",
+      "prop": "flower",
+      "look": {
+       "skin": "#B9743F",
+       "shirt": "#FFC93B",
+       "pants": "#3E7C4A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "jul",
+     "sun": "jul",
+     "lit": true,
+     "wheat": false,
+     "jam": false,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "cond": "pale",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "December gets three hours forty. Nobody asks why.",
+   "delivery": "dry, suspicious",
+   "emph": [
+    "THREEHOURSFORTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "laugh",
+      "expr": "smug",
+      "prop": "money",
+      "prop_n": 5,
+      "wealth": 1,
+      "look": {
+       "skin": "#F0B98A",
+       "shirt": "#B3202A",
+       "pants": "#F2E6C4",
+       "hat": "#B3202A",
+       "hat_style": "tophat",
+       "hair": "#5A3A1E",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ],
+     "spot": "dec",
+     "sun": "dec",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ],
+   "badge": {
+    "label": "DECEMBER",
+    "value": "3 H 40"
+   }
+  },
+  {
+   "text": "I was born in February.",
+   "delivery": "flat",
+   "emph": [
+    "FEBRUARY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "We get twenty minutes.",
+   "delivery": "flatter",
+   "emph": [
+    "TWENTYMINUTES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ],
+   "badge": {
+    "label": "FEBRUARY",
+    "value": "20 MIN"
+   }
+  },
+  {
+   "text": "\"Short month, short sun.\" It's carved on the tower.",
+   "delivery": "quoting, bored",
+   "emph": [
+    "SHORTSUN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "far",
+     "sun": "mar",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Twenty coins a day. We grow mushrooms. We are very pale.",
+   "delivery": "deadpan",
+   "emph": [
+    "MUSHROOMS",
+    "PALE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "spot": "feb",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "calm",
+       "cond": "pale",
+       "look": {
+        "skin": "#EADCD2",
+        "shirt": "#6E6A78",
+        "pants": "#3A3A44",
+        "hair": "#E6E6E6",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "COINS A DAY",
+    "value": "20"
+   }
+  },
+  {
+   "text": "Only Grandpa Leap has a job. He works nights in the tower.",
+   "delivery": "proud, a little puzzled",
+   "emph": [
+    "GRANDPALEAP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "wave",
+      "expr": "calm",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#6E6A78",
+       "pants": "#3A3A44",
+       "hair": "#E6E6E6",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "spot": "feb",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false,
+     "with": [
+      {
+       "action": "wave",
+       "expr": "happy",
+       "cond": "pale",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every morning he brings home one warm loaf. He never says who pays him.",
+   "delivery": "low, a strange detail",
+   "emph": [
+    "ONEWARMLOAF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "bread",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#6E6A78",
+       "pants": "#3A3A44",
+       "hair": "#E6E6E6",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "bread",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "cond": "pale",
+       "look": {
+        "skin": "#EADCD2",
+        "shirt": "#6E6A78",
+        "pants": "#3A3A44",
+        "hair": "#E6E6E6",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One day I watched the hand cross December. It slowed down.",
+   "delivery": "noticing",
+   "emph": [
+    "SLOWEDDOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "spot": "roof",
+     "sun": "dec",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Over us, it ran.",
+   "delivery": "short, bitter",
+   "emph": [
+    "RAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "angry",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "spot": "roof",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "A clock doesn't hurry by itself.",
+   "delivery": "thinking out loud",
+   "emph": [
+    "BYITSELF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ],
+     "spot": "roof",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "So I made a plan. Jump on the hand. Walk to the tower.",
+   "delivery": "decided, quick",
+   "emph": [
+    "JUMP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "roof",
+     "sun": "jan",
+     "lit": false,
+     "wheat": false,
+     "jam": false,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "shock",
+       "look": {
+        "skin": "#B9743F",
+        "shirt": "#FFC93B",
+        "pants": "#3E7C4A",
+        "hair": "#2B1B12",
+        "hat_style": "hair",
+        "hair_style": "ponytail",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It passes over my roof once a day.",
+   "delivery": "tense",
+   "emph": [
+    "ONCE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "roof",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "First try, I jumped too early. Mushrooms broke my fall.",
+   "delivery": "quick, embarrassed",
+   "emph": [
+    "TOOEARLY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "jump",
+      "expr": "squeeze",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "spot": "roof",
+     "sun": "jan",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "feb",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Second try, I grabbed it. My hands slipped.",
+   "delivery": "breathless",
+   "emph": [
+    "SLIPPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "scared",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "hand",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "pull",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Third try, Juno counted for me. \"Three. Two. Now.\"",
+   "delivery": "quoting, sharp",
+   "emph": [
+    "NOW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "look": {
+       "skin": "#B9743F",
+       "shirt": "#FFC93B",
+       "pants": "#3E7C4A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "roof",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false,
+     "jam": false,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "squeeze",
+       "cond": "pale",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I held on.",
+   "delivery": "one breath",
+   "emph": [
+    "HELDON"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "hand",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "I walked the hand like a bridge. Twelve streets under my feet.",
+   "delivery": "slow, amazed",
+   "emph": [
+    "LIKEABRIDGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "scared",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "hand",
+     "sun": "mar",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "push",
+     "fx": [],
+     "spot": "hand",
+     "sun": "mar",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Inside the tower there were twelve gears.",
+   "delivery": "whispering",
+   "emph": [
+    "TWELVEGEARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "sneak",
+      "expr": "neutral",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Eleven big ones. One tiny one. Ours.",
+   "delivery": "counting, cold",
+   "emph": [
+    "OURS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "shock",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "And somebody was filing its teeth.",
+   "delivery": "low dread",
+   "emph": [
+    "FILING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "calm",
+      "prop": "file",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#6E6A78",
+       "pants": "#3A3A44",
+       "hair": "#E6E6E6",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "Grandpa.",
+   "delivery": "one word",
+   "emph": [
+    "GRANDPA"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "prop": "file",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#6E6A78",
+       "pants": "#3A3A44",
+       "hair": "#E6E6E6",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "\"Forty years,\" he said. \"One loaf a night. December pays.\"",
+   "delivery": "quoting, old and tired",
+   "emph": [
+    "DECEMBERPAYS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "bread",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#6E6A78",
+       "pants": "#3A3A44",
+       "hair": "#E6E6E6",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "A hundred teeth gone. A hundred minutes of our sun.",
+   "delivery": "slow, cold reveal",
+   "emph": [
+    "AHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "angry",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "dance",
+      "expr": "laugh",
+      "wealth": 1,
+      "look": {
+       "skin": "#F0B98A",
+       "shirt": "#B3202A",
+       "pants": "#F2E6C4",
+       "hat": "#B3202A",
+       "hat_style": "tophat",
+       "hair": "#5A3A1E",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "dance",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "dec",
+     "sun": "dec",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ],
+   "badge": {
+    "label": "STOLEN EVERY D",
+    "value": "100 MIN"
+   }
+  },
+  {
+   "text": "I had eaten that bread my whole life.",
+   "delivery": "small, guilty",
+   "emph": [
+    "THATBREAD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "prop": "bread",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "I didn't shout. I took his loaf.",
+   "delivery": "quiet, decided",
+   "emph": [
+    "HISLOAF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "angry",
+      "prop": "bread",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": false,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "cond": "pale",
+       "look": {
+        "skin": "#EADCD2",
+        "shirt": "#6E6A78",
+        "pants": "#3A3A44",
+        "hair": "#E6E6E6",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And I pushed it between the gears.",
+   "delivery": "firm",
+   "emph": [
+    "BETWEENTHEGEARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stomp",
+      "expr": "squeeze",
+      "cond": "pale",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gears",
+     "sun": null,
+     "lit": false,
+     "wheat": false,
+     "jam": true
+    }
+   ]
+  },
+  {
+   "text": "The hand stopped. Right over February.",
+   "delivery": "amazed, slow",
+   "emph": [
+    "STOPPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [],
+     "spot": "far",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false,
+     "jam": false
+    },
+    {
+     "set": "clock",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "cond": "pale"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "confetti"
+     ],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false,
+     "jam": false
+    }
+   ]
+  },
+  {
+   "text": "That was nine days ago.",
+   "delivery": "deadpan",
+   "emph": [
+    "NINEDAYS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": true,
+     "jam": false
+    }
+   ],
+   "badge": {
+    "label": "DAYS OF SUN",
+    "value": "9"
+   }
+  },
+  {
+   "text": "We have wheat now. I am slightly less pale.",
+   "delivery": "deadpan, pleased",
+   "emph": [
+    "WHEAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "grin",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": true,
+     "jam": false,
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "happy",
+       "look": {
+        "skin": "#B9743F",
+        "shirt": "#FFC93B",
+        "pants": "#3E7C4A",
+        "hair": "#2B1B12",
+        "hat_style": "hair",
+        "hair_style": "ponytail",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "December sent forty loaves to get the sun back.",
+   "delivery": "amused, savoring",
+   "emph": [
+    "FORTYLOAVES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "day",
+     "hero": {
+      "action": "bow",
+      "expr": "sad",
+      "prop": "bread",
+      "prop_n": 6,
+      "wealth": 1,
+      "look": {
+       "skin": "#F0B98A",
+       "shirt": "#B3202A",
+       "pants": "#F2E6C4",
+       "hat": "#B3202A",
+       "hat_style": "tophat",
+       "hair": "#5A3A1E",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": true,
+     "jam": false,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "smug",
+       "narrator": true
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "LOAVES",
+    "value": "40"
+   }
+  },
+  {
+   "text": "We are thinking about it.",
+   "delivery": "flat, last beat",
+   "emph": [
+    "THINKING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "clock",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "smug",
+      "prop": "bread",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#7A6FB0",
+       "pants": "#2F3440",
+       "hat": "#D9D2C5",
+       "hat_style": "beanie",
+       "hair": "#3B2A20",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": true,
+     "jam": false
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-16-1",
+ "theme": "the sun is a lamp on a giant clock hand; your birth month is your street; February gets 20 minutes",
+ "model": "claude-script",
+ "layout": "full",
+ "tease": false
+}

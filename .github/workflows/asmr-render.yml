@@ -1,0 +1,35 @@
+name: asmr-render
+# Renders the ASMR experiment named in experiments/asmr_current.txt (experiments/<name>/scene.py) in 20 parallel shards.
+# Runs on push to the experiment branch when the commit message contains [render]; frames come back as artifacts.
+on:
+  push:
+    branches: [claude/project-thread-lmq5nx]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with: {blender: "true"}
+      - name: Render
+        run: |
+          export EXP=$(cat experiments/asmr_current.txt)
+          N=$(python3 -c "import sys; import os,sys; sys.path.insert(0,'experiments/'+os.environ['EXP']); import timeline; print(timeline.FRAMES)")
+          per=$(( (N + 19) / 20 )); lo=$(( ${{ matrix.shard }} * per + 1 )); hi=$(( lo + per - 1 )); [ $hi -gt $N ] && hi=$N
+          echo "frames $lo-$hi of $N"
+          python experiments/$EXP/scene.py out --frames $lo-$hi --res 720 --samples 10 2>&1 | grep -E "^frame|Error|error" | tail -200
+          ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asmr-${{ matrix.shard }}
+          path: out
+          retention-days: 3

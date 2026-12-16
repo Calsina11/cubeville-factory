@@ -1,5 +1,5 @@
 {
- "status": "ask",
+ "status": "scheduled",
  "duration": 72.5,
  "layout": "split",
  "runner_style": "caught",
@@ -7,8 +7,8 @@
  "run_id": "49729935951",
  "idx": "2yt",
  "story_id": "2026-12-16-2",
- "title": "In this town, my twin is worth 1,000,000. I'm worth ??? 💰",
- "description": "Everybody in this town is born with a number over their head. My twin got one million. I got three question marks. Then, at midnight on my eighteenth birthday, it finally showed.\n\nWhat happens to a MINUS in this town? 👇\n\n#shorts #inthistown #roblox #robloxstory #plottwist #twins #mystery #animation #storytime #funny #cartoon #viral #fyp",
+ "title": "In this town, my twin is worth 1,000,000. I'm worth ??? \ud83d\udcb0",
+ "description": "Everybody in this town is born with a number over their head. My twin got one million. I got three question marks. Then, at midnight on my eighteenth birthday, it finally showed.\n\nWhat happens to a MINUS in this town? \ud83d\udc47\n\n#shorts #inthistown #roblox #robloxstory #plottwist #twins #mystery #animation #storytime #funny #cartoon #viral #fyp",
  "tags": [
   "roblox story",
   "in this town",
@@ -40,8 +40,8 @@
   "#viral",
   "#fyp"
  ],
- "first_comment": "Would you rather be worth ZERO or ??? 👇",
- "share_line": "Send this to your twin (or the friend who acts like one) 👯",
+ "first_comment": "Would you rather be worth ZERO or ??? \ud83d\udc47",
+ "share_line": "Send this to your twin (or the friend who acts like one) \ud83d\udc6f",
  "structure": "mystery",
  "mood": "tense",
  "rule": "everybody is born with a number over their head: what they are worth; the narrator has three question marks until he turns eighteen",
@@ -169,11 +169,22 @@
   "logo": false
  },
  "part": 1,
- "caption": "🎬 <b>In this town, my twin is worth 1,000,000. I'm worth ??? 💰</b>\n📺 Para el canal NUEVO de YouTube (en Instagram ya está programado)\n⏱ 72.5 · #2",
+ "caption": "\ud83c\udfac <b>In this town, my twin is worth 1,000,000. I'm worth ??? \ud83d\udcb0</b>\n\ud83d\udcfa Para el canal NUEVO de YouTube (en Instagram ya est\u00e1 programado)\n\u23f1 72.5 \u00b7 #2",
  "created": "2026-12-16T07:37:19Z",
- "old_title": "In This Town, Your Worth Floats Over Your Head… 💰",
+ "old_title": "In This Town, Your Worth Floats Over Your Head\u2026 \ud83d\udcb0",
  "only": [
   "youtube"
  ],
- "src_idx": "2"
+ "src_idx": "2",
+ "message_id": 37,
+ "scheduled": "2026-12-16T10:30:00",
+ "platforms": [
+  "youtube"
+ ],
+ "upload_response": {
+  "request_id": "cubeville-49729935951-2yt-youtube",
+  "job_id": "1bd3dd22811b4015a5c8185e2550e4be",
+  "post_id": null,
+  "success": true
+ }
 }

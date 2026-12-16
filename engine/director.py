@@ -235,7 +235,8 @@ def render_settings(sc, preview=False):
     if env("CV_FASTGI", "REPLACE") != "0":   # after the first bounce, ambient occlusion replaces full GI: ~2x faster, same toy look
         sc.cycles.use_fast_gi = True; sc.cycles.fast_gi_method = env("CV_FASTGI", "REPLACE"); sc.cycles.ao_bounces_render = 1
         if sc.world: sc.world.light_settings.distance = 8.0; sc.world.light_settings.ao_factor = float(env("CV_AO", 1.0))
-    sc.cycles.transparent_max_bounces = 6; sc.cycles.transmission_bounces = 0; sc.cycles.volume_bounces = 0
+    sc.cycles.transparent_max_bounces = max(6, int(sc.get("cv_transp", 6)));   # fog cards (set_bridge) ask for more
+    sc.cycles.transmission_bounces = 0; sc.cycles.volume_bounces = 0
     sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
     sc.cycles.sample_clamp_indirect = 3.0; sc.cycles.sample_clamp_direct = 12.0
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -270,7 +271,7 @@ def build_shot(spec):
     B = Batch()
     before = set(bpy.data.objects)
     set_seed = spec.get("set_seed", seed)
-    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot")))
+    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot"), fog=spec.get("fog")))
     if spec.get("mirror", wants_mirror(set_name, set_seed)):       # half of the layouts left<->right (variety between stories)
         mirror_set(B, A, [o for o in bpy.data.objects if o not in before])
     B.flush(set_name)
@@ -505,6 +506,7 @@ def build_shot(spec):
     if "giant" in (spec.get("fx") or []) and spec.get("set") not in INDOOR and kind not in ("wide", "low", "full", "crowd"): kind = "wide"      # the giant only fits in an open frame
     if seated and kind == "low": kind = "dutch"      # a seated hero has a desk/table (laptop, cups) in front: from the floor the lens only sees its underside
     if kind == "high" and spec.get("set") in INDOOR: kind = "full"      # no room above the heads under a ceiling      # the line is about these characters: keep them on screen
+    if A.get("force_kind"): kind = A["force_kind"]      # set_bridge "far": the establishing shot is always the wide one
     cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, group=group, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))

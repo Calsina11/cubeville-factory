@@ -12,7 +12,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill", "bridge"]
 MIN_WORDS, MAX_WORDS = 262, 345      # ~64 s .. ~84 s: measured 0.243 s per word (ci 49657664809: 334 words = 81.2 s) at ~4.1 words/s (tight pauses since 15-dic)
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
@@ -276,7 +276,7 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
         stext = stext.replace("has a {level_topic}", ("has an " if topic[0] in "aeiouAEIOU" else "has a ") + topic).replace("{level_topic}", topic)
         theme = f"{topic} level"
     prompt = PROMPT.format(structure_name=sname, structure=stext, names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
-                                               "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(SETS), times=", ".join(TIMES),
+                                               "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(x for x in SETS if x != "bridge"), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
     if sname == "world":      # the longest we allow: Bernat's golden rule is 61-85 s for every video
@@ -473,6 +473,10 @@ def sanitize(st):
             if set_ == "hill":      # the plinko mountain: where on it this shot happens
                 sp = str(s.get("spot") or "foot").lower(); shot["spot"] = sp if sp in ("foot", "far", "top", "slope", "hay", "chair", "rocks", "wall") else "foot"
                 if shot["spot"] in ("far", "top", "slope", "wall", "rocks"): shot["crowd"] = dict(crowd, count=0)
+            if set_ == "bridge":    # the fog bridge: where on it, and whether the fog is up (default) or has fallen
+                sp = str(s.get("spot") or "gate").lower(); shot["spot"] = sp if sp in ("gate", "far", "plank", "booth", "roof", "other") else "gate"
+                shot["fog"] = s.get("fog") is not False
+                if shot["spot"] in ("far", "plank", "roof"): shot["crowd"] = dict(crowd, count=0)
             if set_ == "tower" and s.get("climb"):      # somebody hangs on the facade beside the window of that floor
                 try: shot["climb"] = max(1, min(8, int(s["climb"]))); shot["crowd"] = dict(crowd, count=0)
                 except (TypeError, ValueError): pass

@@ -993,6 +993,207 @@ def set_hill(sc, B, time="day", seed=0, opts=None):
     return dict(hero=(0, 0, 0.1), zone=[(-13, 13, 1.0, 6.5, 0.1)], lanes=[(0, 5, 0, -5)], wide=wide, ambient=_amb(time), spin=spin)
 
 
+# ---------------------------------------------------------------- the fog bridge (guion fog_bridge.json, guionista 16-dic)
+def _fog_mat(time, side=None):
+    """Cheap fog card (hemeroteca 16-dic, 'fog cards'): emission + transparency, alpha from 3D noise in world space x a vertical
+    fade, so stacked cards read as one fog bank. No volume shader, no light sampling (emission only)."""
+    import bpy
+    from build import _mats, _new_mat, hexcol
+    key = f"fogcard:{time}:{side}"
+    if key in _mats: return _mats[key]
+    col, strength, a = {"day": ("#EEF2F6", 1.05, 0.5), "sunset": ("#F4D6C4", 0.95, 0.5), "night": ("#5A6480", 0.55, 0.42)}.get(time, ("#EEF2F6", 1.0, 0.5))
+    m, nt, b = _new_mat(key)
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL": nt.nodes.remove(n)
+    out = [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"][0]
+    geo = nt.nodes.new("ShaderNodeNewGeometry"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(geo.outputs["Position"], sep.inputs[0])
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 0.045; nz.inputs["Detail"].default_value = 3.0
+    nt.links.new(geo.outputs["Position"], nz.inputs["Vector"])
+    rmp = nt.nodes.new("ShaderNodeMapRange"); rmp.inputs["From Min"].default_value = 0.3; rmp.inputs["From Max"].default_value = 0.7
+    rmp.inputs["To Min"].default_value = 0.35; rmp.inputs["To Max"].default_value = 1.0; nt.links.new(nz.outputs[0], rmp.inputs["Value"])
+    vz = nt.nodes.new("ShaderNodeMapRange"); vz.inputs["From Min"].default_value = 15.0; vz.inputs["From Max"].default_value = 6.0      # thins out above the booth
+    nt.links.new(sep.outputs["Z"], vz.inputs["Value"])
+    m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; nt.links.new(rmp.outputs[0], m1.inputs[0]); nt.links.new(vz.outputs[0], m1.inputs[1])
+    if side:      # (world axis, centre, half length): the bank thins out softly towards its two ends, no hard card edge
+        ax, c0, half = side
+        d = nt.nodes.new("ShaderNodeMath"); d.operation = "SUBTRACT"; nt.links.new(sep.outputs[ax.upper()], d.inputs[0]); d.inputs[1].default_value = c0
+        ab = nt.nodes.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"; nt.links.new(d.outputs[0], ab.inputs[0])
+        sf = nt.nodes.new("ShaderNodeMapRange"); sf.interpolation_type = "SMOOTHSTEP"; sf.inputs["From Min"].default_value = half
+        sf.inputs["From Max"].default_value = half * 0.1; nt.links.new(ab.outputs[0], sf.inputs["Value"])
+        m1b = nt.nodes.new("ShaderNodeMath"); m1b.operation = "MULTIPLY"; nt.links.new(m1.outputs[0], m1b.inputs[0]); nt.links.new(sf.outputs[0], m1b.inputs[1]); m1 = m1b
+    m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; m2.inputs[1].default_value = a; nt.links.new(m1.outputs[0], m2.inputs[0])
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = hexcol(col); em.inputs["Strength"].default_value = strength
+    mix = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(m2.outputs[0], mix.inputs[0]); nt.links.new(tr.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    try: m.cycles.emission_sampling = 'NONE'
+    except Exception: pass
+    try: m.surface_render_method = 'BLENDED'
+    except Exception: pass
+    m.diffuse_color = hexcol(col, 0.5)
+    _mats[key] = m
+    return m
+
+
+BR_PL, BR_N, BR_Y0, BR_W = 1.2, 100, 2.0, 6.0          # plank depth, planks, cliff edge of town A, deck width
+
+
+def _plank_y(n):                                        # centre of plank n (1..100)
+    return BR_Y0 + (n - 0.5) * BR_PL
+
+
+def _sign_text(B, body, loc, size, color, face=-1, emit=0.25):
+    """Real letters (Lilita One) on a board. face -1 = readable from -Y, +1 = from +Y. Placed through the Batch transform."""
+    import bpy, fx as FX
+    from mathutils import Matrix, Euler
+    o = FX._text(body, size, color, emit=emit)
+    o.data.align_y = 'CENTER'
+    M = B.stack[-1] @ Matrix.Translation(loc) @ Matrix.Rotation(0.0 if face < 0 else math.pi, 4, 'Z') @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4()
+    o.matrix_world = M
+    return o
+
+
+def _bridge_town(B, rnd, e, dirn, mx, night, time):
+    """One end of the bridge. e = cliff edge (y), dirn = -1 town A (towards -Y) / +1 town B, mx mirrors left-right, so B is
+    A reflected through the bridge: from inside either town everything is in the same place (the point of the story)."""
+    stone = tex_mat("bricks", "#B9B2A3", "#A8A092", scale=0.7, axis="y"); grey_roof = "#7F858F"
+    ay = e + dirn * 1.0                                   # the stone arch at the head of the bridge
+    for sx in (-1, 1): B.box((1.5, 1.5, 7.6), (sx * 4.4, ay, 3.8), stone, 0.06, tag="arch")
+    B.box((10.6, 1.7, 1.6), (0, ay, 8.4), stone, 0.08, solid=False)
+    B.box((9.2, 0.35, 2.2), (0, ay + dirn * 0.95, 8.4), "#F2E3C2", 0.05, solid=False)       # the board on the town side of the arch
+    B.box((9.5, 0.3, 2.45), (0, ay + dirn * 0.85, 8.4), WOOD_D, 0.05, solid=False)
+    _sign_text(B, "1 PLANK = 1 COIN", (0, ay + dirn * 1.16, 8.4), 1.15, "#3A2A1E", face=dirn)
+    for sx in (-1, 1):                                    # lanterns on the arch
+        B.box((0.6, 0.6, 0.8), (sx * 4.4, ay + dirn * 0.9, 6.4), mat("#FFE28A", emit=6 if night else 1.0), 0.05, solid=False)
+        if night: K.point((sx * 4.4, ay + dirn * 2.0, 6.4), "#FFD08A", 600, 0.5)
+    # the quarry: a heap of grey stones and a few cut blocks
+    qx, qy = -11.0 * mx, e + dirn * 9.0
+    for k in range(14):
+        K.rock(B, (qx + rnd.uniform(-3.2, 3.2), qy + rnd.uniform(-2.4, 2.4), (k // 5) * 0.55), s=rnd.uniform(1.0, 1.9), color=("#8C8F96", "#9A9DA4", "#7E8189")[k % 3])
+    for k in range(4): B.box((1.2, 1.2, 1.2), (qx + mx * (4.6 + (k % 2) * 1.3), qy + dirn * (-1.0 + (k // 2) * 1.4), 0.6 + (0 if k < 3 else 1.2)), "#A4A7AE", 0.08, tag="rock")
+    # houses: a U around the plaza, all with grey roofs
+    rows = [(x, e + dirn * 7.5) for x in (-34, -23, 23, 34)] + [(x, e + dirn * 19.0) for x in (-30, 30)] + [(x, e + dirn * 40.0) for x in (-26, -13, 0, 13, 26)]
+    walls = ("#E8DCC6", "#D9CDB8", "#E4D6BC", "#CFC4B0")
+    for k, (x, y) in enumerate(rows):
+        K.house(B, (x * mx, y, 0), w=5.5, d=5, h=4.6, wall=walls[k % 4], roof=grey_roof, rz=0.0 if dirn < 0 else math.pi, night=night, rnd=random.Random(k * 13 + 5), s=1.9)
+    for sx in (-1, 1): K.lamp_post(B, (sx * 7.2, ay + dirn * 3.0, 0), night=night)
+    for k in range(6): K.tree(B, (mx * rnd.choice((-1, 1)) * rnd.uniform(44, 60), e + dirn * rnd.uniform(5, 45), 0), s=1.6, rnd=rnd)
+
+
+def set_bridge(sc, B, time="day", seed=0, opts=None):
+    """The fog bridge: a canyon, a rope bridge of 100 numbered planks, the keeper's booth at plank 50 with two windows and a
+    chimney, and at each end the same stone town ('1 PLANK = 1 COIN'). opts['fog'] (default True) hides the middle of the bridge
+    in a bank of fog cards; without fog the chimney wears a stone and both towns see each other.
+    opts['spot']: 'gate' (default: plaza of town A, the arch and the bridge into the fog behind) | 'far' (the whole canyon from
+    the side, NOBODY on screen) | 'plank' (on the bridge at plank 44, numbers legible, fog all around) | 'booth' (in front of
+    window A of the booth) | 'roof' (on top of the booth by the chimney) | 'other' (plaza of town B, looking into the town)."""
+    import bpy
+    rnd = random.Random(seed); night = time == "night"; o = opts or {}
+    spot = o.get("spot") or "gate"; fog = o.get("fog") is not False
+    K.outdoor_light(sc, time)
+    Y1 = BR_Y0 + BR_N * BR_PL; BY = _plank_y(50); DEPTH = 46.0
+    far = spot == "far"
+    with B.at((0, 0, 0), rz=(-math.pi / 2 if far else 0.0)):          # 'far': the whole canyon turned side-on to the lens (it looks +Y): the bridge runs x=2..122
+        rock = tex_mat("noise", "#9C8F7E", "#86796A", scale=2.0); grass = tex_mat("noise", "#83C46E", "#72B460", scale=6)
+        for (ya, yb) in ((-420.0, BR_Y0), (Y1, Y1 + 420.0)):           # the two cliffs: rock body, grass on top
+            B.box((900, yb - ya, DEPTH), (0, (ya + yb) / 2, -DEPTH / 2 - 0.02), rock, 0, solid=False)
+            B.box((900, yb - ya - 0.6, 0.3), ((0), (ya + yb) / 2 + (0.3 if ya < 0 else -0.3) * 0, -0.13), grass, 0, solid=False)
+            for k in range(40):                                        # ledges and boulders on the cliff face
+                cy = BR_Y0 if ya < 0 else Y1; sgn = -1 if ya < 0 else 1
+                B.box((rnd.uniform(4, 12), rnd.uniform(1, 3), rnd.uniform(1.5, 5)), (rnd.uniform(-160, 160), cy + sgn * rnd.uniform(-0.6, 0.8), -rnd.uniform(3, DEPTH - 4)),
+                      mat(shade("#8F8272", rnd.uniform(0.8, 1.05)), rough=0.95), 0.2, solid=False)
+        B.box((900, Y1 - BR_Y0 + 2, 2), (0, (BR_Y0 + Y1) / 2, -DEPTH - 1), tex_mat("noise", "#6E6458", "#5F564B", scale=3), 0, solid=False)
+        B.box((900, 9, 0.3), (0, (BR_Y0 + Y1) / 2 + 12, -DEPTH + 0.2), mat("#4F8FC0", rough=0.2), 0, solid=False)      # the river far below
+        for k in range(30): K.rock(B, (rnd.uniform(-150, 150), rnd.uniform(BR_Y0 + 6, Y1 - 6), -DEPTH), s=rnd.uniform(3, 7), color="#7A6F62")
+        # ---- the deck: 100 planks, two stringers, posts every 5 planks, two rope rails
+        wood = ("#B9864E", "#A9773F", "#C29158", "#9F6E3A")
+        for n in range(1, BR_N + 1):
+            B.box((BR_W, BR_PL - 0.1, 0.24), (0, _plank_y(n), -0.14), wood[(n * 7) % 4], 0.03, rz=rnd.uniform(-0.012, 0.012), solid=False)
+        for sx in (-1, 1):
+            B.box((0.45, Y1 - BR_Y0 + 2, 0.55), (sx * (BR_W / 2 - 0.4), (BR_Y0 + Y1) / 2, -0.55), WOOD_D, 0.03, solid=False)
+            for n in range(0, BR_N + 1, 5):
+                if 45 < n < 56: continue                               # the platform round the booth has its own rail
+                B.box((0.28, 0.28, 2.3), (sx * (BR_W / 2 - 0.15), BR_Y0 + n * BR_PL, 1.0), WOOD_D, 0.03, tag="rail")
+            for z in (1.1, 2.05):
+                B.box((0.1, Y1 - BR_Y0, 0.1), (sx * (BR_W / 2 - 0.15), (BR_Y0 + Y1) / 2, z), "#D8C9A3", 0, solid=False)
+        # painted numbers, readable from the A side: every tenth plank and every plank from 40 to 60
+        with_n = sorted(set(range(10, 101, 10)) | set(range(40, 61)))
+        for n in with_n:
+            ds = str(n); dh = 0.78; dw = 0.55; x0 = -BR_W / 2 + 1.0
+            for i, ch in enumerate(ds):
+                with B.at((x0 + i * dw, _plank_y(n) - 0.02, 0.0), rot=(-math.pi / 2, 0, 0)):
+                    K.digit7(B, int(ch), (0, 0, 0), h=dh, color="#F4F1E8", t=0.1)
+        # ---- the platform and the keeper's booth at plank 50
+        P0, P1 = _plank_y(46) - BR_PL / 2, _plank_y(55) + BR_PL / 2
+        for sx in (-1, 1):
+            B.box((5.2, P1 - P0, 0.26), (sx * (BR_W / 2 + 2.6), (P0 + P1) / 2, -0.15), "#A9773F", 0.03, solid=False)
+            for y in (P0 + 0.2, (P0 + P1) / 2, P1 - 0.2): B.box((0.3, 0.3, 2.3), (sx * (BR_W / 2 + 5.0), y, 1.0), WOOD_D, 0.03, tag="rail")
+            B.box((0.1, P1 - P0, 0.1), (sx * (BR_W / 2 + 5.0), (P0 + P1) / 2, 2.05), "#D8C9A3", 0, solid=False)
+        bw, bd, bh = 4.6, 4.0, 4.8; wallc = tex_mat("planks", "#5E4632", "#523C2A", scale=0.8, axis="y")
+        for sy in (-1, 1):                                             # front (A) and back (B) walls, each with a window and a counter
+            y = BY + sy * (bd / 2 - 0.15)
+            B.box((bw, 0.3, 2.0), (0, y, 1.0), wallc, 0.03, tag="booth"); B.box((bw, 0.3, 1.2), (0, y, bh - 0.6), wallc, 0.03, tag="booth")
+            for sx in (-1, 1): B.box((0.9, 0.3, 1.6), (sx * (bw / 2 - 0.45), y, 2.8), wallc, 0.03, tag="booth")
+            B.box((3.0, 0.9, 0.14), (0, y + sy * 0.3, 2.05), "#C29158", 0.03, solid=False)                  # the counter
+            B.cyl(0.32, 0.5, (0.85, y + sy * 0.35, 2.37), mat("#FFC93B", rough=0.3, metal=0.8), n=14, solid=False)      # the money box
+            B.box((0.3, 0.05, 0.06), (0.85, y + sy * 0.35, 2.63), "#3A2A1E", 0, solid=False)
+            B.box((2.9, 0.4, 0.25), (0, y + sy * 0.25, 3.72), "#3B6E4F", 0.03, solid=False)                  # window header
+        for sx in (-1, 1): B.box((0.3, bd, bh), (sx * (bw / 2 - 0.15), BY, bh / 2), wallc, 0.03, tag="booth")
+        B.box((bw + 0.8, bd + 0.8, 0.36), (0, BY, bh + 0.18), "#3B6E4F", 0.05, tag="roof")
+        B.block(-bw / 2, bw / 2, BY - bd / 2, BY + bd / 2, 0, bh, tag="booth")
+        sack = mat("#B08A5A", rough=0.9)
+        for sx in (-1, 1):                                             # shelves full of the coin bags he never delivered
+            for z in (1.0, 2.1, 3.2):
+                B.box((0.5, bd - 0.8, 0.08), (sx * (bw / 2 - 0.55), BY, z), WOOD_D, 0, solid=False)
+                for k in range(5):
+                    yy = BY - bd / 2 + 0.75 + k * 0.62
+                    B.sphere(0.24, (sx * (bw / 2 - 0.55), yy, z + 0.26), sack, scale=(1, 1, 1.15), n=8, solid=False)
+                    B.cyl(0.07, 0.12, (sx * (bw / 2 - 0.55), yy, z + 0.55), "#6B4A2B", n=6, solid=False)
+        cx, cy = 1.25, BY + 0.7                                        # the chimney the fog comes out of
+        B.box((0.95, 0.95, 2.1), (cx, cy, bh + 1.2), tex_mat("bricks", "#9A5A43", "#87503B", scale=0.5, axis="y"), 0.04, tag="chimney")
+        B.box((1.15, 1.15, 0.25), (cx, cy, bh + 2.3), "#6E4031", 0.03, solid=False)
+        if fog:
+            fm = _fog_mat(time)
+            for k in range(6): B.sphere(0.55 + k * 0.32, (cx + 0.15 * k, cy + 0.1 * k, bh + 2.9 + k * 0.85), fm, n=10, solid=False)
+        else:
+            K.rock(B, (cx - 0.3, cy, bh + 2.42), s=0.75, color="#8C8F96")
+        # ---- both towns
+        _bridge_town(B, rnd, BR_Y0, -1, 1, night, time)
+        _bridge_town(B, rnd, Y1, 1, -1, night, time)
+        # ---- the fog bank: vertical cards across the canyon from plank ~30 to ~70 (and a pocket of clear air around the hero)
+        if fog:
+            fm = _fog_mat(time)
+            hy = {"plank": _plank_y(44), "booth": BY - bd / 2 - 2.6, "roof": BY}.get(spot)
+            if far:                                                   # seen from the side: the cards face the lens (local -X)
+                fs = _fog_mat(time, side=("x", (_plank_y(30) + _plank_y(70)) / 2, (_plank_y(70) - _plank_y(30)) / 2 + 8))
+                for k in range(4): B.box((0.02, _plank_y(70) - _plank_y(30) + 16, 62), (-24 + k * 16.0, (_plank_y(30) + _plank_y(70)) / 2, -16), fs, 0, solid=False)
+            for k in range(0 if far else 9):
+                y = _plank_y(30) + k * (_plank_y(70) - _plank_y(30)) / 8
+                if hy is not None and hy - 13.0 < y < hy + 3.5: continue
+                B.box((150, 0.02, 64), (0, y, -32 + 15), fm, 0, solid=False)
+            if hy is not None:                                       # inside the fog: thin cards hug the clear pocket left and right
+                for sx in (-1, 1): B.box((0.02, 22, 30), (sx * 10.5, hy - 4, 3), fm, 0, solid=False)
+            sc["cv_transp"] = 22                                    # every card is a thin box = 2 transparent hits; read by render_settings
+    _sky_dressing(B, rnd, time, hills=False, n_clouds=10); K.mountains(B, rnd, y=340, n=8, color="#8FA3C4")
+    amb = _amb(time)
+    if far:      # rotated world: the bridge runs along -X from x=-2 to x=-122; the lens sits far in front of its middle
+        mid = (BR_Y0 + Y1) / 2
+        return dict(hero=(mid, -72.0, 12.0), zone=[], lanes=[], wide=(mid, 0, -4.0), ambient=amb, hide_hero=True, climb=True, force_kind="wide")
+    if spot == "plank":
+        return dict(hero=(0.4, _plank_y(44), 0.1), zone=[], lanes=[], wide=(0, _plank_y(60), 2.0), ambient=amb, narrow=True)
+    if spot == "booth":
+        return dict(hero=(0, BY - bd / 2 - 2.6, 0.1), zone=[(-7.6, -3.4, BY - bd / 2 - 3.6, BY - bd / 2 - 0.8, 0.1), (3.4, 7.6, BY - bd / 2 - 3.6, BY - bd / 2 - 0.8, 0.1)],
+                    lanes=[(0, _plank_y(40), 0, BY - bd / 2 - 2.6)], wide=(0, BY, 3.0), ambient=amb)
+    if spot == "roof":
+        return dict(hero=(-0.7, BY - 0.5, bh + 0.38), zone=[], lanes=[], wide=(0, BY + 20, 3.0), ambient=amb, climb=True)
+    if spot == "other":
+        hy = Y1 + 24.0
+        return dict(hero=(0, hy, 0.1), zone=[(-12, 12, hy + 2.5, hy + 7.5, 0.1)], lanes=[(0, hy - 12, 0, hy)], wide=(0, Y1 + 40, 3.0), ambient=amb)
+    hy = BR_Y0 - 9.0
+    return dict(hero=(0, hy, 0.1), zone=[(-10, -2.4, hy + 2.0, BR_Y0 - 2.2, 0.1), (2.4, 10, hy + 2.0, BR_Y0 - 2.2, 0.1)],
+                lanes=[(0, hy - 10, 0, hy)], wide=(0, _plank_y(40), 3.0), ambient=amb)
+
+
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width
     1: ("#FFF6DC", "#F5EFE2", "#E9E0CF", 1.15, 11.0), 2: ("#F1E6FF", "#EFE7DA", "#E2D8C8", 1.1, 8.0), 3: ("#DDEEFA", "#D9B98C", "#CBA878", 1.0, 6.0),
     4: ("#E3F2DA", "#C9A27A", "#B98F66", 0.95, 4.5), 5: ("#EADCC0", "#B98B5E", "#AC7F53", 0.85, 3.4), 6: ("#CFC2A6", "#A68762", "#987A56", 0.7, 2.6),
@@ -1141,14 +1342,14 @@ def set_hospital(sc, B, time="indoor", seed=0, opts=None):
 
 SETS = {
     "hospital": set_hospital,
-    "tower": set_tower, "floor": set_floor, "hill": set_hill,
+    "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill")
+OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge")
 
 
 # ---------------------------------------------------------------- mirrored layouts

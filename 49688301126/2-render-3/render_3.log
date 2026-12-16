@@ -1,0 +1,12 @@
+[render] shard 3/6: 6 shots, 290 frames on INTEL(R) XEON(R) PLATINUM 8573C x4
+[render] s005 hospital/closeup 56f in 252s
+[render] s018 kitchen/medium 39f in 169s
+[render] s023 bedroom/high 50f in 310s
+[render] s024 bedroom/medium 46f in 296s
+[render] s026 stage/medium 59f in 421s
+[render] s030 stage/medium 40f in 283s
+[render] shard 3/6: 5.97 s/frame
+
+real	28m50.867s
+user	113m5.763s
+sys	0m22.173s

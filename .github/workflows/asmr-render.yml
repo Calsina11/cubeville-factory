@@ -1,5 +1,5 @@
 name: asmr-render
-# Renders the experimental "1000°C ball vs ice" video (experiments/asmr_ball) in 20 parallel shards.
+# Renders the ASMR experiment named in experiments/asmr_current.txt (experiments/<name>/scene.py) in 20 parallel shards.
 # Runs on push to the experiment branch when the commit message contains [render]; frames come back as artifacts.
 on:
   push:
@@ -22,10 +22,11 @@ jobs:
         with: {blender: "true"}
       - name: Render
         run: |
-          N=$(python3 -c "import sys; sys.path.insert(0,'experiments/asmr_ball'); import timeline; print(timeline.FRAMES)")
+          export EXP=$(cat experiments/asmr_current.txt)
+          N=$(python3 -c "import sys; import os,sys; sys.path.insert(0,'experiments/'+os.environ['EXP']); import timeline; print(timeline.FRAMES)")
           per=$(( (N + 19) / 20 )); lo=$(( ${{ matrix.shard }} * per + 1 )); hi=$(( lo + per - 1 )); [ $hi -gt $N ] && hi=$N
           echo "frames $lo-$hi of $N"
-          python experiments/asmr_ball/scene.py out --frames $lo-$hi --res 720 --samples 10 2>&1 | grep -E "^frame|Error|error" | tail -200
+          python experiments/$EXP/scene.py out --frames $lo-$hi --res 720 --samples 10 2>&1 | grep -E "^frame|Error|error" | tail -200
           ls out | wc -l
       - uses: actions/upload-artifact@v4
         with:

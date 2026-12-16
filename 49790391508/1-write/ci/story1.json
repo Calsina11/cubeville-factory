@@ -1,0 +1,2158 @@
+{
+ "exact": true,
+ "force_layout": "full",
+ "structure": "mystery",
+ "needs_set": "bridge",
+ "rule": "a 100-plank bridge over a canyon of fog; one coin per plank, one coin is a day of carrying stones; nobody has ever crossed twice; the keeper's booth sits at plank 50 and has two windows",
+ "names": [
+  "Tam",
+  "Odo",
+  "Mr. Fen"
+ ],
+ "headline": "100 PLANKS",
+ "youtube_title": "In This Town, Nobody Crosses The Bridge Twice\u2026 \ud83c\udf2b\ufe0f",
+ "description": "One hundred planks. One coin per plank. One coin is a whole day of carrying stones. Everybody who saves it crosses into the fog, and nobody ever comes back. Odo and Tam saved for 140 days to find out why.\n\n#shorts #inthistown #roblox #robloxstory #plottwist #mystery #storytime #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#plottwist",
+  "#mystery",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Would YOU pay 100 coins to see the other side? YES or NO \ud83d\udc47",
+ "share_line": "Send this to the friend who would wait at the gate for you \ud83d\udd26",
+ "tags": [
+  "roblox",
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "in this town",
+  "animated story",
+  "shorts",
+  "roblox animation",
+  "roblox shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#8D5A3B",
+  "shirt": "#E2B23A",
+  "pants": "#4A3728",
+  "hat": "#B5452F",
+  "hat_style": "cap",
+  "hair": "#1E1410",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#8D5A3B",
+    "shirt": "#E2B23A",
+    "pants": "#4A3728",
+    "hat": "#B5452F",
+    "hat_style": "cap",
+    "hair": "#1E1410",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "tam": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#4FB6A8",
+    "pants": "#5B4636",
+    "hair": "#C4572A",
+    "hat_style": "hair",
+    "hair_style": "spiky",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "dad": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#2F6B4F",
+    "pants": "#6B5A45",
+    "hair": "#C4572A",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "fen": {
+   "kind": "elder",
+   "look": {
+    "skin": "#E8D5C0",
+    "shirt": "#2A2A35",
+    "pants": "#2A2A35",
+    "hat": "#2A2A35",
+    "hat_style": "tophat",
+    "hair": "#D9D9D9",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "kid2": {
+   "kind": "kid",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#9A8F80",
+    "pants": "#5E574E",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, there is a bridge nobody has ever crossed twice.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "TWICE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far",
+     "fog": true
+    },
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "One hundred planks. One coin per plank.",
+   "delivery": "counting, flat",
+   "emph": [
+    "ONECOIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "prop": "money",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ],
+   "badge": {
+    "label": "PLANKS",
+    "value": "100"
+   }
+  },
+  {
+   "text": "They say the other side is rich.",
+   "delivery": "dreamy",
+   "emph": [
+    "RICH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "point",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [
+      "sparkles"
+     ],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Nobody knows. The middle is always fog.",
+   "delivery": "lower",
+   "emph": [
+    "FOG"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [],
+     "spot": "far",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "The keeper, Mr. Fen, sits at plank fifty.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "PLANKFIFTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug",
+      "prop": "money",
+      "prop_n": 3,
+      "look": {
+       "skin": "#E8D5C0",
+       "shirt": "#2A2A35",
+       "pants": "#2A2A35",
+       "hat": "#2A2A35",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "His booth has two windows. I never asked why.",
+   "delivery": "low, a strange detail",
+   "emph": [
+    "TWOWINDOWS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "look": {
+       "skin": "#E8D5C0",
+       "shirt": "#2A2A35",
+       "pants": "#2A2A35",
+       "hat": "#2A2A35",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "orbit",
+     "fx": [
+      "question"
+     ],
+     "spot": "booth",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Me, I carry stones. One coin a day.",
+   "delivery": "tired, deadpan",
+   "emph": [
+    "ONECOIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "prop": "rock",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "gate",
+     "fog": true
+    }
+   ],
+   "badge": {
+    "label": "PER DAY",
+    "value": "1"
+   }
+  },
+  {
+   "text": "So the bridge costs one hundred days.",
+   "delivery": "doing the math",
+   "emph": [
+    "ONEHUNDREDDAYS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "sad",
+      "prop": "rock",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ],
+   "badge": {
+    "label": "DAYS",
+    "value": "100"
+   }
+  },
+  {
+   "text": "Everybody who saves it, goes. Nobody ever comes back.",
+   "delivery": "flat",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "prop": "bag"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "spot": "plank",
+     "fog": true
+    },
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "My friend Tam's dad crossed four years ago.",
+   "delivery": "quieter",
+   "emph": [
+    "FOURYEARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#2F6B4F",
+       "pants": "#6B5A45",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "spot": "plank",
+     "fog": true,
+     "with": [
+      {
+       "action": "wave",
+       "expr": "sad",
+       "look": {
+        "skin": "#F1C9A5",
+        "shirt": "#4FB6A8",
+        "pants": "#5B4636",
+        "hair": "#C4572A",
+        "hat_style": "hair",
+        "hair_style": "spiky",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He promised a coin every day. Not one ever came.",
+   "delivery": "factual, a little cold",
+   "emph": [
+    "NOTONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "prop": "bag",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#4FB6A8",
+       "pants": "#5B4636",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Tam still waits at the gate every night. With a flashlight.",
+   "delivery": "soft",
+   "emph": [
+    "FLASHLIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "prop": "flashlight",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#4FB6A8",
+       "pants": "#5B4636",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "So we made a plan. Fifty coins each. I bring him back.",
+   "delivery": "decided",
+   "emph": [
+    "FIFTY",
+    "BRINGHIMBACK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "nod",
+      "expr": "angry",
+      "prop": "money",
+      "prop_n": 2,
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true,
+     "with": [
+      {
+       "action": "nod",
+       "expr": "happy",
+       "prop": "money",
+       "look": {
+        "skin": "#F1C9A5",
+        "shirt": "#4FB6A8",
+        "pants": "#5B4636",
+        "hair": "#C4572A",
+        "hat_style": "hair",
+        "hair_style": "spiky",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "EACH",
+    "value": "50"
+   }
+  },
+  {
+   "text": "Day thirty, I dropped a stone on my foot.",
+   "delivery": "quick, embarrassed",
+   "emph": [
+    "MYFOOT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "squeeze",
+      "prop": "rock",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Day sixty, two weeks of rain. No stones.",
+   "delivery": "tired",
+   "emph": [
+    "NOSTONES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "cond": "wet",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [
+      "rain"
+     ],
+     "spot": "gate",
+     "fog": true,
+     "with": [
+      {
+       "action": "shrug",
+       "expr": "sad",
+       "look": {
+        "skin": "#F1C9A5",
+        "shirt": "#4FB6A8",
+        "pants": "#5B4636",
+        "hair": "#C4572A",
+        "hat_style": "hair",
+        "hair_style": "spiky",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Day ninety, Tam got sick. The doctor took twelve.",
+   "delivery": "flat",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "cry",
+      "expr": "sad",
+      "cond": "cold",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#4FB6A8",
+       "pants": "#5B4636",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "prop": "money",
+       "narrator": true
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "COINS",
+    "value": "-12"
+   }
+  },
+  {
+   "text": "Day one hundred and forty, we had it.",
+   "delivery": "breathless",
+   "emph": [
+    "WEHADIT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "bag",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true,
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "laugh",
+       "prop": "bag",
+       "look": {
+        "skin": "#F1C9A5",
+        "shirt": "#4FB6A8",
+        "pants": "#5B4636",
+        "hair": "#C4572A",
+        "hat_style": "hair",
+        "hair_style": "spiky",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ],
+     "interact": "highfive"
+    }
+   ],
+   "badge": {
+    "label": "COINS",
+    "value": "100"
+   }
+  },
+  {
+   "text": "Tam gave me his half. He said, don't forget me, Odo.",
+   "delivery": "quoting, small",
+   "emph": [
+    "DONTFORGET"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "bag",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#4FB6A8",
+       "pants": "#5B4636",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "prop": "bag",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mr. Fen counted my coins. Twice.",
+   "delivery": "dry",
+   "emph": [
+    "TWICE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "smug",
+      "prop": "money",
+      "prop_n": 6,
+      "look": {
+       "skin": "#E8D5C0",
+       "shirt": "#2A2A35",
+       "pants": "#2A2A35",
+       "hat": "#2A2A35",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I walked into the fog. Plank fifty-one. Fifty-two.",
+   "delivery": "slow, counting",
+   "emph": [
+    "FIFTYONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "sneak",
+      "expr": "scared",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "fog": true
+    },
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Then the fog opened.",
+   "delivery": "one breath",
+   "emph": [
+    "OPENED"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [],
+     "spot": "other",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Grey roofs. A man carrying stones. A kid at a gate.",
+   "delivery": "slow, confused",
+   "emph": [
+    "AKIDATAGATE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "other",
+     "fog": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "look": {
+        "skin": "#C68642",
+        "shirt": "#9A8F80",
+        "pants": "#5E574E",
+        "hair": "#2B1B12",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It was the same town.",
+   "delivery": "flat, cold",
+   "emph": [
+    "SAMETOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.4,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "shock",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "static",
+     "fx": [],
+     "spot": "other",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Same stones. Same one coin a day.",
+   "delivery": "hollow",
+   "emph": [
+    "SAME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "lift",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "other",
+     "fog": true
+    }
+   ],
+   "badge": {
+    "label": "PER DAY",
+    "value": "1"
+   }
+  },
+  {
+   "text": "Everybody who ever crossed was there. Saving to come home.",
+   "delivery": "low",
+   "emph": [
+    "SAVING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "think",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "other",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Tam's dad had a bag too. It was empty.",
+   "delivery": "quiet",
+   "emph": [
+    "EMPTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "prop": "bag",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#2F6B4F",
+       "pants": "#6B5A45",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "other",
+     "fog": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "shock",
+       "narrator": true
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "COINS",
+    "value": "0"
+   }
+  },
+  {
+   "text": "He said, I send Tam a coin every day. Through the keeper.",
+   "delivery": "quoting, proud and tired",
+   "emph": [
+    "EVERYDAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "happy",
+      "prop": "money",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#2F6B4F",
+       "pants": "#6B5A45",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "other",
+     "fog": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "shock",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four years. One thousand four hundred and sixty coins.",
+   "delivery": "counting, stunned",
+   "emph": [
+    "ONETHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "laugh",
+      "expr": "smug",
+      "prop": "bag",
+      "prop_n": 6,
+      "look": {
+       "skin": "#E8D5C0",
+       "shirt": "#2A2A35",
+       "pants": "#2A2A35",
+       "hat": "#2A2A35",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ],
+     "spot": "booth",
+     "fog": true
+    }
+   ],
+   "badge": {
+    "label": "COINS",
+    "value": "1,460"
+   }
+  },
+  {
+   "text": "Tam never got one.",
+   "delivery": "cold",
+   "emph": [
+    "NEVER"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "prop": "flashlight",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#4FB6A8",
+       "pants": "#5B4636",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "That is why the booth has two windows.",
+   "delivery": "slow, the big idea",
+   "emph": [
+    "TWOWINDOWS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "look": {
+       "skin": "#E8D5C0",
+       "shirt": "#2A2A35",
+       "pants": "#2A2A35",
+       "hat": "#2A2A35",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": [],
+     "spot": "booth",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "And the fog? It comes out of his chimney.",
+   "delivery": "angry whisper",
+   "emph": [
+    "CHIMNEY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "booth",
+     "fog": true,
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "look": {
+        "skin": "#F1C9A5",
+        "shirt": "#2F6B4F",
+        "pants": "#6B5A45",
+        "hair": "#C4572A",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I only know one thing. Stones.",
+   "delivery": "decided",
+   "emph": [
+    "STONES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "angry",
+      "prop": "rock",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "So I climbed up. And put one stone on his chimney.",
+   "delivery": "calm, satisfied",
+   "emph": [
+    "ONESTONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "prop": "rock",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "roof",
+     "fog": true
+    },
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stomp",
+      "expr": "smug",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [],
+     "spot": "roof",
+     "fog": true,
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "look": {
+        "skin": "#E8D5C0",
+        "shirt": "#2A2A35",
+        "pants": "#2A2A35",
+        "hat": "#2A2A35",
+        "hat_style": "tophat",
+        "hair": "#D9D9D9",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "STONES",
+    "value": "1"
+   }
+  },
+  {
+   "text": "The fog fell. Two towns looked at each other.",
+   "delivery": "amazed",
+   "emph": [
+    "TWOTOWNS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "happy",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "far",
+     "fog": false
+    },
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "The first thing Tam's dad saw was a flashlight.",
+   "delivery": "warm",
+   "emph": [
+    "FLASHLIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "sunset",
+     "hero": {
+      "action": "cry",
+      "expr": "happy",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#2F6B4F",
+       "pants": "#6B5A45",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    },
+    {
+     "set": "bridge",
+     "time": "sunset",
+     "hero": {
+      "action": "wave",
+      "expr": "laugh",
+      "prop": "flashlight",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#4FB6A8",
+       "pants": "#5B4636",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "Nobody paid that day. One keeper cannot stop two towns.",
+   "delivery": "amused",
+   "emph": [
+    "TWOTOWNS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "sunset",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "look": {
+       "skin": "#E8D5C0",
+       "shirt": "#2A2A35",
+       "pants": "#2A2A35",
+       "hat": "#2A2A35",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "He carries stones now. One coin a day.",
+   "delivery": "deadpan, delighted",
+   "emph": [
+    "ONECOIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "prop": "rock",
+      "look": {
+       "skin": "#E8D5C0",
+       "shirt": "#2A2A35",
+       "pants": "#2A2A35",
+       "hat": "#2A2A35",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "gate",
+     "fog": false
+    }
+   ],
+   "badge": {
+    "label": "PER DAY",
+    "value": "1"
+   }
+  },
+  {
+   "text": "And Tam? He crossed the bridge eleven times today.",
+   "delivery": "warm, grinning",
+   "emph": [
+    "ELEVENTIMES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "sunset",
+     "hero": {
+      "action": "run",
+      "expr": "laugh",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#4FB6A8",
+       "pants": "#5B4636",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "right",
+     "fx": [],
+     "spot": "plank",
+     "fog": false
+    },
+    {
+     "set": "bridge",
+     "time": "sunset",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#4FB6A8",
+       "pants": "#5B4636",
+       "hair": "#C4572A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "fog": false,
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "happy",
+       "look": {
+        "skin": "#F1C9A5",
+        "shirt": "#2F6B4F",
+        "pants": "#6B5A45",
+        "hair": "#C4572A",
+        "hat_style": "hair",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "CROSSINGS",
+    "value": "11"
+   }
+  },
+  {
+   "text": "He is still counting.",
+   "delivery": "soft, last beat",
+   "emph": [
+    "STILLCOUNTING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bridge",
+     "time": "sunset",
+     "hero": {
+      "action": "stare",
+      "expr": "happy",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E2B23A",
+       "pants": "#4A3728",
+       "hat": "#B5452F",
+       "hat_style": "cap",
+       "hair": "#1E1410",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "far",
+     "fog": false
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-16-1",
+ "theme": "a 100-plank bridge nobody has ever crossed twice",
+ "model": "claude-script",
+ "layout": "full",
+ "tease": false
+}

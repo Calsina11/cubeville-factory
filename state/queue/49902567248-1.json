@@ -1,0 +1,148 @@
+{
+ "status": "pending",
+ "duration": 71.2,
+ "layout": null,
+ "runner_style": null,
+ "tease": false,
+ "model": "claude-script",
+ "run_id": "49902567248",
+ "idx": "1",
+ "story_id": "2026-12-16-1",
+ "title": "In This Town, Your Floor Decides Your Pay\u2026 \ud83c\udfe2",
+ "description": "This whole town is one building. Floor 1 earns $2,000 an hour. Floor 8 earns $1. One night, floor 8 found a rope.\n\n#shorts #inthistown #roblox #robloxstory #tower #plottwist #mystery #richvspoor #creepy #animation #storytime #funny #cartoon #viral",
+ "tags": [
+  "roblox story",
+  "rich vs poor",
+  "plot twist",
+  "underdog",
+  "tower",
+  "shorts",
+  "in this town",
+  "roblox",
+  "roblox animation",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#tower",
+  "#plottwist",
+  "#mystery",
+  "#richvspoor",
+  "#creepy",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral"
+ ],
+ "first_comment": "Who wrote the note: Nan, Bo\u2026 or the last Mr. Gold? \ud83d\udc47",
+ "share_line": "Send this to the friend who would climb the rope \ud83e\udea2",
+ "structure": "mystery",
+ "mood": "tense",
+ "rule": "the whole town is one building and your floor decides your pay; the top floor is reached by a rope",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "pattern": null,
+    "logo": false,
+    "hat_style": "hair"
+   },
+   "wealth": 8
+  },
+  "gold": {
+   "kind": "person",
+   "look": {
+    "skin": "#F6C27E",
+    "shirt": "#FFFFFF",
+    "pants": "#F2E6C4",
+    "hat": "#FFC93B",
+    "hat_style": "tophat",
+    "hair": "#D9D9D9",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 1
+  },
+  "guard": {
+   "kind": "person",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "cap",
+    "hair": "#2B1B12",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 2
+  },
+  "guard2": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "cap",
+    "hair": "#5A3A1E",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 2
+  },
+  "nan": {
+   "kind": "elder",
+   "look": {
+    "skin": "#E8B48A",
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hat_style": "hair",
+    "hair": "#D9D9D9",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 8
+  },
+  "bo": {
+   "kind": "kid",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hat_style": "hair",
+    "hair": "#2B1B12",
+    "pattern": null,
+    "logo": false
+   },
+   "wealth": 8
+  }
+ },
+ "narrator_look": {
+  "skin": "#B87A4B",
+  "shirt": "#C8323C",
+  "pants": "#4A6FA5",
+  "hat": "#2E2E3A",
+  "hat_style": "hair",
+  "hair": "#B5541E",
+  "pattern": [
+   "stripes",
+   "#C8323C",
+   "#FFD43B"
+  ],
+  "logo": false
+ },
+ "part": 1,
+ "message_id": 42,
+ "caption": "\ud83c\udfac <b>In This Town, Your Floor Decides Your Pay\u2026 \ud83c\udfe2</b>\nRegla: the whole town is one building and your floor decides your pay; the top floor is reached by a rope\n\u23f1 71s \u00b7 #1",
+ "created": "2026-12-16T22:36:10Z"
+}

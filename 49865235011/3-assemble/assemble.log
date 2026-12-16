@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/run_story.py", line 115, in <module>
+    do_assemble(sys.argv[2], sys.argv[3])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/run_story.py", line 99, in do_assemble
+    story = json.load(open(os.path.join(wd, "story.json")))
+                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/work1/story.json'

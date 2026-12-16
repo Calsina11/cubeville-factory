@@ -20,6 +20,19 @@ def gh(path, **kw):
     r.raise_for_status(); return r
 
 
+def fetch_item(item):
+    """The finished mp4 of a queue item: the run's artifact, or (item["src"] = {"branch", "path"}) a file kept in a branch."""
+    src = item.get("src")
+    if not src: return fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
+    import subprocess
+    br = src.get("branch", "ci-results")
+    subprocess.run(["git", "fetch", "-q", "origin", f"+refs/heads/{br}:refs/remotes/origin/{br}"], cwd=ROOT, check=True)
+    path = os.path.join(tempfile.mkdtemp(), "video.mp4")
+    with open(path, "wb") as f:
+        subprocess.run(["git", "show", f"origin/{br}:" + src["path"]], cwd=ROOT, stdout=f, check=True)
+    return path
+
+
 def fetch_video(run_id, idx):
     arts = gh(f"actions/runs/{run_id}/artifacts?per_page=100").json()["artifacts"]
     art = next(a for a in arts if a["name"] == f"video-{idx}")
@@ -173,9 +186,12 @@ def main():
             continue
         tg.answer(cb["id"], "Subiendo a YouTube…")
         try:
-            video = fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
+            video = fetch_item(item)
             if item.get("retime"): video = retime(video, item["retime"])
             when = next_slot(q)
+            if item.get("slot"):      # hour agreed in chat, if it is still ahead
+                w2 = datetime.datetime.fromisoformat(item["slot"]).replace(tzinfo=TZ)
+                if w2 > datetime.datetime.now(TZ) + datetime.timedelta(minutes=12): when = w2
             res = upload(item, video, when, only=item.get("only"))
             item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=item.get("only") or platforms(),
                         upload_response={k: res.get(k) for k in ("request_id", "job_id", "post_id", "success")})
@@ -205,7 +221,7 @@ def ask(st, q):
         try:
             if not shutil.which("ffmpeg"):
                 subprocess.run("sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null", shell=True)
-            video = fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
+            video = fetch_item(item)
             small = video.replace(".mp4", "_tg.mp4")
             subprocess.run(["ffmpeg", "-y", "-i", video, "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
                             "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", small], check=True,
@@ -229,7 +245,7 @@ def move(q):
                 d = requests.delete("https://api.upload-post.com/api/uploadposts/schedule/" + str(old), headers=hd, timeout=60)
                 print("[move] cancel", old, d.status_code, d.text[:200], flush=True)
                 if d.status_code >= 300: raise RuntimeError(f"cancel failed {d.status_code}")
-            video = fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
+            video = fetch_item(item)
             if item.get("retime"): video = retime(video, item["retime"])
             when = datetime.datetime.fromisoformat(item["slot"]).replace(tzinfo=TZ)
             item["resend"] = int(item.get("resend") or 0) + 1
@@ -254,7 +270,7 @@ def autoapprove(st, q):
     for key, item in q["items"].items():
         if item["status"] != "pending": continue
         try:
-            video = fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
+            video = fetch_item(item)
             if item.get("retime"): video = retime(video, item["retime"])
             when = next_slot(q)
             if item.get("slot"):      # owner picked the hour in chat: "YYYY-MM-DDTHH:MM" in post_timezone

@@ -1,0 +1,95 @@
+{
+ "status": "ask",
+ "duration": 72.4,
+ "layout": "full",
+ "model": "claude-script",
+ "run_id": "hill49768403961",
+ "idx": "1",
+ "story_id": "hill_drop",
+ "src": {
+  "branch": "ci-results",
+  "path": "49768403961/3-assemble/cubeville_test.mp4"
+ },
+ "slot": "2026-12-16T15:00",
+ "title": "In This Town, You Jump Off a Mountain at 18… ⛰️",
+ "description": "At eighteen you jump. Hay: a normal life. The red chair: nobility. The rocks: you never come home. Everybody says your family will catch you on the way down. Ivy had no family, so she built a wall.\n\nHay, chair or rocks: where would YOU land? 👇\n\n#shorts #inthistown #roblox #robloxstory #plottwist #mystery #storytime #animation",
+ "tags": [
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "animated story",
+  "in this town"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#plottwist",
+  "#mystery"
+ ],
+ "first_comment": "Hay, chair or rocks: where would YOU land? 👇",
+ "share_line": "Send this to the friend who would hit the rocks 💀",
+ "structure": "mystery",
+ "mood": "tense",
+ "rule": "at eighteen everybody jumps off a mountain of stone posts; hay 15% normal life, red chair 5% noble, rocks 80%: you become a post",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#3A6FE8",
+    "pants": "#D9C7A0",
+    "hair": "#8A4B2A",
+    "hat_style": "hair",
+    "hair_style": "spiky"
+   }
+  },
+  "ivy": {
+   "kind": "person",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#FF8A3D",
+    "pants": "#3A4A7A",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "hair_style": "long"
+   }
+  },
+  "mom": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#B565D9",
+    "pants": "#F2E6C4",
+    "hair": "#8A4B2A",
+    "hat_style": "hair",
+    "hair_style": "bun"
+   }
+  },
+  "mompost": {
+   "kind": "person",
+   "look": {
+    "skin": "#A3A4AA",
+    "shirt": "#8E8F94",
+    "pants": "#85868C",
+    "hair": "#7B7C82",
+    "hat_style": "hair",
+    "hair_style": "bun"
+   }
+  },
+  "bro": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#FFC93B",
+    "pants": "#3A6FE8",
+    "hair": "#5A3A1E",
+    "hat_style": "hair"
+   }
+  }
+ },
+ "part": 1,
+ "caption": "🎬 <b>In This Town, You Jump Off a Mountain at 18… ⛰️</b>\nEl de la montaña: según dónde caes, heno, sillón o rocas.\n⏱ 72s · YouTube (canal nuevo) + Instagram, hoy 21:00 si lo apruebas antes",
+ "created": "2026-12-16T15:50:00Z"
+}

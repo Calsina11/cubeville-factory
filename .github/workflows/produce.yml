@@ -3,9 +3,10 @@ name: produce
 on:
   push:
     branches: [run-now]     # push to this branch = produce 1 story right now (for testing)
-  schedule:
-    - cron: "17 5 * * *"      # 06:17 Madrid  -> 5 videos
-    - cron: "17 13 * * *"     # 14:17 Madrid  -> 5 more videos
+  # 16-dic, Bernat: no more automatic batches (few videos, each one worked on and approved by him). To bring them back:
+  # schedule:
+  #   - cron: "17 5 * * *"      # 06:17 Madrid
+  #   - cron: "17 13 * * *"     # 14:17 Madrid
   workflow_dispatch:
     inputs:
       count: {description: "How many stories", default: "5"}

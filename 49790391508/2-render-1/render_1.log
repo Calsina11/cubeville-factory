@@ -1,0 +1,14 @@
+[render] shard 1/6: 8 shots, 376 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s003 bridge/medium 39f in 324s
+[render] s004 bridge/full 54f in 471s
+[render] s010 bridge/high 36f in 308s
+[render] s016 bridge/profile 34f in 223s
+[render] s019 bridge/medium 70f in 486s
+[render] s020 bridge/low 45f in 297s
+[render] s025 bridge/closeup 56f in 475s
+[render] s027 bridge/dutch 42f in 305s
+[render] shard 1/6: 7.68 s/frame
+
+real	48m8.482s
+user	187m26.921s
+sys	0m35.338s

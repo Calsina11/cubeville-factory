@@ -33,6 +33,42 @@ def _load():
     return d, vids
 
 
+def _backfill_72h(v, tz):
+    """Older videos: take the first history point at >= 72 h after publishing (views only)."""
+    if v.get("at72h") or not v.get("published"): return
+    try:
+        pub = dt.datetime.fromisoformat(v["published"])
+        pub = pub.replace(tzinfo=tz or dt.timezone.utc) if pub.tzinfo is None else pub
+        for h in v.get("history") or []:
+            age = (dt.datetime.fromisoformat(h["t"]) - pub).total_seconds() / 3600
+            if age >= 72:
+                v["at72h"] = {"age_h": round(age, 1), "from": "history", **{n: {"views": x} for n, x in h.items() if n != "t" and x is not None}}
+                return
+    except Exception as e:
+        print("[metrics] 72h", v.get("request_id"), str(e)[:100])
+
+
+def ab_summary(videos):
+    """Median views at 72 h per A/B arm (tease, layout, structure) and platform, so the arms compare videos of the same age."""
+    import statistics
+    out = {}
+    for key in ("tease", "layout", "structure"):
+        arms = {}
+        for v in videos:
+            a = v.get("at72h")
+            if not a or v.get(key) is None: continue
+            for n in ("youtube", "instagram"):
+                x = (a.get(n) or {})
+                if x.get("views") is None: continue
+                arm = arms.setdefault(f"{key}={v.get(key)}", {}).setdefault(n, {"views": [], "skip": []})
+                arm["views"].append(x["views"])
+                if x.get("reels_skip_rate") is not None: arm["skip"].append(x["reels_skip_rate"])
+        for arm, plats in arms.items():
+            out[arm] = {n: {"n": len(p["views"]), "median_views": statistics.median(p["views"]),
+                            **({"median_skip": statistics.median(p["skip"])} if p["skip"] else {})} for n, p in plats.items()}
+    return out
+
+
 def collect():
     key = os.environ.get("UPLOAD_POST_API_KEY")
     if not key: print("[metrics] no UPLOAD_POST_API_KEY"); return
@@ -85,9 +121,17 @@ def collect():
                 if it.get(k_) is not None: v[k_] = it.get(k_)
             v.setdefault("history", []).append({"t": v["fetched_at"], **{n: x.get("views") for n, x in plats.items()}})
             v["history"] = v["history"][-40:]
+            if age_h >= 72 and not v.get("at72h"):   # 16-dic (hemeroteca, Agentio/vidIQ): ~70 % of the views arrive in 72 h -> compare videos at the same age
+                v["at72h"] = {"age_h": round(age_h, 1), **{n: {k: x.get(k) for k in ("views", "likes", "comments", "reels_skip_rate") if x.get(k) is not None} for n, x in plats.items()}}
         except Exception as e:
             print("[metrics] skip", os.path.basename(f), str(e)[:150])
     videos = sorted(vids.values(), key=lambda v: v.get("published") or "", reverse=True)
+    for v in videos:
+        _backfill_72h(v, tz)
+    try:
+        d["ab_72h"] = ab_summary(videos)
+    except Exception as e:
+        print("[metrics] ab_72h", str(e)[:120])
     tot = {}
     for v in videos:
         for n, x in (v.get("platforms") or {}).items():

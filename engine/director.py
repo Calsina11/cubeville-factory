@@ -14,7 +14,7 @@ import bpy
 from mathutils import Vector
 import textures as T
 from build import setup_scene, character, prop, prop_n, box, cyl, mat, Batch, key_faces, HAIR_STYLES, PROP_KINDS, HEAD_PROPS
-from sets import SETS, INDOOR, wants_mirror, mirror_set
+from sets import SETS, INDOOR, wants_mirror, mirror_set, _gear
 import actions as AC
 import camera as CAM
 import collide as CO
@@ -121,7 +121,7 @@ def wealth_look(level, rnd, look=None):
     return lk, ex
 
 
-CONDS = ("wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter", "teacher", "lifeguard", "astronaut")
+CONDS = ("wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter", "teacher", "lifeguard", "astronaut", "pale")
 
 
 def cond_look(cond, look):
@@ -154,6 +154,10 @@ def cond_look(cond, look):
         lk.update(shirt="#D7263D", pants="#D7263D", pattern=None, sleeves="short", hat_style="cap", hat="#FFD43B"); return lk, ["lifeguard"]
     if c == "astronaut":    # white suit, open-face helmet with the gold visor flipped up, chest control box, life-support pack
         lk.update(shirt="#EEF0F4", pants="#EEF0F4", pattern=None, sleeves="long", hat_style="space", hat="#F7F8FA"); return lk, ["space"]
+    if c == "pale":         # guionista 16-dic (sun_hand): no sun, NOT poor -> only the skin goes pale and a touch grey; clothes and hat stay his
+        sk = solid(lk.get("skin", "#F2C29B"))
+        lk["skin"] = "#%02x%02x%02x" % tuple(int(int(sk[i:i + 2], 16) * 0.5 + v * 0.5) for i, v in ((1, 236), (3, 232), (5, 228)))
+        return lk, []
     return lk, []
 
 
@@ -271,7 +275,8 @@ def build_shot(spec):
     B = Batch()
     before = set(bpy.data.objects)
     set_seed = spec.get("set_seed", seed)
-    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot"), fog=spec.get("fog")))
+    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot"), fog=spec.get("fog"),
+                                                                    sun=spec.get("sun"), lit=spec.get("lit"), wheat=spec.get("wheat"), jam=spec.get("jam")))
     if spec.get("mirror", wants_mirror(set_name, set_seed)):       # half of the layouts left<->right (variety between stories)
         mirror_set(B, A, [o for o in bpy.data.objects if o not in before])
     B.flush(set_name)
@@ -682,7 +687,7 @@ def build_shot(spec):
         if amb == "snow" and "snow" in fxs: continue
         FX.ambient(amb, frames, (H[0], H[1], hz), random.Random(spec.get("set_seed", seed)), fps, t0=t0, bounds=A.get("bounds"))
     if A.get("traffic"): FX.traffic(A["traffic"], frames, fps, t0)
-    if A.get("spin"): FX.spinners(A["spin"], frames, fps, t0)
+    if A.get("spin"): FX.spinners(A["spin"], frames, fps, t0, maker=(_gear if A.get("spin_maker") == "gear" else None))      # set_clock "gears": the twelve gears turn
     sc["cv_info"] = json.dumps(info)
     return sc, dict(chars=chars, obs=B.obs, allow=allow_map, info=info, cam=cam, world=W, track=track)
 

@@ -1194,6 +1194,202 @@ def set_bridge(sc, B, time="day", seed=0, opts=None):
                 lanes=[(0, hy - 10, 0, hy)], wide=(0, _plank_y(40), 3.0), ambient=amb)
 
 
+# ---------------------------------------------------------------- the sun clock (guion sun_hand.json, guionista 16-dic 14:20)
+MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+MONTH_NAMES = ("JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER")
+CK_R, CK_HZ, CK_HL, CK_HERO, CK_ARCH = 84.0, 17.0, 70.0, 74.0, 68.0      # disc radius, hand height, hand tip, hero radius, arch radius
+CK_HOUSES = (40.0, 47.5, 55.0, 62.5)
+
+
+def _month_k(v, default=None):
+    v = str(v or "").strip().lower()[:3]
+    return MONTHS.index(v) if v in MONTHS else default
+
+
+def _clock_theta(k):                                    # outward direction of street k: January at twelve o'clock, then clockwise
+    return math.pi / 2 - k * math.pi / 6
+
+
+def _gear(B, loc, s=1.0, color="#B08D57", lean=0.0, ang=0.0):
+    """A clock gear around local Z (fx.spinners maker): rim, 16 teeth, 4 spokes, hub."""
+    m = mat(color, rough=0.35, metal=0.85); d = mat(shade(color, 0.7), rough=0.4, metal=0.8)
+    with B.at(loc, rot=(ang - math.pi / 2, 0, 0)):
+        B.cyl(1.0 * s, 0.3 * s, (0, 0, 0), m, n=32, solid=False)
+        for k in range(16):
+            a = k * math.pi / 8
+            B.box((0.26 * s, 0.3 * s, 0.3 * s), (1.08 * s * math.cos(a), 1.08 * s * math.sin(a), 0), m, 0.02, rz=a + math.pi / 2, solid=False)
+        B.cyl(0.24 * s, 0.42 * s, (0, 0, 0.02), d, n=14, solid=False)
+        for k in range(4): B.box((1.5 * s, 0.14 * s, 0.34 * s), (0, 0, 0.03), d, 0.01, rz=k * math.pi / 4, solid=False)
+
+
+def _clock_street(B, rnd, k, night, wheat, roof_spot):
+    """One month street, in its own frame: local -Y = outwards (the arch end), x = across. Houses face the road."""
+    name = MONTHS[k]
+    wallc, roofc = {"feb": (("#CFCDC9", "#C2C0BC"), "#8E9098"), "jul": (("#F4D98C", "#F2C66B"), "#E07A2E"),
+                    "dec": (("#B3202A", "#E3B341"), "#7A1218")}.get(name, ((PAL[k % 6], shade(PAL[(k + 3) % 6], 1.1)), ("#C8553D", "#3F6FB5", "#5E9E4B", "#8A5AA8")[k % 4]))
+    if name == "feb" and wheat: wallc = ("#E9E2D2", "#DCD3BF")
+    B.box((6.0, CK_R - 9.0, 0.06), (0, -(CK_R + 9.0) / 2, 0.03), tex_mat("noise", "#A9A49A", "#9A958B", scale=1.5), 0, solid=False)      # the road
+    for i, r in enumerate(CK_HOUSES):
+        for side in (-1, 1):
+            if roof_spot and side == 1 and i == 1:     # the flat roof the hero watches the hand from
+                B.box((7.0, 6.6, 7.4), (side * 7.4, -r, 3.7), tex_mat("bricks", wallc[0], shade(wallc[0], 0.92), scale=0.9, axis="y"), 0.05, tag="house")
+                B.box((7.4, 7.0, 0.3), (side * 7.4, -r, 7.45), "#9A968E", 0.03, solid=False)
+                for sx in (-1, 1): B.box((0.3, 7.0, 0.8), (side * 7.4 + sx * 3.55, -r, 7.9), "#8A867E", 0.02, solid=False)
+                B.box((1.0, 0.15, 2.2), (side * 7.4 - 3.55, -r, 1.1), "#5E4632", 0.02, solid=False)
+                continue
+            K.house(B, (side * 7.4, -r, 0), w=5.5, d=5, h=4.6, wall=wallc[(i + side) % 2], roof=roofc, rz=(-math.pi / 2 if side > 0 else math.pi / 2),
+                    night=False, rnd=random.Random(k * 31 + i * 7 + side), s=1.15)
+    # the crop beds along the road (the point of the story is to compare them)
+    soil = tex_mat("noise", "#5B4636", "#4E3B2D", scale=2)
+    for side in (-1, 1): B.box((1.4, 28.0, 0.25), (side * 3.75, -52.0, 0.12), soil, 0.02, solid=False)
+    crop = "wheat" if (name == "dec" or (name == "feb" and wheat)) else {"feb": "mush", "jul": "sun"}.get(name, "green")
+    for side in (-1, 1):
+        for j in range(14):
+            y = -39.0 - j * 2.0; x = side * (3.75 + rnd.uniform(-0.2, 0.2))
+            if crop == "mush":
+                for q in range(2):
+                    xx, yy = x + rnd.uniform(-0.4, 0.4), y + q * 1.0; hh = rnd.uniform(0.35, 0.8)
+                    B.cyl(0.13, hh, (xx, yy, 0.25 + hh / 2), "#EFE9DD", n=8, solid=False)
+                    B.sphere(rnd.uniform(0.32, 0.5), (xx, yy, 0.25 + hh), mat(("#E9E2D3", "#D8CDBA", "#F4F0E8")[q], rough=0.8), scale=(1, 1, 0.5), n=10, solid=False)
+            elif crop == "sun":
+                if j % 2: continue
+                hh = rnd.uniform(7.0, 8.6)
+                B.cyl(0.16, hh, (x, y, hh / 2), "#4E8A3A", n=8, solid=False)
+                for lz in (0.35, 0.6): B.box((1.2, 0.5, 0.08), (x + side * 0.5, y, hh * lz), "#5FA048", 0.02, rot=(0, side * 0.4, 0), solid=False)
+                with B.at((x, y - 0.25, hh), rot=(math.pi / 2 + 0.25, 0, 0)):
+                    for p in range(12): B.box((0.5, 0.75, 0.08), (0.95 * math.cos(p * math.pi / 6), 0.95 * math.sin(p * math.pi / 6), 0), "#FFC928", 0.02, rz=p * math.pi / 6 - math.pi / 2, solid=False)
+                    B.cyl(0.78, 0.22, (0, 0, 0.05), "#6B3E1E", n=16, solid=False)
+            elif crop == "wheat":
+                hh = 5.2 if name == "dec" else 3.0
+                for q in range(5):
+                    xx, yy = x + rnd.uniform(-0.55, 0.55), y + rnd.uniform(-0.8, 0.8); h2 = hh * rnd.uniform(0.85, 1.05)
+                    B.box((0.09, 0.09, h2), (xx, yy, h2 / 2), "#D9AE45", 0, rot=(rnd.uniform(-0.08, 0.08), rnd.uniform(-0.08, 0.08), 0), solid=False)
+                    B.box((0.24, 0.24, 0.75), (xx, yy, h2 + 0.3), "#F2C94C", 0.05, solid=False)
+            else:
+                B.box((0.9, 0.9, 0.6), (x, y, 0.55), mat(("#5FA048", "#6DB65E")[j % 2], rough=0.9), 0.2, solid=False)
+    if name == "dec":                                   # December eats: tables with bread in front of the houses
+        for y in (-44.0, -58.0):
+            for side in (-1, 1):
+                B.box((1.6, 2.6, 0.18), (side * 5.6, y, 1.35), "#8A5A33", 0.03, solid=False)
+                for lx in (-0.5, 0.5): B.box((0.15, 0.15, 1.3), (side * 5.6 + lx, y, 0.65), WOOD_D, 0, solid=False)
+                for q in range(3): B.sphere(0.34, (side * 5.6, y - 0.8 + q * 0.8, 1.6), mat("#C98A3E", rough=0.7), scale=(1.4, 0.8, 0.65), n=10, solid=False)
+    # the month arch at the end of the street, its name readable from outside
+    stone = tex_mat("bricks", "#B9B2A3", "#A8A092", scale=0.7, axis="y")
+    for sx in (-1, 1): B.box((1.2, 1.2, 8.0), (sx * 4.6, -CK_ARCH, 4.0), stone, 0.05, tag="arch")
+    B.box((10.8, 1.3, 1.3), (0, -CK_ARCH, 8.6), stone, 0.06, solid=False)
+    B.box((10.0, 0.25, 2.3), (0, -CK_ARCH - 0.7, 8.6), {"feb": "#E9E7E2", "jul": "#FFD54A", "dec": "#E3B341"}.get(name, "#F2E3C2"), 0.05, solid=False)
+    B.box((9.4, 0.3, 1.8), (0, -CK_ARCH - 0.8, 8.6), "#262833", 0.04, solid=False)      # dark board: pale letters stay legible under the lamp (still 16-dic)
+    _sign_text(B, MONTH_NAMES[k], (0, -CK_ARCH - 1.0, 8.6), 1.2 if len(MONTH_NAMES[k]) < 8 else 0.95, {"feb": "#F4F1EA", "jul": "#FFD54A", "dec": "#FFC93B"}.get(name, "#FFE7A3"), face=-1, emit=0.9)
+
+
+def _clock_world(B, rnd, sun_k, night, wheat, roof_k=None):
+    """The whole clock in its own coordinates: tower at the origin, street k outward along _clock_theta(k)."""
+    import bpy
+    B.cyl(CK_R, 0.3, (0, 0, -0.1), tex_mat("noise", "#8C877D", "#7E796F", scale=3), n=72, solid=False)
+    for k in range(12):
+        th = _clock_theta(k)
+        with B.at((0, 0, 0), rz=th + math.pi / 2):
+            _clock_street(B, rnd, k, night, wheat and k == 1, roof_k == k)
+        bnd = th + math.pi / 12                         # the low wall between two streets
+        B.box((CK_R - 9.0, 0.6, 1.1), (((CK_R + 9.0) / 2) * math.cos(bnd), ((CK_R + 9.0) / 2) * math.sin(bnd), 0.55), "#9D978B", 0.04, rz=bnd, solid=False)
+    # ---- the tower: square base with the law carved on every side, a twelve-sided drum with the months, a roof
+    stone = tex_mat("bricks", "#B5AE9F", "#A39C8E", scale=0.6, axis="y")
+    B.box((14, 14, 14), (0, 0, 7), stone, 0.08, tag="tower")
+    for q in range(4):
+        with B.at((0, 0, 0), rz=q * math.pi / 2):
+            B.box((12.4, 0.3, 3.6), (0, -7.05, 10.4), "#5A5550", 0.04, solid=False)
+            _sign_text(B, "SHORT MONTH,", (0, -7.3, 11.2), 1.15, "#F3E7C8", face=-1, emit=0.5)
+            _sign_text(B, "SHORT SUN", (0, -7.3, 9.6), 1.15, "#F3E7C8", face=-1, emit=0.5)
+            B.box((2.4, 0.3, 3.6), (0, -7.05, 1.8), "#4A3A2C", 0.03, solid=False)            # a door
+    B.cyl(6.6, 17.0, (0, 0, 22.5), stone, n=12, solid=False)
+    for k in range(12):
+        th = _clock_theta(k)
+        with B.at((0, 0, 0), rz=th + math.pi / 2):
+            B.box((2.8, 0.25, 1.3), (0, -6.45, 26.0), "#2E3140" if k != 1 else "#5A5550", 0.03, solid=False)
+            _sign_text(B, MONTHS[k].upper(), (0, -6.62, 26.0), 0.8, "#FFE7A3", face=-1, emit=0.8)
+    B.cyl(7.6, 7.0, (0, 0, 34.5), "#5C4A6E", r2=0.3, n=12, solid=False)
+    # ---- the hand: a walkable beam from the drum to the lamp, over the street of `sun_k`
+    th = _clock_theta(sun_k)
+    with B.at((0, 0, 0), rz=th + math.pi / 2):
+        L = CK_HL - 6.2
+        B.box((2.2, L, 0.7), (0, -(6.2 + CK_HL) / 2, CK_HZ - 0.35), tex_mat("planks", "#6E5A44", "#5E4C38", scale=1.0), 0.04, tag="hand")
+        for sx in (-1, 1):
+            B.box((0.12, L, 0.12), (sx * 1.0, -(6.2 + CK_HL) / 2, CK_HZ + 0.75), "#C9A646", 0, solid=False)
+            for j in range(0, int(L), 6): B.box((0.12, 0.12, 0.75), (sx * 1.0, -6.6 - j, CK_HZ + 0.37), "#C9A646", 0, solid=False)
+        B.box((2.6, L * 0.55, 0.3), (0, -6.2 - L * 0.275, CK_HZ - 0.85), "#3A3A44", 0.03, solid=False)      # the counterweight rib under it
+        lx, ly, lz = 0.0, -CK_HL, CK_HZ - 4.2
+        B.box((0.3, 0.3, 3.2), (lx, ly, CK_HZ - 2.0), "#C9A646", 0, solid=False)
+        B.cyl(3.3, 1.6, (lx, ly, lz + 1.3), mat("#B8872E", rough=0.3, metal=0.9), r2=1.2, n=20, solid=False)      # the brass shade
+        B.sphere(2.3, (lx, ly, lz), emissive("#FFE6A0", 9.0), n=18, solid=False)
+        world = B.world((lx, ly, lz - 2.5)); foot = B.world((lx, ly, 0.0))
+    K.spot(world, foot, "#FFE2B0", 15000, size=2.1, blend=0.55)
+    K.point(world, "#FFD89A", 2500, 2.0)
+
+
+def set_clock(sc, B, time="night", seed=0, opts=None):
+    """The sun clock (sun_hand.json): a disc town of twelve month-streets around a stone tower; the sun is a lamp at the tip of a
+    giant clock hand. opts: 'spot' = a month ('feb', 'jul', 'dec'... in the middle of that street, its arch behind the hero) |
+    'far' (the whole clock from high up, NOBODY on screen) | 'roof' (flat roof of a February house) | 'hand' (standing on the beam,
+    streets below) | 'gears' (inside the tower: twelve gears, February's tiny). 'sun' = the month the hand is over (it lights that
+    street only); 'lit' = the hero stands under the lamp (sun defaults to his street); 'wheat' = February grows wheat (the ending);
+    'jam' = a loaf stuck between the gears (they stop)."""
+    rnd = random.Random(seed); o = opts or {}; night = time == "night"
+    spot = str(o.get("spot") or "feb").lower()
+    K.outdoor_light(sc, time)
+    B.box((1600, 1600, 0.4), (0, 0, -0.45), tex_mat("noise", "#4E7A45", "#466F3E", scale=7), 0, solid=False)
+    home = _month_k(spot, 1)
+    sun_k = _month_k(o.get("sun"))
+    if sun_k is None: sun_k = home if o.get("lit") else (home + 6) % 12
+    wheat = bool(o.get("wheat"))
+    amb = _amb(time, night=())
+    if spot == "gears":
+        gx = 420.0
+        wall = tex_mat("bricks", "#7C7468", "#6E675C", scale=0.6, axis="y")
+        B.box((16, 10, 0.3), (gx, 2.0, -0.15), tex_mat("planks", "#5E4C38", "#544331", scale=1.0), 0, solid=False)
+        B.box((16, 0.6, 9), (gx, 7.3, 4.5), wall, 0.03, tag="wall")
+        for sx in (-1, 1): B.box((0.6, 10, 9), (gx + sx * 8.3, 2.0, 4.5), wall, 0.03, tag="wall")
+        B.box((16.6, 10.6, 0.5), (gx, 2.0, 9.2), "#3E342A", 0.02, solid=False)
+        for x in (-5.0, 0.0, 5.0): B.box((0.5, 10, 0.5), (gx + x, 2.0, 8.7), WOOD_D, 0.02, solid=False)
+        spin = []; jam = bool(o.get("jam"))
+        for k in range(12):
+            row, i = divmod(k, 6); x = gx + (i - 2.5) * 2.45; z = 2.3 + row * 3.0
+            s = 0.3 if k == 1 else 1.0
+            B.box((0.5, 0.5, 0.6), (x, 6.75, z), "#3A332B", 0.02, solid=False)              # the axle in the wall
+            with B.at((0, 0, 0)): _sign_text(B, MONTHS[k].upper(), (x, 6.9, z + 1.5), 0.42, "#E8DCC0" if k != 1 else "#FFD54A", face=-1, emit=0.4)
+            spin.append(dict(loc=(x, 6.55, z), rot=(math.pi / 2, 0, 0), s=s, color="#B08D57" if k != 1 else "#C9C2B0", phase=rnd.uniform(0, 6.3),
+                             speed=0.0 if jam else (1 if (i + row) % 2 else -1) * (0.35 / s)))
+        fx_, fz = gx + (1 - 2.5) * 2.45, 2.3
+        for q in range(26):                             # the filings under the little gear
+            B.box((0.06, 0.06, 0.02), (fx_ + rnd.uniform(-1.0, 1.0), 6.0 - rnd.uniform(0, 1.4), 0.02), emissive("#E8E2D0", 1.5), 0, rz=rnd.uniform(0, 3), solid=False)
+        if jam: B.sphere(0.36, (fx_ + 0.75, 6.35, fz + 0.35), mat("#C98A3E", rough=0.7), scale=(1.5, 0.8, 0.7), n=10, solid=False)
+        B.box((3.4, 1.6, 0.2), (gx + 5.0, 4.8, 1.8), WOOD, 0.03, tag="bench")
+        for sx in (-1, 1): B.box((0.2, 1.4, 1.7), (gx + 5.0 + sx * 1.5, 4.8, 0.85), WOOD_D, 0, solid=False)
+        B.cyl(0.25, 0.5, (gx + 4.4, 4.7, 2.15), "#8C8F96", n=8, solid=False)
+        B.box((0.35, 0.35, 0.6), (gx - 6.0, 2.6, 6.6), mat("#FFD27A", emit=6.0), 0.04, solid=False)          # the lantern
+        B.box((0.06, 0.06, 2.0), (gx - 6.0, 2.6, 7.9), "#2B2B30", 0, solid=False)
+        K.point((gx - 6.0, 2.6, 6.4), "#FFC67A", 1400, 0.4); K.point((gx + 2.0, -3.0, 5.0), "#9FB4FF", 350, 2.0)
+        return dict(hero=(gx - 1.2, 3.2, 0.0), zone=[], lanes=[(gx + 6.0, 1.0, gx - 1.2, 3.2)], wide=(gx, 6.0, 3.5), ambient=[], spin=spin, spin_maker="gear")
+    if spot == "far":
+        rz0 = (-math.pi / 2 + 0.38) - _clock_theta(sun_k)      # the lit street comes towards the lens, a little to the right
+        with B.at((0, 0, 0), rz=rz0): _clock_world(B, rnd, sun_k, night, wheat)
+        _sky_dressing(B, rnd, time, hills=False, n_clouds=8); K.mountains(B, rnd, y=330, n=8, color="#4E5E86" if night else "#8FA3C4")
+        return dict(hero=(0, -86.0, 68.0), zone=[], lanes=[], wide=(0, 102.0, -66.6), ambient=amb, hide_hero=True, climb=True, force_kind="wide")
+    if spot == "hand":
+        th = _clock_theta(sun_k)
+        with B.at((-36.0, 0, 0), rz=-th): _clock_world(B, rnd, sun_k, night, wheat)
+        _sky_dressing(B, rnd, time, hills=False, n_clouds=8); K.mountains(B, rnd, y=330, n=8, color="#4E5E86" if night else "#8FA3C4")
+        return dict(hero=(0.0, 0.0, CK_HZ + 0.02), zone=[], lanes=[], wide=(-20.0, 60.0, 6.0), ambient=amb, climb=True, narrow=True)
+    roof = spot == "roof"
+    k = 1 if roof else home
+    th = _clock_theta(k)
+    hr = CK_HOUSES[1] if roof else CK_HERO
+    with B.at((-7.4 + 1.2 if roof else 0.0, hr, 0), rz=-(th + math.pi / 2)): _clock_world(B, rnd, sun_k, night, wheat, roof_k=1 if roof else None)
+    _sky_dressing(B, rnd, time, hills=False, n_clouds=8); K.mountains(B, rnd, y=330, n=8, color="#4E5E86" if night else "#8FA3C4")
+    if roof:
+        return dict(hero=(0.0, 0.0, 7.62), zone=[], lanes=[], wide=(-6.0, 40.0, 10.0), ambient=amb, climb=True)
+    return dict(hero=(0, 0, 0.1), zone=[(-9, -2.4, 1.5, 4.5, 0.1), (2.4, 9, 1.5, 4.5, 0.1)], lanes=[(0, -10, 0, 0)], wide=(0, 40, 6.0), ambient=amb)
+
+
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width
     1: ("#FFF6DC", "#F5EFE2", "#E9E0CF", 1.15, 11.0), 2: ("#F1E6FF", "#EFE7DA", "#E2D8C8", 1.1, 8.0), 3: ("#DDEEFA", "#D9B98C", "#CBA878", 1.0, 6.0),
     4: ("#E3F2DA", "#C9A27A", "#B98F66", 0.95, 4.5), 5: ("#EADCC0", "#B98B5E", "#AC7F53", 0.85, 3.4), 6: ("#CFC2A6", "#A68762", "#987A56", 0.7, 2.6),
@@ -1342,14 +1538,14 @@ def set_hospital(sc, B, time="indoor", seed=0, opts=None):
 
 SETS = {
     "hospital": set_hospital,
-    "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge,
+    "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge, "clock": set_clock,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge")
+OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock")
 
 
 # ---------------------------------------------------------------- mirrored layouts

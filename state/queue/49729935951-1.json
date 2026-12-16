@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "duration": 71.9,
  "layout": "full",
  "runner_style": null,
@@ -96,5 +96,17 @@
  "part": 1,
  "message_id": 33,
  "caption": "\ud83c\udfac <b>In This Town, There Is Only One Gift\u2026 \ud83c\udf81</b>\nRegla: there is only one Christmas gift for the whole town and every Christmas Eve the town votes who gets it; you cannot vote for yourself\n\u23f1 72s \u00b7 #1",
- "created": "2026-12-16T07:36:27Z"
+ "created": "2026-12-16T07:36:27Z",
+ "scheduled": "2026-12-16T15:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "chat 16-dic 08:53: publica los 3 buenos de la tanda de hoy (solo esta vez)",
+ "upload_response": {
+  "request_id": "cubeville-49729935951-1",
+  "job_id": "e8c32aff528944939e4d36465834a225",
+  "post_id": null,
+  "success": true
+ }
 }

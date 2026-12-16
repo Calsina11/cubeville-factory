@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "duration": 72.5,
  "layout": "split",
  "runner_style": "caught",
@@ -171,5 +171,17 @@
  "part": 1,
  "message_id": 35,
  "caption": "\ud83c\udfac <b>In This Town, Your Worth Floats Over Your Head\u2026 \ud83d\udcb0</b>\nRegla: everybody is born with a number over their head: what they are worth; the narrator has three question marks until he turns eighteen\n\u23f1 73s \u00b7 #2",
- "created": "2026-12-16T07:37:19Z"
+ "created": "2026-12-16T07:37:19Z",
+ "scheduled": "2026-12-16T18:00:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "chat 16-dic 08:53: publica los 3 buenos de la tanda de hoy (solo esta vez)",
+ "upload_response": {
+  "request_id": "cubeville-49729935951-2",
+  "job_id": "1f737ac588ec4e108a130f910bac86b6",
+  "post_id": null,
+  "success": true
+ }
 }

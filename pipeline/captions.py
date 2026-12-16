@@ -38,12 +38,13 @@ def badge_x(b, signs):
     clear side (left / right third) that covers the least sign. The box is estimated from the label/number length."""
     if not signs: return W // 2
     n = max(len(str(b.get("label", ""))) * 0.55, len(str(b.get("value", ""))))
-    bw = min(W * 0.92, 60 + 58 * n); top, bot = BADGE_Y - 150, BADGE_Y + 75      # label above the number
-    def cover(cx):
-        x0, x1 = (cx - bw / 2) / W, (cx + bw / 2) / W; y0, y1 = 1 - bot / H, 1 - top / H
-        return sum(max(0.0, min(x1, r[2]) - max(x0, r[0])) * max(0.0, min(y1, r[3]) - max(y0, r[1])) for r in signs)
+    bw = min(W * 0.92, 60 + 58 * n); top, bot = BADGE_Y - 165, BADGE_Y + 75      # label above the number
+    def cover(cx):     # worst share of a sign hidden by the badge (ci 49865587774: the old absolute-area test missed
+        x0, x1 = (cx - bw / 2) / W, (cx + bw / 2) / W; y0, y1 = 1 - bot / H, 1 - top / H     # "JULY" under the label)
+        return max([max(0.0, min(x1, r[2]) - max(x0, r[0])) * max(0.0, min(y1, r[3]) - max(y0, r[1]))
+                    / max(1e-4, (r[2] - r[0]) * (r[3] - r[1])) for r in signs] or [0.0])
     c0 = cover(W // 2)
-    if c0 <= 0.002: return W // 2
+    if c0 <= 0.08: return W // 2
     opts = [int(max(bw / 2 + 24, min(W - bw / 2 - 24, W * f))) for f in (0.3, 0.7, 0.22, 0.78)]
     best = min(opts, key=cover)
     return best if cover(best) < c0 * 0.6 else W // 2

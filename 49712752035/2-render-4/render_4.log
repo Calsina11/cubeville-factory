@@ -1,0 +1,12 @@
+[render] shard 4/6: 6 shots, 284 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s011 street/medium 44f in 179s
+[render] s013 kitchen/medium 34f in 138s
+[render] s021 street/low 64f in 217s
+[render] s024 tower/medium 39f in 160s
+[render] s028 office/closeup 61f in 247s
+[render] s029 stage/wide 42f in 186s
+[render] shard 4/6: 3.97 s/frame
+
+real	18m46.981s
+user	73m38.235s
+sys	0m16.757s

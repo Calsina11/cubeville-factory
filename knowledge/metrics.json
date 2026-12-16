@@ -1,6 +1,33 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49554383055-5",
+   "story_id": "2026-12-15-5",
+   "title": "In this town, everything almost happens 😬",
+   "published": "2026-12-15T22:30:00",
+   "structure": "absurd",
+   "fetched_at": "2026-12-16T05:05:29+00:00",
+   "platforms": {
+    "instagram": {
+     "views": 164,
+     "likes": 1,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 119,
+     "reels_skip_rate": 21.4,
+     "url": "https://www.instagram.com/reel/Dg_pDC_AqFd/"
+    }
+   },
+   "mood": "tense",
+   "history": [
+    {
+     "t": "2026-12-16T05:05:29+00:00",
+     "instagram": 164
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49470195295-1",
    "story_id": "2026-12-15-1",
    "title": "In this town everybody has a secret second job 💼",
@@ -41,7 +68,7 @@
    "title": "In this town, all Santa letters are read out loud 🎅",
    "published": "2026-12-15T19:30:00",
    "structure": "absurd",
-   "fetched_at": "2026-12-16T01:40:21+00:00",
+   "fetched_at": "2026-12-16T05:05:27+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
@@ -51,13 +78,13 @@
      "url": "https://www.youtube.com/watch?v=s3SiTmw8Mnk"
     },
     "instagram": {
-     "views": 146,
+     "views": 149,
      "likes": 3,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 126,
-     "reels_skip_rate": 28.8,
+     "reach": 130,
+     "reels_skip_rate": 31.3,
      "url": "https://www.instagram.com/reel/Dg_Uc9Cog9R/"
     }
    },
@@ -67,6 +94,11 @@
      "t": "2026-12-16T01:40:21+00:00",
      "youtube": 0,
      "instagram": 146
+    },
+    {
+     "t": "2026-12-16T05:05:27+00:00",
+     "youtube": 0,
+     "instagram": 149
     }
    ]
   },
@@ -76,7 +108,7 @@
    "title": "In this town, every year ends with a song 🎵",
    "published": "2026-12-15T18:00:00",
    "structure": "heartfelt",
-   "fetched_at": "2026-12-16T01:40:13+00:00",
+   "fetched_at": "2026-12-16T05:05:23+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
@@ -86,13 +118,13 @@
      "url": "https://www.youtube.com/watch?v=YE9SQK_ely8"
     },
     "instagram": {
-     "views": 152,
+     "views": 154,
      "likes": 0,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 130,
-     "reels_skip_rate": 24.6,
+     "reach": 132,
+     "reels_skip_rate": 24.2,
      "url": "https://www.instagram.com/reel/Dg_KKNmxq_2/"
     }
    },
@@ -102,6 +134,11 @@
      "t": "2026-12-16T01:40:13+00:00",
      "youtube": 0,
      "instagram": 152
+    },
+    {
+     "t": "2026-12-16T05:05:23+00:00",
+     "youtube": 0,
+     "instagram": 154
     }
    ]
   },
@@ -151,7 +188,7 @@
    "title": "In this town, everyone has a drip level 🥶",
    "published": "2026-12-15T15:00:00",
    "structure": "levels",
-   "fetched_at": "2026-12-16T01:40:18+00:00",
+   "fetched_at": "2026-12-16T05:05:25+00:00",
    "platforms": {
     "youtube": {},
     "instagram": {
@@ -174,6 +211,11 @@
     },
     {
      "t": "2026-12-16T01:40:18+00:00",
+     "youtube": null,
+     "instagram": 147
+    },
+    {
+     "t": "2026-12-16T05:05:25+00:00",
      "youtube": null,
      "instagram": 147
     }
@@ -1347,10 +1389,10 @@
    "mood": null
   }
  ],
- "updated": "2026-12-16T03:39:50+00:00",
+ "updated": "2026-12-16T05:05:29+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "youtube": 63,
-  "instagram": 6438
+  "instagram": 6607,
+  "youtube": 63
  }
 }

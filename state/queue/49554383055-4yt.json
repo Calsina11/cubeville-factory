@@ -1,0 +1,108 @@
+{
+ "status": "ask",
+ "run_id": "49554383055",
+ "idx": "4yt",
+ "story_id": "2026-12-15-4",
+ "title": "In this town, December is 100% pink 💖",
+ "description": "Would you survive a town where non-pink items are illegal?\n\n#shorts #inthistown #pinkchristmas #absurd #comedy #townrules #holidayseason #animation #storytime #funny #cartoon #viral #fyp",
+ "tags": [
+  "pink christmas",
+  "absurd town",
+  "in this town",
+  "funny shorts",
+  "holiday rules",
+  "deadpan humor",
+  "shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#pinkchristmas",
+  "#absurd",
+  "#comedy",
+  "#townrules",
+  "#holidayseason",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which pink rule violation would get you caught first: green socks or a secret tree? 👇",
+ "share_line": "Send this to your friend who takes Christmas decorating way too far 🎄",
+ "structure": "absurd",
+ "mood": "whimsy",
+ "rule": "In December, everything in this town must be pink.",
+ "cast": {
+  "mayor_knox": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff69b4",
+    "pants": "#ff1493",
+    "hat_style": "tophat",
+    "hat": "#ff69b4",
+    "hair": "#4a2e16",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "ezra": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ffb6c1",
+    "pants": "#db7093",
+    "hat_style": "beanie",
+    "hat": "#ff69b4",
+    "hair": "#e6c280",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "anya": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff1493",
+    "pants": "#c71585",
+    "hat_style": "hair",
+    "hat": "#ffffff",
+    "hair": "#ff69b4",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "inspector_hayes": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff69b4",
+    "pants": "#8b008b",
+    "hat_style": "cap",
+    "hat": "#ff1493",
+    "hair": "#2f4f4f",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "narrator_look": {
+  "skin": "#F6C27E",
+  "shirt": "#3BB273",
+  "pants": "#6B6B6B",
+  "hat": "#8E5AC8",
+  "hat_style": "hair",
+  "hair": "#E0B43A",
+  "pattern": null,
+  "logo": false
+ },
+ "part": 1,
+ "caption": "🎬 <b>In this town, December is 100% pink 💖</b>\n📺 Para el canal NUEVO de YouTube (en Instagram ya está programado)\n⏱  · #4",
+ "created": "2026-12-15T16:11:07Z",
+ "only": [
+  "youtube"
+ ],
+ "src_idx": "4"
+}

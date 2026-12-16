@@ -18,10 +18,11 @@
  ],
  "stories_per_run": 2,
  "platforms": [
+  "youtube",
   "instagram"
  ],
  "fps": 30,
  "layout": "split",
  "layout_mix": "alternate",
- "platforms_note": "16-dic 14:32 Bernat cambia de canal de YouTube: 'youtube' vuelve a esta lista cuando confirme que el canal nuevo está conectado en Upload-Post"
+ "platforms_note": "16-dic 14:43: canal nuevo de YouTube conectado en Upload-Post (Bernat). Nada de 'Cubeville' en títulos, descripciones ni hashtags."
 }

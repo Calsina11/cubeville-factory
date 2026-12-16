@@ -143,6 +143,7 @@ def main():
     for fn in os.listdir(QDIR):
         if fn.endswith(".json"):
             it = json.load(open(os.path.join(QDIR, fn))); q["items"][f"{it['run_id']}:{it['idx']}"] = it
+    ask(st, q)
     ups = tg.updates(st)
     for u in ups:
         msg = u.get("message")
@@ -172,13 +173,14 @@ def main():
             continue
         tg.answer(cb["id"], "Subiendo a YouTube…")
         try:
-            video = fetch_video(item["run_id"], item["idx"])
+            video = fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
+            if item.get("retime"): video = retime(video, item["retime"])
             when = next_slot(q)
-            res = upload(item, video, when)
-            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=platforms(),
+            res = upload(item, video, when, only=item.get("only"))
+            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=item.get("only") or platforms(),
                         upload_response={k: res.get(k) for k in ("request_id", "job_id", "post_id", "success")})
             local = when.astimezone(ZoneInfo("Europe/Madrid"))
-            where = " + ".join({"youtube": "YouTube", "instagram": "Instagram", "tiktok": "TikTok"}.get(p, p) for p in platforms())
+            where = " + ".join({"youtube": "YouTube", "instagram": "Instagram", "tiktok": "TikTok"}.get(p, p) for p in (item.get("only") or platforms()))
             tg.edit_caption(chat, mid, item["caption"] + f"\n\n✅ <b>Programado</b> en {where} para el {local:%d/%m a las %H:%M} (hora España)")
         except Exception as e:
             item["status"] = "error"; item["error"] = str(e)[:500]
@@ -194,6 +196,27 @@ def main():
     print(f"[approve] processed {len(ups)} updates")
 
 
+def ask(st, q):
+    """Items with status "ask" (written by a Claude session on the owner's order): the video is sent to Telegram again with
+    ✅/❌ and waits as "pending" - e.g. a finished video that must go to another platform/channel, only with his OK."""
+    import subprocess, shutil
+    for key, item in q["items"].items():
+        if item.get("status") != "ask": continue
+        try:
+            if not shutil.which("ffmpeg"):
+                subprocess.run("sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null", shell=True)
+            video = fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
+            small = video.replace(".mp4", "_tg.mp4")
+            subprocess.run(["ffmpeg", "-y", "-i", video, "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
+                            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", small], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            msg = tg.send_video(st, small, item["caption"], buttons=[[{"text": "✅ Publicar", "callback_data": f"ok|{key}"},
+                                                                     {"text": "❌ Descartar", "callback_data": f"no|{key}"}]])
+            item.update(status="pending", message_id=msg["message_id"]); print("[ask] sent", key, flush=True)
+        except Exception as e:
+            item["ask_error"] = str(e)[:300]; print("[ask] error", key, e, flush=True)
+
+
 def autoapprove(st, q):
     """Bernat can authorise in chat to publish pending videos without Telegram: state/autoapprove.json
     {"until": "<UTC ISO>", "by": "..."} -> every PENDING item is scheduled as if ✅ was tapped, until that time."""
@@ -207,7 +230,7 @@ def autoapprove(st, q):
     for key, item in q["items"].items():
         if item["status"] != "pending": continue
         try:
-            video = fetch_video(item["run_id"], item["idx"])
+            video = fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
             if item.get("retime"): video = retime(video, item["retime"])
             when = next_slot(q)
             if item.get("slot"):      # owner picked the hour in chat: "YYYY-MM-DDTHH:MM" in post_timezone

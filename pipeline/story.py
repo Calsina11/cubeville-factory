@@ -512,6 +512,7 @@ def sanitize(st):
                 "pause_after": 0.9 if ln.get("silence") else min(0.6, max(0.0, float(ln.get("pause_after") or 0))),
                 "shots": shots}
         b = ln.get("badge")
+        if shots and shots[0]["hero"].get("tag"): b = None      # the number already floats over the hero's head: a badge would say it twice (and cover it)
         if isinstance(b, dict) and b.get("value") not in (None, ""):
             val = re.sub(r"[^A-Z0-9.,+?\-∞ ]", "", str(b["value"]).upper()).strip()[:13]
             lab = re.sub(r"[^A-Z0-9 ]", "", str(b.get("label") or "LEVEL").upper()).strip()[:14] or "LEVEL"

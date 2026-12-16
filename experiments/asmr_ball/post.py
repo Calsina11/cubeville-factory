@@ -24,6 +24,7 @@ def font(path, size):
 
 
 def text(d, xy, s, size, fill=(255, 255, 255), stroke=10, anchor="mm", path=BIG, sc=(20, 16, 24)):
+    if size < 6: return
     d.text(xy, s, font=font(path, size), fill=fill, stroke_width=stroke, stroke_fill=sc, anchor=anchor)
 
 

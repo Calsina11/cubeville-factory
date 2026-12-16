@@ -1,5 +1,5 @@
 {
- "status": "too_long",
+ "status": "pending",
  "duration": 88.8,
  "layout": "full",
  "runner_style": null,
@@ -101,6 +101,7 @@
  },
  "part": 1,
  "message_id": 36,
- "caption": "\ud83c\udfac <b>In this town, every pet ignores its owner \ud83d\udc31</b>\nRegla: In this town, every pet ignores its owner... except mine.\n\u23f1 89s \u00b7 #5\n\n\u26d4 <b>No se publica</b>: dura 89s y la regla es 61-85s.",
- "created": "2026-12-16T07:37:53Z"
+ "caption": "\ud83c\udfac <b>In this town, every pet ignores its owner \ud83d\udc31</b>\nRegla: In this town, every pet ignores its owner... except mine.\n\u23f1 89s \u00b7 #5",
+ "created": "2026-12-16T07:37:53Z",
+ "retime": 85.0
 }

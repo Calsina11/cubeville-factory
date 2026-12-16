@@ -29,6 +29,23 @@ def fetch_video(run_id, idx):
     return path
 
 
+def retime(video, target):
+    """Owner's order (16-dic): a video a little over 85 s is sped up to `target` seconds (picture + voice, same pitch)."""
+    import subprocess, shutil
+    if not shutil.which("ffmpeg"):
+        subprocess.run("sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null", shell=True)
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
+    f = dur / float(target)
+    if not 1.0 < f <= 1.12: return video      # only small speed-ups; anything else is left untouched
+    out = video.replace(".mp4", "_rt.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-filter_complex", f"[0:v]setpts=PTS/{f:.5f}[v];[0:a]atempo={f:.5f}[a]",
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    new = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]))
+    print(f"[retime] {dur:.1f}s -> {new:.1f}s (x{f:.3f})", flush=True)
+    return out
+
+
 def next_slot(q):
     """Next free posting slot (local times from config), at least 20 minutes from now."""
     taken = {i.get("scheduled") for i in q["items"].values() if i.get("scheduled")}
@@ -191,6 +208,7 @@ def autoapprove(st, q):
         if item["status"] != "pending": continue
         try:
             video = fetch_video(item["run_id"], item["idx"])
+            if item.get("retime"): video = retime(video, item["retime"])
             when = next_slot(q)
             res = upload(item, video, when)
             item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"), platforms=platforms(),

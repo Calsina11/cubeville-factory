@@ -31,7 +31,9 @@
   "everybody is born with a number over their head: what they are worth; the narrator has three question marks until he turns eighteen",
   "the whole town is one building; at ten you take one test that gives you a uniform and a floor for life, and nobody crosses floors; the narrator's test came back blank",
   "Everybody in this town has a rizz level.",
-  "In this town, every pet ignores its owner... except mine."
+  "In this town, every pet ignores its owner... except mine.",
+  "a 100-plank bridge over a canyon of fog; one coin per plank, one coin is a day of carrying stones; nobody has ever crossed twice; the keeper's booth sits at plank 50 and has two windows",
+  "on Christmas Eve everybody gets to relive one memory for one minute, except me"
  ],
  "names": [
   "Barnaby",
@@ -132,7 +134,14 @@
   "Grandma Dot",
   "Coach Zane",
   "Grandma Cleo",
-  "Mayor Gable"
+  "Mayor Gable",
+  "Tam",
+  "Odo",
+  "Mr. Fen",
+  "Mateo",
+  "Priya",
+  "Uncle Silas",
+  "Mr. Henderson"
  ],
  "structures": [
   "mystery",
@@ -154,7 +163,9 @@
   "mystery",
   "world",
   "levels",
-  "underdog"
+  "underdog",
+  "mystery",
+  "heartfelt"
  ],
  "openers": [
   "kitchen",
@@ -176,7 +187,9 @@
   "classroom",
   "classroom",
   "street",
-  "park"
+  "park",
+  "bridge",
+  "city"
  ],
  "level_topics": [
   "experience (XP)",

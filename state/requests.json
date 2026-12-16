@@ -1,21 +1,6 @@
 {
  "queue": [
   {
-   "theme": "a 100-plank bridge nobody has ever crossed twice",
-   "structure": "mystery",
-   "script": "fog_bridge.json",
-   "source": "guionista",
-   "added": "2026-12-16"
-  },
-  {
-   "theme": "in this town, on Christmas Eve everybody gets to relive one memory for a minute... except me",
-   "structure": "heartfelt",
-   "added": "2026-12-16",
-   "not_before": "",
-   "source": "hemeroteca 16-dic (Virlo dic-2026: POV nostálgico 'The Night We Met' en Peaking)",
-   "brief": "Publish before 25-Dec. Show other people's memories as bright little scenes (snow, a dog, a first bike). The narrator gets none; twist: his minute is today, he is inside somebody else's memory."
-  },
-  {
    "theme": "nobody in this town ever pays full price",
    "brief": "Absurd: every shop, the bus and even the mayor negotiate everything; trend 'He wanna pay full price' (Dec 2026).",
    "structure": "absurd"
@@ -294,6 +279,23 @@
    "added": "2026-12-15",
    "source": "hemeroteca (trendhaus.ai, trend 'Patryk Rabbit' 7-dic-2026)",
    "brief": "Townspeople call their cats and dogs and the pets walk away, turn their backs, sit on the owner's head. The narrator's pet (cat or dog prop, recurring) follows him everywhere and copies everything he does. Escalate: the mayor's dog ignores him at a ceremony, grandma's cat ignores her birthday cake. Twist: all the pets of the town were ignoring their owners to follow the narrator's pet, the town's secret boss. Deadpan last line.",
+   "used": "2026-12-16"
+  },
+  {
+   "theme": "a 100-plank bridge nobody has ever crossed twice",
+   "structure": "mystery",
+   "script": "fog_bridge.json",
+   "source": "guionista",
+   "added": "2026-12-16",
+   "used": "2026-12-16"
+  },
+  {
+   "theme": "in this town, on Christmas Eve everybody gets to relive one memory for a minute... except me",
+   "structure": "heartfelt",
+   "added": "2026-12-16",
+   "not_before": "",
+   "source": "hemeroteca 16-dic (Virlo dic-2026: POV nostálgico 'The Night We Met' en Peaking)",
+   "brief": "Publish before 25-Dec. Show other people's memories as bright little scenes (snow, a dog, a first bike). The narrator gets none; twist: his minute is today, he is inside somebody else's memory.",
    "used": "2026-12-16"
   }
  ]

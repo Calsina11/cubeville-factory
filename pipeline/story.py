@@ -12,10 +12,10 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital"]
 MIN_WORDS, MAX_WORDS = 262, 345      # ~64 s .. ~84 s: measured 0.243 s per word (ci 49657664809: 334 words = 81.2 s) at ~4.1 words/s (tight pauses since 15-dic)
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
-INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor")
+INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
 SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
 TIMES = ["day", "sunset", "night", "indoor"]
 ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm",
@@ -24,7 +24,7 @@ ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lif
 EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "neutral", "smug", "cry", "scared", "wink"]
 CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top", "profile", "high", "dutch"]
 HATS = ("hair", "cap", "beanie", "party", "none", "tophat", "veil", "chef")
-CHAR_KINDS = ("person", "kid", "elder", "robot")
+CHAR_KINDS = ("person", "kid", "elder", "robot", "baby")
 MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
@@ -161,9 +161,9 @@ NAMES: invent fresh, varied first names for the locals in every story (mix of cu
 VISUALS: every line has 1-2 "shots". Use ONLY these values:
 - set: {sets}
   time: {times}  (outdoor sets street/bleachers/park/stage/beach/snow/pool/city: day, sunset or night; indoor sets: "indoor" = daytime, or "sunset" / "night")
-  Use MANY different sets in one story (5-8), pick the place that fits each line (kitchen for food, bus for commuting, office for jobs, cafe for coffee/breakfast/dates/gossip/waiting, pool/beach for summer, snow for winter and Christmas, supermarket for shopping...).
+  Use MANY different sets in one story (5-8), pick the place that fits each line (kitchen for food, bus for commuting, office for jobs, cafe for coffee/breakfast/dates/gossip/waiting, hospital for births/babies/doctors/getting hurt (bed, heart monitor, cots with newborns), pool/beach for summer, snow for winter and Christmas, supermarket for shopping...).
 - hero.action / crowd.action: {actions}
-  (sit/study only in classroom, bedroom, bus, office or cafe; sleep only in bedroom; lift and pushup fit the gym; swim only in pool; walk/run/sneak move the character through the set)
+  (sit/study only in classroom, bedroom, bus, office or cafe; sleep only in bedroom or hospital; lift and pushup fit the gym; swim only in pool; walk/run/sneak move the character through the set)
 - hero.action2 (optional): a second action for the second half of the same shot, e.g. action "idle" then action2 "shock", or "think" then "cheer"
 - hero.expr / crowd.expr: {exprs}
 - camera: {cams}   move: {moves}
@@ -186,7 +186,7 @@ mayor alone. Never show a character alone on a random set while the narration ta
 CAST: list every recurring or mentioned character once in "cast" (key = short lowercase id) so they look the same in every shot:
   "cast": {{"mayor": {{"kind": "person", "look": {{"shirt": "#hex", "pants": "#hex", "hat_style": "hair|cap|beanie|party|none|tophat|veil|chef", "hat": "#hex", "hair": "#hex",
             "pattern": null or ["stripes|dots|stars|checker|knit", "#base", "#accent"]}}}}, "helper": {{"kind": "robot", "look": {{"shirt": "#hex accent colour"}}}}}}
-  kind: person | kid (small child) | elder (grandma/grandpa) | robot (any robot, machine helper, AI, "clanker").
+  kind: person | kid (small child) | baby (newborn/toddler: tiny body, big head, nappy and dummy) | elder (grandma/grandpa) | robot (any robot, machine helper, AI, "clanker").
   hat_style tophat = mayor/rich/boss, veil = bride, chef = cook.
 - hero.who: the cast id of the character the camera is on (omit it or use "narrator" for the narrator).
 - with: 0-2 extra characters standing next to the hero in this shot: [{{"who": "<cast id or 'narrator'>", "action": "...", "expr": "...", "prop": null}}].
@@ -420,7 +420,7 @@ def sanitize(st):
             if not hc and narr:
                 hc = next((c_ for rx_, c_ in COND_WORDS if rx_.search(text.lower())), None) if (re.search(r"\b(i|i'm|i am|me|my)\b", text.lower()) and not re.search(r"\b(except|never|not)\b|n't", text.lower())) else None
             if hc: hero["cond"] = hc
-            ht = _tag(h.get("tag")) or (cast.get(who) or {}).get("tag") or ((cast.get("narrator") or {}).get("tag") if narr else None)
+            ht = _tag(h.get("tag")) or (cast.get(who) or {}).get("tag") or ((cast.get("narrator") or {}).get("tag") if narr and not (st.get("exact") and h.get("who") in (None, "")) else None)
             if ht: hero["tag"] = ht
             if who in cast: hero["look"] = dict(cast[who]["look"]); hero["kind"] = cast[who]["kind"]
             elif isinstance(h.get("look"), dict): hero["look"] = _look(h["look"])
@@ -448,7 +448,7 @@ def sanitize(st):
                 else: continue
                 withs.append(one)
             if hero["action"] in ("sit", "study") and set_ not in SEAT_SETS: hero["action"] = "talk" if hero["action"] == "sit" else "think"
-            if hero["action"] == "sleep" and set_ != "bedroom": hero["action"] = "idle"
+            if hero["action"] == "sleep" and set_ not in ("bedroom", "hospital"): hero["action"] = "idle"
             if hero["action"] == "lift" and set_ != "gym": hero["action"] = "cheer"
             if hero["action"] == "swim" and set_ != "pool": hero["action"] = "wave"
             a2 = h.get("action2")

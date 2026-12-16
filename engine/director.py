@@ -30,7 +30,7 @@ HAIRS = ["#2B1B12", "#5A3A1E", "#E0B43A", "#1E1E22", "#B5541E", "#D9D9D9"]
 PATTERNS = [None, None, "stripes", "dots", "stars", "checker"]
 HERO = dict(skin="#F6C27E", shirt="#2F5BD3", pants="#2F4A7A", hat="#2F5BD3", hat_style="beanie", pattern=("stars", "#2F5BD3", "#FFD43B"), logo=False)
 TALKY = ("talk", "idle", "point", "shrug", "wave", "think", "nod", "no", "stare", "walk")
-KINDS = {"person": (1.0, ()), "kid": (0.66, ()), "elder": (0.93, ("glasses",)), "robot": (1.0, ())}     # size, extras
+KINDS = {"person": (1.0, ()), "kid": (0.66, ()), "elder": (0.93, ("glasses",)), "robot": (1.0, ()), "baby": (0.42, ("baby",))}     # size, extras
 NARROW_OK = ("idle", "sit", "clap", "phone", "nod", "think", "eat", "drink", "cry", "facepalm", "wave", "stare")
 
 
@@ -335,9 +335,10 @@ def build_shot(spec):
         W.add("hero", H[0], H[1], hz, hero_yaw, foot)
 
     look_d = dict(HERO); look_d.update(spec.get("hero_look") or {}); look_d.update(hs.get("look", {}) or {})
-    custom_look = bool(hs.get("look")) or hs.get("kind") in ("robot", "kid", "elder")
+    custom_look = bool(hs.get("look")) or hs.get("kind") in ("robot", "kid", "elder", "baby")
     hkind = hs.get("kind") if hs.get("kind") in KINDS else "person"
     if hkind == "elder": look_d["hair"] = "#D9D9D9"
+    if hkind == "baby": look_d["hat_style"] = "hair"; look_d["pattern"] = None
     import zlib
     hseed = int(spec.get("hero_seed", 1)) if not custom_look else zlib.crc32(json.dumps(hs.get("look"), sort_keys=True).encode()) % 97   # other townspeople get their own hair / shoes
     hex_ = list(KINDS[hkind][1])
@@ -350,7 +351,7 @@ def build_shot(spec):
     hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=hex_, kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
     tag_req = []      # (rig, text, size, tall): numbers floating over heads, made once the camera exists
-    if hs.get("tag"): tag_req.append((hero, hs["tag"], KINDS[hkind][0], look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
+    if hs.get("tag"): tag_req.append((hero, hs["tag"], KINDS[hkind][0] * (1.5 if hkind == "baby" else 1.0), look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
     head_drop = (1 - KINDS[hkind][0]) * CAM.HEAD       # a kid's face is lower: the camera and everybody's eyes follow
 
     # ---------------- companions: the other characters this line talks about stand next to the hero ("with")
@@ -504,6 +505,7 @@ def build_shot(spec):
         w = c["spec"]; lk = dict(HERO); lk.update(npc_look(random.Random(seed * 3 + j + 7), "random", False)); lk.update(w.get("look") or {})
         if w.get("narrator"): lk = dict(HERO); lk.update(spec.get("hero_look") or {})
         if c["kind"] == "elder": lk["hair"] = "#D9D9D9"
+        if c["kind"] == "baby": lk["hat_style"] = "hair"; lk["pattern"] = None
         wex = list(KINDS[c["kind"]][1])
         if w.get("wealth") and c["kind"] != "robot": lk, wx_ = wealth_look(w["wealth"], random.Random(seed * 3 + j + 9), lk); wex += wx_
         if w.get("cond") in CONDS and c["kind"] != "robot": lk, wx_ = cond_look(w["cond"], lk); wex = [e for e in wex if e not in wx_] + wx_
@@ -512,7 +514,7 @@ def build_shot(spec):
                       seed=int(spec.get("hero_seed", 1)) if w.get("narrator") else _z.crc32(json.dumps(w.get("look") or j, sort_keys=True).encode()) % 97,
                       size=KINDS[c["kind"]][0], extras=wex, kind=c["kind"])
         r["root"].rotation_euler.z = c["yaw"]
-        if w.get("tag"): tag_req.append((r, w["tag"], KINDS[c["kind"]][0], lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
+        if w.get("tag"): tag_req.append((r, w["tag"], KINDS[c["kind"]][0] * (1.5 if c["kind"] == "baby" else 1.0), lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet")))
         sw_f = rnd.randint(frames // 3, max(frames // 3 + 1, 2 * frames // 3))
         def wlook(f, sw_f=sw_f, j=j):
             if (f < sw_f) == (j % 2 == 0): return cam_at(f)

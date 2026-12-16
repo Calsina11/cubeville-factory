@@ -965,21 +965,93 @@ def set_floor(sc, B, time="indoor", seed=0, opts=None):
     return dict(hero=hero, zone=zone, lanes=[(0, 6.4, 0, -1.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[], night=night)
 
 
+def _crib(B, loc, blanket="#9FD8F7", baby=True, skin="#F6C27E"):
+    """Hospital cot: white frame, bars, mattress and (optionally) a swaddled newborn: a round head peeking out of a blanket."""
+    x, y, z = loc
+    B.box((2.4, 1.5, 0.16), (x, y, z + 1.45), "#FFFFFF", 0.04, tag="crib"); B.block(x - 1.25, x + 1.25, y - 0.8, y + 0.8, z, z + 2.3, "crib")
+    for sx in (-1.1, 1.1):
+        for sy in (-0.65, 0.65): B.box((0.12, 0.12, 2.3), (x + sx, y + sy, z + 1.15), "#E9EDF2", 0.03, solid=False)
+    for k in range(9): B.box((0.06, 0.06, 0.8), (x - 1.0 + k * 0.25, y - 0.68, z + 1.9), "#FFFFFF", 0.0, solid=False)
+    for sy in (-0.68, 0.68): B.box((2.3, 0.1, 0.1), (x, y + sy, z + 2.3), "#FFFFFF", 0.03, solid=False)
+    B.box((2.1, 1.3, 0.2), (x, y, z + 1.6), "#F4F7FA", 0.06, solid=False)
+    for sx in (-1.0, 1.0): B.cyl(0.14, 0.12, (x + sx, y, z + 0.08), DARK, n=10, rot=(0, math.pi / 2, 0), solid=False)
+    if baby:
+        B.box((1.2, 0.8, 0.45), (x + 0.15, y, z + 1.9), blanket, 0.2, solid=False)
+        B.sphere(0.36, (x - 0.6, y, z + 2.0), mat(skin, rough=0.55), solid=False)
+        for ex in (-0.12, 0.12): B.box((0.06, 0.04, 0.1), (x - 0.62 + ex, y - 0.35, z + 2.05), DARK, 0, solid=False)
+
+
+def set_hospital(sc, B, time="indoor", seed=0, opts=None):
+    """Maternity ward: a hospital bed with rails, a heart monitor that beeps green, a drip stand, a curtain on a ceiling rail,
+    a row of cots with swaddled newborns, a red cross on the wall and the nursery window. Mint walls, white tiles."""
+    rnd = random.Random(seed); W, D, H = 18, 12, 8
+    hero = (0, 1.0, 0)
+    night = K.indoor_light(sc, time, W, D, H, hero, warm="#F2FBFF")
+    wall = ("#DDF2EC", "#E3EEF9", "#F4ECE1", "#E9F6E4")[seed % 4]
+    bounds = K.room(B, W, D, H, wall=wall, floor=tex_mat("tiles", "#F4F7F8", "#E6ECEE", scale=0.8, c3="#C9D3D8"),
+                    wain="#BFE3DA" if seed % 2 == 0 else "#CFE0F4")
+    acc = ("#3FB6A8", "#3A6FE8", "#F4A7C0", "#8E5AC8")[seed % 4]
+    # hospital bed against the back wall (right): head on the right, white sheets, rails, wheels
+    bx, by = 4.2, 9.6
+    B.box((7.6, 3.6, 0.5), (bx, by, 1.0), "#C9CED6", 0.07, tag="bed"); B.box((7.4, 3.4, 0.6), (bx, by, 1.5), "#FFFFFF", 0.14, tag="bed")
+    B.box((4.6, 3.5, 0.3), (bx - 1.4, by, 1.88), acc, 0.12, solid=False); B.box((1.6, 2.8, 0.5), (bx + 2.8, by, 1.95), "#FFFFFF", 0.24, solid=False)
+    B.box((0.3, 3.8, 3.2), (bx + 3.95, by, 1.6), "#E9EDF2", 0.08, tag="bed"); B.box((0.3, 3.8, 1.9), (bx - 3.95, by, 0.95), "#E9EDF2", 0.08, tag="bed")
+    for sx in (-2.6, 1.2): B.box((2.6, 0.1, 0.3), (bx + sx + 0.7, by - 1.85, 2.05), METAL, 0.04, solid=False)
+    for sx in (-3.4, 3.4):
+        for sy in (-1.5, 1.5): B.cyl(0.22, 0.16, (bx + sx, by + sy, 0.22), DARK, n=10, rot=(0, math.pi / 2, 0), solid=False)
+    # heart monitor on a stand + drip stand
+    with B.at((bx + 5.1, by - 1.2, 0)):
+        B.box((0.24, 0.24, 4.2), (0, 0, 2.1), METAL, 0.03, tag="monitor"); B.cyl(0.7, 0.12, (0, 0, 0.1), METAL, n=16, solid=False)
+        B.box((1.7, 0.9, 1.3), (0, 0, 4.6), "#2E2E3A", 0.08, tag="monitor")
+        B.box((1.45, 0.06, 1.0), (0, -0.46, 4.62), mat("#0B2A1E", rough=0.3, emit=0.4), 0.02, solid=False)
+        pts = [(-0.62, 0.0), (-0.3, 0.0), (-0.2, 0.25), (-0.1, -0.3), (0.0, 0.38), (0.08, 0.0), (0.62, 0.0)]
+        gm = mat("#5CFF9D", emit=4.0)
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            L = math.hypot(x1 - x0, z1 - z0); B.box((L + 0.04, 0.04, 0.05), ((x0 + x1) / 2, -0.5, 4.62 + (z0 + z1) / 2), gm, 0, rot=(0, -math.atan2(z1 - z0, x1 - x0), 0), solid=False)
+        B.box((0.35, 0.05, 0.2), (0.45, -0.5, 4.95), mat("#FF5C5C", emit=3.0), 0, solid=False)
+    with B.at((bx - 4.9, by - 1.0, 0)):
+        B.box((0.12, 0.12, 5.6), (0, 0, 2.8), METAL, 0.0, tag="drip"); B.cyl(0.6, 0.1, (0, 0, 0.1), METAL, n=12, solid=False)
+        B.box((1.0, 0.08, 0.08), (0, 0, 5.6), METAL, 0, solid=False)
+        B.box((0.6, 0.3, 0.9), (0.4, 0, 5.0), mat("#DFF3FF", rough=0.15, emit=0.3), 0.12, solid=False)
+        B.box((0.05, 0.05, 2.6), (0.4, 0, 3.4), "#DFF3FF", 0, solid=False)
+    # cots with swaddled newborns (left) and the nursery window behind them
+    blankets = ("#9FD8F7", "#F9B8D0", "#FFE68A", "#BDECC5")
+    for k, (cx, cy) in enumerate(((-6.6, 8.6), (-3.6, 8.6), (-6.6, 5.4))):
+        _crib(B, (cx, cy, 0), blanket=blankets[(k + seed) % 4], skin=("#F6C27E", "#C98B5A", "#FAD4A6")[(k + seed) % 3])
+    K.window(B, (-5.0, D - 0.05, 5.0), w=5.4, h=2.8, time=time, curtains=None)
+    # red cross sign + "QUIET" plaque + hand gel + clock
+    with B.at((0.2, D - 0.08, 6.4)):
+        B.box((2.0, 0.12, 2.0), (0, 0, 0), "#FFFFFF", 0.08, solid=False)
+        cm = mat("#E23B3B", rough=0.4, emit=0.25)
+        B.box((1.4, 0.16, 0.44), (0, -0.04, 0), cm, 0.02, solid=False); B.box((0.44, 0.16, 1.4), (0, -0.04, 0), cm, 0.02, solid=False)
+    K.clock(B, (W / 2 - 0.05, 6.0, 6.3), axis="x", r=0.7)
+    B.box((0.7, 0.4, 1.0), (-W / 2 + 0.3, 2.0, 3.6), "#FFFFFF", 0.08, solid=False); B.box((0.5, 0.42, 0.3), (-W / 2 + 0.3, 2.0, 3.0), acc, 0.04, solid=False)
+    # visitor chairs + flowers + balloon "it's a baby!" on the bed rail
+    K.chair(B, (7.4, 4.6, 0), rz=math.pi / 2 + 0.3, color=acc, tag="seat")
+    K.plant(B, (8.0, 7.0, 0), s=0.8, pot=acc)
+    K.balloon(B, (bx + 3.6, by - 1.9, 2.4), PAL[(seed + 5) % 6], string=2.0)
+    K.strip_lights(B, W, D, H, nx=2, ny=2, emit=6.0 if not night else 3.0)
+    zone = [(-1.8, 7.2, 1.6, 6.8, 0.0)]
+    return dict(hero=hero, zone=zone, bed=dict(pos=(bx - 2.6, by, 2.05), yaw=-math.pi / 2, turn=1.0, tags=("bed",)),
+                lanes=[(0, 6.4, 0, -1.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
+
+
 SETS = {
+    "hospital": set_hospital,
     "tower": set_tower, "floor": set_floor,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
-INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor")
+INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
 OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower")
 
 
 # ---------------------------------------------------------------- mirrored layouts
 # Bernat (14-dic): "the same 4 frames with other colours". Half of the set seeds build the room mirrored left<->right
 # (bed, desk, counters, shelves swap sides), so the same set looks like a different place in another story.
-MIRROR_OK = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "office", "cafe", "street", "park", "beach", "snow", "pool")
+MIRROR_OK = ("hospital", "classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "office", "cafe", "street", "park", "beach", "snow", "pool")
 
 
 def wants_mirror(set_name, seed):

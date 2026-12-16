@@ -558,6 +558,12 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         box(name + "_pack", (1.25, 0.46, 1.25), (0, 0.66, 0.9), None, torso, 0.14, mat(hat, rough=0.8))
         box(name + "_packp", (0.8, 0.14, 0.5), (0, 0.92, 0.65), None, torso, 0.06, mat(shade(hat, 0.75), rough=0.8))
         for sx in (-0.5, 0.5): box(name + f"_strap{sx}", (0.2, 0.9, 0.12), (sx, 0.0, 1.7), None, torso, 0.04, mat(shade(hat, 0.75), rough=0.8))
+    if "baby" in extras:      # babies: nappy over the trousers, a dummy on the mouth, a single curl; the head is enlarged below
+        box(name + "_nappy", (1.8, 0.96, 0.62), (0, 0, 0.02), None, torso, 0.18, mat("#FFFFFF", rough=0.85))
+        box(name + "_nappyt", (0.5, 0.06, 0.22), (0, -0.48, 0.16), None, torso, 0.04, mat("#9FD8F7", rough=0.6))
+        cyl(name + "_dummy", 0.24, 0.07, (0, FACE_Y - 0.05, 0.42), mat("#FF9EC4", rough=0.35), neck, rot=(math.pi / 2, 0, 0), n=14)
+        sphere(name + "_dummyk", 0.1, (0, FACE_Y - 0.13, 0.42), mat("#FF9EC4", rough=0.35), neck)
+        sphere(name + "_curl", 0.16, (0.1, -0.1, 1.42), mat(hair, rough=0.8), neck, scale=(1.0, 0.7, 1.3))
     face_y = FACE_Y
     if robot:
         box(name + "_screen", (1.24, 0.06, 1.02), (0, -D / 2 - 0.01, 0.66), None, neck, 0.04, mat("#BFF3FF", rough=0.2, emit=1.3)); face_y = -D / 2 - 0.05
@@ -568,6 +574,7 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         box(name + "_panel", (0.9, 0.06, 0.5), (0, -0.44, 0.7), None, torso, 0.03, mat("#23232C", rough=0.3))
         for k in range(3): box(name + f"_led{k}", (0.16, 0.08, 0.16), (-0.28 + k * 0.28, -0.46, 0.7), None, torso, 0.03, mat(("#7CE38B", "#FFD43B", "#FF6B6B")[k], emit=2.0))
     root.scale = (size * 0.76, size * 0.8, size) if "thin" in extras else (size, size, size)
+    if "baby" in extras: neck.scale = (1.4, 1.4, 1.4)      # big head on a tiny body reads as "baby" (Disney Research IDC'16)
     rig = dict(face_y=face_y, root=root, hips=hips, torso=torso, neck=neck, size=size, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"], footL=legs["footL"], footR=legs["footR"],
                faces={}, handL=arms["handL"], handR=arms["handR"], name=name, expr=expr)
     face_plane(rig, expr).hide_render = False

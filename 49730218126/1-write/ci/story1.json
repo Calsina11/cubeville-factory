@@ -1,0 +1,1833 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "rule": "there is only one Christmas gift for the whole town and every Christmas Eve the town votes who gets it; you cannot vote for yourself",
+ "names": [
+  "Juno"
+ ],
+ "headline": "ONE GIFT. 40 HOUSES.",
+ "youtube_title": "In This Town, There Is Only One Gift\u2026 \ud83c\udf81",
+ "description": "One Christmas gift for the whole town. Every Christmas Eve we vote who gets it. The mayor has won eleven years in a row, and nobody who wins ever says what's inside the box.\n\nWhat would YOU put in the box for next year's winner? \ud83d\udc47\n\n#shorts #inthistown #roblox #robloxstory #christmas #plottwist #mystery #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#christmas",
+  "#plottwist",
+  "#mystery",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Who gets your vote: the kid, the mayor\u2026 or the dog? \ud83d\udc36\ud83d\udc47",
+ "share_line": "Send this to the person who is getting a potato from you this year \ud83e\udd54",
+ "tags": [
+  "roblox story",
+  "in this town",
+  "christmas",
+  "plot twist",
+  "mystery",
+  "shorts",
+  "roblox",
+  "roblox animation",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": true,
+ "mood": "whimsy",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FF8C3A",
+    "pants": "#3A3A48",
+    "hat": "#3A6FE8",
+    "hat_style": "beanie",
+    "hair": "#2B1B12",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#7A1F1F",
+    "pants": "#2E2E3A",
+    "hair": "#D9D9D9",
+    "hat_style": "tophat",
+    "hat": "#2E2E3A",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "juno": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#2FB67C",
+    "pants": "#7A4FD0",
+    "hair": "#8A4B2A",
+    "hat_style": "beanie",
+    "hat": "#C0392B",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, there is only ONE Christmas gift.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "snow"
+     ],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "sad",
+       "prop": "gift",
+       "look": {
+        "shirt": "#7A1F1F",
+        "pants": "#2E2E3A",
+        "hair": "#D9D9D9",
+        "hat_style": "tophat",
+        "hat": "#2E2E3A",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One. For the whole town.",
+   "delivery": "flat",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad",
+      "prop": "gift",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So every Christmas Eve, we vote on who gets it.",
+   "delivery": "explaining, quick",
+   "emph": [
+    "VOTE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "prop": "letter",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "letter"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "You can't vote for yourself. That's the only rule.",
+   "delivery": "a warning",
+   "emph": [
+    "YOURSELF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "no",
+      "expr": "angry",
+      "look": {
+       "shirt": "#2FB67C",
+       "pants": "#7A4FD0",
+       "hair": "#8A4B2A",
+       "hat_style": "beanie",
+       "hat": "#C0392B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "sad",
+       "prop": "letter",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor has won eleven years in a row.",
+   "delivery": "dry, a little bitter",
+   "emph": [
+    "ELEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "sad",
+      "prop": "gift",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "WINS",
+    "value": "11"
+   }
+  },
+  {
+   "text": "He stopped smiling around year three.",
+   "delivery": "low, a strange detail",
+   "emph": [
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "prop": "gift",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And nobody who wins ever says what's inside the box.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "INSIDE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "no",
+      "expr": "scared",
+      "prop": "gift",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": [],
+     "with": [
+      {
+       "action": "point",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "They just go quiet. For a whole year.",
+   "delivery": "low, eerie",
+   "emph": [
+    "QUIET"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "prop": "gift",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Me? Twelve Christmases. Zero votes.",
+   "delivery": "flat, counting",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "VOTES",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Not even from my little sister, Juno. She votes for the dog.",
+   "delivery": "deadpan",
+   "emph": [
+    "DOG"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "dog",
+      "look": {
+       "shirt": "#2FB67C",
+       "pants": "#7A4FD0",
+       "hair": "#8A4B2A",
+       "hat_style": "beanie",
+       "hat": "#C0392B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "facepalm",
+       "expr": "sad",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So this year, I ran a campaign.",
+   "delivery": "decided",
+   "emph": [
+    "CAMPAIGN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "angry",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "laugh",
+       "look": {
+        "shirt": "#2FB67C",
+        "pants": "#7A4FD0",
+        "hair": "#8A4B2A",
+        "hat_style": "beanie",
+        "hat": "#C0392B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I baked forty cookies. One for every house.",
+   "delivery": "proud, building up",
+   "emph": [
+    "FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "cookie",
+      "prop_n": 6,
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "with": [
+      {
+       "action": "eat",
+       "expr": "happy",
+       "prop": "cookie",
+       "look": {
+        "shirt": "#2FB67C",
+        "pants": "#7A4FD0",
+        "hair": "#8A4B2A",
+        "hat_style": "beanie",
+        "hat": "#C0392B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "COOKIES",
+    "value": "40"
+   }
+  },
+  {
+   "text": "Everybody ate them. Everybody voted for the mayor.",
+   "delivery": "deadpan",
+   "emph": [
+    "MAYOR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "sad",
+      "prop": "cookie",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "random",
+      "prop": "cookie"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I swept the snow off every doorstep. All forty.",
+   "delivery": "tired, grinding",
+   "emph": [
+    "FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "squeeze",
+      "prop": "broom",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [
+      "snow",
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The mayor took a photo with my broom.",
+   "delivery": "deadpan",
+   "emph": [
+    "MYBROOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "sad",
+      "prop": "broom",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "angry",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I made a sign. Vote for me. Juno fixed my spelling. In red.",
+   "delivery": "embarrassed",
+   "emph": [
+    "RED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "sign",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "point",
+       "expr": "smug",
+       "look": {
+        "shirt": "#2FB67C",
+        "pants": "#7A4FD0",
+        "hair": "#8A4B2A",
+        "hat_style": "beanie",
+        "hat": "#C0392B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Christmas Eve. The whole town stood in the square.",
+   "delivery": "building up",
+   "emph": [
+    "CHRISTMASEVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "sad",
+      "prop": "gift",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I had given up. I voted for the dog.",
+   "delivery": "flat",
+   "emph": [
+    "DOG"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "prop": "letter",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [],
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "grin",
+       "prop": "dog",
+       "look": {
+        "shirt": "#2FB67C",
+        "pants": "#7A4FD0",
+        "hair": "#8A4B2A",
+        "hat_style": "beanie",
+        "hat": "#C0392B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then the mayor stood up. \"This year,\" he said, \"I vote for the kid.\"",
+   "delivery": "an old mayor, slow and clear",
+   "emph": [
+    "THEKID"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And he looked at everybody. One by one. Until they did too.",
+   "delivery": "low, a little eerie",
+   "emph": [
+    "ONEBYONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "left",
+     "fx": []
+    },
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "point",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Thirty-eight votes for me. Two for the dog.",
+   "delivery": "stunned, counting",
+   "emph": [
+    "THIRTYEIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "happy",
+       "prop": "dog",
+       "look": {
+        "shirt": "#2FB67C",
+        "pants": "#7A4FD0",
+        "hair": "#8A4B2A",
+        "hat_style": "beanie",
+        "hat": "#C0392B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "VOTES",
+    "value": "38"
+   }
+  },
+  {
+   "text": "The dog looked robbed.",
+   "delivery": "deadpan",
+   "emph": [
+    "ROBBED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "stomp",
+      "expr": "angry",
+      "prop": "dog",
+      "look": {
+       "shirt": "#2FB67C",
+       "pants": "#7A4FD0",
+       "hair": "#8A4B2A",
+       "hat_style": "beanie",
+       "hat": "#C0392B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The mayor handed me the box. He was smiling. First time in years.",
+   "delivery": "uneasy",
+   "emph": [
+    "SMILING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "scared",
+       "prop": "gift",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "That scared me more than anything.",
+   "delivery": "small",
+   "emph": [
+    "SCARED"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "prop": "gift",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I carried the box home. Something rolled around inside.",
+   "delivery": "hushed, curious",
+   "emph": [
+    "ROLLED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "scared",
+      "prop": "gift",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I opened it alone. In my room. Like every winner does.",
+   "delivery": "hushed",
+   "emph": [
+    "ALONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "scared",
+      "prop": "gift",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "A potato.",
+   "delivery": "flat, stunned",
+   "emph": [
+    "POTATO"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "shock",
+      "prop": "potato",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One. Single. Potato.",
+   "delivery": "confused, counting to one",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "potato",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And a note.",
+   "delivery": "low",
+   "emph": [
+    "NOTE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "prop": "letter",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"Nobody sends this box. Last year's winner fills it.\"",
+   "delivery": "reading slowly",
+   "emph": [
+    "WINNER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "shock",
+      "prop": "letter",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Eleven years. The mayor had been buying his own present.",
+   "delivery": "it lands, slow",
+   "emph": [
+    "HISOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "sad",
+      "prop": "gift",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Year one, he bought himself a trophy.",
+   "delivery": "dry",
+   "emph": [
+    "TROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "trophy",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "By year eleven, he was out of ideas.",
+   "delivery": "deadpan",
+   "emph": [
+    "ELEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "prop": "potato",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He just wanted somebody else to open it.",
+   "delivery": "soft, never sweet",
+   "emph": [
+    "SOMEBODYELSE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "shirt": "#7A1F1F",
+       "pants": "#2E2E3A",
+       "hair": "#D9D9D9",
+       "hat_style": "tophat",
+       "hat": "#2E2E3A",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "hearts"
+     ],
+     "with": [
+      {
+       "action": "wave",
+       "expr": "happy",
+       "prop": "gift",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So next year, I fill the box.",
+   "delivery": "calm, present tense",
+   "emph": [
+    "I"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "prop": "box",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I have twelve months. And one potato.",
+   "delivery": "deadpan",
+   "emph": [
+    "TWELVE",
+    "POTATO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "potato",
+      "look": {
+       "shirt": "#FF8C3A",
+       "pants": "#3A3A48",
+       "hat": "#3A6FE8",
+       "hat_style": "beanie",
+       "hair": "#2B1B12",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "This morning, Juno baked forty cookies.",
+   "delivery": "suspicious",
+   "emph": [
+    "FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "smug",
+      "prop": "cookie",
+      "prop_n": 6,
+      "look": {
+       "shirt": "#2FB67C",
+       "pants": "#7A4FD0",
+       "hair": "#8A4B2A",
+       "hat_style": "beanie",
+       "hat": "#C0392B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "shock",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The dog is still ahead.",
+   "delivery": "deadpan",
+   "emph": [
+    "DOG"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "prop": "dog",
+      "look": {
+       "shirt": "#2FB67C",
+       "pants": "#7A4FD0",
+       "hair": "#8A4B2A",
+       "hat_style": "beanie",
+       "hat": "#C0392B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "narrator_look": {
+  "skin": "#C98B5A",
+  "shirt": "#FF8C3A",
+  "pants": "#3A3A48",
+  "hat": "#3A6FE8",
+  "hat_style": "beanie",
+  "hair": "#2B1B12",
+  "pattern": null,
+  "logo": false
+ },
+ "id": "2026-12-16-1",
+ "theme": "there is only one Christmas gift for the whole town and every Christmas Eve the town votes who gets it",
+ "model": "claude-script",
+ "layout": "full",
+ "tease": true
+}

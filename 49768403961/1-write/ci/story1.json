@@ -1,0 +1,1785 @@
+{
+ "exact": true,
+ "force_layout": "full",
+ "structure": "mystery",
+ "rule": "at eighteen everybody jumps off a mountain of stone posts; hay 15% normal life, red chair 5% noble, rocks 80%: you become a post",
+ "names": [
+  "Ivy"
+ ],
+ "headline": "JUMP DAY",
+ "youtube_title": "In This Town, You Jump Off a Mountain at 18\u2026 \u26f0\ufe0f",
+ "description": "At eighteen you jump. Hay: a normal life. The red chair: nobility. The rocks: you never come home. Everybody says your family will catch you on the way down. Ivy had no family, so she built a wall.\n\n#shorts #inthistown #roblox #robloxstory #plottwist #mystery #storytime #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#plottwist",
+  "#mystery",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Hay, chair or rocks: where would YOU land? \ud83d\udc47",
+ "share_line": "Send this to the friend who would hit the rocks \ud83d\udc80",
+ "tags": [
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "animated story",
+  "in this town",
+  "shorts",
+  "roblox",
+  "roblox animation",
+  "roblox shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#3A6FE8",
+    "pants": "#D9C7A0",
+    "hair": "#8A4B2A",
+    "hat_style": "hair",
+    "hair_style": "spiky",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "ivy": {
+   "kind": "person",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#FF8A3D",
+    "pants": "#3A4A7A",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "hair_style": "long",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mom": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#B565D9",
+    "pants": "#F2E6C4",
+    "hair": "#8A4B2A",
+    "hat_style": "hair",
+    "hair_style": "bun",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mompost": {
+   "kind": "person",
+   "look": {
+    "skin": "#A3A4AA",
+    "shirt": "#8E8F94",
+    "pants": "#85868C",
+    "hair": "#7B7C82",
+    "hat_style": "hair",
+    "hair_style": "bun",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "bro": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#FFC93B",
+    "pants": "#3A6FE8",
+    "hair": "#5A3A1E",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, on your eighteenth birthday, you jump off a mountain.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "EIGHTEENTH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far"
+    },
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "foot"
+    }
+   ]
+  },
+  {
+   "text": "Where you land decides your whole life.",
+   "delivery": "flat",
+   "emph": [
+    "WHOLELIFE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "spot": "top"
+    }
+   ]
+  },
+  {
+   "text": "Land in the hay. Fifteen percent. You get a normal life.",
+   "delivery": "listing, quick",
+   "emph": [
+    "HAY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "hay"
+    }
+   ],
+   "badge": {
+    "label": "HAY",
+    "value": "15"
+   }
+  },
+  {
+   "text": "Land on the red chair. Five percent. You become a noble.",
+   "delivery": "listing, impressed",
+   "emph": [
+    "REDCHAIR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "bow",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "spot": "chair"
+    }
+   ],
+   "badge": {
+    "label": "RED CHAIR",
+    "value": "5"
+   }
+  },
+  {
+   "text": "Everything else is rocks. Eighty percent.",
+   "delivery": "colder",
+   "emph": [
+    "ROCKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far"
+    },
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "rocks"
+    }
+   ],
+   "badge": {
+    "label": "ROCKS",
+    "value": "80"
+   }
+  },
+  {
+   "text": "And nobody who hits the rocks ever comes home.",
+   "delivery": "low",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "cry",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "foot"
+    }
+   ]
+  },
+  {
+   "text": "On the way down there are posts. Hundreds of stone posts.",
+   "delivery": "curious",
+   "emph": [
+    "POSTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "crane",
+     "fx": [],
+     "spot": "far"
+    },
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "You bounce off them. Left. Right. Like a coin in a machine.",
+   "delivery": "fast, rhythmic",
+   "emph": [
+    "BOUNCE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "My mom hit the rocks when I was six.",
+   "delivery": "quiet, factual",
+   "emph": [
+    "SIX"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "scared",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#B565D9",
+       "pants": "#F2E6C4",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "rocks"
+    }
+   ]
+  },
+  {
+   "text": "They say everyone who falls becomes a post.",
+   "delivery": "lowering voice",
+   "emph": [
+    "BECOMESAPOST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#A3A4AA",
+       "shirt": "#8E8F94",
+       "pants": "#85868C",
+       "hair": "#7B7C82",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "And a post never forgets its family.",
+   "delivery": "warm, hopeful",
+   "emph": [
+    "FAMILY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "foot"
+    }
+   ]
+  },
+  {
+   "text": "So on your day, your own blood passes you along. Hand to hand. Straight to the chair.",
+   "delivery": "explaining the legend, confident",
+   "emph": [
+    "HANDTOHAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "slope",
+     "with": [
+      {
+       "action": "point",
+       "expr": "neutral",
+       "look": {
+        "skin": "#A3A4AA",
+        "shirt": "#8E8F94",
+        "pants": "#85868C",
+        "hair": "#7B7C82",
+        "hat_style": "hair",
+        "hair_style": "bun",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    },
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "spot": "chair"
+    }
+   ]
+  },
+  {
+   "text": "That's what every kid here believes. I believed it too.",
+   "delivery": "honest",
+   "emph": [
+    "BELIEVED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "nod",
+      "expr": "happy",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "foot"
+    }
+   ]
+  },
+  {
+   "text": "My friend Ivy has no family on that mountain. Nobody to catch her.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "IVY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "spot": "foot"
+    }
+   ]
+  },
+  {
+   "text": "So she built a wall. Wood and sticks.",
+   "delivery": "intrigued",
+   "emph": [
+    "AWALL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "wall"
+    }
+   ]
+  },
+  {
+   "text": "Every night, she jumps. Grabs. Swings. Falls.",
+   "delivery": "fast beats",
+   "emph": [
+    "GRABS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "angry",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "spot": "wall"
+    },
+    {
+     "set": "hill",
+     "time": "night",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "wall"
+    }
+   ]
+  },
+  {
+   "text": "Three hundred nights. Her hands look like rope.",
+   "delivery": "dry",
+   "emph": [
+    "THREEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "angry",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "wall"
+    }
+   ],
+   "badge": {
+    "label": "NIGHTS",
+    "value": "300"
+   }
+  },
+  {
+   "text": "I told her, you're wasting your time. My mom will catch me.",
+   "delivery": "cocky",
+   "emph": [
+    "MYMOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "wall",
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "look": {
+        "skin": "#C68642",
+        "shirt": "#FF8A3D",
+        "pants": "#3A4A7A",
+        "hair": "#2B1B12",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She said, then why does nobody's mom ever catch them?",
+   "delivery": "quoting, sharp",
+   "emph": [
+    "NOBODYSMOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "wall",
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I didn't have an answer.",
+   "delivery": "small",
+   "emph": [
+    "ANSWER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "sad",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "wall"
+    }
+   ]
+  },
+  {
+   "text": "We turned eighteen the same week.",
+   "delivery": "tense, building",
+   "emph": [
+    "SAMEWEEK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "top",
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "look": {
+        "skin": "#C68642",
+        "shirt": "#FF8A3D",
+        "pants": "#3A4A7A",
+        "hair": "#2B1B12",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ivy jumped first. Grab. Swing. Grab.",
+   "delivery": "fast, punchy",
+   "emph": [
+    "GRAB"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "angry",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "spot": "top"
+    },
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "angry",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "She landed on the red chair like she was sitting down for dinner.",
+   "delivery": "amazed, amused",
+   "emph": [
+    "REDCHAIR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "spot": "chair"
+    }
+   ]
+  },
+  {
+   "text": "Then me.",
+   "delivery": "one breath",
+   "emph": [
+    "ME"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "top"
+    }
+   ]
+  },
+  {
+   "text": "Third row. A stone hand caught my arm.",
+   "delivery": "fast, relieved",
+   "emph": [
+    "STONEHAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [],
+     "spot": "slope",
+     "with": [
+      {
+       "action": "point",
+       "expr": "neutral",
+       "look": {
+        "skin": "#A3A4AA",
+        "shirt": "#8E8F94",
+        "pants": "#85868C",
+        "hair": "#7B7C82",
+        "hat_style": "hair",
+        "hair_style": "bun",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It was my mom. I knew her face.",
+   "delivery": "soft",
+   "emph": [
+    "MYMOM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "look": {
+       "skin": "#A3A4AA",
+       "shirt": "#8E8F94",
+       "pants": "#85868C",
+       "hair": "#7B7C82",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "I smiled. She didn't.",
+   "delivery": "slow, chill",
+   "emph": [
+    "SHEDIDNT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "slope",
+     "with": [
+      {
+       "action": "stare",
+       "expr": "angry",
+       "look": {
+        "skin": "#A3A4AA",
+        "shirt": "#8E8F94",
+        "pants": "#85868C",
+        "hair": "#7B7C82",
+        "hat_style": "hair",
+        "hair_style": "bun",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She threw me. Hard. Straight at the rocks.",
+   "delivery": "shocked, fast",
+   "emph": [
+    "THEROCKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "look": {
+       "skin": "#A3A4AA",
+       "shirt": "#8E8F94",
+       "pants": "#85868C",
+       "hair": "#7B7C82",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "spot": "slope"
+    },
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "fall",
+      "expr": "scared",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "Because here is what nobody tells you.",
+   "delivery": "low, serious",
+   "emph": [
+    "NOBODYTELLSYOU"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "rocks"
+    }
+   ]
+  },
+  {
+   "text": "A post only gets out when its own blood hits the rocks.",
+   "delivery": "slow, cold reveal",
+   "emph": [
+    "ITSOWNBLOOD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "look": {
+       "skin": "#A3A4AA",
+       "shirt": "#8E8F94",
+       "pants": "#85868C",
+       "hair": "#7B7C82",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "I did the only thing I knew. I did what Ivy does.",
+   "delivery": "urgent",
+   "emph": [
+    "IVY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "angry",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "Grab. Swing. Let go.",
+   "delivery": "three hard beats",
+   "emph": [
+    "LETGO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "angry",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "Hay. Fifteen percent. I have never been so happy to be normal.",
+   "delivery": "relieved, laughing",
+   "emph": [
+    "NORMAL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#D9C7A0",
+       "hair": "#8A4B2A",
+       "hat_style": "hair",
+       "hair_style": "spiky",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "spot": "hay"
+    }
+   ],
+   "badge": {
+    "label": "HAY",
+    "value": "15"
+   }
+  },
+  {
+   "text": "Ivy waved from her chair.",
+   "delivery": "warm",
+   "emph": [
+    "IVY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#FF8A3D",
+       "pants": "#3A4A7A",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "spot": "chair"
+    }
+   ]
+  },
+  {
+   "text": "My mom is still up there. Still stone. Still waiting.",
+   "delivery": "quiet dread",
+   "emph": [
+    "STILLWAITING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "sunset",
+     "hero": {
+      "action": "stare",
+      "expr": "angry",
+      "look": {
+       "skin": "#A3A4AA",
+       "shirt": "#8E8F94",
+       "pants": "#85868C",
+       "hair": "#7B7C82",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "And my little brother turns eighteen in March.",
+   "delivery": "flat, ominous",
+   "emph": [
+    "MARCH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "sunset",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#FFC93B",
+       "pants": "#3A6FE8",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "spot": "foot"
+    }
+   ]
+  }
+ ],
+ "id": "2026-12-16-1",
+ "theme": "at eighteen everybody jumps off a mountain of stone posts (plinko)",
+ "model": "claude-script",
+ "layout": "full",
+ "tease": false
+}

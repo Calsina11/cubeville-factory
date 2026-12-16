@@ -1,0 +1,11 @@
+[render] shard 2/6: 5 shots, 254 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s017 cafe/medium 69f in 404s
+[render] s019 office/medium 56f in 441s
+[render] s023 tower/closeup 40f in 367s
+[render] s030 stage/medium 38f in 393s
+[render] s033 stage/closeup 51f in 527s
+[render] shard 2/6: 8.39 s/frame
+
+real	35m31.908s
+user	138m34.826s
+sys	0m23.237s

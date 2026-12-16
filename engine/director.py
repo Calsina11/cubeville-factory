@@ -588,7 +588,7 @@ def build_shot(spec):
 
     cam = CAM.build(sc, cp, focus_fn=hero_head if cp["kind"] not in ("crowd", "wide") else None)
     for k_, (rig_, txt_, sz_, tall_) in enumerate(tag_req):
-        FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_)
+        FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_, close=cp["kind"] in ("closeup", "low"))
     info["tags"] = len(tag_req)
 
     # ---------------- effects
@@ -598,7 +598,7 @@ def build_shot(spec):
     ceil = A["bounds"][4] + 0.6 if A.get("bounds") else None
     for fx in fxs:
         if fx in FX.FALLING: FX.fall(fx, frames, (H[0], H[1], hz), rnd, fps, t0=t0, ceiling=ceil, area=(9, 7) if not A.get("narrow") else (3.5, 8))
-        elif fx in FX.FLOATING: FX.floaters(fx, frames, hero, rnd, fps)
+        elif fx in FX.FLOATING: FX.floaters(fx, frames, hero, rnd, fps, tagged=any(t_[0] is hero for t_ in tag_req))
     if "giant" in fxs and spec.get("set") not in INDOOR:      # the town lives in a terrarium: a giant looks in through the glass behind the skyline
         gl = dict(skin="#F6C27E", shirt="#E8553A", pants="#2F4A7A", hat="#2B1B12", hat_style="hair", hair="#5A3A1E")
         G = make_char("giant", gl, (H[0] + 16, H[1] + 100, hz - 52), "happy", seed=3, size=22.0)

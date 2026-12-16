@@ -113,6 +113,7 @@ def plan_shots(story, timeline, seed=0):
         if (shots[0].get("hero") or {}).get("action") in TRAVEL: shots[0]["camera"] = "medium"
         shots[0]["hook"] = True     # engine: fast punch-in + character pop on the very first frames
     if shots: shots[0]["opening"] = opening
+    _loop_outro(story, shots, opening)
     # whip-pan transitions on a few line changes (not into the hook, not around a dramatic silence, never the final
     # punchline, which lands harder on a clean cut). Same direction on both sides of the cut -> one continuous swish.
     whips = [j for j in range(2, len(shots) - 1) if shots[j]["_line"] != shots[j - 1]["_line"]
@@ -157,6 +158,46 @@ def plan_shots(story, timeline, seed=0):
         s["frames"] = max(2, f - prev); prev = f
         s["id"] = f"s{i:03d}"; s["fps"] = FPS
     return shots
+
+
+def _words(t):
+    import re
+    return set(w for w in re.findall(r"[a-z']+", (t or "").lower()) if len(w) > 2 and w not in ("the", "and", "this", "town", "everybody", "everyone"))
+
+
+def _loop_outro(story, shots, opening):
+    """17-dic (backlog 'bucle'; hemeroteca CapCut/Quarantine Zone: last frame = first frame -> the replay starts unnoticed).
+    The last shot ends on the first frame's look: a dive-opened story flies back up into the sky ("rise"), a punch-in one plays
+    the punch-in backwards ("back"). Only when it does not steal the punchline's picture:
+      - echo: the story is a 'loop' or its last spoken line repeats the first one -> the last shot moves to the first shot's
+        place (set/spot/time/crowd), keeping the hero's acting and companions of the punchline;
+      - same place: the last shot is already where the video started (same set and spot)."""
+    if len(shots) < 6 or _os.environ.get("CV_LOOP") == "0": return
+    lines = [l for l in story.get("lines", []) if (l.get("text") or "").strip() and not l.get("silence")]
+    if len(lines) < 4: return
+    a, b = _words(lines[0]["text"]), _words(lines[-1]["text"])
+    echo = story.get("structure") == "loop" or (a and len(a & b) / max(1, len(a | b)) >= 0.4)
+    first = shots[0]
+    last = shots[-1]
+    if last.get("dur", 0) < 1.5 or last.get("whip_in") or last.get("zoom_in"): return
+    same = last.get("set") == first.get("set") and last.get("spot") == first.get("spot")
+    if not (echo or same): return
+    if echo and not same:
+        if first.get("spot") == "far" or last.get("spot") == "far": return      # empty establishing shots never take the punchline
+        for k in ("set", "spot", "time", "fog", "lit", "sun"):
+            if k in first: last[k] = first[k]
+            else: last.pop(k, None)
+        last["set_seed"] = first.get("set_seed", last.get("set_seed"))
+        if not last.get("with") and first.get("crowd"): last["crowd"] = copy.deepcopy(first["crowd"])
+    if opening == "dive":
+        last["outro"] = "rise"; last["camera"] = first.get("camera", "medium") if first.get("camera") in ("medium", "low", "full") else "medium"
+        last["move"] = "push"
+        h = last.get("hero") or {}
+        if h.get("action") in TRAVEL: h["action"] = "talk"
+    else:
+        last["outro"] = "back"
+        if echo and last.get("spot") != "far" and first.get("camera") in ("closeup", "low", "medium", "top"): last["camera"] = first["camera"]
+    last["loop"] = "echo" if echo else "same"
 
 
 def _hero_look(seed):

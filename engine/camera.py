@@ -94,9 +94,15 @@ def _basis(az):
     return Vector((math.sin(az), -math.cos(az), 0.0)), Vector((math.cos(az), math.sin(az), 0.0))
 
 
+def _ease_in3(x):
+    x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x) * x
+
+
 def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False, floor=0.0, swim=False, whip_in=0, whip_out=0,
-         group=None):
-    """group = (dx, dy, width): the hero has companions; frame the whole group (centre offset from the hero, width to fit)."""
+         group=None, outro=None):
+    """group = (dx, dy, width): the hero has companions; frame the whole group (centre offset from the hero, width to fit).
+    outro = "rise" (last shot of a dive-opened story: the camera flies back up into the sky it came from) | "back" (the hook's
+    punch-in played backwards: ends far and low like frame 0 of the video) -> the last frame matches the first one (loop)."""
     # Returns per-frame camera states [(pos, target, roll, lens)], f-stop and the focus point.
     f_end = max(hero_track); f_mid = (1 + f_end) // 2
     H0 = Vector(hero_track[1][:3]); H1 = Vector(hero_track[f_end][:3]); Hm = Vector(hero_track[f_mid][:3])
@@ -207,7 +213,7 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
     WF = whip_frames(fps)
     if frames < 2 * WF + 3: whip_in = whip_out = 0      # too short to whip both ends cleanly
 
-    def make_states(move):
+    def make_states(move, outro=outro):
         states = []
         for f in range(1, frames + 1):
             p = (f - 1) / n; e = _ease(p); t = (f - 1) / fps
@@ -236,6 +242,14 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
                 k = 1 - _back(min(1.0, t / 0.42), 1.9)
                 l -= vdir * dist * 0.55 * k; l.z -= 0.9 * k; roll = 0.09 * k * side_pref
                 l += vdir * dist * 0.03 * e
+            if outro == "rise" and anchors.get("dive"):      # mirror of the dive: ease out of the framing, then up and away
+                T = max(0.6, min(1.2, (frames / fps) * 0.5)); D = (frames - 1) / fps
+                k = (max(0.0, t - (D - T)) / T) ** 3
+                l = l + (Vector((pos.x * 0.3 + side_pref * 2.0, pos.y - 84.0, pos.z + 52.0)) - pos) * k
+                roll += 0.12 * k * side_pref
+            elif outro == "back":     # the hook's punch-in in reverse over the last ~0.5 s
+                D = (frames - 1) / fps; k = _ease_in3(max(0.0, t - (D - 0.5)) / 0.5)
+                l -= vdir * dist * 0.55 * k; l.z -= 0.9 * k; roll += 0.09 * k * side_pref
             # whip-pan transition: the aim accelerates sideways off the subject in the last frames (whip_out) and the next
             # shot arrives from the same direction, decelerating onto its subject (whip_in). Motion blur + the smear added
             # in assemble turn it into one continuous swish across the cut. Only the aim moves, so it never hits anything.
@@ -253,12 +267,14 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
         return states
 
     if move == "dive" and not anchors.get("dive"): move = "push"
-    for mv in (move, "push", "static"):          # a sideways move that would brush a wall / shelf falls back to a safer one
-        states = make_states(mv)
-        if not any(world.point_inside(tuple(st[0]), 0.4, min_h=4.0) for st in states): move = mv; break
+    if outro == "rise" and not anchors.get("dive"): outro = "back"
+    tries = [(mv, outro) for mv in (move, "push", "static")] + ([(mv, None) for mv in (move, "push", "static")] if outro else [])
+    for mv, oo in tries:          # a sideways move (or the loop outro) that would brush a wall / shelf falls back to a safer one
+        states = make_states(mv, oo)
+        if not any(world.point_inside(tuple(st[0]), 0.4, min_h=4.0) for st in states): move = mv; outro = oo; break
     lift = max(world.lift_needed(tuple(st[0]), 0.45) for st in states)      # never let a move dip into a platform / piece of furniture
     if lift > 0: states = [(S.clamp(l + Vector((0, 0, lift))), tg, roll, ln) for (l, tg, roll, ln) in states]
-    return dict(states=states, fstop=fs, kind=kind, move=move, cost=best_c)
+    return dict(states=states, fstop=fs, kind=kind, move=move, cost=best_c, outro=outro)
 
 
 def build(sc, cam_plan, focus_fn=None):

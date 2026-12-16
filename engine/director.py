@@ -606,7 +606,7 @@ def build_shot(spec):
     if kind == "high" and spec.get("set") in INDOOR: kind = "full"      # no room above the heads under a ceiling      # the line is about these characters: keep them on screen
     if A.get("force_kind"): kind = A["force_kind"]      # set_bridge "far": the establishing shot is always the wide one
     cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, group=group, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
-                  whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0),
+                  whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0), outro=spec.get("outro"),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))
     cam_pos = CAM.positions(cp)
     if A.get("hide_hero"):      # an establishing shot of the place with nobody in it (set_hill spot "far")

@@ -1169,7 +1169,7 @@ def set_bridge(sc, B, time="day", seed=0, opts=None):
                 for k in range(4): B.box((0.02, _plank_y(70) - _plank_y(30) + 16, 62), (-24 + k * 16.0, (_plank_y(30) + _plank_y(70)) / 2, -16), fs, 0, solid=False)
             for k in range(0 if far else 9):
                 y = _plank_y(30) + k * (_plank_y(70) - _plank_y(30)) / 8
-                if hy is not None and hy - 13.0 < y < hy + 3.5: continue
+                if hy is not None and hy - 22.0 < y < hy + 3.5: continue      # ci-test 49790391508: a card still fell between lens and keeper
                 B.box((150, 0.02, 64), (0, y, -32 + 15), fm, 0, solid=False)
             if hy is not None:                                       # inside the fog: thin cards hug the clear pocket left and right
                 for sx in (-1, 1): B.box((0.02, 22, 30), (sx * 10.5, hy - 4, 3), fm, 0, solid=False)

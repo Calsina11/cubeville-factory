@@ -1,6 +1,13 @@
 {
  "queue": [
   {
+   "theme": "the sun is a lamp on a giant clock hand; your birth month is your street; February gets 20 minutes",
+   "structure": "mystery",
+   "script": "sun_hand.json",
+   "source": "guionista",
+   "added": "2026-12-16"
+  },
+  {
    "theme": "nobody in this town ever pays full price",
    "brief": "Absurd: every shop, the bus and even the mayor negotiate everything; trend 'He wanna pay full price' (Dec 2026).",
    "structure": "absurd"

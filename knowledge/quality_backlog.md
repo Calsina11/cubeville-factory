@@ -282,3 +282,11 @@ Dentro de lo absurdo, **la imagen tiene que decir lo mismo que la frase**: si di
 - [ ] Revisar en Telegram el vídeo del puente: que el plano `far` (cañón con niebla) y la revelación sin niebla se entiendan sin sonido.
 - [ ] Bug flujo ASMR: `git config user.name/email` se ejecuta antes de `git init` en `pack/` → "empty ident name" (log 10:56 UTC). Ponerlo después del `git init` o usar `git -c user.name=… -c user.email=… commit`.
 - [ ] Set `clock` para `sun_hand.json` (petición del guionista 16-dic tarde) — siguiente set de mundo.
+
+## Nota 2026-12-16 15:10 (ejecución programada)
+- [x] Set `clock` hecho y probado (ci-test 49811682129, 73,3 s); `sun_hand.json` encolado el primero; estado `pale` y prop `file` hechos.
+- [ ] Reloj: en los planos `far` la cuña iluminada se lee poco (la lámpara queda abajo a la derecha y el resto del reloj también se ve) → probar light linking (`receiver_collection` del foco = casas y cultivos de esa calle, ver render_techniques 16-dic) o bajar la luna en `far`; la aguja podría girar despacio durante el plano (ahora está quieta).
+- [ ] Reloj: el primer fotograma del vídeo (entrada/tease de plan.py) salió en el set `city` genérico, no en el reloj → que la intro use el set del primer plano cuando el guion es a mano con `needs_set`.
+- [ ] Coste: el trozo con los 5 `far` fue a 8,5 s/fotograma (resto 3,9-6,8). Si se repite, `far` con menos casas (las calles lejanas a 4 casas) o sin `K.mountains`.
+- [ ] `produce.yml`: el `count` por defecto sigue en 5 aunque Bernat pidió 2 por tanda (16-dic 08:20); hoy se lanzó a mano con `count=2`. Cambiar el default a 2 cuando la sesión de Bernat lo confirme (no se ha tocado para no pisar a la sesión en vivo).
+- [ ] CRON: la tanda de las 13:17 UTC tampoco se disparó (16-dic). Siguiente ejecución: si a las >= 05:17 o >= 13:17 UTC no hay produce de esa tanda, lanzar `workflow_dispatch` con `count=2`.

@@ -37,15 +37,40 @@ NARROW_OK = ("idle", "sit", "clap", "phone", "nod", "think", "eat", "drink", "cr
 GIVE_PROPS = tuple(k for k in PROP_KINDS if k not in ("crown", "sunglasses", "headphones", "umbrella", "sign", "broom", "rod", "bigfish", "shark"))
 
 
+def _sign_rects(cam, fr, sc):
+    """On-screen rectangles of the readable set signs (objects with "cv_sign", real letters from sets._sign_text) at the
+    frames `fr`: bounding box corners, grown 12 %, only when in front of the camera and closer than 70 m."""
+    from bpy_extras.object_utils import world_to_camera_view
+    signs = [o for o in sc.objects if o.get("cv_sign") and o.visible_get()]
+    out = {f: [] for f in fr}
+    if not signs: return out
+    for f in fr:
+        sc.frame_set(f); cpos = cam.matrix_world.translation
+        for o in signs:
+            M = o.matrix_world; pts_w = [M @ Vector(c_) for c_ in o.bound_box]
+            if min((p_ - cpos).length for p_ in pts_w) > 70: continue
+            pts = [world_to_camera_view(sc, cam, p_) for p_ in pts_w]
+            if min(p_.z for p_ in pts) <= 0.05: continue
+            x0, x1 = min(p_.x for p_ in pts), max(p_.x for p_ in pts); y0, y1 = min(p_.y for p_ in pts), max(p_.y for p_ in pts)
+            if x1 < 0 or x0 > 1 or y1 < 0 or y0 > 1: continue
+            gx, gy = (x1 - x0) * 0.06, (y1 - y0) * 0.06
+            out[f].append((x0 - gx, y0 - gy, x1 + gx, y1 + gy))
+    return out
+
+
 def declutter_tags(lead, crowd, cam, close, frames):
     """Screen-space label decluttering (context-responsive labeling, Koeppel et al.): the hero's and companions' plates are
     always kept; bystanders' plates are placed greedily nearest-to-camera first and dropped when their on-screen rectangle
     would touch a plate already placed (wide park shot, 16-dec: crowd numbers piled up on the hero's) or when off screen.
-    The rectangle comes from the same sizes fx.tag uses, projected at the first, middle and last frame."""
+    The rectangle comes from the same sizes fx.tag uses, projected at the first, middle and last frame.
+    Readable set signs (16-dec, ci sun_hand: the "JULY" arch hidden behind a "COINS A DAY" plate) count as obstacles too:
+    a bystander's plate over a sign is dropped; a lead plate is slid sideways or up (whichever covers the least sign and
+    stays inside the frame, below the headline band) and the offset goes to fx.tag(shift=...).
+    Returns (kept bystanders, number dropped, {index in lead: world shift})."""
     from bpy_extras.object_utils import world_to_camera_view
     sc = bpy.context.scene
     fr = sorted({1, max(1, frames // 2), max(1, frames)})
-    def rects(item):
+    def rects(item, off=Vector((0, 0, 0))):
         rig, text, size, tall = item; text = str(text)[:13] or "?"
         s = (0.62 + 0.38 * min(1.0, size)) * (0.72 if close else 1.0)
         w = (0.34 * len(text) - 0.1 * text.count(",") + 0.5) * s + 0.2 * s; h = 0.82 * s + 0.12 * s
@@ -53,7 +78,7 @@ def declutter_tags(lead, crowd, cam, close, frames):
         out = []
         for f in fr:
             sc.frame_set(f)
-            c = rig["neck"].matrix_world.translation + Vector((0, 0, dz))
+            c = rig["neck"].matrix_world.translation + Vector((0, 0, dz)) + off
             m = cam.matrix_world; right = m.col[0].xyz.normalized(); up = Vector((0, 0, 1))
             pts = [world_to_camera_view(sc, cam, c + right * (sx * w / 2) + up * (sy * h / 2)) for sx in (-1, 1) for sy in (-1, 1)]
             if min(p_.z for p_ in pts) <= 0.05: out.append(None); continue
@@ -62,7 +87,37 @@ def declutter_tags(lead, crowd, cam, close, frames):
         return out
     def hit(a, b):
         return a and b and a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
-    placed = [rects(it) for it in lead]
+    def cover(rr, signs):          # share of the plate's area lying over signs, summed over the sampled frames
+        tot = 0.0
+        for f, a in zip(fr, rr):
+            if not a: continue
+            ar = max(1e-6, (a[2] - a[0]) * (a[3] - a[1]))
+            for b in signs.get(f, ()):
+                ix = min(a[2], b[2]) - max(a[0], b[0]); iy = min(a[3], b[3]) - max(a[1], b[1])
+                if ix > 0 and iy > 0: tot += ix * iy / ar
+        return tot
+    def inside(rr, ref):           # in frame and not deeper into the headline band (top 14 %) than the unshifted plate
+        top = max([0.86] + [a[3] + 0.005 for a in ref if a])
+        return all(a is None or (a[0] > 0.02 and a[2] < 0.98 and a[1] > 0.03 and a[3] < top) for a in rr)
+    signs = _sign_rects(cam, fr, sc)
+    if os.environ.get("CV_DBG_TAGS"): print("[tags] signs", {f: [tuple(round(v, 2) for v in r_) for r_ in signs[f]] for f in fr}, "lead", [[tuple(round(v, 2) for v in a[:4]) if a else None for a in rects(it)] for it in lead])
+    shifts = {}; placed = []
+    for k, it in enumerate(lead):
+        rr = rects(it); best = (cover(rr, signs), 0, Vector((0, 0, 0)), rr)
+        if best[0] > 0.02:
+            rig, text, size, tall = it
+            s = (0.62 + 0.38 * min(1.0, size)) * (0.72 if close else 1.0)
+            w = (0.34 * len(str(text)[:13]) + 0.7) * s
+            right = cam.matrix_world.col[0].xyz.normalized(); right.z = 0
+            right = right.normalized() if right.length > 1e-6 else Vector((1, 0, 0))
+            for n_, off in enumerate((right * w * 0.75, -right * w * 0.75, Vector((0, 0, 0.75 * s)), right * w * 1.05, -right * w * 1.05,
+                                      right * w * 1.4, -right * w * 1.4, Vector((0, 0, 1.3 * s)))):
+                r2 = rects(it, off)
+                if not inside(r2, rr) or any(hit(a, b) for pl in placed for a, b in zip(r2, pl)): continue
+                cv = cover(r2, signs)
+                if cv + 0.01 * (n_ + 1) < best[0]: best = (cv, n_ + 1, off, r2)
+            if best[1]: shifts[k] = tuple(best[2])
+        placed.append(best[3])
     cand = []
     for it in crowd:
         rr = rects(it)
@@ -71,9 +126,10 @@ def declutter_tags(lead, crowd, cam, close, frames):
     kept = []
     for _, it, rr in sorted(cand, key=lambda t_: t_[0]):
         if any(hit(a, b) for pl in placed for a, b in zip(rr, pl)): continue
+        if cover(rr, signs) > 0.02: continue
         placed.append(rr); kept.append(it)
     sc.frame_set(1)
-    return kept, len(crowd) - len(kept)
+    return kept, len(crowd) - len(kept), shifts
 
 
 def _key_hidden(root, hidden_from, hidden_until, frames):
@@ -691,11 +747,15 @@ def build_shot(spec):
     cam = CAM.build(sc, cp, focus_fn=hero_head if cp["kind"] not in ("crowd", "wide") else None)
     if not A.get("hide_hero") and os.environ.get("CV_RIM", "1") != "0":
         char_rim(sc, [chars[k] for k in chars if k == "hero" or k.startswith("with")], track, cam_at, frames, tm, set_name in INDOOR, info)
-    if crowd_tag_req:
-        kept_, info["tags_dropped"] = declutter_tags(tag_req, crowd_tag_req, cam, cp["kind"] in ("closeup", "low"), frames)
+    tag_shift = {}
+    if crowd_tag_req or tag_req:
+        kept_, dropped_, tag_shift = declutter_tags(tag_req, crowd_tag_req, cam, cp["kind"] in ("closeup", "low"), frames)
+        if crowd_tag_req: info["tags_dropped"] = dropped_
+        if tag_shift: info["tags_shifted"] = len(tag_shift)
         tag_req = tag_req + kept_
     for k_, (rig_, txt_, sz_, tall_) in enumerate(tag_req):
-        FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_, close=cp["kind"] in ("closeup", "low"))
+        FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_, close=cp["kind"] in ("closeup", "low"),
+               shift=tag_shift.get(k_, (0.0, 0.0, 0.0)))
     info["tags"] = len(tag_req)
 
     # ---------------- effects

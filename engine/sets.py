@@ -1050,6 +1050,7 @@ def _sign_text(B, body, loc, size, color, face=-1, emit=0.25):
     o.data.align_y = 'CENTER'
     M = B.stack[-1] @ Matrix.Translation(loc) @ Matrix.Rotation(0.0 if face < 0 else math.pi, 4, 'Z') @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4()
     o.matrix_world = M
+    o["cv_sign"] = 1                  # director.declutter_tags keeps the number plates off readable set signs
     return o
 
 

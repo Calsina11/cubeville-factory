@@ -208,14 +208,15 @@ def spinners(items, frames, fps=24, t0=0.0, maker=None):
 TAG_NUMS = ("5,000", "12,000", "25,000", "40,000", "80,000", "120,000", "250,000", "310,000", "500,000", "75,000", "8,000", "150,000")
 
 
-def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False, close=False):
+def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False, close=False, shift=(0.0, 0.0, 0.0)):
     """A number floating over somebody's head (what they are worth, their score, their level...).
     It rides on the neck (so it follows walks, bows and jumps) but stays upright and always turns its face to the camera
     (Track To with world-Z up), bobs gently and casts no shadow. Text: digits / , . ? + - $ (max 13 chars)."""
     text = str(text)[:13] or "?"
     # close: close-up / low angle. The plate would sit right under the headline at the top of the frame
     # (ci 49688301126): smaller and lower, just over the hair; a tall hat would hide it, so then it floats in front of the crown.
-    e = empty("tag", (0.0, 0.0, (2.08 if close else (2.95 if tall else 2.42)) * size))
+    # shift: world offset chosen by director.declutter_tags when the plate would cover a readable set sign
+    e = empty("tag", (shift[0], shift[1], (2.08 if close else (2.95 if tall else 2.42)) * size + shift[2]))
     c = e.constraints.new('COPY_LOCATION'); c.target = rig["neck"]; c.use_offset = True
     t = e.constraints.new('TRACK_TO'); t.target = cam; t.track_axis = 'TRACK_NEGATIVE_Y'; t.up_axis = 'UP_Z'
     try: t.use_target_z = False

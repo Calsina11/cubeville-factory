@@ -17,13 +17,23 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pip install -q scipy soundfile
       - id: run
-        run: echo "id=$(cat experiments/render_run.txt)" >> $GITHUB_OUTPUT
+        run: |
+          echo "id=$(sed -n 1p experiments/render_run.txt)" >> $GITHUB_OUTPUT
+          echo "id2=$(sed -n 2p experiments/render_run.txt)" >> $GITHUB_OUTPUT
       - uses: actions/download-artifact@v4
         with:
           pattern: "asmr-*"
           path: frames
           merge-multiple: true
           run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: steps.run.outputs.id2 != ''
+        with:
+          pattern: "asmr-*"
+          path: frames
+          merge-multiple: true
+          run-id: ${{ steps.run.outputs.id2 }}
           github-token: ${{ github.token }}
       - name: Assemble
         run: |

@@ -27,7 +27,15 @@ jobs:
           per=$(( (N + 19) / 20 )); lo=$(( ${{ matrix.shard }} * per + 1 )); hi=$(( lo + per - 1 )); [ $hi -gt $N ] && hi=$N
           echo "frames $lo-$hi of $N"
           ARGS=$(cat experiments/$EXP/render_args.txt 2>/dev/null || echo "--res 720 --samples 10")
-          python experiments/$EXP/scene.py out --frames $lo-$hi $ARGS 2>&1 | grep -E "^frame|Error|error" | tail -200
+          SEL="--frames $lo-$hi"
+          if [ -s experiments/render_only.txt ]; then      # second pass: only these ranges (shards that ran out of time), spread over the 20 shards
+            SEL="--list $(python3 -c "
+          import sys
+          fr=[f for r in open('experiments/render_only.txt').read().strip().split(',') for f in range(int(r.split('-')[0]), int(r.split('-')[1])+1)]
+          print(','.join(str(x) for x in fr[${{ matrix.shard }}::20]))")"
+          fi
+          echo "$SEL"
+          python experiments/$EXP/scene.py out $SEL $ARGS 2>&1 | grep -E "^frame|Error|error" | tail -200
           ls out | wc -l
       - uses: actions/upload-artifact@v4
         with:

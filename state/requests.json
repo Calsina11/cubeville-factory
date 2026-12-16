@@ -1,40 +1,6 @@
 {
  "queue": [
   {
-   "theme": "there is only one Christmas gift for the whole town and every Christmas Eve the town votes who gets it",
-   "structure": "mystery",
-   "script": "one_gift.json",
-   "source": "guionista",
-   "added": "2026-12-16",
-   "note": "Navidad: publicar antes del 25-dic"
-  },
-  {
-   "theme": "everybody is born with a number over their head (what they are worth); my twin got one million, I got three question marks",
-   "structure": "mystery",
-   "script": "twins_worth.json",
-   "source": "Bernat",
-   "added": "2026-12-16"
-  },
-  {
-   "theme": "this town is one building and every floor is a faction with one job; the narrator fits none (or all) of them",
-   "structure": "world",
-   "script": "blank_test.json",
-   "source": "Bernat",
-   "added": "2026-12-16",
-   "brief": "Idea from the channel owner, in the spirit of faction stories (do not name any film or book and do not copy their faction names). The town is one building (first shot on set \"tower\", then set \"floor\" with a different \"level\" per faction). Each floor wears one emblem and has one job: the Garden floor grows everything, the Strong floor carries everything, the Fixers repair, the Counters count, the Singers keep everybody calm... (invent 4-5, one short line each, with a visible prop or action). At ten you take the test and get your floor for life. The narrator has always been good at everything, so the test gives him NO floor (or every floor): cost = he sleeps on the stairs, nickname, what grandma says. Turn: a problem that needs two floors at once (nobody is allowed to cross). Strong ones fail. Reframe: being of no floor means he is the only one who can walk all of them. Nobody punished. Coda in present with a callback joke."
-  },
-  {
-   "theme": "the zombie outbreak is on a schedule",
-   "brief": "Trend 'animated zombie outbreak survival stories' (mean.ceo TikTok trends December 2026, 6-dec-2026). In this town the zombie outbreak happens every Tuesday at 3 pm sharp, and everybody just schedules around it: the baker closes for 20 minutes, the school does a 'zombie drill' with snacks, grandma keeps a zombie-proof umbrella. Simple rule, logical consequences (not random chaos). Everybody is calm except me, the new kid. Twist with a concrete image: the zombies are also on a schedule and they're late because of me. Flat last line. Cartoon, not gory."
-  },
-  {
-   "theme": "in this town, every pet ignores its owner... except mine",
-   "structure": "underdog",
-   "added": "2026-12-15",
-   "source": "hemeroteca (trendhaus.ai, trend 'Patryk Rabbit' 7-dic-2026)",
-   "brief": "Townspeople call their cats and dogs and the pets walk away, turn their backs, sit on the owner's head. The narrator's pet (cat or dog prop, recurring) follows him everywhere and copies everything he does. Escalate: the mayor's dog ignores him at a ceremony, grandma's cat ignores her birthday cake. Twist: all the pets of the town were ignoring their owners to follow the narrator's pet, the town's secret boss. Deadpan last line."
-  },
-  {
    "theme": "in this town, on Christmas Eve everybody gets to relive one memory for a minute... except me",
    "structure": "heartfelt",
    "added": "2026-12-16",
@@ -275,6 +241,45 @@
    "source": "hemeroteca (fableclip.com, 2-dic-2026: viral de 8,0M)",
    "brief": "Every shot is a near-disaster that saves itself at the last frame: a piano almost falls on the mayor, a car almost hits grandma, the cake almost drops, the rocket almost launches. The narrator is the exception: for him things ACTUALLY happen (he trips, the pie lands on his face). Escalate 'almost' 4-5 times with the recurring cast, crowd scared then relieved. Deadpan last line where the biggest thing 'almost' happens to the whole town and the narrator is the only one it really happens to. Make the premise visible in shot 1 (an object freezing in mid-fall right above someone).",
    "used": "2026-12-15"
+  },
+  {
+   "theme": "there is only one Christmas gift for the whole town and every Christmas Eve the town votes who gets it",
+   "structure": "mystery",
+   "script": "one_gift.json",
+   "source": "guionista",
+   "added": "2026-12-16",
+   "note": "Navidad: publicar antes del 25-dic",
+   "used": "2026-12-16"
+  },
+  {
+   "theme": "everybody is born with a number over their head (what they are worth); my twin got one million, I got three question marks",
+   "structure": "mystery",
+   "script": "twins_worth.json",
+   "source": "Bernat",
+   "added": "2026-12-16",
+   "used": "2026-12-16"
+  },
+  {
+   "theme": "this town is one building and every floor is a faction with one job; the narrator fits none (or all) of them",
+   "structure": "world",
+   "script": "blank_test.json",
+   "source": "Bernat",
+   "added": "2026-12-16",
+   "brief": "Idea from the channel owner, in the spirit of faction stories (do not name any film or book and do not copy their faction names). The town is one building (first shot on set \"tower\", then set \"floor\" with a different \"level\" per faction). Each floor wears one emblem and has one job: the Garden floor grows everything, the Strong floor carries everything, the Fixers repair, the Counters count, the Singers keep everybody calm... (invent 4-5, one short line each, with a visible prop or action). At ten you take the test and get your floor for life. The narrator has always been good at everything, so the test gives him NO floor (or every floor): cost = he sleeps on the stairs, nickname, what grandma says. Turn: a problem that needs two floors at once (nobody is allowed to cross). Strong ones fail. Reframe: being of no floor means he is the only one who can walk all of them. Nobody punished. Coda in present with a callback joke.",
+   "used": "2026-12-16"
+  },
+  {
+   "theme": "the zombie outbreak is on a schedule",
+   "brief": "Trend 'animated zombie outbreak survival stories' (mean.ceo TikTok trends December 2026, 6-dec-2026). In this town the zombie outbreak happens every Tuesday at 3 pm sharp, and everybody just schedules around it: the baker closes for 20 minutes, the school does a 'zombie drill' with snacks, grandma keeps a zombie-proof umbrella. Simple rule, logical consequences (not random chaos). Everybody is calm except me, the new kid. Twist with a concrete image: the zombies are also on a schedule and they're late because of me. Flat last line. Cartoon, not gory.",
+   "used": "2026-12-16"
+  },
+  {
+   "theme": "in this town, every pet ignores its owner... except mine",
+   "structure": "underdog",
+   "added": "2026-12-15",
+   "source": "hemeroteca (trendhaus.ai, trend 'Patryk Rabbit' 7-dic-2026)",
+   "brief": "Townspeople call their cats and dogs and the pets walk away, turn their backs, sit on the owner's head. The narrator's pet (cat or dog prop, recurring) follows him everywhere and copies everything he does. Escalate: the mayor's dog ignores him at a ceremony, grandma's cat ignores her birthday cake. Twist: all the pets of the town were ignoring their owners to follow the narrator's pet, the town's secret boss. Deadpan last line.",
+   "used": "2026-12-16"
   }
  ]
 }

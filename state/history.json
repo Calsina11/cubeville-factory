@@ -26,7 +26,12 @@
   "everybody glitch-walks",
   "everybody wears matching pajamas",
   "In December, everything in this town must be pink.",
-  "In this town, everything almost happens"
+  "In this town, everything almost happens",
+  "there is only one Christmas gift for the whole town and every Christmas Eve the town votes who gets it; you cannot vote for yourself",
+  "everybody is born with a number over their head: what they are worth; the narrator has three question marks until he turns eighteen",
+  "the whole town is one building; at ten you take one test that gives you a uniform and a floor for life, and nobody crosses floors; the narrator's test came back blank",
+  "Everybody in this town has a rizz level.",
+  "In this town, every pet ignores its owner... except mine."
  ],
  "names": [
   "Barnaby",
@@ -116,7 +121,18 @@
   "Mayor Vance",
   "Grandma Cleo",
   "Chef Pip",
-  "Captain Jax"
+  "Captain Jax",
+  "Juno",
+  "Tessa",
+  "Sal",
+  "Mrs. Quill",
+  "Tobias",
+  "Brenda",
+  "Mayor Gable",
+  "Grandma Dot",
+  "Coach Zane",
+  "Grandma Cleo",
+  "Mayor Gable"
  ],
  "structures": [
   "mystery",
@@ -133,7 +149,12 @@
   "underdog",
   "loop",
   "absurd",
-  "absurd"
+  "absurd",
+  "mystery",
+  "mystery",
+  "world",
+  "levels",
+  "underdog"
  ],
  "openers": [
   "kitchen",
@@ -150,11 +171,17 @@
   "street",
   "supermarket",
   "snow",
+  "park",
+  "snow",
+  "classroom",
+  "classroom",
+  "street",
   "park"
  ],
  "level_topics": [
   "experience (XP)",
   "spicy food",
-  "drip"
+  "drip",
+  "rizz"
  ]
 }

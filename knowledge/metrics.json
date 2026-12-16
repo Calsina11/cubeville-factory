@@ -1,6 +1,41 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49470195295-1",
+   "story_id": "2026-12-15-1",
+   "title": "In this town everybody has a secret second job 💼",
+   "published": "2026-12-15T21:00:00",
+   "structure": "mystery",
+   "fetched_at": "2026-12-16T03:16:11+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=lpw4SHqSkRU"
+    },
+    "instagram": {
+     "views": 189,
+     "likes": 3,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 119,
+     "reels_skip_rate": 19.9,
+     "url": "https://www.instagram.com/reel/Dg_evzjhq2F/"
+    }
+   },
+   "mood": "whimsy",
+   "history": [
+    {
+     "t": "2026-12-16T03:16:11+00:00",
+     "youtube": 0,
+     "instagram": 189
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-49470195295-5",
    "story_id": "2026-12-15-5",
    "title": "In this town, all Santa letters are read out loud 🎅",
@@ -76,7 +111,7 @@
    "title": "In this town, my baby face vanished 🌶️",
    "published": "2026-12-15T16:30:00",
    "structure": "levels",
-   "fetched_at": "2026-12-15T23:41:01+00:00",
+   "fetched_at": "2026-12-16T03:16:14+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
@@ -100,6 +135,11 @@
    "history": [
     {
      "t": "2026-12-15T23:41:01+00:00",
+     "youtube": 0,
+     "instagram": 134
+    },
+    {
+     "t": "2026-12-16T03:16:14+00:00",
      "youtube": 0,
      "instagram": 134
     }
@@ -145,17 +185,17 @@
    "title": "In this town everyone shrinks 1 cm every day 📉",
    "published": "2026-12-15T13:30:00",
    "structure": "world",
-   "fetched_at": "2026-12-15T23:40:55+00:00",
+   "fetched_at": "2026-12-16T03:16:05+00:00",
    "platforms": {
     "youtube": {},
     "instagram": {
-     "views": 234,
-     "likes": 6,
+     "views": 246,
+     "likes": 7,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 200,
-     "reels_skip_rate": 32.0,
+     "reach": 211,
+     "reels_skip_rate": 31.8,
      "url": "https://www.instagram.com/reel/Dg-rV7YwpVk/"
     }
    },
@@ -170,6 +210,11 @@
      "t": "2026-12-15T23:40:55+00:00",
      "youtube": null,
      "instagram": 234
+    },
+    {
+     "t": "2026-12-16T03:16:05+00:00",
+     "youtube": null,
+     "instagram": 246
     }
    ]
   },
@@ -179,7 +224,7 @@
    "title": "In this town, my level broke the scanner 🎮",
    "published": "2026-12-15T12:00:00",
    "structure": "levels",
-   "fetched_at": "2026-12-15T23:40:52+00:00",
+   "fetched_at": "2026-12-16T03:16:02+00:00",
    "platforms": {
     "youtube": {
      "views": 3,
@@ -194,7 +239,7 @@
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 114,
+     "reach": 115,
      "reels_skip_rate": 37.9,
      "url": "https://www.instagram.com/reel/Dg-g9gABqzA/"
     }
@@ -210,6 +255,11 @@
      "t": "2026-12-15T23:40:52+00:00",
      "youtube": 3,
      "instagram": 135
+    },
+    {
+     "t": "2026-12-16T03:16:02+00:00",
+     "youtube": 3,
+     "instagram": 135
     }
    ]
   },
@@ -219,23 +269,23 @@
    "title": "In this town, little kids catch giant fish 🎣",
    "published": "2026-12-15T10:30:00",
    "structure": "underdog",
-   "fetched_at": "2026-12-15T23:40:49+00:00",
+   "fetched_at": "2026-12-16T03:15:59+00:00",
    "platforms": {
     "youtube": {
-     "views": 9,
+     "views": 12,
      "likes": 0,
      "comments": 1,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=dF6fl3i4ujk"
     },
     "instagram": {
-     "views": 140,
+     "views": 149,
      "likes": 1,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 121,
-     "reels_skip_rate": 44.2,
+     "reach": 126,
+     "reels_skip_rate": 42.9,
      "url": "https://www.instagram.com/reel/Dg-Wtm0B3dw/"
     }
    },
@@ -255,6 +305,11 @@
      "t": "2026-12-15T23:40:49+00:00",
      "youtube": 9,
      "instagram": 140
+    },
+    {
+     "t": "2026-12-16T03:15:59+00:00",
+     "youtube": 12,
+     "instagram": 149
     }
    ]
   },
@@ -264,7 +319,7 @@
    "title": "In this town, the ground shakes at five pm every single day 🌍",
    "published": "2026-12-15T09:00:00",
    "structure": "mystery",
-   "fetched_at": "2026-12-15T23:40:47+00:00",
+   "fetched_at": "2026-12-16T03:15:57+00:00",
    "platforms": {
     "youtube": {
      "views": 2,
@@ -274,13 +329,13 @@
      "url": "https://www.youtube.com/watch?v=ilfQyO_XyCY"
     },
     "instagram": {
-     "views": 232,
+     "views": 236,
      "likes": 1,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 184,
-     "reels_skip_rate": 35.6,
+     "reach": 187,
+     "reels_skip_rate": 35.5,
      "url": "https://www.instagram.com/reel/Dg-MXdyx4_s/"
     }
    },
@@ -300,6 +355,11 @@
      "t": "2026-12-15T23:40:47+00:00",
      "youtube": 2,
      "instagram": 232
+    },
+    {
+     "t": "2026-12-16T03:15:57+00:00",
+     "youtube": 2,
+     "instagram": 236
     }
    ]
   },
@@ -309,7 +369,7 @@
    "title": "In this town, you gift baskets to your enemies 🧺",
    "published": "2026-12-14T22:30:00",
    "structure": "absurd",
-   "fetched_at": "2026-12-15T23:40:58+00:00",
+   "fetched_at": "2026-12-16T03:16:08+00:00",
    "platforms": {
     "youtube": {
      "views": 4,
@@ -363,6 +423,11 @@
      "t": "2026-12-15T23:40:58+00:00",
      "youtube": 4,
      "instagram": 161
+    },
+    {
+     "t": "2026-12-16T03:16:08+00:00",
+     "youtube": 4,
+     "instagram": 161
     }
    ]
   },
@@ -372,7 +437,7 @@
    "title": "In this town every time someone says your name you get $1 💰",
    "published": "2026-12-14T21:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:35+00:00",
+   "fetched_at": "2026-12-16T03:15:45+00:00",
    "platforms": {
     "youtube": {
      "views": 2,
@@ -382,13 +447,13 @@
      "url": "https://www.youtube.com/watch?v=WENSS2MUQEI"
     },
     "instagram": {
-     "views": 1091,
-     "likes": 23,
+     "views": 1246,
+     "likes": 28,
      "comments": 1,
      "shares": 0,
      "saves": 1,
-     "reach": 837,
-     "reels_skip_rate": 26.4,
+     "reach": 1013,
+     "reels_skip_rate": 27.0,
      "url": "https://www.instagram.com/reel/Dg859RtCEk_/"
     }
    },
@@ -423,6 +488,11 @@
      "t": "2026-12-15T23:40:35+00:00",
      "youtube": 2,
      "instagram": 1091
+    },
+    {
+     "t": "2026-12-16T03:15:45+00:00",
+     "youtube": 2,
+     "instagram": 1246
     }
    ]
   },
@@ -432,7 +502,7 @@
    "title": "In this town, your age changes every morning 🎂",
    "published": "2026-12-14T19:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:42+00:00",
+   "fetched_at": "2026-12-16T03:15:51+00:00",
    "platforms": {
     "youtube": {
      "views": 1,
@@ -445,13 +515,13 @@
      "url": "https://www.youtube.com/watch?v=WO9vJ8qaZrc"
     },
     "instagram": {
-     "views": 688,
+     "views": 690,
      "likes": 19,
      "comments": 1,
      "shares": 1,
      "saves": 0,
-     "reach": 605,
-     "reels_skip_rate": 26.6,
+     "reach": 607,
+     "reels_skip_rate": 26.8,
      "url": "https://www.instagram.com/reel/Dg8vtj8sZHw/"
     }
    },
@@ -491,6 +561,11 @@
      "t": "2026-12-15T23:40:42+00:00",
      "youtube": 1,
      "instagram": 688
+    },
+    {
+     "t": "2026-12-16T03:15:51+00:00",
+     "youtube": 1,
+     "instagram": 690
     }
    ]
   },
@@ -500,7 +575,7 @@
    "title": "In this town, everybody parties every night except me 🏀",
    "published": "2026-12-14T18:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:44+00:00",
+   "fetched_at": "2026-12-16T03:15:54+00:00",
    "platforms": {
     "youtube": {
      "views": 1,
@@ -559,6 +634,11 @@
      "t": "2026-12-15T23:40:44+00:00",
      "youtube": 1,
      "instagram": 130
+    },
+    {
+     "t": "2026-12-16T03:15:54+00:00",
+     "youtube": 1,
+     "instagram": 130
     }
    ]
   },
@@ -568,7 +648,7 @@
    "title": "In this town you pay for everything with aura points ✨",
    "published": "2026-12-14T16:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:39+00:00",
+   "fetched_at": "2026-12-16T03:15:48+00:00",
    "platforms": {
     "youtube": {
      "views": 1,
@@ -624,6 +704,11 @@
      "t": "2026-12-15T23:40:39+00:00",
      "youtube": 1,
      "instagram": 210
+    },
+    {
+     "t": "2026-12-16T03:15:48+00:00",
+     "youtube": 1,
+     "instagram": 210
     }
    ]
   },
@@ -633,7 +718,7 @@
    "title": "In this town, nobody ever reacts to anything 😐",
    "published": "2026-12-14T15:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:28+00:00",
+   "fetched_at": "2026-12-16T03:15:37+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
@@ -697,6 +782,11 @@
      "t": "2026-12-15T23:40:28+00:00",
      "youtube": 0,
      "instagram": 119
+    },
+    {
+     "t": "2026-12-16T03:15:37+00:00",
+     "youtube": 0,
+     "instagram": 119
     }
    ]
   },
@@ -706,7 +796,7 @@
    "title": "In this town, Christmas starts in November 🎄",
    "published": "2026-12-14T13:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:25+00:00",
+   "fetched_at": "2026-12-16T03:15:34+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
@@ -766,6 +856,11 @@
      "t": "2026-12-15T23:40:25+00:00",
      "youtube": 0,
      "instagram": 110
+    },
+    {
+     "t": "2026-12-16T03:15:34+00:00",
+     "youtube": 0,
+     "instagram": 110
     }
    ],
    "mood": null
@@ -776,7 +871,7 @@
    "title": "In this town, everybody is a day trader at 6 AM 📈",
    "published": "2026-12-14T12:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:33+00:00",
+   "fetched_at": "2026-12-16T03:15:42+00:00",
    "platforms": {
     "youtube": {
      "views": 0,
@@ -836,6 +931,11 @@
      "t": "2026-12-15T23:40:33+00:00",
      "youtube": 0,
      "instagram": 119
+    },
+    {
+     "t": "2026-12-16T03:15:42+00:00",
+     "youtube": 0,
+     "instagram": 119
     }
    ],
    "mood": null
@@ -846,7 +946,7 @@
    "title": "In this town, everybody uses a clanker for everything 🤖",
    "published": "2026-12-14T10:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:30+00:00",
+   "fetched_at": "2026-12-16T03:15:39+00:00",
    "platforms": {
     "youtube": {
      "views": 5,
@@ -914,6 +1014,11 @@
      "t": "2026-12-15T23:40:30+00:00",
      "youtube": 5,
      "instagram": 126
+    },
+    {
+     "t": "2026-12-16T03:15:39+00:00",
+     "youtube": 5,
+     "instagram": 126
     }
    ],
    "mood": null
@@ -924,7 +1029,7 @@
    "title": "In this town, a stuffed monkey controls everyone 🐵",
    "published": "2026-12-14T09:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:22+00:00",
+   "fetched_at": "2026-12-16T03:15:31+00:00",
    "platforms": {
     "youtube": {
      "views": 5,
@@ -989,6 +1094,11 @@
      "t": "2026-12-15T23:40:22+00:00",
      "youtube": 5,
      "instagram": 161
+    },
+    {
+     "t": "2026-12-16T03:15:31+00:00",
+     "youtube": 5,
+     "instagram": 161
     }
    ],
    "mood": null
@@ -999,7 +1109,7 @@
    "title": "In this town, everybody is larping 👑",
    "published": "2026-12-13T16:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:20+00:00",
+   "fetched_at": "2026-12-16T03:15:28+00:00",
    "platforms": {
     "youtube": {
      "views": 14,
@@ -1072,6 +1182,11 @@
      "t": "2026-12-15T23:40:20+00:00",
      "youtube": 14,
      "instagram": 736
+    },
+    {
+     "t": "2026-12-16T03:15:28+00:00",
+     "youtube": 14,
+     "instagram": 736
     }
    ],
    "mood": null
@@ -1082,7 +1197,7 @@
    "title": "In this town, everybody sleeps with their eyes open 😳",
    "published": "2026-12-13T15:00:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:17+00:00",
+   "fetched_at": "2026-12-16T03:15:25+00:00",
    "platforms": {
     "youtube": {
      "views": 8,
@@ -1095,13 +1210,13 @@
      "url": "https://www.youtube.com/watch?v=vbPXk5V7wYc"
     },
     "instagram": {
-     "views": 1094,
+     "views": 1096,
      "likes": 19,
      "comments": 0,
      "shares": 0,
      "saves": 0,
-     "reach": 923,
-     "reels_skip_rate": 29.9,
+     "reach": 925,
+     "reels_skip_rate": 30.0,
      "url": "https://www.instagram.com/reel/Dg5r-kiiM63/"
     }
    },
@@ -1155,6 +1270,11 @@
      "t": "2026-12-15T23:40:17+00:00",
      "youtube": 8,
      "instagram": 1094
+    },
+    {
+     "t": "2026-12-16T03:15:25+00:00",
+     "youtube": 8,
+     "instagram": 1096
     }
    ],
    "mood": null
@@ -1165,7 +1285,7 @@
    "title": "In this town, everybody sprints while eating 🍔",
    "published": "2026-12-13T14:30:00",
    "structure": null,
-   "fetched_at": "2026-12-15T23:40:14+00:00",
+   "fetched_at": "2026-12-16T03:15:23+00:00",
    "platforms": {
     "youtube": {
      "views": 5,
@@ -1218,15 +1338,19 @@
     {
      "t": "2026-12-15T23:40:14+00:00",
      "youtube": 5
+    },
+    {
+     "t": "2026-12-16T03:15:23+00:00",
+     "youtube": 5
     }
    ],
    "mood": null
   }
  ],
- "updated": "2026-12-16T01:40:22+00:00",
+ "updated": "2026-12-16T03:16:14+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "youtube": 60,
-  "instagram": 6065
+  "youtube": 63,
+  "instagram": 6438
  }
 }

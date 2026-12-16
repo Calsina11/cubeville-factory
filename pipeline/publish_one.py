@@ -41,14 +41,21 @@ def main():
                 r = requests.get(url, headers=hd, timeout=60); print("[status]", url.split("/api/")[1][:60], r.status_code, r.text[:900], flush=True)
             except Exception as e: print("[status] error", e)
         return
-    subprocess.run(["git", "fetch", "-q", "origin", "+refs/heads/ci-results:refs/remotes/origin/ci-results"], check=True)
+    for x in job.get("cancel_ids", []):      # replace an earlier scheduled post of the same video (owner's order)
+        d = requests.delete("https://api.upload-post.com/api/uploadposts/schedule/" + str(x), headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}, timeout=60)
+        print("[cancel] delete", x, d.status_code, d.text[:300], flush=True)
+    br = job.get("branch", "ci-results")      # where the finished mp4 lives (ci-results, or asmr-assets for the ASMR experiments)
+    subprocess.run(["git", "fetch", "-q", "origin", f"+refs/heads/{br}:refs/remotes/origin/{br}"], check=True)
     with open(video, "wb") as f:
-        subprocess.run(["git", "show", "origin/ci-results:" + job["video"]], stdout=f, check=True)
+        subprocess.run(["git", "show", f"origin/{br}:" + job["video"]], stdout=f, check=True)
     print("[publish] video", job["video"], os.path.getsize(video), "bytes", flush=True)
     if job.get("kind") == "short":
         item = {"title": job["title"], "description": job["description"], "hashtags": job.get("hashtags", []), "tags": job.get("tags", []),
-                "first_comment": job.get("first_comment"), "run_id": job["request_id"], "idx": 1}
+                "first_comment": job.get("first_comment"), "share_line": job.get("share_line"), "run_id": job["request_id"], "idx": 1}
         when = datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=20)
+        if job.get("when"):      # owner chose the hour: "YYYY-MM-DDTHH:MM" in the posting time zone (config post_timezone)
+            when = datetime.datetime.fromisoformat(job["when"]).replace(tzinfo=approve.TZ)
+            if when < datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=10): raise SystemExit("[publish] 'when' is in the past: " + job["when"])
         print(json.dumps(approve.upload(item, video, when, only=job.get("platforms")))[:800]); return
     data = [("user", approve.profile()), ("platform[]", "youtube"), ("title", job["title"][:100]), ("description", job["description"][:4900]),
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("categoryId", "27"),

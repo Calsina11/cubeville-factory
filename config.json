@@ -1,5 +1,5 @@
 {
-  "stories_per_day": 5,
+  "stories_per_day": 2,
   "render_shards": 6,
   "tts": "gemini",
   "upload_post_profile": "auto",
@@ -16,7 +16,7 @@
     "21:00",
     "22:30"
   ],
-  "stories_per_run": 5,
+  "stories_per_run": 2,
   "platforms": [
     "youtube",
     "instagram"

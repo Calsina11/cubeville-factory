@@ -1,0 +1,15 @@
+[render] shard 4/6: 9 shots, 403 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s003 bridge/medium 38f in 160s
+[render] s007 bridge/wide 53f in 176s
+[render] s009 bridge/medium 39f in 219s
+[render] s018 bridge/high 60f in 248s
+[render] s026 bridge/wide 67f in 218s
+[render] s027 bridge/dutch 42f in 146s
+[render] s041 bridge/wide 30f in 88s
+[render] s043 bridge/closeup 30f in 107s
+[render] s045 bridge/high 44f in 164s
+[render] shard 4/6: 3.79 s/frame
+
+real	25m26.123s
+user	99m37.439s
+sys	0m24.221s

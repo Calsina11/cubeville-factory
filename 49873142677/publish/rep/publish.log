@@ -1,0 +1,4 @@
+[cancel] delete ba746c298f1e4774b0eb48e936783ed2 200 {"success":true,"message":"Job ba746c298f1e4774b0eb48e936783ed2 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video asmr_press.mp4 30486603 bytes
+{"success": true, "job_id": "80cefd600e4b4154adff5ab0f2af6a6a", "scheduled_date": "2026-12-16T13:47:00-05:00", "request_id": "cubeville-asmr-press-vs-objects-v2c-1-youtube-instagram"}

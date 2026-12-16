@@ -236,7 +236,19 @@ def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False, close=F
     except Exception: pass
     plate = box("tagplate", (w, 0.1, 0.7 * s), (0, 0, 0), None, e, 0.06, mat("#1B1B26", rough=0.6, emit=0.15))
     rim = box("tagrim", (w + 0.12 * s, 0.06, 0.82 * s), (0, 0.03, 0), None, e, 0.06, mat(fg, rough=0.5, emit=0.6))
-    pin = box("tagpin", (0.12 * s, 0.06, 0.32 * s), (0, 0.0, -0.5 * s), None, e, 0.0, mat(fg, rough=0.5, emit=0.6))
+    # pin: a short stalk down to the head. When declutter_tags slid the plate aside/up (shift), the stalk becomes a leader
+    # line that leans back to where the plate would have been, so the number still clearly belongs to its owner.
+    dx = dz = 0.0
+    if any(abs(v) > 1e-4 for v in shift):
+        try:
+            rv = cam.matrix_world.col[0]; dx = shift[0] * rv[0] + shift[1] * rv[1]; dz = shift[2]
+        except Exception: dx, dz = 0.0, shift[2]
+    if math.hypot(dx, dz) > 0.05:
+        dn = 0.31 * s + max(0.0, dz); L = min(2.6, math.hypot(dx, dn)) * 0.9
+        th = math.atan2(dx, dn); cx, cz = -math.sin(th) * L / 2, -0.35 * s - math.cos(th) * L / 2
+        pin = box("tagpin", (0.1 * s, 0.06, L), (cx, 0.0, cz), None, e, 0.0, mat(fg, rough=0.5, emit=0.6), rot=(0.0, th, 0.0))
+    else:
+        pin = box("tagpin", (0.12 * s, 0.06, 0.32 * s), (0, 0.0, -0.5 * s), None, e, 0.0, mat(fg, rough=0.5, emit=0.6))
     cu.materials.append(mat(fg, emit=1.1)); o.parent = e; o.location = (0, -0.075, 0); o.rotation_euler = (math.pi / 2, 0, 0)
     for ob in (plate, rim, pin, o):
         if close and tall: ob.location.y -= 0.9      # -Y faces the camera (Track To)

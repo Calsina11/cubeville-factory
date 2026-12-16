@@ -732,7 +732,8 @@
       "action2": null,
       "prop": "rock",
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "$4"
      },
      "with": [],
      "interact": null,
@@ -774,7 +775,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": "wet"
+      "state": "wet",
+      "tag": "$11"
      },
      "with": [
       {
@@ -1017,7 +1019,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "$46"
      },
      "with": [],
      "interact": null,
@@ -1520,7 +1523,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "$33"
      },
      "with": [
       {
@@ -1567,7 +1571,8 @@
       "action2": null,
       "prop": "rock",
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "$40"
      },
      "with": [],
      "interact": null,
@@ -1638,7 +1643,8 @@
       "action2": null,
       "prop": null,
       "prop_count": 1,
-      "state": null
+      "state": null,
+      "tag": "$47"
      },
      "with": [
       {

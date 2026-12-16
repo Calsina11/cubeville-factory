@@ -22,7 +22,8 @@
   "instagram"
  ],
  "fps": 30,
- "layout": "split",
- "layout_mix": "alternate",
- "platforms_note": "16-dic 14:43: canal nuevo de YouTube conectado en Upload-Post (Bernat). Nada de 'Cubeville' en títulos, descripciones ni hashtags."
+ "layout": "full",
+ "layout_mix": null,
+ "platforms_note": "16-dic 14:43: canal nuevo de YouTube conectado en Upload-Post (Bernat). Nada de 'Cubeville' en títulos, descripciones ni hashtags.",
+ "layout_note": "16-dic 21:51 Bernat: sin el juego de correr abajo; todos los vídeos a pantalla completa"
 }

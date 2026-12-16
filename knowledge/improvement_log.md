@@ -342,3 +342,9 @@ Crítica de Bernat a los vídeos publicados: todos empiezan igual y en el mismo 
 - **Vídeo largo** (`longform/make.py`): 8 temas de color por escena, fondo de clip desenfocado, fondo que deriva, punch-in por frase, 3 transiciones, chat a pantalla completa, `delivery` por escena; `ep02.json` + `thumb_ep02.jpg`.
 - **Guionista** → «analista de virales y guionista»: caza de outliers por creador, `library/outliers.md` e `ideas.md`, 1-2 guiones de mundo con estructura física, pide sets en el backlog.
 - Pendiente: rodillos que giren y empujen; vestuario/galería (punto 5 del backlog); `twins_worth` y otros guiones al margen de 285-335 palabras.
+
+## 2026-12-16 09:37-11:20 UTC · ejecución programada
+- **Montaña viva**: los ~170 rodillos del set `hill` dejan de ser geometría estática "congelada" y giran de verdad (`fx.spinners`): una malla por color compartida por todos, raíz con la orientación de la ladera + eje que gira en Z local, 2 keyframes por rodillo, ángulo según el tiempo de historia (giro continuo entre cortes), filas alternas en sentido contrario como engranajes, velocidad 0,55-1,05 rad/s. Colisiones intactas (`B.block` tag "peg"); stress_test 40 planos: 0 intersecciones.
+- Prueba: ci-test 49768403961 con `hill_drop` (72,4 s): se ve el giro entre fotogramas; trozos 30-58 min (la prueba anterior del mismo guion: 28-62) → coste 0. Mergeado a main.
+- Hemeroteca: 6 fichas (GalloBloX: "Nunca…" 217k frente a 21-34k de "En este pueblo…"; meme "2011 Jupiter Incident" → gancho "grabación recuperada"; "Panem today…" en bajada; 2.000 M h/mes de Shorts en TV; obstáculos con Elastic/Bounce/Back; tráfico de internet en Navidad). 3 ideas nuevas al backlog.
+- Aprobaciones: approve-now 49766333376 y status-now 49766345852 OK; "approvals + metrics" en main. Cron: sigue en 7 ejecuciones "schedule" (última approve 07:22 UTC); la tarea sigue de respaldo.

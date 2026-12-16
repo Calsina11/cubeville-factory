@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "run_id": "49554383055",
  "idx": "4yt",
  "story_id": "2026-12-15-4",
@@ -105,5 +105,15 @@
   "youtube"
  ],
  "src_idx": "4",
- "message_id": 38
+ "message_id": 38,
+ "scheduled": "2026-12-16T12:00:00",
+ "platforms": [
+  "youtube"
+ ],
+ "upload_response": {
+  "request_id": "cubeville-49554383055-4yt-youtube",
+  "job_id": "7f3f6658d5be4aa7b8edae24723634bd",
+  "post_id": null,
+  "success": true
+ }
 }

@@ -26,10 +26,13 @@ def fetch_item(item):
     if not src: return fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
     import subprocess
     br = src.get("branch", "ci-results")
-    subprocess.run(["git", "fetch", "-q", "origin", f"+refs/heads/{br}:refs/remotes/origin/{br}"], cwd=ROOT, check=True)
+    # one file through the API (a full fetch of ci-results is gigabytes and hung the job on 16-dic)
     path = os.path.join(tempfile.mkdtemp(), "video.mp4")
-    with open(path, "wb") as f:
-        subprocess.run(["git", "show", f"origin/{br}:" + src["path"]], cwd=ROOT, stdout=f, check=True)
+    r = requests.get(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/contents/{src['path']}?ref={br}",
+                     headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github.raw"}, timeout=600)
+    r.raise_for_status()
+    open(path, "wb").write(r.content)
+    if os.path.getsize(path) < 500_000: raise RuntimeError(f"video not found in {br}: {src['path']}")
     return path
 
 

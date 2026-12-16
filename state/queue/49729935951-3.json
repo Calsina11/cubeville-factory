@@ -1,5 +1,5 @@
 {
- "status": "scheduled",
+ "status": "held",
  "duration": 79.6,
  "layout": "full",
  "runner_style": null,
@@ -155,7 +155,6 @@
  "message_id": 34,
  "caption": "\ud83c\udfac <b>In This Town, One Test Picks Your Floor\u2026 \ud83d\udcdd</b>\nRegla: the whole town is one building; at ten you take one test that gives you a uniform and a floor for life, and nobody crosses floors; the narrator's test came back blank\n\u23f1 80s \u00b7 #3",
  "created": "2026-12-16T07:37:00Z",
- "scheduled": "2026-12-16T16:30:00",
  "platforms": [
   "youtube",
   "instagram"
@@ -166,5 +165,7 @@
   "job_id": "e1ad35ab1e9345bb99c2f7ac6f96ffca",
   "post_id": null,
   "success": true
- }
+ },
+ "held_from": "2026-12-16T16:30:00",
+ "held_note": "Bernat 16-dic 12:30: cancelado en Upload-Post, \u00e9l decide cu\u00e1les se suben"
 }

@@ -1,5 +1,5 @@
 {
- "status": "scheduled",
+ "status": "held",
  "run_id": "49554383055",
  "idx": "3",
  "story_id": "2026-12-15-3",
@@ -123,7 +123,6 @@
  "message_id": 30,
  "caption": "\ud83c\udfac <b>In this town, everybody wears matching pajamas \ud83c\udf84</b>\nRegla: everybody wears matching pajamas\n\u23f1 78s \u00b7 #3",
  "created": "2026-12-15T16:10:56Z",
- "scheduled": "2026-12-16T13:30:00",
  "platforms": [
   "youtube",
   "instagram"
@@ -134,5 +133,7 @@
   "job_id": "78b56accc250461b8576be18c267acbf",
   "post_id": null,
   "success": true
- }
+ },
+ "held_from": "2026-12-16T13:30:00",
+ "held_note": "Bernat 16-dic 12:30: cancelado en Upload-Post, \u00e9l decide cu\u00e1les se suben"
 }

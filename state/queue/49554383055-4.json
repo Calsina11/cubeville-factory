@@ -1,5 +1,5 @@
 {
- "status": "scheduled",
+ "status": "held",
  "run_id": "49554383055",
  "idx": "4",
  "story_id": "2026-12-15-4",
@@ -102,7 +102,6 @@
  "message_id": 31,
  "caption": "\ud83c\udfac <b>In this town, December is 100% pink \ud83d\udc96</b>\nRegla: In December, everything in this town must be pink.\n\u23f1 73s \u00b7 #4",
  "created": "2026-12-15T16:11:07Z",
- "scheduled": "2026-12-16T12:00:00",
  "platforms": [
   "youtube",
   "instagram"
@@ -113,5 +112,7 @@
   "job_id": "37331fa21a844764abc34884f310d636",
   "post_id": null,
   "success": true
- }
+ },
+ "held_from": "2026-12-16T12:00:00",
+ "held_note": "Bernat 16-dic 12:30: cancelado en Upload-Post, \u00e9l decide cu\u00e1les se suben"
 }

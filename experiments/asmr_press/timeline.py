@@ -9,7 +9,7 @@ PLATE_UP = 2.1          # plate rest height above the base
 INTRO, DOWN, HOLD, UP = 1.5, 0.9, 1.3, 0.8
 
 ROUNDS = [
-    dict(name="GRAPE",     h=0.44, crush=3.5,  final=0.07, pop=0.30, force=3,      unit="kg"),
+    dict(name="CLAY BALL", h=0.80, crush=4.2,  final=0.09, pop=0.12, force=6,      unit="kg"),
     dict(name="EGG",       h=0.80, crush=5.0,  final=0.06, pop=0.22, force=28,     unit="kg"),
     dict(name="SODA CAN",  h=1.00, crush=7.0,  final=0.10, pop=0.45, force=190,    unit="kg"),
     dict(name="GOLF BALL", h=0.62, crush=9.0,  final=0.12, pop=0.84, force=2600,   unit="kg"),
@@ -57,6 +57,8 @@ def gap(r, t):
         p = r["pop"]
         if r["name"] == "GOLF BALL":       # resists, squashes slowly, then gives way all at once
             g = 0.55 * (s / p) ** 0.7 if s < p else 0.55 + 0.45 * min(1.0, (s - p) / 0.04)
+        elif r["name"] == "CLAY BALL":     # plasticine: one slow, even squish (no burst)
+            g = 1 - (1 - s) ** 1.6
         elif r["name"] == "SODA CAN":      # crumples in steps
             g = s ** 0.9 + 0.035 * math.sin(s * 28) * (1 - s)
         else:

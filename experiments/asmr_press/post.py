@@ -11,8 +11,8 @@ T = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(T)
 W, H, FPS = P.W, P.H, T.FPS
 text, pop = P.text, P.pop
 GOLD = (255, 212, 59); DARK = (20, 16, 24, 215); RED = (255, 70, 50); WHITE = (255, 255, 255)
-OBJ_COL = {"GRAPE": (190, 130, 230), "EGG": (255, 240, 215), "SODA CAN": (255, 90, 90), "GOLF BALL": (240, 245, 255), "DIAMOND": (150, 235, 255)}
-POP = {"GRAPE": "SPLAT!", "EGG": "CRACK!", "SODA CAN": "PSSSHT!", "GOLF BALL": "POP!"}
+OBJ_COL = {"CLAY BALL": (190, 130, 230), "EGG": (255, 240, 215), "SODA CAN": (255, 90, 90), "GOLF BALL": (240, 245, 255), "DIAMOND": (150, 235, 255)}
+POP = {"CLAY BALL": "SQUISH!", "EGG": "CRACK!", "SODA CAN": "PSSSHT!", "GOLF BALL": "POP!"}
 
 
 def hud(img, t):

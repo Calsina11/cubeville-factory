@@ -33,7 +33,11 @@ def sphere(name, r, material, seg=24, parent=None):
     return o
 
 
-def bits(ctx, name, n, t0, origin, material, rnd, size=(0.04, 0.09), speed=(1.5, 4.0), up=(1.5, 4.5), cube=False, emit_end=None):
+UP_MAX = 0.9
+CLAY_W = 2.45      # pancake radius = 0.4 * 2.45: just past the plate rim (0.95)
+
+
+def bits(ctx, name, n, t0, origin, material, rnd, size=(0.04, 0.09), speed=(1.5, 4.0), up=(0.0, 0.8), cube=False, emit_end=None):
     """Ballistic fragments / droplets from `origin` at time t0; they land on the base or the table and stay a moment."""
     for k in range(n):
         s = rnd.uniform(*size)
@@ -42,7 +46,7 @@ def bits(ctx, name, n, t0, origin, material, rnd, size=(0.04, 0.09), speed=(1.5,
         else:
             o = sphere(f"{name}{k}", s, material, seg=8)
         o.visible_shadow = False
-        a = rnd.uniform(0, 6.283); sp = rnd.uniform(*speed); vz = rnd.uniform(*up)
+        a = rnd.uniform(0, 6.283); sp = rnd.uniform(*speed); vz = min(rnd.uniform(*up), UP_MAX)      # squeezed out sideways from under the plate, never over it
         x0, y0, z0 = origin
         zl = TZ + s * 0.5
         tl = (vz + math.sqrt(vz * vz + 2 * 9.8 * max(0.0, z0 - zl))) / 9.8
@@ -122,30 +126,41 @@ def build(args):
         i = r["i"]; f0, f1 = fr(r["t0"]), fr(r["t1"]); h = r["h"]; name = r["name"]
         root = empty(f"obj{i}", (0, 0, BZ))
         juice = None
-        if name == "GRAPE":
-            m = mat("#7B3FA0", rough=0.15, coat=1.0); o = sphere("grape", h / 2, m, 24, root); o.location.z = h / 2
-            st = sphere("stem", 0.03, mat("#5A7A2A", rough=0.8), 8, root); st.location.z = h
-            juice = mat("#9A5AC0", rough=0.08, coat=1.0)
-            bits(ctx, "gj", 26, r["t_pop"], (0, 0, BZ + 0.1), juice, rnd, speed=(1.5, 4.5), up=(0.8, 3.0))
-            splat("gsplat", r["t_pop"], r["t1"], 0.75, juice, BZ + 0.008)
+        if name == "CLAY BALL":      # plasticine: squashes into a fat pancake with a wavy edge and stays there
+            m = mat("#8A3FC0", rough=0.55); o = sphere("clay", h / 2, m, 32, root); o.location.z = h / 2
+            lobes = []
+            for k in range(26):
+                a = k * 6.283 / 26 + rnd.uniform(-0.2, 0.2)
+                lb = sphere(f"lobe{k}", 1.0, m, 14); lobes.append((lb, a, rnd.uniform(0.13, 0.21), rnd.uniform(0.82, 1.0)))
+                key_vis(lb, fr(r["touch"]), f1)
+            for f in range(fr(r["touch"]), f1 + 1):
+                t = (f - 1) / FPS; s = max(0.02, T.squash(r, t)); w = min(CLAY_W, 1 / math.sqrt(s)); grow = max(0.0, min(1.0, (1 - s) / 0.55))
+                half = h * s / 2
+                for lb, a, rad, off in lobes:      # the edge of the pancake: fat lobes that ooze out past the plate rim and bulge up around it
+                    R = (h / 2) * w * (0.80 + 0.28 * off * grow)
+                    out = max(0.0, min(1.0, (R - 0.9) / 0.15))
+                    zs = max(0.012, min(rad * grow, half) * (1 - out) + rad * 0.7 * grow * out)
+                    lb.location = (R * math.cos(a), R * math.sin(a), BZ + (half * (1 - out) + zs * out))
+                    lb.scale = (rad * grow + 0.001, rad * grow + 0.001, zs)
+                    lb.keyframe_insert("location", frame=f); lb.keyframe_insert("scale", frame=f)
         elif name == "EGG":
             m = mat("#F4E9D8", rough=0.35); o = sphere("egg", 0.5, m, 28, root); o.scale = (0.56, 0.56, h); o.location.z = h / 2
-            bits(ctx, "shell", 22, r["t_pop"], (0, 0, BZ + 0.3), m, rnd, cube=True, size=(0.05, 0.1), speed=(1.0, 3.2), up=(1.0, 3.2))
+            bits(ctx, "shell", 22, r["t_pop"], (0, 0, BZ + 0.2), m, rnd, cube=True, size=(0.05, 0.1), speed=(1.0, 3.2), up=(0.0, 0.8))
             white = mat("#F2F0E6", rough=0.08, coat=1.0); yolk = mat("#FFB81C", rough=0.12, coat=1.0)
             splat("ewhite", r["t_pop"], r["t1"], 0.92, white, BZ + 0.006, 0.9); splat("eyolk", r["t_pop"] + 0.1, r["t1"], 0.42, yolk, BZ + 0.014, 0.7)
-            bits(ctx, "ey", 10, r["t_pop"], (0, 0, BZ + 0.15), yolk, rnd, speed=(1.0, 3.0), up=(0.6, 2.2))
+            bits(ctx, "ey", 10, r["t_pop"], (0, 0, BZ + 0.15), yolk, rnd, speed=(1.0, 3.0), up=(0.0, 0.8))
         elif name == "SODA CAN":
             red = mat("#E0202A", rough=0.25, metal=0.6); alu = mat("#C9CED6", rough=0.2, metal=1.0)
             cyl("can_body", 0.3, h * 0.96, (0, 0, h * 0.5), red, root, n=24)
             cyl("can_band", 0.305, h * 0.2, (0, 0, h * 0.5), mat("#FFFFFF", rough=0.3, metal=0.3), root, n=24)
             cyl("can_top", 0.27, 0.04, (0, 0, h - 0.02), alu, root, n=24); cyl("can_bot", 0.27, 0.04, (0, 0, 0.02), alu, root, n=24)
             soda = mat("#5A2E12", rough=0.08, coat=1.0)
-            for k in range(4): bits(ctx, f"soda{k}", 16, r["t_pop"] + k * 0.25, (0, 0, BZ + 0.5), soda, rnd, size=(0.03, 0.06), speed=(1.5, 4.0), up=(2.0, 5.5))
+            for k in range(4): bits(ctx, f"soda{k}", 16, r["t_pop"] + k * 0.25, (0, 0, BZ + 0.22), soda, rnd, size=(0.03, 0.06), speed=(1.5, 4.0), up=(0.0, 0.8))
             splat("sodap", r["t_pop"], r["t1"], 0.95, soda, BZ + 0.006, 2.5)
         elif name == "GOLF BALL":
             m = mat("#F7F7F2", rough=0.3, coat=0.5); o = sphere("golf", h / 2, m, 28, root); o.location.z = h / 2
-            bits(ctx, "gb", 30, r["t_pop"], (0, 0, BZ + 0.2), m, rnd, cube=True, size=(0.05, 0.11), speed=(2.5, 7.0), up=(1.0, 4.5))
-            bits(ctx, "gcore", 14, r["t_pop"], (0, 0, BZ + 0.2), mat("#2F6FD6", rough=0.5), rnd, size=(0.05, 0.09), speed=(2.0, 6.0), up=(1.0, 4.0))
+            bits(ctx, "gb", 30, r["t_pop"], (0, 0, BZ + 0.14), m, rnd, cube=True, size=(0.05, 0.11), speed=(2.5, 7.0), up=(0.0, 0.8))
+            bits(ctx, "gcore", 14, r["t_pop"], (0, 0, BZ + 0.14), mat("#2F6FD6", rough=0.5), rnd, size=(0.05, 0.09), speed=(2.0, 6.0), up=(0.0, 0.8))
         else:   # DIAMOND: brilliant cut (toy), glowing faintly so it reads on a phone
             dm = bpy.data.materials.new("diamond"); dm.use_nodes = True; b = dm.node_tree.nodes["Principled BSDF"]
             b.inputs["Base Color"].default_value = hexcol("#BFF3FF"); b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["IOR"].default_value = 2.2
@@ -159,10 +174,10 @@ def build(args):
             t = r["touch"] + 2.0
             while t < r["t_pop"]:
                 s = (t - r["touch"]) / (r["t_pop"] - r["touch"])
-                bits(ctx, f"spk{int(t * 100)}", 3 + int(6 * s), t, (0, 0, BZ + h), sp, rnd, size=(0.012, 0.025), speed=(2.0, 6.0), up=(0.5, 3.0))
+                bits(ctx, f"spk{int(t * 100)}", 3 + int(6 * s), t, (0, 0, BZ + h), sp, rnd, size=(0.012, 0.025), speed=(2.0, 6.0), up=(0.0, 0.8))
                 t += rnd.uniform(0.25, 0.9) * (1.2 - s)
-            bits(ctx, "spkbig", 60, r["t_pop"], (0, 0, BZ + h + 0.2), sp, rnd, size=(0.015, 0.035), speed=(2.0, 8.0), up=(1.0, 6.0))
-            bits(ctx, "bolt", 8, r["t_pop"], (0, 0.2, TZ + 4.0), mat("#8E95A3", rough=0.3, metal=1.0), rnd, cube=True, size=(0.05, 0.08), speed=(1.5, 4.0), up=(1.0, 3.0))
+            bits(ctx, "spkbig", 60, r["t_pop"], (0, 0, BZ + h), sp, rnd, size=(0.015, 0.035), speed=(2.0, 8.0), up=(0.0, 0.8))
+            bits(ctx, "bolt", 8, r["t_pop"], (0, 0.2, TZ + 4.0), mat("#8E95A3", rough=0.3, metal=1.0), rnd, cube=True, size=(0.05, 0.08), speed=(1.5, 4.0), up=(0.0, 0.8))
             # smoke from the burst cylinder
             t = r["t_pop"]
             while t < r["t1"]:
@@ -176,8 +191,8 @@ def build(args):
             for f in range(f0, f1 + 1):
                 t = (f - 1) / FPS; s = max(0.02, T.squash(r, t))
                 if name == "GOLF BALL" and t >= r["t_pop"]: s = 0.02
-                w = min(2.3, 1 / math.sqrt(s)) if name != "SODA CAN" else min(1.5, 1 + (1 - s) * 0.55)
-                if name in ("GRAPE", "EGG") and t >= r["t_pop"]: w = min(w, 1.6)
+                w = min(CLAY_W if name == "CLAY BALL" else 2.3, 1 / math.sqrt(s)) if name != "SODA CAN" else min(1.5, 1 + (1 - s) * 0.55)
+                if name == "EGG" and t >= r["t_pop"]: w = min(w, 1.6)
                 root.scale = (w, w, s); root.keyframe_insert("scale", frame=f)
             if name == "GOLF BALL":      # gone after the pop: only fragments
                 for o in list(root.children): key_vis(o, f0, fr(r["t_pop"]))

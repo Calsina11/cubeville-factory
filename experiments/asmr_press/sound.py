@@ -63,10 +63,12 @@ def main(out):
             S.add(buf, (np.sin(2 * np.pi * 880 * t_ * (1 + 2 * t_)) * S.env_exp(L, 0.03)).astype(np.float32), r["t0"] + 0.05, 0.08)
         S.add(buf, S.ice_crack(0.5)[:2500], r["start"] - 0.02, 0.3); S.add(buf, S.thud(180, 0.04, 0.6), r["start"], 0.25)     # button
         S.add(buf, S.thud(120, 0.05, 0.5), r["touch"], 0.2)                                                              # plate meets the object
-        if n == "GRAPE":
-            S.add(buf, squish(0.25, 0.4), r["touch"] + 0.3, 0.2)
-            S.add(buf, S.bubble(240), tp - 0.01, 0.6); S.add(buf, squish(0.7, 1.4), tp, 0.75)
-            for k in range(5): S.add(buf, squish(0.3, 0.5), tp + 0.4 + k * 0.4, 0.2)
+        if n == "CLAY BALL":      # plasticine: long, wet, slow squelches while it spreads; a sticky peel when the plate lifts
+            t = r["touch"] + 0.1
+            while t < r["end"]:
+                S.add(buf, squish(rng.uniform(0.35, 0.8), rng.uniform(0.6, 1.3)), t, 0.3 + 0.3 * rng.random(), pan=rng.uniform(-0.25, 0.25)); t += rng.uniform(0.22, 0.45)
+            S.add(buf, squish(0.9, 1.5), tp, 0.6)
+            S.add(buf, squish(0.5, 0.7), r["end"] + T.HOLD, 0.45); S.add(buf, S.bubble(300), r["end"] + T.HOLD + 0.25, 0.35)
         elif n == "EGG":
             for k in range(4): S.add(buf, S.ice_crack(0.35), r["touch"] + 0.3 + k * 0.2, 0.3)
             S.add(buf, S.ice_crack(1.2), tp, 0.75); S.add(buf, crunch(0.3, 1500, 9000, False), tp, 0.6); S.add(buf, squish(0.9, 1.6), tp + 0.03, 0.6)

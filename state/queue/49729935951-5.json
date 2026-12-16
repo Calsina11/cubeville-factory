@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "scheduled",
  "duration": 88.8,
  "layout": "full",
  "runner_style": null,
@@ -103,5 +103,17 @@
  "message_id": 36,
  "caption": "\ud83c\udfac <b>In this town, every pet ignores its owner \ud83d\udc31</b>\nRegla: In this town, every pet ignores its owner... except mine.\n\u23f1 89s \u00b7 #5",
  "created": "2026-12-16T07:37:53Z",
- "retime": 85.0
+ "retime": 85.0,
+ "scheduled": "2026-12-16T19:30:00",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "auto_approved": "chat 16-dic 09:18: baja el de 89 s a 85 y env\u00edalo",
+ "upload_response": {
+  "request_id": "cubeville-49729935951-5",
+  "job_id": "7fb8b9bb8ef146a389ffc4ea55f84ed7",
+  "post_id": null,
+  "success": true
+ }
 }

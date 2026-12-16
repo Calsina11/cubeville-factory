@@ -838,6 +838,13 @@ def main():
         json.dump(dict(id=spec.get("id"), info=ctx["info"], found=found), open(os.path.join(out, "audit.json"), "w"))
         if "--still" not in sys.argv and "--strip" not in sys.argv: return
     if only: sc.frame_start, sc.frame_end = only
+    try:      # readable set signs on screen (frames 1 and middle; x right, y up, 0..1): the badge in captions.py steps aside
+        os.makedirs(out, exist_ok=True)
+        fm = max(1, int(spec["frames"]) // 2); sr = _sign_rects(ctx["cam"], [1, fm], sc)
+        json.dump([list(map(lambda v: round(v, 3), r_)) for f_ in (1, fm) for r_ in sr[f_]], open(os.path.join(out, "signs.json"), "w"))
+        sc.frame_set(1)
+    except Exception as e:
+        print("[director] signs.json skipped:", e)
     if "--strip" in sys.argv:       # N evenly spaced stills (to eyeball the motion)
         n = int(sys.argv[sys.argv.index("--strip") + 1]); F = int(spec["frames"])
         for k in range(n):

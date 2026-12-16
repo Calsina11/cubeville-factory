@@ -99,6 +99,10 @@ def do_assemble(wd, out):
     story = json.load(open(os.path.join(wd, "story.json")))
     shots = json.load(open(os.path.join(wd, "shots.json")))
     timeline = json.load(open(os.path.join(wd, "audio", "timeline.json")))
+    try:      # rebuild the captions now that the renders exist: badges step aside from readable set signs (signs.json)
+        build_ass(timeline, story, os.path.join(wd, "captions.ass"), shots=shots, renders_dir=os.path.join(wd, "renders"))
+    except Exception as e:
+        print("[assemble] captions rebuild skipped:", e)
     assemble(story, shots, timeline, os.path.join(wd, "audio", "narration.wav"), os.path.join(wd, "renders"),
              os.path.join(wd, "captions.ass"), out, wd, seed=zlib.crc32(story.get("id", "x").encode()) % 10_000)
     print("[assemble] ->", out)

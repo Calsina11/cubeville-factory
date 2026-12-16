@@ -1,0 +1,1311 @@
+{
+ "rule": "Everybody has a floating number showing how many people would miss them",
+ "names": [
+  "Mayor Arlo",
+  "Penny",
+  "Grandma Rita",
+  "Buster"
+ ],
+ "headline": "MINE SAYS ONE",
+ "youtube_title": "In this town, everybody has a floating missing count \ud83d\udd22",
+ "description": "In this town, floating numbers show how many people would miss you. Mine said 1, so I investigated. Who would miss you most?\n\n#shorts #inthistown #roblox #floatingnumbers #mystery #twist #dogtok #satire #animation #storytime #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#floatingnumbers",
+  "#mystery",
+  "#twist",
+  "#dogtok",
+  "#satire",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "What would your floating number say right now: 1, 300, or 9,000? \ud83d\udc47",
+ "share_line": "Send this to your friend whose floating score would definitely be zero \ud83d\udc80",
+ "tags": [
+  "in this town",
+  "shorts",
+  "mystery",
+  "floating numbers",
+  "storytelling",
+  "twist",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "crowd_tags": "random",
+ "cast": {
+  "mayor": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1A365D",
+    "pants": "#2D3748",
+    "hat_style": "tophat",
+    "hat": "#1A202C",
+    "hair": "#E2E8F0",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "9,000"
+  },
+  "penny": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ED64A6",
+    "pants": "#4A5568",
+    "hat_style": "none",
+    "hair": "#F6E05E",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "4,200"
+  },
+  "grandma": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#9F7AEA",
+    "pants": "#CBD5E0",
+    "hat_style": "none",
+    "hair": "#E2E8F0",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "300"
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody has a floating number over their head showing how many people would miss them.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FLOATINGNUMBER",
+    "MISSTHEM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Arlo walks down Main Street with nine thousand floating above his hair.",
+   "delivery": "deadpan explanation",
+   "emph": [
+    "NINETHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "wealth": 1,
+      "tag": "9,000",
+      "look": {
+       "shirt": "#1A365D",
+       "pants": "#2D3748",
+       "hat_style": "tophat",
+       "hat": "#1A202C",
+       "hair": "#E2E8F0",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MISS COUNT",
+    "value": "9,000"
+   }
+  },
+  {
+   "text": "Penny from the cheer squad glides past with four thousand two hundred.",
+   "delivery": "fast listing",
+   "emph": [
+    "FOURTHOUSANDTWOHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "day",
+     "hero": {
+      "action": "dance",
+      "expr": "grin",
+      "wealth": 3,
+      "tag": "4,200",
+      "look": {
+       "shirt": "#ED64A6",
+       "pants": "#4A5568",
+       "hat_style": "none",
+       "hair": "#F6E05E",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MISS COUNT",
+    "value": "4,200"
+   }
+  },
+  {
+   "text": "Even Grandma Rita sits on her porch rocking a solid three hundred.",
+   "delivery": "warm deadpan",
+   "emph": [
+    "THREEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "tag": "300",
+      "look": {
+       "shirt": "#9F7AEA",
+       "pants": "#CBD5E0",
+       "hat_style": "none",
+       "hair": "#E2E8F0",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "wave",
+      "expr": "happy",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MISS COUNT",
+    "value": "300"
+   }
+  },
+  {
+   "text": "Mine says one.",
+   "delivery": "flat disappointment",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MISS COUNT",
+    "value": "1"
+   }
+  },
+  {
+   "text": "Exactly one human being in this entire galaxy would care if I vanished.",
+   "delivery": "dramatic, dry",
+   "emph": [
+    "ONEHUMAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "squeeze",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "high",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I was completely cooked.",
+   "delivery": "fast slang",
+   "emph": [
+    "COOKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "anger"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I locked in to find out who my fan was.",
+   "delivery": "determined, energetic",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "angry",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "First, I asked Mayor Arlo at city hall.",
+   "delivery": "investigative",
+   "emph": [
+    "MAYORARLO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "smug",
+       "tag": "9,000",
+       "look": {
+        "shirt": "#1A365D",
+        "pants": "#2D3748",
+        "hat_style": "tophat",
+        "hat": "#1A202C",
+        "hair": "#E2E8F0",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He handed me five shiny gold trophies and laughed.",
+   "delivery": "absurd storytelling",
+   "emph": [
+    "FIVESHINYGOLDTROPHIES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "laugh",
+      "expr": "laugh",
+      "prop": "trophy",
+      "prop_n": 5,
+      "wealth": 1,
+      "tag": "9,000",
+      "look": {
+       "shirt": "#1A365D",
+       "pants": "#2D3748",
+       "hat_style": "tophat",
+       "hat": "#1A202C",
+       "hair": "#E2E8F0",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "huss",
+       "expr": "shock",
+       "narrator": true
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "He said nine thousand people miss him every single hour.",
+   "delivery": "exaggerated deadpan",
+   "emph": [
+    "EVERYSINGLEHOUR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "microphone",
+      "wealth": 1,
+      "tag": "9,000",
+      "look": {
+       "shirt": "#1A365D",
+       "pants": "#2D3748",
+       "hat_style": "tophat",
+       "hat": "#1A202C",
+       "hair": "#E2E8F0",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Next, I asked Penny at the juice bar.",
+   "delivery": "fast pace",
+   "emph": [
+    "PENNY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "smug",
+       "tag": "4,200",
+       "look": {
+        "shirt": "#ED64A6",
+        "pants": "#4A5568",
+        "hat_style": "none",
+        "hair": "#F6E05E",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She held four cold coffees and ignored me.",
+   "delivery": "dismissive",
+   "emph": [
+    "FOURCOLDCOFFEES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "phone",
+      "expr": "smug",
+      "prop": "coffee",
+      "prop_n": 4,
+      "wealth": 3,
+      "tag": "4,200",
+      "look": {
+       "shirt": "#ED64A6",
+       "pants": "#4A5568",
+       "hat_style": "none",
+       "hair": "#F6E05E",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "drink",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then I visited Grandma Rita in her garden.",
+   "delivery": "cozy setup",
+   "emph": [
+    "GRANDMARITA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "tag": "300",
+      "look": {
+       "shirt": "#9F7AEA",
+       "pants": "#CBD5E0",
+       "hat_style": "none",
+       "hair": "#E2E8F0",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "neutral",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She handed me three hot chocolate chip cookies.",
+   "delivery": "sweet and fast",
+   "emph": [
+    "THREEHOTCOOKIES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "cookie",
+      "prop_n": 3,
+      "tag": "300",
+      "look": {
+       "shirt": "#9F7AEA",
+       "pants": "#CBD5E0",
+       "hat_style": "none",
+       "hair": "#E2E8F0",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "eat",
+       "expr": "happy",
+       "narrator": true
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "She swore she loved everybody, but my tag didn't budge.",
+   "delivery": "frustrated deadpan",
+   "emph": [
+    "DIDNTBUDGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Day forty-two of my investigation arrived.",
+   "delivery": "dramatic turn",
+   "emph": [
+    "DAYFORTYTWO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "angry",
+      "prop": "flashlight",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I snuck inside the town archives after dark.",
+   "delivery": "whispering secrecy",
+   "emph": [
+    "AFTERDARK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "sneak",
+      "expr": "scared",
+      "prop": "flashlight",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "dutch",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I searched four dusty wooden boxes of secret files.",
+   "delivery": "suspenseful listing",
+   "emph": [
+    "FOURDUSTYWOODENBOXES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "squeeze",
+      "prop": "box",
+      "prop_n": 4,
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I bumped into the giant town radar screen.",
+   "delivery": "clumsy tension",
+   "emph": [
+    "TOWNRADARSCREEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A loud alarm started blaring.",
+   "delivery": "panicked whisper",
+   "emph": [
+    "ALARM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "complete silence",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I squeezed behind a statue and held my breath.",
+   "delivery": "tense whisper",
+   "emph": [
+    "HELDMYBREATH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "sneak",
+      "expr": "squeeze",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I accidentally stepped on the master wire.",
+   "delivery": "oops tone",
+   "emph": [
+    "MASTERWIRE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "stomp",
+      "expr": "shock",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Sparks flashed, and my floating tag suddenly changed to two.",
+   "delivery": "shocked escalation",
+   "emph": [
+    "CHANGEDTOTWO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "tag": "2"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "MISS COUNT",
+    "value": "2"
+   }
+  },
+  {
+   "text": "Then it glitched wildly into three question marks.",
+   "delivery": "confused excitement",
+   "emph": [
+    "QUESTIONMARKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "night",
+     "hero": {
+      "action": "spin",
+      "expr": "shock",
+      "tag": "???"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "question"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "MISS COUNT",
+    "value": "???"
+   }
+  },
+  {
+   "text": "I sprinted all the way back to my house.",
+   "delivery": "fast motion narrative",
+   "emph": [
+    "SPRINTED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "run",
+      "expr": "scared",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My golden retriever Buster was waiting at the front door.",
+   "delivery": "warm cozy setup",
+   "emph": [
+    "GOLDENRETRIEVERBUSTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "dog",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Buster was holding his favorite blue rubber sardine.",
+   "delivery": "detail plant",
+   "emph": [
+    "RUBBERSARDINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "sit",
+      "expr": "happy",
+      "prop": "sardine",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I stepped outside to grab the mail without Buster.",
+   "delivery": "testing the hypothesis",
+   "emph": [
+    "WITHOUTBUSTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "letter",
+      "tag": "0"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My floating tag instantly dropped to zero.",
+   "delivery": "shocking reveal beat",
+   "emph": [
+    "DROPPEDTOZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "tag": "0"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MISS COUNT",
+    "value": "0"
+   }
+  },
+  {
+   "text": "It turns out the one was never a person.",
+   "delivery": "absurd realization",
+   "emph": [
+    "NEVERAPERSON"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "happy",
+      "tag": "0"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Buster trotted outside and dropped the sardine at my feet.",
+   "delivery": "sweet payoff narrative",
+   "emph": [
+    "DROPPEDTHESARDINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "happy",
+      "prop": "sardine",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "hearts"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Back to one.",
+   "delivery": "deadpan punchline ending",
+   "emph": [
+    "BACKTOONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "dog",
+      "tag": "1"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MISS COUNT",
+    "value": "1"
+   }
+  }
+ ],
+ "structure": "mystery",
+ "id": "2026-12-15-1",
+ "theme": "in this town, everybody has a number floating over their head: how many people would miss them. Mine says 1.",
+ "model": "gemini-3.5-flash",
+ "layout": "full"
+}

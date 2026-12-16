@@ -33,3 +33,36 @@ Nombres vetados (ya usados por otros canales): ver `reference_world_story.md`.
 - **Patrón de**: ficha 1 (estructura + enemigo físico que se ve venir: el agua) + ficha 4 (premisa de espacio y cuerpo, no de sentimientos). Es también la más oportuna para publicar el 30-31 dic (Año Nuevo).
 
 **Orden recomendado para construir sets**: 1 (puente: piezas simples, casi todo son cajas y un plano de niebla) → 3 (noria, con fecha: Año Nuevo) → 2 (presa).
+
+## 2026-12-16 (pasada de la tarde, 12:15 UTC) · patrones de las fichas 5-8 (TeamDeam)
+
+### ⭐ 4. LA AGUJA DEL SOL — LA MEJOR de esta pasada · guion escrito: `state/scripts/sun_hand.json` · falta el set `clock` (pedido en `quality_backlog.md`)
+- **Estructura**: el pueblo es una esfera de reloj tumbada: 12 calles en cuña, una por mes, alrededor de una torre central; de la torre sale una aguja gigante que lleva colgada la única lámpara-sol y da una vuelta al día. Todo lo que no está bajo la lámpara está de noche. Dentro de la torre, 12 engranajes (uno por calle).
+- **Regla con cifras**: vives en la calle del mes en que naciste. Cada calle recibe 2 horas de sol al día y se cobra 1 moneda por minuto de luz (120 al día). Febrero recibe 20 minutos (20 monedas, cultivan setas, están pálidos). Diciembre, 3 h 40 (220). "Short month, short sun" está grabado en la torre. Cuenta: 10 × 2 h + 20 min + 3 h 40 = 24 h.
+- **Secreto**: el engranaje de febrero es diminuto porque alguien le lima los dientes cada noche: 100 dientes = 100 minutos que pasan a diciembre. Quien lima es el abuelo del narrador, a cambio de un pan caliente al día… el pan que el narrador lleva comiendo toda su vida.
+- **Personajes**: el narrador (febrero), su amiga Juno (julio, girasoles más altos que su casa; le cuenta el salto) y Grandpa Leap ("trabaja de noche en la torre").
+- **Giros**: (1) ve que la aguja frena sobre diciembre y corre sobre febrero; (2) plan: saltar a la aguja desde su tejado, tres intentos (salta pronto, se le escurren las manos, Juno le cuenta "Three. Two. Now."); (3) camina por la aguja con las 12 calles debajo; (4) doce engranajes, once grandes y uno diminuto, y el que lima es el abuelo; (5) no grita: le coge el pan y lo mete entre los engranajes. La aguja se para. Encima de febrero.
+- **Última frase**: "December sent forty loaves to get the sun back." / "We are thinking about it."
+- **Comentario que pide**: "What month were YOU born? That's your street. Should February give the sun back?"
+- **Patrón de**: ficha 6 (reparto de la LUZ con frontera y horario) + ficha 7 (la regla clasifica al espectador con algo que ya trae: su mes) + ficha 8 (la regla te quita algo contable). No se copia ni chicos/chicas, ni nombres, ni romance.
+
+### 5. LA TORRE, SEGUNDA PARTE: "EL SOMBRERO Nº 11" · se puede rodar HOY (sets `tower` y `floor` ya existen) · decisión de Bernat
+- **Por qué**: ficha 7: cuando un mundo pega, las 12 historias siguientes en el MISMO mundo superan todas la mediana anterior. La torre es nuestro mejor vídeo según Bernat y su primer comentario ya pregunta quién escribió la nota. Contradice "cada historia, su set nuevo", por eso no se ha escrito sin preguntar.
+- **Estructura**: la misma torre de 8 plantas, la cuerda y el montaplatos; pieza nueva: el interior del sombrero con 10 nombres tachados.
+- **Regla con cifras**: planta 1 = 2.000 la hora, planta 8 = 1. Cada Mr. Gold dura lo que tarda en subir el siguiente; el último duró 6 años, el anterior 6 semanas.
+- **Secreto**: los golpes en la pared no son de quien sube: es Nan, que avisa con la manivela del montaplatos cada vez que alguien de la planta 8 mira la cuerda. Lleva 60 años avisando a cada Mr. Gold… porque el primero fue su marido.
+- **Personajes**: el narrador (ahora Mr. Gold nº 11) y Bo, el niño al que le quitó la patata, que ya cuelga de la cuerda en la planta 5.
+- **Giros**: (1) intenta subir la cuerda: pesa demasiado, alguien cuelga de ella; (2) ve que es Bo; (3) tiene la escoba en la mano y no la usa; (4) baja él por el montaplatos con el sombrero y lo que sabe girar: la manivela, ahora con gente dentro.
+- **Última frase**: "The hat hangs on a hook on floor four. Nobody wants it."
+- **Patrón de**: ficha 7 (serie en el mundo que ya funcionó).
+
+### 6. EL HORNO DE LAS TRES SALIDAS
+- **Estructura**: un horno-túnel enorme en mitad del pueblo, con una entrada y tres bocas de salida; sobre cada boca, un depósito de esmalte (oro, azul, nada). El pueblo es de barro: casas, calles y gente.
+- **Regla con cifras**: a los 10 años cruzas el horno y sales esmaltado. Oro, 5 %: mandas. Azul, 25 %: tienes oficio. Sin esmalte, 70 %: cargas leña para el horno. "El fuego saca lo que llevas dentro."
+- **Secreto**: el fuego no elige: una palanca abre una boca u otra, y la abre el hornero según cuántos ladrillos pagó tu familia (100 ladrillos = oro). Debajo del oro todos son del mismo barro.
+- **Personajes**: Tico (narrador, sin esmalte, carga leña y por eso conoce el horno por dentro) y Vera (oro, con una esquirla saltada en el codo que tapa con la manga: debajo es barro).
+- **Giros**: (1) Tico ve la esquirla de Vera; (2) entra con la leña y encuentra la palanca y la libreta de ladrillos; (3) intenta enseñarlo: nadie cree a uno sin esmalte (dos intentos); (4) el día en que le toca a su hermana, no rompe la palanca: abre el techo del depósito de agua de apagar el horno. Llueve dentro y fuera.
+- **Última frase**: "It rained for three days. Nobody knew who to bow to."
+- **Patrón de**: ficha 5 (la casta se lleva en el cuerpo y la da una prueba a una edad fija; material ≫ gas/líquido). Necesita que el motor pinte cuerpos de un material (esmalte brillante / barro mate) y un estado "desconchado".
+
+**Orden recomendado**: 4 (set `clock`: una cuña de calle repetida 12 veces, una torre, una barra con una luz) → 5 si Bernat da el visto bueno a repetir mundo (no necesita nada del motor) → 6.

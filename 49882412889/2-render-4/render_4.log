@@ -1,0 +1,15 @@
+[render] shard 4/6: 9 shots, 376 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s003 clock/medium 51f in 458s
+[render] s009 clock/profile 48f in 367s
+[render] s013 clock/wide 29f in 209s
+[render] s014 clock/low 61f in 553s
+[render] s017 clock/medium 43f in 329s
+[render] s022 clock/crowd 38f in 281s
+[render] s033 clock/wide 41f in 298s
+[render] s041 clock/high 37f in 330s
+[render] s046 clock/wide 28f in 259s
+[render] shard 4/6: 8.20 s/frame
+
+real	51m22.636s
+user	199m20.524s
+sys	0m38.123s

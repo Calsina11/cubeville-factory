@@ -276,3 +276,9 @@ Dentro de lo absurdo, **la imagen tiene que decir lo mismo que la frase**: si di
   - **Capacidades que hacen falta** (hoy el guion las pide y `sanitize` las descarta sin romper nada): prop **`file`** (lima: barra gris con mango de madera; el abuelo la lleva en dos planos); estado **`pale`** (piel muy clara, ojeras suaves, SIN parches ni ropa rota: febrero es pálido, no harapiento; hoy lo más parecido es `thin`, que cambia la ropa del narrador por harapos y le quita su look); prop `bread` con `prop_count` 6 ya funciona (se ven 6 panes + badge 40).
 - **Aviso sobre `thin` y el narrador**: con `state: "thin"` en el héroe, el narrador pierde su ropa propia (sale gris con parches) y al quitar el estado vuelve a ser otro: en una misma historia parece un personaje distinto. Mientras no exista `pale`, el guion va sin estado y la palidez la da el color de piel del reparto.
 - **Idea 5 de `ideas.md` (segunda parte de la torre)** no necesita nada del motor: solo el visto bueno de Bernat a repetir mundo.
+
+## Nota 2026-12-16 13:50 (ejecución programada)
+- [x] Set `bridge` hecho y probado (ci-test 49790391508); `fog_bridge.json` encolado. Pendiente: acción `carry` (piedra a dos manos), prop `coin_bag` con nombre, `sit` en el suelo en exteriores; el guardián DETRÁS del mostrador (hoy está delante de la ventanilla); niebla que derive despacio (W del ruido animado, coste 0).
+- [ ] Revisar en Telegram el vídeo del puente: que el plano `far` (cañón con niebla) y la revelación sin niebla se entiendan sin sonido.
+- [ ] Bug flujo ASMR: `git config user.name/email` se ejecuta antes de `git init` en `pack/` → "empty ident name" (log 10:56 UTC). Ponerlo después del `git init` o usar `git -c user.name=… -c user.email=… commit`.
+- [ ] Set `clock` para `sun_hand.json` (petición del guionista 16-dic tarde) — siguiente set de mundo.

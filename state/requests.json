@@ -1,6 +1,13 @@
 {
  "queue": [
   {
+   "theme": "a 100-plank bridge nobody has ever crossed twice",
+   "structure": "mystery",
+   "script": "fog_bridge.json",
+   "source": "guionista",
+   "added": "2026-12-16"
+  },
+  {
    "theme": "in this town, on Christmas Eve everybody gets to relive one memory for a minute... except me",
    "structure": "heartfelt",
    "added": "2026-12-16",
@@ -27,14 +34,6 @@
    "not_before": "",
    "source": "hemeroteca 16-dic (The Town Says, '...Then We Switch' 535k/386k vs mediana 23k, https://vidiq.com/youtube-stats/channel/@TheTownSays/videos/)",
    "brief": "Split the town visibly in the same frame (snow side / normal side). Second act = the switch: those who were snowmen live, the others freeze. Use the coletilla once, never twice in a row."
-  },
-  {
-   "theme": "in this town, Christmas has to be pink... and my grandpa only owns red and green lights",
-   "structure": "heartfelt",
-   "added": "2026-12-16",
-   "not_before": "",
-   "source": "hemeroteca 16-dic (Pinkmas: NYT 13-dic, Kyunghyang 14-dic https://www.khan.co.kr/en/article/202612141105027/)",
-   "brief": "Publish before 24-Dec. Every house, tree and light in town is pink; one wide shot where grandpa's single red-and-green tree stands out. Generational conflict grandpa vs granddaughter; earned ending, no mockery of either."
   },
   {
    "theme": "in this town everybody's top search of the year is shown on the big screen in the square",

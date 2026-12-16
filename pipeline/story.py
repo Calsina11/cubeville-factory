@@ -471,8 +471,8 @@ def sanitize(st):
             shot = {"set": set_, "time": time_, "hero": hero, "crowd": crowd, "camera": _pick(s.get("camera"), CAMS, "medium"),
                     "move": _pick(s.get("move"), MOVES, "push"), "fx": fx}
             if set_ == "hill":      # the plinko mountain: where on it this shot happens
-                sp = str(s.get("spot") or "foot").lower(); shot["spot"] = sp if sp in ("foot", "top", "slope", "hay", "chair", "rocks", "wall") else "foot"
-                if shot["spot"] in ("top", "slope", "wall", "rocks"): shot["crowd"] = dict(crowd, count=0)
+                sp = str(s.get("spot") or "foot").lower(); shot["spot"] = sp if sp in ("foot", "far", "top", "slope", "hay", "chair", "rocks", "wall") else "foot"
+                if shot["spot"] in ("far", "top", "slope", "wall", "rocks"): shot["crowd"] = dict(crowd, count=0)
             if set_ == "tower" and s.get("climb"):      # somebody hangs on the facade beside the window of that floor
                 try: shot["climb"] = max(1, min(8, int(s["climb"]))); shot["crowd"] = dict(crowd, count=0)
                 except (TypeError, ValueError): pass

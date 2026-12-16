@@ -96,6 +96,33 @@
    "shots": [
     {
      "set": "hill",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "hill",
      "spot": "foot",
      "level": null,
      "time": "day",
@@ -117,8 +144,8 @@
       "expr": "happy",
       "hats": "random"
      },
-     "camera": "wide",
-     "move": "crane",
+     "camera": "medium",
+     "move": "push",
      "fx": []
     }
    ]
@@ -263,6 +290,33 @@
    "shots": [
     {
      "set": "hill",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "hill",
      "spot": "rocks",
      "level": null,
      "time": "day",
@@ -341,6 +395,33 @@
    "shots": [
     {
      "set": "hill",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "crane",
+     "fx": []
+    },
+    {
+     "set": "hill",
      "spot": "slope",
      "level": null,
      "time": "day",
@@ -362,8 +443,8 @@
       "expr": "happy",
       "hats": "random"
      },
-     "camera": "wide",
-     "move": "crane",
+     "camera": "medium",
+     "move": "push",
      "fx": []
     }
    ]

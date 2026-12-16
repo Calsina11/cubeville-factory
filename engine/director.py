@@ -509,6 +509,16 @@ def build_shot(spec):
                   whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))
     cam_pos = CAM.positions(cp)
+    if A.get("hide_hero"):      # an establishing shot of the place with nobody in it (set_hill spot "far")
+        for o in bpy.data.objects:
+            q = o; own = False
+            while q is not None and not own: own = q.name.startswith("hero"); q = q.parent
+            if own:
+                if "face" in o.name or o.type == "MESH" and o.animation_data and not o.children:      # face planes blink by keyframing their visibility
+                    try: o.animation_data_clear()
+                    except Exception: pass
+                o.scale = (0.0001, 0.0001, 0.0001)
+                o.hide_render = True; o.hide_viewport = True
     cam_at = lambda f: cam_pos[min(len(cam_pos), max(1, f)) - 1]
     if comps:      # group shot: nobody from the crowd may stand between the lens and the people the line is about
         gx, gy = H[0] + group[0], H[1] + group[1]

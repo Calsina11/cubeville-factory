@@ -906,85 +906,86 @@ def _peg_person(B, loc, s=1.0, color="#8E8F94", lean=0.0, ang=0.0):
 
 
 def set_hill(sc, B, time="day", seed=0, opts=None):
-    """The Drop: a steep grass slope studded with stone people (the posts of a giant plinko board). At the foot, three fates:
-    a hay barn on the left, ONE red armchair on a gold plinth in the middle, and black rocks everywhere else. A launch platform on top.
-    opts['spot']: None/'foot' (plaza, crowd, the whole hill behind) | 'top' (on the platform, looking down) | 'slope' (hanging from a post
-    half-way) | 'hay' | 'chair' | 'rocks' | 'wall' (the training wall of wood and sticks, away from the hill)."""
+    """The Drop: a huge rock face studded with stone rollers (the posts of a giant plinko board) and, at its foot, eleven bins with
+    their odds on a board: R R R H R [CHAIR] R H R R R  (Bernat 16-dic: the red armchair in the middle, rock at its sides, then hay,
+    then three of rock per side). A launch platform on top.
+    opts['spot']: None/'foot' (plaza, crowd, the hill behind) | 'far' (the whole mountain from far away, NOBODY on screen) | 'top' |
+    'slope' (on a plank half-way) | 'hay' | 'chair' | 'rocks' | 'wall' (the training wall, away from the hill)."""
     rnd = random.Random(seed); night = time == "night"; spot = (opts or {}).get("spot") or "foot"
     K.outdoor_light(sc, time)
-    B.box((900, 900, 0.4), (0, 60, -0.2), tex_mat("noise", "#7CC46A", "#6DB65E", scale=7), 0, solid=False)
-    Y0, Y1, ZT, HW = 16.0, 58.0, 44.0, 24.0            # foot of the slope, top, height, half width
+    B.box((1400, 1400, 0.4), (0, 60, -0.2), tex_mat("noise", "#7CC46A", "#6DB65E", scale=7), 0, solid=False)
+    Y0, Y1, ZT, HW = 16.0, 92.0, 78.0, 38.0            # foot of the slope, top, height, half width
     L = math.hypot(Y1 - Y0, ZT); ang = math.atan2(ZT, Y1 - Y0)
     def on(u, x, lift=0.0):                             # point on the slope: u 0 (foot) .. 1 (top)
         return (x, Y0 + (Y1 - Y0) * u - math.sin(ang) * lift, ZT * u + math.cos(ang) * lift)
     B.box((HW * 2, L, 1.2), (0, (Y0 + Y1) / 2 + math.sin(ang) * 0.6, ZT / 2 - math.cos(ang) * 0.6), tex_mat("noise", "#8B8577", "#787264", scale=2.2), 0, rot=(ang, 0, 0), solid=False, tag="slope")
-    for k in range(46):                                 # Bernat 16-dic: "más realista, más de montaña": cracks, ledges with grass and boulders on the face
+    for k in range(90):                                 # cracks, grass ledges and boulders: a mountain face, not a ramp
         u = rnd.uniform(0.03, 0.97); x = rnd.uniform(-HW + 1, HW - 1); px, py, pz = on(u, x, 0.05)
-        if k % 3 == 0: B.box((rnd.uniform(3, 7), 1.6, 0.5), (px, py, pz), tex_mat("noise", "#6FB85F", "#5FA851", scale=1.5), 0.1, rot=(ang, 0, 0), solid=False)
-        elif k % 3 == 1: B.box((rnd.uniform(2, 5), rnd.uniform(1.5, 4), 0.7), (px, py, pz), mat(shade("#8B8577", rnd.uniform(0.78, 0.95)), rough=0.95), 0.2, rot=(ang, rnd.uniform(-0.2, 0.2), rnd.uniform(-0.5, 0.5)), solid=False)
-        else: B.box((0.25, rnd.uniform(2.5, 6), 0.3), (px, py, pz), "#5A554B", 0, rot=(ang, 0, rnd.uniform(-0.6, 0.6)), solid=False)
-    for sx in (-1, 1):                                  # rocky shoulders so the slope reads as a mountain, not a ramp
-        for k in range(9): K.rock(B, on(k / 8.5, sx * (HW + 1.5 + rnd.uniform(0, 3))), s=rnd.uniform(3.5, 6.5), color="#8C8676")
-    B.box((HW * 2 + 14, 30, ZT), (0, Y1 + 15, ZT / 2), tex_mat("noise", "#8C8676", "#7E7869", scale=4), 0, solid=False)   # the mountain body behind
-    for k, (px, ph, pw) in enumerate(((-17, 16, 20), (2, 24, 24), (19, 13, 18))):      # peaks above the launch platform, the middle one with snow
-        B.cyl(pw / 2, ph, (px, Y1 + 16, ZT + ph / 2), mat("#7E7869", rough=0.95), r2=0.6, n=6, solid=False)
-        if k == 1: B.cyl(pw * 0.2, ph * 0.36, (px, Y1 + 16, ZT + ph * 0.84), "#FFFFFF", r2=0.5, n=6, solid=False)
-    rows = 9
-    for r in range(rows):                               # staggered rows of stone people
-        u = 0.1 + r * 0.095; n = 8 if r % 2 else 7
+        if k % 3 == 0: B.box((rnd.uniform(3, 8), 1.8, 0.5), (px, py, pz), tex_mat("noise", "#6FB85F", "#5FA851", scale=1.5), 0.1, rot=(ang, 0, 0), solid=False)
+        elif k % 3 == 1: B.box((rnd.uniform(2, 6), rnd.uniform(1.5, 4.5), 0.7), (px, py, pz), mat(shade("#8B8577", rnd.uniform(0.78, 0.95)), rough=0.95), 0.2, rot=(ang, rnd.uniform(-0.2, 0.2), rnd.uniform(-0.5, 0.5)), solid=False)
+        else: B.box((0.3, rnd.uniform(3, 8), 0.3), (px, py, pz), "#5A554B", 0, rot=(ang, 0, rnd.uniform(-0.6, 0.6)), solid=False)
+    for sx in (-1, 1):                                  # rocky shoulders
+        for k in range(14): K.rock(B, on(k / 13.5, sx * (HW + 2 + rnd.uniform(0, 4))), s=rnd.uniform(5, 9), color="#8C8676")
+    B.box((HW * 2 + 20, 40, ZT), (0, Y1 + 20, ZT / 2), tex_mat("noise", "#8C8676", "#7E7869", scale=4), 0, solid=False)
+    for k, (px, ph, pw) in enumerate(((-27, 26, 32), (3, 40, 40), (30, 22, 30))):      # peaks above the platform, the middle one with snow
+        B.cyl(pw / 2, ph, (px, Y1 + 22, ZT + ph / 2), mat("#7E7869", rough=0.95), r2=0.6, n=6, solid=False)
+        if k == 1: B.cyl(pw * 0.2, ph * 0.36, (px, Y1 + 22, ZT + ph * 0.84), "#FFFFFF", r2=0.5, n=6, solid=False)
+    rows = 15
+    for r in range(rows):                               # staggered rows of stone rollers
+        u = 0.07 + r * 0.06; n = 12 if r % 2 else 11
         for k in range(n):
-            x = (k - (n - 1) / 2) * 5.6 + rnd.uniform(-0.3, 0.3)
-            _peg_person(B, on(u, x), s=rnd.uniform(1.0, 1.25), color=("#8E8F94", "#85868C", "#9A9BA1")[(r + k) % 3], lean=rnd.uniform(-0.5, 0.5), ang=ang)
-    # launch platform + gate on top
-    B.box((9, 5, 0.6), (0, Y1 + 1.5, ZT + 0.3), WOOD, 0.06, tag="platform")
-    for sx in (-1, 1): B.box((0.6, 0.6, 5.5), (sx * 4.0, Y1 + 0.5, ZT + 3.3), WOOD_D, 0.05, solid=False)
-    B.box((9.2, 0.7, 1.3), (0, Y1 + 0.5, ZT + 6.4), "#E8262A", 0.08, solid=False); K.digit7(B, 1, (-1.4, Y1 + 0.1, ZT + 5.9), h=1.0, color="#FFFFFF"); K.digit7(B, 8, (0.2, Y1 + 0.1, ZT + 5.9), h=1.0, color="#FFFFFF")
-    # the three fates at the foot (y ~ 11): hay barn (wide), the armchair (narrow), rocks (everything else)
-    FY = 11.5
-    K.house(B, (-15.5, FY + 3.5, 0), w=8, d=5, h=4.2, wall="#C8553D", roof="#7A2E22", night=night, rnd=rnd)
-    for k in range(7): B.box((2.0, 1.5, 1.2), (-17.5 + (k % 4) * 2.1, FY - 1.2 - (k // 4) * 0.2, 0.6 + (k // 4) * 1.15), tex_mat("noise", "#F2CF55", "#E2BC42", scale=1.0), 0.12, tag="hay")
-    gold = mat("#FFC93B", rough=0.25, metal=0.9)
-    B.box((4.6, 3.6, 0.7), (0, FY, 0.35), gold, 0.08, tag="plinth"); K.sofa(B, (0, FY + 0.1, 0.7), w=2.6, color="#D7263D", tag="chair")
-    B.box((7.5, 4.5, 0.06), (0, FY - 3.6, 0.04), "#B3122A", 0, solid=False)                                # red carpet towards the camera
-    for sx in (-1, 1): B.cyl(0.14, 2.6, (sx * 2.9, FY - 1.6, 1.3), gold, n=10, solid=False)
-    BINS = ((-24, -13.5, "#E2BC42", 15, None), (-13.5, -3.6, "#3B3A40", 40, "rocks"), (-3.6, 3.6, "#D7263D", 5, None), (3.6, 24, "#3B3A40", 40, "rocks"))
-    for x0, x1, col, pct, kind in BINS:                 # Bernat 16-dic: "abajo que sea como el plinko, cubículos y con los porcentajes"
+            x = (k - (n - 1) / 2) * 6.2 + rnd.uniform(-0.3, 0.3)
+            _peg_person(B, on(u, x), s=rnd.uniform(1.15, 1.45), color=("#A2A3A9", "#96979D", "#ADAEB4")[(r + k) % 3], lean=rnd.uniform(-0.5, 0.5), ang=ang)
+    B.box((11, 6, 0.6), (0, Y1 + 2.0, ZT + 0.3), WOOD, 0.06, tag="platform")
+    for sx in (-1, 1): B.box((0.7, 0.7, 6.5), (sx * 5.0, Y1 + 0.5, ZT + 3.8), WOOD_D, 0.05, solid=False)
+    B.box((11.4, 0.8, 1.6), (0, Y1 + 0.5, ZT + 7.4), "#E8262A", 0.08, solid=False); K.digit7(B, 1, (-1.6, Y1 + 0.05, ZT + 6.8), h=1.2, color="#FFFFFF"); K.digit7(B, 8, (0.3, Y1 + 0.05, ZT + 6.8), h=1.2, color="#FFFFFF")
+    # ---- the eleven bins at the foot
+    FY = 11.5; BW = HW * 2 / 11.0; gold = mat("#FFC93B", rough=0.25, metal=0.9); hay_m = tex_mat("noise", "#F2CF55", "#E2BC42", scale=1.0)
+    KIND = ("rocks", "rocks", "rocks", "hay", "rocks", "chair", "rocks", "hay", "rocks", "rocks", "rocks"); PCT = (10, 10, 10, 7, 10, 5, 10, 8, 10, 10, 10)
+    COL = {"rocks": "#3B3A40", "hay": "#E2BC42", "chair": "#D7263D"}; cxs = [-HW + BW * (k + 0.5) for k in range(11)]
+    for k, (kind, pct, cx) in enumerate(zip(KIND, PCT, cxs)):
         if kind == "rocks":
-            for k in range(int((x1 - x0) * 1.5)):
-                x = rnd.uniform(x0 + 1.2, x1 - 1.2); K.rock(B, (x, FY + rnd.uniform(-1.4, 3.0), 0), s=rnd.uniform(1.3, 2.5), color="#3B3A40")
-                if k % 3 == 0: B.cyl(0.55, 2.4 + rnd.uniform(0, 1.6), (x + 0.6, FY + rnd.uniform(0, 2.5), 1.2), mat("#2E2D33", rough=0.9), r2=0.05, n=6, solid=False)
-        cx = (x0 + x1) / 2; bw = min(5.2, x1 - x0 - 1.0)                                    # the odds board, on two poles over the mouth of the bin
-        for sx in (-1, 1): B.box((0.25, 0.25, 8.0), (cx + sx * (bw / 2 - 0.2), FY + 4.6, 4.0), WOOD_D, 0, solid=False)
-        B.box((bw, 0.3, 2.6), (cx, FY + 4.5, 8.4), col, 0.08, solid=False); B.box((bw + 0.3, 0.2, 2.9), (cx, FY + 4.62, 8.4), "#FFFFFF", 0.08, solid=False)
+            for q in range(9):
+                x = rnd.uniform(cx - BW / 2 + 1.1, cx + BW / 2 - 1.1); K.rock(B, (x, FY + rnd.uniform(-1.4, 3.0), 0), s=rnd.uniform(1.2, 2.2), color="#3B3A40")
+                if q % 3 == 0: B.cyl(0.5, 2.4 + rnd.uniform(0, 1.6), (x + 0.4, FY + rnd.uniform(0, 2.5), 1.2), mat("#2E2D33", rough=0.9), r2=0.05, n=6, solid=False)
+        elif kind == "hay":
+            for q in range(9): B.box((1.9, 1.5, 1.15), (cx - 2.0 + (q % 3) * 2.0, FY + 0.6 - (q // 3) * 0.3 + (1.4 if q >= 6 else 0), 0.58 + (1.15 if 3 <= q < 6 else 0) + (0 if q < 6 else 0), ), hay_m, 0.12, tag="hay")
+        else:
+            B.box((4.6, 3.6, 0.7), (cx, FY, 0.35), gold, 0.08, tag="plinth"); K.sofa(B, (cx, FY + 0.1, 0.7), w=2.6, color="#D7263D", tag="chair")
+            B.box((BW - 1.2, 5.0, 0.06), (cx, FY - 3.8, 0.04), "#B3122A", 0, solid=False)
+            for sx in (-1, 1): B.cyl(0.14, 2.6, (cx + sx * 2.6, FY - 1.6, 1.3), gold, n=10, solid=False)
+        bw = BW - 1.6                                    # the odds board over the mouth of the bin
+        for sx in (-1, 1): B.box((0.25, 0.25, 8.6), (cx + sx * (bw / 2 - 0.2), FY + 4.6, 4.3), WOOD_D, 0, solid=False)
+        B.box((bw, 0.3, 2.6), (cx, FY + 4.5, 9.0), COL[kind], 0.08, solid=False); B.box((bw + 0.3, 0.2, 2.9), (cx, FY + 4.62, 9.0), "#FFFFFF", 0.08, solid=False)
         ds = str(pct); n = len(ds) + 1; dw = 1.25; x_ = cx - (n * dw) / 2 + dw / 2
-        for ch in ds: K.digit7(B, int(ch), (x_, FY + 4.3, 7.45), h=1.9, color="#FFFFFF"); x_ += dw
-        B.box((0.3, 0.06, 0.3), (x_ - 0.3, FY + 4.3, 9.0), "#FFFFFF", 0, solid=False); B.box((0.3, 0.06, 0.3), (x_ + 0.3, FY + 4.3, 7.8), "#FFFFFF", 0, solid=False)
-        B.box((0.16, 0.06, 1.9), (x_, FY + 4.3, 8.4), "#FFFFFF", 0, rot=(0, 0.55, 0), solid=False)                 # the % sign
-    for x0, x1, col, pct, kind in BINS[1:]:             # dividers between the bins, like the slots of the machine
-        B.box((0.7, 9.5, 5.2), (x0, FY + 1.0, 2.6), tex_mat("planks", "#B5803F", "#A27035", scale=1.3), 0.06, tag="divider")
-    for sx in (-1, 1): K.fence(B, sx * 26, sx * 9, 3.2, color="#FFFFFF")
-    _sky_dressing(B, rnd, time, hills=False, n_clouds=11); K.mountains(B, rnd, y=240, n=7, color="#8FA3C4")
-    wide = (0, 34, 20.0)
+        for ch in ds: K.digit7(B, int(ch), (x_, FY + 4.3, 8.05), h=1.9, color="#FFFFFF"); x_ += dw
+        B.box((0.3, 0.06, 0.3), (x_ - 0.3, FY + 4.3, 9.6), "#FFFFFF", 0, solid=False); B.box((0.3, 0.06, 0.3), (x_ + 0.3, FY + 4.3, 8.4), "#FFFFFF", 0, solid=False)
+        B.box((0.16, 0.06, 1.9), (x_, FY + 4.3, 9.0), "#FFFFFF", 0, rot=(0, 0.55, 0), solid=False)                 # the % sign
+    for k in range(12): B.box((0.7, 9.5, 5.4), (-HW + BW * k, FY + 1.0, 2.7), tex_mat("planks", "#B5803F", "#A27035", scale=1.3), 0.06, tag="divider")
+    _sky_dressing(B, rnd, time, hills=False, n_clouds=12); K.mountains(B, rnd, y=330, n=8, color="#8FA3C4")
+    wide = (0, 50, 36.0)
+    if spot == "far":                                   # the whole machine in one frame and nobody in it: the hero stands unseen far in front
+        return dict(hero=(0, -34, 24.0), zone=[], lanes=[], wide=wide, ambient=_amb(time), hide_hero=True, climb=True)
     if spot == "top":
-        return dict(hero=(0, Y1 + 1.2, ZT + 0.62), zone=[], lanes=[], wide=wide, ambient=_amb(time), climb=True)
-    if spot == "slope":                                 # half-way down, standing on a plank wedged between two posts
-        hx, hy, hz = on(0.52, 1.4, 1.3); B.box((2.6, 1.5, 0.18), (hx, hy, hz - 0.09), WOOD_D, 0.03, tag="plank")
+        return dict(hero=(0, Y1 + 1.6, ZT + 0.62), zone=[], lanes=[], wide=wide, ambient=_amb(time), climb=True)
+    if spot == "slope":
+        hx, hy, hz = on(0.5, 1.6, 1.3); B.box((2.6, 1.5, 0.18), (hx, hy, hz - 0.09), WOOD_D, 0.03, tag="plank")
         return dict(hero=(hx, hy, hz), zone=[], lanes=[], wide=wide, ambient=_amb(time), climb=True)
-    if spot == "hay":   return dict(hero=(-13.5, FY - 3.6, 0.1), zone=[(-24, -8, 1.0, 6.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time))
-    if spot == "chair": return dict(hero=(0, FY - 3.4, 0.1), zone=[(-9, 9, 0.5, 5.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time))
-    if spot == "rocks": return dict(hero=(11.5, FY - 4.6, 0.1), zone=[], lanes=[], wide=wide, ambient=_amb(time))
-    if spot == "wall":                                  # the training wall, far to the side: planks, sticks to grab, chalk marks, a hay bale to land on
-        wx = 70.0
+    if spot == "hay":   return dict(hero=(cxs[3], FY - 4.2, 0.1), zone=[(cxs[3] - 9, cxs[3] + 9, 0.5, 5.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time))
+    if spot == "chair": return dict(hero=(0, FY - 3.6, 0.1), zone=[(-9, 9, 0.5, 5.0, 0.1)], lanes=[], wide=wide, ambient=_amb(time))
+    if spot == "rocks": return dict(hero=(cxs[6], FY - 4.8, 0.1), zone=[], lanes=[], wide=wide, ambient=_amb(time))
+    if spot == "wall":
+        wx = 130.0
         B.box((11, 0.5, 9), (wx, 4.2, 4.5), tex_mat("planks", "#B5803F", "#A27035", scale=1.3), 0.04, tag="wall")
         for r in range(5):                              # the same rollers, in wood: they stick out and she spins them by hand
             for k in range(5 if r % 2 else 4):
                 px, pz = wx + (k - (1.5 if r % 2 == 0 else 2)) * 2.1, 1.5 + r * 1.6
                 B.cyl(0.3, 1.9, (px, 3.0, pz), WOOD_D, n=10, rot=(math.pi / 2, 0, 0), solid=False)
                 B.box((1.3, 0.22, 0.3), (px, 2.5, pz), WOOD, 0.04, rot=(0, rnd.uniform(-1.2, 1.2), 0), solid=False)
-        B.box((2.4, 1.6, 1.1), (wx + 3.6, 1.6, 0.55), tex_mat("noise", "#F2CF55", "#E2BC42", scale=1.0), 0.12, tag="hay")
+        B.box((2.4, 1.6, 1.1), (wx + 3.6, 1.6, 0.55), hay_m, 0.12, tag="hay")
         K.tree(B, (wx - 9, 7, 0), s=1.5, rnd=rnd); K.house(B, (wx + 13, 12, 0), w=6, d=5, h=4.2, night=night, rnd=rnd)
         return dict(hero=(wx, 0.4, 0.1), zone=[], lanes=[], wide=(wx, 4, 4.5), ambient=_amb(time))
-    return dict(hero=(0, 0, 0.1), zone=[(-13, 13, 1.0, 6.5, 0.1)], lanes=[(0, 5, 0, -5)], dive=True, wide=wide, ambient=_amb(time))
+    return dict(hero=(0, 0, 0.1), zone=[(-13, 13, 1.0, 6.5, 0.1)], lanes=[(0, 5, 0, -5)], wide=wide, ambient=_amb(time))
 
 
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width

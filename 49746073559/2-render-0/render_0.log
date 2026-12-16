@@ -1,0 +1,14 @@
+[render] shard 0/6: 8 shots, 356 frames on INTEL(R) XEON(R) PLATINUM 8573C x4
+[render] s000 hill/closeup 41f in 261s
+[render] s015 hill/low 51f in 287s
+[render] s019 hill/medium 50f in 343s
+[render] s025 hill/medium 72f in 370s
+[render] s029 hill/low 30f in 193s
+[render] s031 hill/medium 41f in 312s
+[render] s043 hill/low 32f in 193s
+[render] s048 hill/medium 39f in 261s
+[render] shard 0/6: 6.23 s/frame
+
+real	36m59.230s
+user	144m50.662s
+sys	0m28.499s

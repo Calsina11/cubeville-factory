@@ -33,7 +33,8 @@ jobs:
           ffprobe -v error -show_entries format=duration -of csv=p=0 ball_vs_ice.mp4
       - name: Store on asmr-assets
         run: |
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir pack && cp ball_vs_ice.mp4 pack/ && cd pack
-          git init -q -b asmr-assets && git add . && git commit -qm "ball vs ice (run ${{ steps.run.outputs.id }})"
+          git init -q -b asmr-assets
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "ball vs ice (run ${{ steps.run.outputs.id }})"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" asmr-assets

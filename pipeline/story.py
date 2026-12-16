@@ -656,8 +656,10 @@ def main():
                 st["id"] = f"{today}-{i + 1}"; st["theme"] = theme; st["model"] = model
                 # 15-dic, Bernat: 1 of every 2 videos with the runner gameplay below, each with ONE kind of run (A/B test in metrics)
                 mix = CONFIG_.get("layout_mix")
+                k_ = len(hist.get("rules", []))
+                if mix != "alternate":      # 16-dic 21:51 Bernat: everything full screen -> the flash-forward A/B keeps running on its own (1 of every 2)
+                    st["tease"] = bool(st["tease"]) if "tease" in st else k_ % 2 == 1      # a hand-written script may choose
                 if mix == "alternate":
-                    k_ = len(hist.get("rules", []))
                     st["layout"] = "split" if k_ % 2 == 0 else "full"
                     if st.get("force_layout") in ("split", "full"): st["layout"] = st["force_layout"]      # a hand-written world story built around a big set asks for the full frame
                     st["tease"] = (k_ // 2) % 2 == 1      # 16-dic: flash-forward hook in half the videos, balanced over split/full (A/B)

@@ -416,6 +416,14 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         dome = sphere(name + "_helm", 1.02, (0, 0, 1.18), mat(hat, rough=0.35, coat=0.5), neck, scale=(1.0, 1.0, 0.62))
         cyl(name + "_hbrim", 1.08, 0.08, (0, 0.12, 1.12), mat(hat, rough=0.35, coat=0.5), neck)
         box(name + "_hshield", (0.5, 0.08, 0.5), (0, -D / 2 - 0.2, 1.5), None, neck, 0.06, mat("#FFC93B", rough=0.3, metal=0.6))
+    elif hat_style == "space":       # astronauts: open-face helmet shell around the head, gold visor flipped up, side lights
+        sm = mat(hat, rough=0.3, coat=0.6)
+        box(name + "_sback", (W + 0.36, 0.3, Hh + 0.36), (0, D / 2 + 0.1, 0.69), None, neck, 0.16, sm)
+        for sx in (-1, 1): box(f"{name}_sside{sx}", (0.18, D + 0.3, Hh + 0.36), (sx * (W / 2 + 0.1), 0.0, 0.69), None, neck, 0.08, sm)
+        box(name + "_stop", (W + 0.36, D + 0.3, 0.26), (0, 0.0, 1.46), None, neck, 0.12, sm)
+        box(name + "_svisor", (W + 0.1, 0.12, 0.34), (0, -D / 2 - 0.12, 1.36), None, neck, 0.06, mat("#E0A81B", rough=0.15, metal=0.9))
+        box(name + "_schin", (W + 0.36, D + 0.3, 0.16), (0, 0.0, -0.05), None, neck, 0.06, mat("#B8BCC6", rough=0.3, metal=0.7))
+        for sx in (-1, 1): cyl(f"{name}_slamp{sx}", 0.1, 0.08, (sx * (W / 2 + 0.2), -0.25, 1.05), mat("#FFF6C8", emit=1.2), neck, rot=(0, math.pi / 2, 0), n=10)
     elif hat_style == "party":
         box(name + "_hair", (W + 0.06, D + 0.06, 0.3), (0, 0.03, 1.3), None, neck, 0.13, hair_m)
         cyl(name + "_cone", 0.46, 1.0, (0, 0, 1.9), pattern_mat(pattern) if pattern else hat_m, neck, r2=0.0)
@@ -537,6 +545,35 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
         for side in ("L", "R"):
             box(f"{name}_refa{side}", (0.72, 0.76, 0.14), (0, 0, -0.9), None, arms[side], 0.03, rm)
             box(f"{name}_refl{side}", (0.84, 0.84, 0.14), (0, 0, -0.95), None, legs[side], 0.03, rm)
+    if "teacher" in extras:   # teacher: open cardigan, lanyard with an ID card, a stick of chalk in the pocket
+        km = mat(shade(hat, 0.55) if hat else "#6B4E7A", rough=0.9)
+        for sx in (-1, 1):
+            box(f"{name}_card{sx}", (0.55, 0.06, 1.6), (sx * 0.6, -0.45, 0.82), None, torso, 0.03, km)
+            box(f"{name}_cards{sx}", (0.06, 0.82, 1.6), (sx * 0.87, 0.0, 0.82), None, torso, 0.02, km)
+            box(f"{name}_carda{sx}", (0.72, 0.76, 0.7), (0, 0, -0.2), None, arms["L" if sx < 0 else "R"], 0.1, km)
+        box(name + "_cardb", (1.74, 0.06, 1.6), (0, 0.45, 0.82), None, torso, 0.03, km)
+        lm = mat("#2F6FD6", rough=0.6)
+        for sx in (-0.28, 0.28): box(name + "_lany", (0.06, 0.05, 0.55), (sx, -0.49, 1.32), None, torso, 0.02, lm, rot=(0, -sx * 1.1, 0))
+        box(name + "_idc", (0.32, 0.05, 0.4), (0, -0.5, 0.95), None, torso, 0.03, mat("#FFFFFF", rough=0.5))
+        box(name + "_idp", (0.14, 0.05, 0.14), (-0.06, -0.53, 1.0), None, torso, 0.0, mat(skin, rough=0.6))
+        box(name + "_chalk", (0.07, 0.07, 0.24), (0.45, -0.5, 1.28), None, torso, 0.02, mat("#FFFFFF", rough=0.9))
+    if "lifeguard" in extras:  # lifeguard: white cross on the chest, whistle on a cord, white sun cream on the nose
+        wm = mat("#FFFFFF", rough=0.6)
+        box(name + "_lgc1", (0.5, 0.05, 0.16), (0, -0.47, 1.2), None, torso, 0.02, wm)
+        box(name + "_lgc2", (0.16, 0.05, 0.5), (0, -0.47, 1.2), None, torso, 0.02, wm)
+        for sx in (-0.3, 0.3): box(name + "_lgcord", (0.05, 0.05, 0.5), (sx, -0.48, 1.48), None, torso, 0.02, mat("#15151C", rough=0.5), rot=(0, -sx * 1.2, 0))
+        box(name + "_whist", (0.2, 0.12, 0.14), (0, -0.52, 1.28), None, torso, 0.04, mat("#C9CED6", rough=0.2, metal=0.9))
+        box(name + "_nose", (0.34, 0.03, 0.14), (0, FACE_Y - 0.02, 0.6), None, neck, 0.02, wm)
+        box(name + "_lgbelt", (1.76, 0.92, 0.16), (0, 0, 0.06), None, torso, 0.04, mat("#FFD43B", rough=0.6))
+    if "space" in extras:     # astronaut: chest control box with coloured buttons, life-support pack, grey gloves and boots rings
+        box(name + "_sctl", (0.9, 0.22, 0.5), (0, -0.55, 1.05), None, torso, 0.05, mat("#B8BCC6", rough=0.4, metal=0.5))
+        for k, bc in enumerate(("#E8553A", "#3BB273", "#3A6FE8")): cyl(f"{name}_sbtn{k}", 0.07, 0.05, (-0.25 + k * 0.25, -0.67, 1.08), mat(bc, emit=0.8), torso, rot=(math.pi / 2, 0, 0), n=10)
+        box(name + "_spack", (1.4, 0.6, 1.5), (0, 0.72, 0.95), None, torso, 0.12, mat("#DADDE3", rough=0.5))
+        box(name + "_spatch", (0.36, 0.05, 0.24), (-0.5, -0.47, 1.45), None, torso, 0.02, mat("#3A6FE8", rough=0.6))
+        box(name + "_spatch2", (0.36, 0.05, 0.08), (-0.5, -0.49, 1.45), None, torso, 0.0, mat("#E8553A", rough=0.6))
+        for side in ("L", "R"):
+            box(f"{name}_sglv{side}", (0.76, 0.8, 0.18), (0, 0, -1.0), None, arms[side], 0.05, mat("#8E95A3", rough=0.5))
+            box(f"{name}_sbot{side}", (0.88, 0.88, 0.18), (0, 0, -1.05), None, legs[side], 0.05, mat("#8E95A3", rough=0.5))
     if "patches" in extras:
         for k, (px, pz, pc) in enumerate(((-0.42, 1.15, "#8A6A48"), (0.36, 0.55, "#5E6E86"), (0.5, 1.3, "#7A7468"))):
             box(f"{name}_patch{k}", (0.44, 0.05, 0.4), (px, -0.45, pz), None, torso, 0.02, mat(pc, rough=0.95), rot=(0, 0.2 * (k - 1), 0))

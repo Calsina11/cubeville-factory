@@ -1,0 +1,13 @@
+[render] shard 5/6: 7 shots, 337 frames on AMD EPYC 9V45 96-Core Processor x4
+[render] s002 snow/wide 60f in 261s
+[render] s003 snow/medium 60f in 251s
+[render] s006 snow/profile 39f in 147s
+[render] s021 snow/medium 49f in 199s
+[render] s030 snow/closeup 43f in 221s
+[render] s033 bedroom/high 39f in 176s
+[render] s042 snow/medium 47f in 200s
+[render] shard 5/6: 4.32 s/frame
+
+real	24m14.680s
+user	94m26.952s
+sys	0m27.509s

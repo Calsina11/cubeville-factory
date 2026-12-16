@@ -184,7 +184,12 @@ def tease_source(shots, timeline, renders_dir, n):
     if len(timeline) < 4 or len(shots) < 4: return None
     t = (timeline[-2]["start"] + timeline[-2]["speech_end"]) / 2
     cands = [s for s in shots[2:] if s["start"] <= t]
-    for s in reversed(cands or shots[2:]):
+    # Hemeroteca 16-dic (Metricool: 3.75 s average watch; a face in the first 3 s retains more): prefer a climax shot
+    # that shows the hero's face; the empty establishing shots of the structure sets (spot "far", wide/crowd) go last.
+    def faceless(s):
+        return s.get("spot") == "far" or s.get("camera") in ("wide", "crowd") or bool((s.get("hero") or {}).get("hide"))
+    pool = list(reversed(cands or shots[2:]))
+    for s in [s for s in pool if not faceless(s)] + [s for s in pool if faceless(s)]:
         fr = sorted(glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg")))
         if len(fr) >= n:
             a = (len(fr) - n) // 2

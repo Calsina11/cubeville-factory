@@ -143,7 +143,7 @@ def main():
     for fn in os.listdir(QDIR):
         if fn.endswith(".json"):
             it = json.load(open(os.path.join(QDIR, fn))); q["items"][f"{it['run_id']}:{it['idx']}"] = it
-    ask(st, q)
+    ask(st, q); move(q)
     ups = tg.updates(st)
     for u in ups:
         msg = u.get("message")
@@ -215,6 +215,30 @@ def ask(st, q):
             item.update(status="pending", message_id=msg["message_id"]); print("[ask] sent", key, flush=True)
         except Exception as e:
             item["ask_error"] = str(e)[:300]; print("[ask] error", key, e, flush=True)
+
+
+def move(q):
+    """Items with status "move" (owner asked in chat for another hour): the scheduled Upload-Post job is cancelled and the
+    video is scheduled again at item["slot"] ("YYYY-MM-DDTHH:MM" in post_timezone), same platforms as before."""
+    hd = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
+    for key, item in q["items"].items():
+        if item.get("status") != "move": continue
+        try:
+            old = (item.get("upload_response") or {}).get("job_id")
+            if old:
+                d = requests.delete("https://api.upload-post.com/api/uploadposts/schedule/" + str(old), headers=hd, timeout=60)
+                print("[move] cancel", old, d.status_code, d.text[:200], flush=True)
+                if d.status_code >= 300: raise RuntimeError(f"cancel failed {d.status_code}")
+            video = fetch_video(item["run_id"], item.get("src_idx", item["idx"]))
+            if item.get("retime"): video = retime(video, item["retime"])
+            when = datetime.datetime.fromisoformat(item["slot"]).replace(tzinfo=TZ)
+            item["resend"] = int(item.get("resend") or 0) + 1
+            res = upload(item, video, when, only=item.get("only"))
+            item.update(status="scheduled", scheduled=when.strftime("%Y-%m-%dT%H:%M:%S"),
+                        upload_response={k: res.get(k) for k in ("request_id", "job_id", "post_id", "success")})
+            print(f"[move] {key} -> {when}", flush=True)
+        except Exception as e:
+            item["status"] = "error"; item["error"] = str(e)[:500]; print("[move] error", key, e, flush=True)
 
 
 def autoapprove(st, q):

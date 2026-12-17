@@ -181,18 +181,62 @@ def zoom_at(i, F, s, ZF):
     return None
 
 
+def _motion(frames):
+    """Per-frame motion energy of a rendered shot: mean absolute difference between consecutive frames, measured on
+    small greyscale thumbnails (JPEG draft decode, ~2 ms a frame). e[i] = change from frame i-1 to i (e[0] = 0)."""
+    import numpy as np
+    from PIL import Image
+    prev = None; out = []
+    for f in frames:
+        im = Image.open(f); im.draft("L", (im.width // 8, im.height // 8))
+        a = np.asarray(im.convert("L").resize((90, 160)), dtype=np.float32)
+        out.append(0.0 if prev is None else float(np.abs(a - prev).mean())); prev = a
+    return out
+
+
 def tease_source(shots, timeline, renders_dir, n):
-    """Flash-forward hook (16-dic, hemeroteca 'micro-avance'): the first ~0.4 s show n frames of the climax -- the shot
-    on screen in the middle of the second-to-last line, so the punchline itself is never spoiled -- before the video
-    rewinds into shot 1. Returns the frame paths, or None if there is no usable climax shot."""
+    """Flash-forward hook: the first second shows n frames of the most striking moment of the second half -- never the
+    last line, so the punchline is not spoiled -- before the video rewinds into shot 1.
+    17-dic (Clean Capture, 46 animated Shorts > 60 M views: the picture already moves in the first second in 43 of 46
+    and story/character videos open on a face; Tested for Creators: "put the craziest moment in the first second"):
+    candidates are the shots between 45 % of the video and the middle of the second-to-last line; each n-frame window is
+    scored by real on-screen motion (frame differences), + foley beats of the hero's action (falls, jumps, slaps) inside
+    the window, x0.55 for faceless shots (far / wide / crowd / hidden hero), small bonus nearer the climax. Before, it took
+    the middle of the shot under the second-to-last line, often a calm talking shot. CV_TEASE_PICK=last = old rule.
+    Returns the frame paths, or None if there is no usable shot."""
     if len(timeline) < 4 or len(shots) < 4: return None
     t = (timeline[-2]["start"] + timeline[-2]["speech_end"]) / 2
+    total = max(1e-3, timeline[-1].get("speech_end", t))
     cands = [s for s in shots[2:] if s["start"] <= t]
-    # Hemeroteca 16-dic (Metricool: 3.75 s average watch; a face in the first 3 s retains more): prefer a climax shot
-    # that shows the hero's face; the empty establishing shots of the structure sets (spot "far", wide/crowd) go last.
+
     def faceless(s):
         return s.get("spot") == "far" or s.get("camera") in ("wide", "crowd") or bool((s.get("hero") or {}).get("hide"))
     pool = list(reversed(cands or shots[2:]))
+    if os.environ.get("CV_TEASE_PICK") != "last":
+        late = [s for s in pool if s["start"] >= 0.45 * total] or pool[:6]
+        best = None
+        for s in late:
+            fr = sorted(glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg")))
+            if len(fr) < n: continue
+            try: e = _motion(fr)
+            except Exception as ex:
+                print("[assemble] tease motion skipped:", ex); break
+            fps = len(fr) / max(1e-3, float(s.get("frames") or len(fr))) * float(s.get("fps") or 24)
+            try: beats = [b[0] for b in json.load(open(os.path.join(renders_dir, s["id"], "sfx.json")))]
+            except Exception: beats = []
+            # the engine's whip-pan / zoom-through frames at the shot edges are camera blur, not action: skip them, and
+            # clip one-frame spikes (a pop, a flash) to 3x the shot's median so steady action wins over a single jump
+            med = sorted(e)[len(e) // 2] or 0.1; e = [min(x, 3 * med) for x in e]
+            lo = 6 if (s.get("whip_in") or s.get("zoom_in")) else 0
+            hi = len(fr) - (6 if (s.get("whip_out") or s.get("zoom_out")) else 0)
+            for a in range(lo, hi - n + 1, 2):
+                m = sum(e[a + 1:a + n]) / max(1, n - 1)
+                hit = sum(1 for bt in beats if a / fps <= bt < (a + n) / fps and bt > 0)
+                sc = (m + 1.5 * min(hit, 2)) * (0.55 if faceless(s) else 1.0) * (1 + 0.15 * s["start"] / total)
+                if best is None or sc > best[0]: best = (sc, s["id"], fr[a:a + n], m, hit)
+        if best:
+            print(f"[assemble] flash-forward from {best[1]} (motion {best[3]:.1f}, {best[4]} foley beats, score {best[0]:.1f})")
+            return best[2]
     for s in [s for s in pool if not faceless(s)] + [s for s in pool if faceless(s)]:
         fr = sorted(glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg")))
         if len(fr) >= n:

@@ -1,0 +1,14 @@
+[render] shard 2/6: 8 shots, 372 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s013 seesaw/closeup 60f in 662s
+[render] s019 seesaw/low 70f in 652s
+[render] s028 seesaw/high 48f in 322s
+[render] s032 seesaw/profile 38f in 236s
+[render] s035 seesaw/low 40f in 264s
+[render] s040 seesaw/medium 34f in 354s
+[render] s043 seesaw/crowd 51f in 476s
+[render] s046 seesaw/medium 31f in 202s
+[render] shard 2/6: 8.52 s/frame
+
+real	52m50.106s
+user	205m52.766s
+sys	0m36.374s

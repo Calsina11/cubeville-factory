@@ -36,7 +36,11 @@
      "youtube": 690,
      "instagram": 200
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 69.0,
+    "instagram": 1.17
+   }
   },
   {
    "request_id": "cubeville-hill49768403961-1-r1",
@@ -74,7 +78,11 @@
      "youtube": 2,
      "instagram": 31
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.2,
+    "instagram": 0.18
+   }
   },
   {
    "request_id": "cubeville-49554383055-4yt-youtube",
@@ -102,7 +110,10 @@
      "t": "2026-12-16T21:42:08+00:00",
      "youtube": 973
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 97.3
+   }
   },
   {
    "request_id": "cubeville-49729935951-2-instagram-r3",
@@ -137,7 +148,10 @@
      "t": "2026-12-16T20:40:56+00:00",
      "instagram": 174
     }
-   ]
+   ],
+   "outlier": {
+    "instagram": 1.07
+   }
   },
   {
    "request_id": "cubeville-49729935951-2yt-youtube",
@@ -169,7 +183,10 @@
      "t": "2026-12-16T20:40:57+00:00",
      "youtube": 1193
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 119.3
+   }
   },
   {
    "request_id": "cubeville-49554383055-5",
@@ -222,7 +239,11 @@
      "instagram": 250,
      "youtube": 4
     }
-   ]
+   ],
+   "outlier": {
+    "instagram": 1.54,
+    "youtube": 0.4
+   }
   },
   {
    "request_id": "cubeville-49470195295-1",
@@ -277,7 +298,11 @@
      "youtube": 2,
      "instagram": 307
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.2,
+    "instagram": 1.89
+   }
   },
   {
    "request_id": "cubeville-49470195295-5",
@@ -337,7 +362,11 @@
      "youtube": 2,
      "instagram": 192
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.2,
+    "instagram": 1.19
+   }
   },
   {
    "request_id": "cubeville-49470195295-2",
@@ -397,7 +426,11 @@
      "youtube": 0,
      "instagram": 168
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.0,
+    "instagram": 1.04
+   }
   },
   {
    "request_id": "cubeville-49470195295-3",
@@ -457,7 +490,11 @@
      "youtube": 0,
      "instagram": 135
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.0,
+    "instagram": 0.84
+   }
   },
   {
    "request_id": "cubeville-49470195295-4",
@@ -516,7 +553,10 @@
      "youtube": null,
      "instagram": 148
     }
-   ]
+   ],
+   "outlier": {
+    "instagram": 0.91
+   }
   },
   {
    "request_id": "cubeville-49412457714-4",
@@ -575,7 +615,10 @@
      "youtube": null,
      "instagram": 435
     }
-   ]
+   ],
+   "outlier": {
+    "instagram": 2.7
+   }
   },
   {
    "request_id": "cubeville-49412457714-3",
@@ -640,7 +683,11 @@
      "youtube": 1,
      "instagram": 135
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.1,
+    "instagram": 0.83
+   }
   },
   {
    "request_id": "cubeville-49412457714-2",
@@ -710,7 +757,11 @@
      "youtube": 12,
      "instagram": 164
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 1.2,
+    "instagram": 1.02
+   }
   },
   {
    "request_id": "cubeville-49412457714-1",
@@ -780,7 +831,11 @@
      "youtube": 1,
      "instagram": 261
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.1,
+    "instagram": 1.62
+   }
   },
   {
    "request_id": "cubeville-49412457714-5",
@@ -865,7 +920,11 @@
      "youtube": 3,
      "instagram": 161
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.3,
+    "instagram": 1.0
+   }
   },
   {
    "request_id": "cubeville-49295638207-1",
@@ -950,7 +1009,11 @@
      "youtube": 1,
      "instagram": 1252
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.1,
+    "instagram": 8.6
+   }
   },
   {
    "request_id": "cubeville-49295638207-4",
@@ -1040,7 +1103,11 @@
      "youtube": 1,
      "instagram": 694
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.1,
+    "instagram": 5.34
+   }
   },
   {
    "request_id": "cubeville-49295638207-5",
@@ -1130,7 +1197,11 @@
      "youtube": 1,
      "instagram": 130
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.1,
+    "instagram": 0.91
+   }
   },
   {
    "request_id": "cubeville-49295638207-3",
@@ -1220,7 +1291,11 @@
      "youtube": 1,
      "instagram": 211
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.1,
+    "instagram": 1.67
+   }
   },
   {
    "request_id": "cubeville-49219335094-3",
@@ -1315,7 +1390,11 @@
      "youtube": 0,
      "instagram": 119
     }
-   ]
+   ],
+   "outlier": {
+    "youtube": 0.0,
+    "instagram": 0.83
+   }
   },
   {
    "request_id": "cubeville-49219335094-2",
@@ -1410,7 +1489,11 @@
      "instagram": 110
     }
    ],
-   "mood": null
+   "mood": null,
+   "outlier": {
+    "youtube": 0.0,
+    "instagram": 0.68
+   }
   },
   {
    "request_id": "cubeville-49219335094-5",
@@ -1505,7 +1588,11 @@
      "instagram": 119
     }
    ],
-   "mood": null
+   "mood": null,
+   "outlier": {
+    "youtube": 0.0,
+    "instagram": 0.27
+   }
   },
   {
    "request_id": "cubeville-49219335094-4",
@@ -1605,7 +1692,11 @@
      "instagram": 126
     }
    ],
-   "mood": null
+   "mood": null,
+   "outlier": {
+    "youtube": 0.6,
+    "instagram": 0.17
+   }
   },
   {
    "request_id": "cubeville-49219335094-1",
@@ -1705,7 +1796,10 @@
      "instagram": 161
     }
    ],
-   "mood": null
+   "mood": null,
+   "outlier": {
+    "youtube": 0.45
+   }
   },
   {
    "request_id": "cubeville-49146444114-1",
@@ -2015,7 +2109,7 @@
    }
   }
  ],
- "updated": "2026-12-17T17:43:51+00:00",
+ "updated": "2026-12-17T19:03:20+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
   "youtube": 2927,

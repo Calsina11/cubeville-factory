@@ -1,0 +1,22 @@
+[assemble] flash-forward from s049 (motion 11.1, 4 foley beats, score 20.5)
+[assemble] flash-forward hook: 30 frames
+[audio] beat sync: bed starts at 0.511 s (score 6.06 -> 9.88, 16/54 key cuts on an onset)
+Traceback (most recent call last):
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/run_story.py", line 119, in <module>
+    do_assemble(sys.argv[2], sys.argv[3])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/run_story.py", line 106, in do_assemble
+    assemble(story, shots, timeline, os.path.join(wd, "audio", "narration.wav"), os.path.join(wd, "renders"),
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             os.path.join(wd, "captions.ass"), out, wd, seed=zlib.crc32(story.get("id", "x").encode()) % 10_000)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/assemble.py", line 461, in assemble
+    events += action_sounds(shots, renders_dir, workdir, avoid=[e[0] for e in events])
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/assemble.py", line 358, in action_sounds
+    if any(abs(T - a) < 0.12 for a in avoid): continue
+       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/assemble.py", line 358, in <genexpr>
+    if any(abs(T - a) < 0.12 for a in avoid): continue
+               ~~^~~
+TypeError: unsupported operand type(s) for -: 'float' and 'tuple'

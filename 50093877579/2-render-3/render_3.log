@@ -1,0 +1,10 @@
+[render] shard 3/6: 4 shots, 181 frames on Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz x4
+[render] s004 bedroom/medium 63f in 456s
+[render] s012 gym/low 51f in 366s
+[render] s015 stage/wide 40f in 303s
+[render] s017 stage/closeup 27f in 230s
+[render] shard 3/6: 7.49 s/frame
+
+real	22m35.583s
+user	88m38.866s
+sys	0m14.993s

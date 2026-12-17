@@ -428,7 +428,12 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     if len(timeline) > 2 and not timeline[-1].get("silence"):
         last = timeline[-1]
         sil.append((max(timeline[-2]["start"] + 0.3, last["start"] - 0.5), last["speech_end"] + 0.35))
-    mus = music(total + 0.6, os.path.join(workdir, "music.wav"), seed=seed, silences=sil, mood=story.get("mood"))
+    # 17-dic 22h: key instants of the edit that the music's strong beats should land on (audio.beat_offset): the hook
+    # thump, every whip/zoom cut (where the swish peaks), the impact punches and, lighter, plain cuts
+    t_hook = TN / fps_i if tease else 0.36
+    beat_hits = [(t_hook, 3.0)] + [(s["start"], 1.5 if (s.get("whip_in") or s.get("zoom_in")) else 0.5) for s in shots[1:]] + \
+                [(t, 1.0) for t in hits]          # + the impact punches on key words
+    mus = music(total + 0.6, os.path.join(workdir, "music.wav"), seed=seed, silences=sil, mood=story.get("mood"), hits=beat_hits)
     wh = sfx_whoosh(os.path.join(workdir, "whoosh.wav"), seed); bo = sfx_boom(os.path.join(workdir, "boom.wav"))
     di = sfx_ding(os.path.join(workdir, "ding.wav"))
     cuts = [s["start"] for s in shots[1:]]

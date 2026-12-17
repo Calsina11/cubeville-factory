@@ -1,0 +1,4 @@
+[assemble] flash-forward from s049 (motion 11.2, 4 foley beats, score 20.6)
+[assemble] flash-forward hook: 30 frames
+[assemble] foley: 12 hits (crunch, jump, land, step, stomp, thud)
+[assemble] -> out/ci/cubeville_test.mp4

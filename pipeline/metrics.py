@@ -7,7 +7,7 @@ Live endpoint limit: 100 requests / 5 min, so each video is refreshed at most ev
 is younger than MAX_AGE_D days (Shorts get almost no new impressions after ~30 days). Never raises: metrics are
 a nice-to-have and must not break the approval job that calls it.
 """
-import os, json, glob, datetime as dt
+import os, json, glob, statistics, datetime as dt
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -69,6 +69,26 @@ def ab_summary(videos):
     return out
 
 
+def outliers(videos, last=20):
+    """17-dic (hemeroteca Amplify, 70 M Shorts; Tested for Creators): judge a video against the channel's OWN recent
+    median, not raw views. outlier = views / median (floor 10) of up to the 20 previous videos (each at 72 h when known, else now),
+    per platform; >= 2.4x = top 25 %, >= 7.4x = 'viral' (top 10 %). Needs 3 previous videos. Mutates `videos`."""
+    def val(v, n):
+        x = ((v.get("at72h") or {}).get(n) or {}).get("views")
+        return x if x is not None else ((v.get("platforms") or {}).get(n) or {}).get("views")
+    vs = sorted(videos, key=lambda v: v.get("published") or "")
+    for i, v in enumerate(vs):
+        o = {}
+        for n in (v.get("platforms") or {}):
+            cur = val(v, n)
+            prev = [x for x in (val(u, n) for u in vs[max(0, i - last):i]) if x is not None]
+            if cur is None or len(prev) < 3: continue
+            med = max(10, statistics.median(prev))      # floor: a channel at ~0 views would give absurd ratios
+            o[n] = round(cur / med, 2)
+        if o: v["outlier"] = o
+        else: v.pop("outlier", None)
+
+
 def collect():
     key = os.environ.get("UPLOAD_POST_API_KEY")
     if not key: print("[metrics] no UPLOAD_POST_API_KEY"); return
@@ -128,6 +148,10 @@ def collect():
     videos = sorted(vids.values(), key=lambda v: v.get("published") or "", reverse=True)
     for v in videos:
         _backfill_72h(v, tz)
+    try:
+        outliers(videos)
+    except Exception as e:
+        print("[metrics] outliers", str(e)[:120])
     try:
         d["ab_72h"] = ab_summary(videos)
     except Exception as e:

@@ -9,6 +9,8 @@ permissions:
 
 env:
   GH_TOKEN: ${{ github.token }}
+  CV_WHIP_TILT: "1"
+  CV_HEADLINE: short
 
 jobs:
   write:

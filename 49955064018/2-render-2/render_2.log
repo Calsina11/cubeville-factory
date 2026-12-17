@@ -1,0 +1,10 @@
+[render] shard 2/6: 4 shots, 159 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s010 snow/closeup 30f in 123s
+[render] s011 pool/wide 43f in 137s
+[render] s013 pool/wide 57f in 163s
+[render] s017 pool/wide 29f in 98s
+[render] shard 2/6: 3.27 s/frame
+
+real	8m40.276s
+user	33m44.655s
+sys	0m10.789s

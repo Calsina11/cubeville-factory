@@ -149,6 +149,10 @@ VISUAL TRUTH (the owner's rule, it applies to EVERY story): whatever the line sa
 RHYTHM (measured on shorts with 3.5-26 M views): half of the sentences have 5-7 words, at least a quarter have 4 words or fewer, and only ONE
 may be long (up to 20 words). Build with parallel pairs or triples ("A does this. B does that."), start some sentences with And / But / Then,
 use round big numbers and repeat them, everyday words a seven-year-old knows, no adverb piles, no abstract nouns, no moral said out loud.
+BUT / SO TEST (Parker-Stone 'South Park test', Clip.co 1 B views): between two beats the link must be BUT (a problem) or SO (a consequence),
+never 'and then'. If you can read two consecutive beats with 'and then', merge or replace one with a complication.
+REACTION BEAT: right after the biggest reveal, give ONE short line (1-4 words) whose shot is a closeup of a face reacting (expr shock, smug or
+cry), so the reveal lands before the next escalation (animated relationship shorts with 386 K likes hold 2-3 s on the reaction).
 The narrator states impossible things as plain facts and undercuts them with something small and domestic. Every odd detail of the first
 third must come back in the last third - if a detail does not come back, cut it. The last line should make the viewer smile, not gasp.
 CALLBACK: plant ONE concrete, visible thing early (an object, a name or a number in lines 2-5) and bring it back in one of the

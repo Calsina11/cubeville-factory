@@ -516,6 +516,43 @@ _FALLBACK = (3.0, 2.3, 2.0)
 PROP_PAD = {"umbrella": 1.3, "sign": 0.5, "balloon": 0.4, "broom": 0.4, "bag": 0.3, "basket": 0.35, "cat": 0.35, "dog": 0.35, "box": 0.35, "bigfish": 1.5, "shark": 2.7, "rod": 0.4}
 
 
+def sfx_beats(action, dur, t0=0.0, t_off=0.0, kw=None, lo=0.0, hi=None, shift=0.0, vmax=8):
+    """Instants (shot seconds) where `action` makes a sound, read from the same timing as the poses above, so the edit
+    can put a foley hit exactly on the frame of the verb (the landing of a fall, the bite, the slap of a high five, each
+    footstep). Hero only (vary=0: phase 0, speed 1). `shift` = seconds into the shot where this action starts (action2),
+    lo/hi = window it plays in. Returns [(t, kind)], kind in step/stomp/thud/jump/land/crunch/gulp/slap/swish/tap."""
+    kw = kw or {}; hi = dur if hi is None else hi; out = []
+    one = action in ONE_SHOT and shift == 0; T0 = t0      # cyc() of an action2 is t0 + (t - switch)
+
+    def at(tau, kind):          # tau = time inside the action
+        t = tau + shift - (t_off if one else 0.0)
+        if lo <= t < hi - 0.05: out.append((round(t, 3), kind))
+
+    def cyc_hits(period, frac, kind, base=T0):      # cyclic: hit when ((base + tau) / period) % 1 == frac
+        k = math.ceil((base + 0.0) / period - frac - 1e-9)
+        while len(out) < vmax:
+            tau = (k + frac) * period - base; k += 1
+            if tau + shift >= hi: break
+            if tau >= 0: at(tau, kind)
+
+    if action == "fall": at(0.64, "thud")
+    elif action == "jump":
+        k = 0
+        while k * 0.95 < hi - shift and k < 4:
+            at(k * 0.95 + 0.209, "jump"); at(k * 0.95 + 0.76, "land"); k += 1
+    elif action == "stomp": cyc_hits(1 / 3.4, 0.64, "stomp")
+    elif action == "eat": cyc_hits(1.1, 0.32, "crunch")
+    elif action == "drink": cyc_hits(1.8, 0.35, "gulp")
+    elif action == "spin": at(0.14 * max(0.8, min(dur, 1.6)), "swish")
+    elif action == "highfive": at(CONTACT_T, "slap")
+    elif action in ("shake", "give"): at(CONTACT_T, "tap")
+    elif action in ("walk", "run", "sneak") and kw.get("start") and kw.get("end"):
+        (sx, sy), (ex, ey) = kw["start"], kw["end"]; v = math.hypot(ex - sx, ey - sy) / max(dur, 1e-3)
+        cad = 1.3 if action == "sneak" else ((1.9 if v < 4.4 else v / 2.3) if action == "walk" else max(2.9, v / 2.9))
+        cyc_hits(1.0 / cad, 0.5, "step")     # foot contact = leg swing at its extreme: sin(pi*cad*t) = +-1
+    out.sort(); return out
+
+
 def footprint(action, tight=False, seated=False, prop=None):
     t = _FP["tight" if tight else "wide"]
     f = tuple(t.get("seated" if seated else action, _FALLBACK))

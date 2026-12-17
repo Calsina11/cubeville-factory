@@ -1196,7 +1196,8 @@ def set_bridge(sc, B, time="day", seed=0, opts=None):
         return dict(hero=(-0.7, BY - 0.5, bh + 0.38), zone=[], lanes=[], wide=(0, BY + 20, 3.0), ambient=amb, climb=True)
     if spot == "other":
         hy = Y1 + 24.0
-        return dict(hero=(0, hy, 0.1), zone=[(-12, 12, hy + 2.5, hy + 7.5, 0.1)], lanes=[(0, hy - 12, 0, hy)], wide=(0, Y1 + 40, 3.0), ambient=amb)
+        return dict(hero=(0, hy, 0.1), zone=[(-12, 12, hy + 2.5, hy + 7.5, 0.1)], lanes=[(0, hy - 12, 0, hy)], wide=(0, Y1 + 40, 3.0), ambient=amb,
+                    strolls=[(hy + 8.5, -14.0, 14.0, 0.1)])      # 17-dic: people of the other town walking past behind the crowd
     hy = BR_Y0 - 9.0
     return dict(hero=(0, hy, 0.1), zone=[(-10, -2.4, hy + 2.0, BR_Y0 - 2.2, 0.1), (2.4, 10, hy + 2.0, BR_Y0 - 2.2, 0.1)],
                 lanes=[(0, hy - 10, 0, hy)], wide=(0, _plank_y(40), 3.0), ambient=amb)
@@ -1588,10 +1589,12 @@ def set_seesaw(sc, B, time="day", seed=0, opts=None):
     if spot == "high":
         hz = ZH + 0.08; hy = Y0 + 5.0
         return dict(hero=(0.0, hy, hz), zone=[(-11.0, -3.0, hy + 1.6, hy + 3.6, hz), (3.0, 11.0, hy + 1.6, hy + 3.6, hz)],
-                    lanes=[(-12.0, hy + 2.6, 0.0, hy)], wide=(0, Y0 + 25.0, hz + 3.0), ambient=amb, climb=True)
+                    lanes=[(-12.0, hy + 2.6, 0.0, hy)], wide=(0, Y0 + 25.0, hz + 3.0), ambient=amb, climb=True,
+                    strolls=[(hy + 13.5, -14.0, 14.0, hz)])      # 17-dic: the rich stroll on the deck between the second row of armchairs and the white houses
     hy = -113.0
     return dict(hero=(0.0, hy, 0.1), zone=[(-10.0, -2.6, hy + 2.0, -101.5, 0.1), (2.6, 10.0, hy + 2.0, -101.5, 0.1)],
-                lanes=[(0, hy - 11.0, 0, hy)], wide=(0, -60.0, 8.0), ambient=amb)
+                lanes=[(0, hy - 11.0, 0, hy)], wide=(0, -60.0, 8.0), ambient=amb,
+                strolls=[(hy + 8.0, -7.5, 6.5, 0.1)])      # 17-dic: Mud End villagers squelching across the mud between the weigh-in and the foot of the plank
 
 
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width

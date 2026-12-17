@@ -66,3 +66,8 @@ Nombres vetados (ya usados por otros canales): ver `reference_world_story.md`.
 - **Patrón de**: ficha 5 (la casta se lleva en el cuerpo y la da una prueba a una edad fija; material ≫ gas/líquido). Necesita que el motor pinte cuerpos de un material (esmalte brillante / barro mate) y un estado "desconchado".
 
 **Orden recomendado**: 4 (set `clock`: una cuña de calle repetida 12 veces, una torre, una barra con una luz) → 5 si Bernat da el visto bueno a repetir mundo (no necesita nada del motor) → 6.
+
+## Idea 7 (17-dic, de la ficha Roblox Edgar en viral_examples.md) · "El número de cariño"
+- **Regla**: "In this town, everybody has a number over their head: how much their parents love them." (`levels` + `heartfelt`; placa de número del motor).
+- **Golpes**: hermana pequeña con 9.999; el narrador con 12; intenta subirlo (notas, limpiar, regalo); el número no se mueve; el día que la hermana se pierde, él la encuentra; los dos números se igualan.
+- **Por qué**: los títulos de conflicto familiar ("Mom Only Loves The Little Sister", 117K) sacan 2-3× la mediana del canal; usa las placas de número que ya tenemos. Sin datos de Shorts: probar 1 vez.

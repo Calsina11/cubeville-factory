@@ -1,0 +1,61 @@
+render (1, 2)	Run ./.github/actions/setup	﻿2026-12-17T17:20:12.5805705Z Prepare all required actions
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.5807600Z Getting action download info
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.7781332Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.8534800Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9695364Z ##[group]Run ./.github/actions/setup
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9697011Z with:
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9698648Z   blender: true
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9700057Z   tts: false
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9701219Z   python: 3.13
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9702094Z env:
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9712269Z   GH_TOKEN: ***
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9713179Z   COUNT: 1
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9714019Z ##[endgroup]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9791130Z ##[start-action display=Run actions/setup-python@v5;id=__self.__actions_setup-python]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9937024Z ##[group]Run actions/setup-python@v5
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9938294Z with:
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9939127Z   python-version: 3.13
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9940138Z   check-latest: false
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9949671Z   token: ***
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9950571Z   update-environment: true
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9951638Z   allow-prereleases: false
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9952686Z   freethreaded: false
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9953649Z env:
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9963134Z   GH_TOKEN: ***
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9964006Z   COUNT: 1
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:12.9964816Z ##[endgroup]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1415623Z ##[group]Installed versions
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1527514Z (node:2411) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1530757Z (Use `node --trace-deprecation ...` to show where the warning was created)
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1533362Z Successfully set up CPython (3.13.18)
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1536095Z ##[endgroup]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1656757Z ##[end-action id=__self.__actions_setup-python;outcome=success;conclusion=success;duration_ms=186]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1664367Z ##[start-action display=System packages;id=__self.__run]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1722152Z ##[group]Run # third-party lists on the runner image (packages.microsoft.com) sometimes answer 403 and make apt-get update exit 100:
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1725511Z ^[[36;1m# third-party lists on the runner image (packages.microsoft.com) sometimes answer 403 and make apt-get update exit 100:^[[0m
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1728513Z ^[[36;1m# drop them and never let one broken mirror kill the job; retry the install once.^[[0m
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1731123Z ^[[36;1msudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources || true^[[0m
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1734001Z ^[[36;1mAPT="-o Acquire::Retries=3 -o Acquire::http::Timeout=25 -o Acquire::https::Timeout=25 -o DPkg::Lock::Timeout=120"^[[0m
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1736825Z ^[[36;1m# a hung mirror once stalled the assemble job >20 min (ci 49300478320, 14-dic): every apt call has a hard time limit^[[0m
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1740067Z ^[[36;1mfor i in 1 2 3; do sudo timeout 240 apt-get $APT update -qq && break; echo "apt-get update failed ($i), retrying"; sleep 8; done || true^[[0m
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1743850Z ^[[36;1msudo timeout 600 apt-get $APT install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null \^[[0m
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1749047Z ^[[36;1m  || { sleep 15; sudo timeout 240 apt-get $APT update -qq || true; sudo timeout 600 apt-get $APT install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 fonts-dejavu-core >/dev/null; }^[[0m
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1808721Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1810100Z env:
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1819682Z   GH_TOKEN: ***
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1820562Z   COUNT: 1
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1821613Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1824478Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1827177Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1829917Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1832585Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1834870Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:20:13.1836619Z ##[endgroup]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:40:33.8304134Z ##[error]Process completed with exit code 124.
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:40:33.8313635Z ##[end-action id=__self.__run;outcome=failure;conclusion=failure;duration_ms=1220664]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:40:33.8318209Z ##[start-action display=Cache pip;id=__self.__actions_cache]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:40:33.8322703Z ##[end-action id=__self.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:40:33.8324846Z ##[start-action display=Python packages;id=__self.__run_2]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:40:33.8326911Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:40:33.8329201Z ##[start-action display=Cache Kokoro model;id=__self.__actions_cache_2]
+render (1, 2)	Run ./.github/actions/setup	2026-12-17T17:40:33.8332431Z ##[end-action id=__self.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]

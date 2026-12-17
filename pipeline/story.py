@@ -127,9 +127,12 @@ HOOK: the first line must make people stop scrolling within 2 seconds: state the
 The rule must be VISIBLE in line 1's shot: its set, action, props and "with" characters SHOW people doing the thing (rule "everybody
 walks backwards" -> townspeople walking, not the hero standing still). Prefer rules about something people DO or HAVE (seen) over
 rules about something that never happens or nobody does (an absence cannot be shown: those openings were skipped far more).
+RULE TEST before writing: the rule fits in under 10 words, can be shown in one shot, and suggests at least 5 different everyday
+situations it would change (school, food, shopping, sleep, sports...). If you cannot list 5 in your head, pick a better rule.
 NEVER BORING: every single line adds something new (a number, a reveal, a reaction, a joke, a new place). No two calm lines in a row,
 no filler, no explanations. Escalate: each example bigger and crazier than the last. Big exaggerated numbers are good.
-SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, mogging, -maxxing, delulu, locked in, cooked), never forced.
+SLANG: you may use 1-2 current internet words naturally if they fit (e.g. larping, nonchalant, chalant, aura, aura farming, clanker, delulu, locked in, cooked), never forced.
+Never "mogging" or "-maxxing" (2026 words of the year, but tied to looksmaxxing / manosphere culture: wrong for a family channel).
 BADGES: optional on-screen game badge for a line that reveals someone's level, score or count (shown big above the character with a
 count-up and a ding). Use it whenever a number about a person is said; in the "text" the number stays written as words, and the badge value must be
 EXACTLY that same number in digits (text "two million" -> "2,000,000"; "nine hundred ninety-nine trillion" -> "999T").

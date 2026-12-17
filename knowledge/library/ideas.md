@@ -71,3 +71,35 @@ Nombres vetados (ya usados por otros canales): ver `reference_world_story.md`.
 - **Regla**: "In this town, everybody has a number over their head: how much their parents love them." (`levels` + `heartfelt`; placa de número del motor).
 - **Golpes**: hermana pequeña con 9.999; el narrador con 12; intenta subirlo (notas, limpiar, regalo); el número no se mueve; el día que la hermana se pierde, él la encuentra; los dos números se igualan.
 - **Por qué**: los títulos de conflicto familiar ("Mom Only Loves The Little Sister", 117K) sacan 2-3× la mediana del canal; usa las placas de número que ya tenemos. Sin datos de Shorts: probar 1 vez.
+
+## 2026-12-17 (pasada 03:44) · patrones de las fichas 9-10 (Blocko) + fichas 1 y 7
+
+### ⭐ 8. EL BALANCÍN — LA MEJOR de esta pasada · guion escrito: `state/scripts/seesaw_town.json` · falta el set `seesaw` (pedido en `quality_backlog.md`)
+- **Estructura**: el pueblo entero vive sobre UN balancín gigante: un tablón de 200 peldaños numerados apoyado en una roca. Un extremo está abajo, en el barro, con 400 personas; el otro, arriba, al sol, por encima de las nubes. En el peldaño 60, una placa en el suelo con una campana. Del extremo alto baja cada domingo una cesta con una cuerda.
+- **Regla con cifras**: abajo te PAGAN por comer: pesaje cada domingo, 1 moneda por kilo ganado, 10 de multa por kilo perdido. El héroe del pueblo es Big Moe: 300 kilos, y cada domingo le baja de las nubes un trofeo y una tarta. La campana suena si pisa la placa alguien de más de 30 kilos. "Los de arriba son mejores."
+- **Secreto**: arriba solo hay 12 personas flaquísimas que comen ensalada y tienen pánico a engordar un gramo. No están arriba por ser mejores: los de abajo están abajo porque son 400. La cesta lleva una nota: "Keep them at the tip, Moe". Moe cobra en tartas por mantener a todos en la punta.
+- **Personajes**: el narrador (31 kilos, el niño más ligero del pueblo: su vergüenza y su herramienta) y Dot, que lo cuenta todo (contó los 200 peldaños; se come las cenas de él). Big Moe.
+- **Giros**: (1) tres intentos de cruzar la campana: suena, suena conteniendo la respiración, y pasa tras tres noches sin cenar (30 kilos); (2) arriba: doce, y la nota; (3) nadie creería al más ligero, pero seguirían a una tarta: la roba y Dot le grita el peldaño exacto, el 97 (400 × 3 = 12 × 100); (4) Dot, que ahora pesa más de 30 por comerse sus cenas, salta sobre la campana: 400 personas suben a por tarta y el extremo alto baja gritando.
+- **Última frase**: "The seesaw never moves now." / "Unless Big Moe sneezes."
+- **Comentario que pide**: "Mud End or High End: which side would YOU be born on?"
+- **Patrón de**: ficha 9 (héroe con UN número propio sobre la cabeza, que lo hace el raro y al final es la herramienta) + ficha 10 y fichas 1-2 (algo que todo niño ha vivido con el cuerpo: el que pesa más se queda abajo) + ficha 6 (reparto de la luz con frontera física). La victoria sale de la propia regla (rúbrica del 16-dic).
+
+### 9. LA CALLE-CINTA
+- **Estructura**: el pueblo es una sola calle que es una cinta transportadora de 300 m, con un rodillo gigante en cada punta; las casas van en las aceras fijas; delante está la única panadería y detrás, el Borde, un hueco oscuro bajo el rodillo.
+- **Regla con cifras**: la cinta va hacia atrás a 2 pasos por segundo. Cada uno lleva pintado en la camiseta su ritmo (pasos por segundo). Con 3 llegas al pan en 5 minutos; con 2 no avanzas; con menos, acabas en el Borde y "no vuelves". El pan cuesta 1 moneda delante y 9 en la casa 40.
+- **Secreto**: la cinta es un bucle: el Borde no es el final, es la entrada. Si te dejas llevar, pasas por debajo y sales DELANTE, junto a la panadería, en 4 minutos. El campeón de carreras lo sabe: se cayó una vez de niño y lleva años fingiendo que corre.
+- **Personajes**: Wren (narradora, ritmo 1, la más lenta) y Rook, el campeón (ritmo 5), que cada mañana "gana" sin sudar y con los zapatos limpios.
+- **Giros**: (1) Wren ve que los zapatos de Rook no tienen polvo de la cinta; (2) tres intentos de llegar al pan (se cansa en la casa 20, en la 12, tropieza); (3) se rinde, se sienta y se deja llevar al Borde: oscuro, engranajes… y luz; (4) sale delante y se encuentra a Rook saliendo del mismo agujero.
+- **Última frase**: "I got there first. By not moving at all."
+- **Patrón de**: ficha 9 (un rasgo físico medible, la velocidad, como identidad) llevado a una estructura que lo mide; ficha 3 (una frontera que nadie cruza y la pregunta "¿qué hay al otro lado?"). No se copia ningún mote ni personaje.
+
+### 10. EL RELOJ DE ARENA
+- **Estructura**: el pueblo vive dentro de la mitad de abajo de un reloj de arena gigante de cristal; por el cuello cae un chorro de arena día y noche; una escalera de caracol de 500 escalones sube por fuera hasta la mitad de arriba, que tiene el cristal pintado de blanco.
+- **Regla con cifras**: cada familia sube 100 cubos de arena al día o el pueblo queda enterrado. Peaje de escalera: 1 moneda por cada 10 cubos, que cobra el Guardián del Cuello. Multa por no llegar a 100: 50 monedas. Las marcas en las puertas dicen hasta dónde llegó la arena cada año.
+- **Secreto**: arriba no hay una montaña de arena: solo el montón de los cubos de hoy. La arena que cae es la que ellos mismos suben. La marca de la puerta lleva 300 días sin moverse. Si un día nadie sube nada, el chorro se para para siempre.
+- **Personajes**: Ivo (narrador, el más lento: 60 cubos, castigado a subir de noche) y Pim, que marca la arena en su puerta cada mañana.
+- **Giros**: (1) de noche, Ivo ve arriba el montón pequeño; (2) cuenta: 4.000 cubos suben, 4.000 caen; (3) nadie le cree ("no sube porque cargamos"): dos intentos; (4) el día de la multa general, Ivo y Pim esconden los cubos de todo el pueblo: nadie puede subir nada, el chorro adelgaza y se corta delante de todos.
+- **Última frase**: "The Keeper still sells buckets. We use them for soup."
+- **Patrón de**: ficha 1 (una amenaza física que se ve venir desde el plano 1: la arena) + ficha 2 (un contador visible que el final reinterpreta).
+
+**Orden recomendado**: 8 (set `seesaw`: un tablón inclinado con dos grupos de casas, una roca y un banco de nubes; reutiliza las cartas de niebla de `bridge`) → 9 (reutiliza el sistema de rodillos que giran de `hill`) → 10.

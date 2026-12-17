@@ -117,6 +117,7 @@ Se estudia y se copia la **estructura**, nunca la obra (ni frases, ni personajes
 
 ## Pendiente (necesita a Bernat)
 - Las cuatro fichas están sin gancho, sin beats y sin lore porque no se pudo VER ningún vídeo. Con el navegador del ordenador de Bernat abierto durante una pasada (tarea con "Require this computer") se ven en silencio con subtítulos y se completan estas mismas fichas (no hacer fichas nuevas de estos vídeos: completar estas).
+- (17-dic) De Blocko falta la lista completa de vídeos y VER "Slowpoke" e "Inside Voice" (fichas 9-10): con el navegador de Bernat se completan esas dos fichas, no se hacen nuevas.
 - Canales del nicho a los que aún no se ha podido llegar por falta de URL de estadísticas: KELNI, Akira's Diary, "In This Town" (el de 974K), inmytown, @neyroblox23, @kipstoriess, @talesbyyoshi. Si Bernat pega sus enlaces de canal en `state/requests.json` o en este archivo, la siguiente pasada los mide.
 
 ### 2026-12-16 (12:40 UTC) · Fórmula "…Then We Switch": 16-23× la mediana del canal
@@ -125,3 +126,40 @@ Se estudia y se copia la **estructura**, nunca la obra (ni frases, ni personajes
 ### 2026-12-17 · NROnimation (animación 3D en Blender/Cinema 4D de personajes de juegos): la versión "(Behind The Scenes)" del mismo vídeo saca casi la mitad que el original
 - 2026-12-17 · [vidIQ, about](https://vidiq.com/youtube-stats/channel/@nronimation/about/index.md) (copia del 12-dic-2026) + [vidIQ, resumen](https://vidiq.com/youtube-stats/channel/@nronimation/) (copia del 25-nov-2026) · **Qué dice:** 706K suscriptores, 61,7 M de vistas, 101 vídeos (15 en 28 días, ~93K vistas/día). Top: "Rumi Runs Away from Lily Lovebraids, but GuGuGaGa Saves Her" 7,89 M (27-jun-2026) y su "(Behind The Scenes)" 3,47 M (3-jul-2026, 6 días después); "Easy Dollar Trick 😮 … Animation!" 3,62 M (12-oct). Títulos con nombres propios de personajes + emoji al final; última subida "… (Behind The Scenes)" 60,9K en 34 h.
 - **Cómo lo aplicamos:** no copiamos personajes ajenos (son IP de terceros). Lo aprovechable: el "Behind The Scenes" de un éxito es un vídeo NUEVO (otro montaje: el set vacío en `far`, el mismo plano en preview sin texturas, la cámara dando la vuelta) que el algoritmo trata como original y que cuesta poco render. Idea al backlog: cuando un vídeo nuestro pase de ~1.000 vistas, hacer su "How this town was built" de 20-30 s (wireframe → render final, con los planos `far` de los sets estructura).
+
+---
+
+## Pasada 17-dic (03:44 Madrid) · Blocko: un canal nuevo de 46 vídeos con mediana de 5,5 M y una serie de un solo personaje
+
+**Canal**: Blocko (@blockotown) · 324.000 suscriptores (283.000 ganados en 28 días), 340,4 M de vistas, 46 vídeos, creado 11-ago-2025, Australia · 29 vídeos y 319 M de vistas en los últimos 28 días. Animación de historias con personajes de bloques tipo Roblox; títulos de UNA o DOS palabras + un emoji.
+**Fuentes** (consultadas 17-dic-2026): https://vidiq.com/youtube-stats/channel/@blockotown/ ("Last updated Dec 17, 2026") · https://virlo.ai/agents/roblox-storytelling-cg2spb ("Updated 3 December 2026": lo lista como "breakout creator" del nicho Roblox Storytelling, 7 vídeos disparados) · https://www.saffarazzi.com/games/slowpoke-movie/ (6-dic-2026).
+**Límite de esta pasada**: la lista completa de subidas (`/videos/`) y las páginas de socialcounts de estos vídeos NO se pudieron abrir (permiso sin responder), y YouTube sigue sin leerse desde la nube. Por eso la mediana es la que da vidIQ ("los últimos 30 vídeos tienen una mediana de 5,5 M", media 7,3 M) y **no se puede listar aquí los 30 vídeos con los que se calcula**: es el punto flojo de estas dos fichas. Duración por vídeo: no la da la página. **SOLO METADATOS + índice de capítulos de la recopilación**: gancho, beats con segundos, lore y detalles plantados NO VISTOS; no se rellenan.
+
+### Ficha 9 · Blocko — "Slowpoke 🐢" (×6,9 la mediana del canal)
+- **Enlace**: https://www.youtube.com/shorts/iFfrPSpYHaY (id según vidIQ; que sea Short se deduce de "Fastpoke", que sí sale como /shorts/ en el buscador: no confirmado para este id) · publicado 17-nov-2026 · duración no disponible.
+- **Vistas**: 38,21 M (vidIQ, 17-dic-2026; todavía 15.800 vistas/hora un mes después) frente a mediana 5,5 M → **×6,9**. Puntuación "outlier" de vidIQ en su momento: 5,91x.
+- **Los demás del top del canal (misma página)**: Off Switch 🔌 27,22 M (16-nov, ×4,9) · Early Bird ☀ 21,99 M (24-nov, ×4,0) · Fastpoke ⚡ 21,97 M (26-nov, ×4,0) · Inside Voice 🤫 20,02 M (11-nov, ×3,6). Último: Own Goal ⚽ 43.510 en 29 h (15-dic). Las 10 últimas subidas promedian 3,4 M y las 10 anteriores 9,2 M: el canal está bajando desde el pico de noviembre.
+- **Lo que se sabe del contenido sin verlo** (artículo de Saffarazzi sobre "Slowpoke: The Movie", la recopilación a pantalla completa de 5 episodios con escenas nuevas): es una SERIE de un personaje ("el niño más rápido del mundo" según la página); capítulos titulados, en traducción, "El niño más rápido del mundo", "Los patines de Poppy", "Mr. Lane", "Más de un millón", "El que conocía todos los movimientos", un salto a "hace 65 millones de años" y cierre en "Martes a las 3:00". No hay regla, personajes ni final descritos: no se inventan.
+- **Lo medible**:
+  - El título es un MOTE que describe un rasgo físico medible de una persona (lento/rápido), no un mundo. Los otros cuatro del top son lo mismo: un rasgo o costumbre del cuerpo en dos palabras (interruptor de apagado, madrugador, voz baja).
+  - El canal volvió al personaje: "Fastpoke ⚡" (9 días después, 21,97 M), "Slowpokes 📰" (en plural, aparece en el buscador) y una película-recopilación. Es la misma jugada de TeamDeam (ficha 7): cuando uno pega, serie en el mismo mundo.
+  - Un capítulo se llama "Más de un millón" y otro acaba en una hora exacta: hay CUENTAS con cifras dentro de la historia (indicio, solo por los títulos).
+- **Por qué creo que este y no los otros (HIPÓTESIS, sin haber visto el vídeo)**: el rasgo del título es una contradicción que se ve en el plano 1 (al más rápido lo llaman lento, o al revés) y se mide con un número que puede crecer sin techo; eso da escalada gratis y pregunta abierta ("¿cuánto de rápido?"). "Own Goal" es una anécdota: no hay número que suba.
+- **Qué copiamos (estructura)**: el héroe con UN número propio flotando sobre la cabeza que lo hace el raro del pueblo y que al final es su herramienta → en `seesaw_town.json` el narrador pesa 31 kilos (el más ligero) y solo por eso puede cruzar la campana del peldaño 60. **No copiamos**: el mote, la velocidad, ni nada de esa historia.
+
+### Ficha 10 · Blocko — "Inside Voice 🤫" (el que abrió el canal: 90,78x según vidIQ)
+- **Enlace**: https://www.youtube.com/shorts/H_v-xXfyVkc (id según vidIQ) · publicado 11-nov-2026 · duración no disponible.
+- **Vistas**: 20,02 M (vidIQ, 17-dic-2026; 24.100 vistas/hora). Contra la mediana ACTUAL del canal (5,5 M) es ×3,6 y no llegaría al umbral; se ficha porque vidIQ le da **90,78x** contra lo que hacía el canal cuando se publicó (es el primero de los cinco grandes, 5-6 días antes que Off Switch y Slowpoke). Los vídeos anteriores al 11-nov con los que vidIQ calcula ese 90x no están en la página: **cifra de vidIQ, no recalculada aquí**.
+- **SOLO METADATOS**: contenido NO VISTO.
+- **Lo medible**: un canal creado en agosto de 2025 pasa a ganar 283.000 suscriptores en 28 días a partir de este vídeo; los cuatro siguientes del top salen en los 15 días posteriores. El salto es del canal entero, no de un vídeo suelto.
+- **Hipótesis**: es una regla de colegio que todo niño ha oído con su cuerpo ("voz de interior"), como soplar las velas o hacer un castillo de arena en LiloRoblox (fichas 1-2): el espectador sabe la regla antes de que empiece el vídeo y solo espera ver hasta dónde se lleva.
+- **Qué copiamos**: partir de algo que el espectador YA ha vivido con el cuerpo (un balancín: todo niño sabe que el que pesa más se queda abajo) y llevarlo al tamaño de un pueblo → idea 8.
+
+### Mirados en esta pasada y descartados (para no repetir)
+- **Bloxtory** (@blox_tory, 305K subs, 16 vídeos, creado 29-may-2026; https://vidiq.com/youtube-stats/channel/@blox_tory/, copia del 5-dic): top "When they never pass to Noob 💀" 3,42 M, "…laugh at Noob's 0 subscribers" 3,12 M, "…bully Noob with 0 subscribers" 3,17 M, "…kick Noob off the team" 1,97 M. Solo se ven 5 de 16 vídeos: **sin mediana, sin ficha**. Pista: otra vez un personaje fijo con UN número encima (0 suscriptores).
+- **KELNI** (@kelni1, 878.999 subs, 232 vídeos): socialcounts no enseña la lista de vídeos; solo "In This Town Smiles Are Contageuos" 240.355 vistas, 6.872 likes, 2:29 (11-nov). Sin mediana.
+- **Virlo, nicho "Roblox Storytelling"** (3-dic): 2.600 vídeos analizados, 217 outliers; creadores disparados: @blockotown (YouTube), @kipstoriess (Instagram, 23.900 seguidores, media 2,1 M), @neyroblox23 (TikTok, 80.600, media 3,2 M), @ujpupp (TikTok). La página no da títulos ni mediana por creador, e Instagram/TikTok no se leen desde aquí.
+- No son del nicho: Rogurt (largos de terror/gameplay, mediana 395.504), Booshot (largos), WeirdBlox (guías), BloxNudge (gameplay), bloxxedout (Brookhaven), Michael Roblox, Robloxaty. @tom2026-s9w y @TheTownSays/videos: página no accesible hoy.
+
+### Lo que añade esta pasada a la lista de tendencias
+8. **Héroe-número**: en Blocko y Bloxtory el protagonista es una persona con un rasgo medible encima (velocidad, "0 suscriptores") y el canal repite personaje. Con TeamDeam (inicial del nombre) y nuestros propios datos (los dos mejores Reels y el mejor Short son los de un número por persona) ya son cuatro fuentes en la misma dirección. Sigue siendo indicio: de Blocko no hay lista completa ni se ha visto un vídeo.

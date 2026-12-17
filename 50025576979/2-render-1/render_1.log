@@ -1,0 +1,14 @@
+[render] shard 1/6: 8 shots, 372 frames on AMD EPYC 9V45 96-Core Processor x4
+[render] s001 seesaw/wide 30f in 126s
+[render] s003 seesaw/low 35f in 147s
+[render] s004 seesaw/crowd 71f in 382s
+[render] s005 seesaw/low 58f in 253s
+[render] s007 seesaw/medium 45f in 229s
+[render] s023 seesaw/dutch 53f in 265s
+[render] s031 seesaw/high 42f in 139s
+[render] s032 seesaw/profile 38f in 118s
+[render] shard 1/6: 4.46 s/frame
+
+real	27m39.474s
+user	108m11.591s
+sys	0m26.359s

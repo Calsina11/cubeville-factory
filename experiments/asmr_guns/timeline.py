@@ -31,6 +31,38 @@ LEVELS = [
 MAN_SLOW, KNOCK, FINALE = 3.2, 2.8, 3.4      # level 6 extras: the mannequin, the shooter's recoil replay, the last wide shot
 
 
+MM = 0.017      # scene units per millimetre: every bullet is built from its real measurements at this one scale
+#        length, diameter, boat tail (length, base diameter), nose start, tip diameter, nose shape, extras
+BULLETS = {
+    "9mm":   dict(L=15.5, D=9.01,  bt=(0.0, 9.01),  nose=8.5,  tip=3.4, shape="round",  jacket="#C8743A"),                    # 9x19 FMJ round nose
+    "50ae":  dict(L=20.0, D=12.7,  bt=(0.0, 12.7),  nose=10.5, tip=7.4, shape="cone",   jacket="#C8743A", hollow=True),       # .50 AE jacketed hollow point
+    "762":   dict(L=26.5, D=7.92,  bt=(3.0, 6.9),   nose=12.5, tip=1.4, shape="ogive",  jacket="#A8623A", groove=10.5),       # 7.62x39 FMJ, copper-washed steel
+    "308":   dict(L=30.0, D=7.82,  bt=(4.5, 6.4),   nose=14.5, tip=2.0, shape="ogive",  jacket="#C8743A", groove=12.5, lead=3.2),   # .308 soft point boat tail
+    "50bmg": dict(L=58.7, D=12.98, bt=(8.5, 10.6),  nose=27.0, tip=1.8, shape="ogive",  jacket="#B96A34", groove=22.0),       # .50 BMG M33 ball
+}
+GUN_BULLET = dict(pistol="9mm", deagle="50ae", smg="9mm", ak="762", rifle="308", sniper="50bmg")
+
+
+def bullet_profile(B):
+    """[(radius, z)] in mm from the base (z = -L) to the tip (z = 0)."""
+    L, R = B["L"], B["D"] / 2; btl, btd = B["bt"]; rt = B["tip"] / 2; pr = [(0.0, -L), (btd / 2 * 0.92, -L), (btd / 2, -L + 0.4)]
+    if btl: pr.append((R, -L + btl))
+    if B.get("groove"):      # cannelure: a shallow knurled groove where the case mouth is crimped
+        g = -L + B["groove"]; pr += [(R, g - 0.7), (R * 0.95, g - 0.45), (R * 0.95, g + 0.45), (R, g + 0.7)]
+    zn = -L + B["nose"]; pr.append((R, zn)); n = 14
+    for k in range(1, n + 1):
+        u = k / n; z = zn + (0 - zn) * u
+        if B["shape"] == "cone": r = R + (rt - R) * u
+        elif B["shape"] == "round": r = rt + (R - rt) * math.sqrt(max(0.0, 1 - u ** 2.2)) if u < 1 else rt * 0.0
+        else: r = rt + (R - rt) * (1 - u ** 1.75)
+        pr.append((r, z))
+    if B["shape"] == "round":      # close the dome
+        pr = pr[:-1] + [(rt * 0.75, -0.45), (rt * 0.4, -0.1), (0.0, 0.0)]
+    elif B.get("hollow"): pr += [(rt * 0.78, 0.0), (rt * 0.6, -2.6), (0.0, -3.0)]      # the cavity of the hollow point
+    else: pr += [(rt * 0.6, 0.18), (0.0, 0.25)]
+    return pr
+
+
 def build():
     t = 0.0; out = []
     for i, L in enumerate(LEVELS):

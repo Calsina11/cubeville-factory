@@ -634,16 +634,30 @@ def apply_hero(ctx, st, puffs):
 
 
 # ------------------------------------------------------------------ bullets, cameras, per-frame state
+MM = T.MM; BULLETS = T.BULLETS; GUN_BULLET = T.GUN_BULLET; bullet_profile = T.bullet_profile
+
+
 def build_bullets(ctx):
-    cu = mat("#C8743A", rough=0.25, metal=1.0); br = mat("#E0B050", rough=0.25, metal=1.0)
-    bs = []
-    for k in range(3):
-        e = empty(f"bullet{k}")
-        cyl("bl_body", 1.0, 0.6, (0, -0.3, 0), cu, e, n=14, rot=(PI / 2, 0, 0)); cyl("bl_nose", 1.0, 0.5, (0, 0.25, 0), cu, e, r2=0.12, n=14, rot=(-PI / 2, 0, 0))
-        cyl("bl_band", 1.03, 0.08, (0, -0.52, 0), br, e, n=14, rot=(PI / 2, 0, 0))
-        tr = cyl("bl_trail", 0.6, 1.0, (0, -0.6 - 0.5, 0), mat("#FFFFFF", emit=2.5), e, r2=0.02, n=8, rot=(-PI / 2, 0, 0)); tr.visible_shadow = False; tr.visible_glossy = False
-        bs.append(dict(o=e, trail=tr))
-    ctx["bullets"] = bs
+    br = mat("#E0B050", rough=0.25, metal=1.0); lead = mat("#7C7F86", rough=0.45, metal=0.9); dark = mat("#3A2A20", rough=0.6, metal=0.6)
+    tm_ = mat("#FFFFFF", emit=2.5)
+    allb = {}
+    for kind, B in BULLETS.items():
+        pr = bullet_profile(B); me = lathe_mesh("bullet_" + kind, [(r * MM, z * MM) for r, z in pr], seg=28, cap=False)
+        me.materials.append(mat(B["jacket"], rough=0.22, metal=1.0)); me.materials.append(lead if B.get("lead") else dark)
+        zs = [z * MM for r, z in pr]
+        for poly in me.polygons:      # second material: the exposed lead tip (soft point) or the dark cavity (hollow point)
+            zc = sum(me.vertices[v].co.z for v in poly.vertices) / len(poly.vertices)
+            if B.get("lead") and zc > -B["lead"] * MM: poly.material_index = 1
+            if B.get("hollow") and zc > -3.2 * MM and all(math.hypot(me.vertices[v].co.x, me.vertices[v].co.y) < B["tip"] / 2 * 0.8 * MM for v in poly.vertices): poly.material_index = 1
+        Lu = B["L"] * MM; Ru = B["D"] / 2 * MM; bs = []
+        for k in range(3):
+            e = empty(f"bullet_{kind}{k}")
+            o = inst(f"bl_{kind}{k}", me); o.parent = e; o.rotation_euler = (-PI / 2, 0, 0)
+            tr = cyl("bl_trail", Ru * 0.55, 1.0, (0, -Lu - 0.5, 0), tm_, e, r2=0.01, n=8, rot=(-PI / 2, 0, 0)); tr.visible_shadow = False; tr.visible_glossy = False
+            tl = 0.45 + 6.0 * Lu * 0.25; tr.scale = (1, 1, tl); tr.location.y = -Lu - tl / 2
+            set_tree(e, False); bs.append(dict(o=e, trail=tr))
+        allb[kind] = bs
+    ctx["bullets"] = allb
     tm = mat("#FFE9A8", emit=60.0)
     ctx["tracer"] = cyl("tracer", 0.03, 1.0, (0, 0, Z0), tm, n=6, rot=(PI / 2, 0, 0)); ctx["tracer"].visible_shadow = False
 
@@ -701,19 +715,21 @@ def apply(ctx, t):
     # bullets (slow motion only)
     by = st["bullet"]
     if st["cam"] == "U" and t >= L["sfire"]: by = mz + 0.25 + 3.2 * (t - L["sfire"] - 0.03)
-    sc_r = min(0.135, L["brad"] * 2.3); sc_l = min(0.72, L["blen"] * 2.3)
-    for k, bd in enumerate(ctx["bullets"]):
+    mine = GUN_BULLET[L["gun"]]
+    for kind, bl in ctx["bullets"].items():
+        if kind != mine:
+            for bd in bl: set_tree(bd["o"], False)
+    for k, bd in enumerate(ctx["bullets"][mine]):
         y = None if by is None else by - k * 1.25 * (1 if st["cam"] != "U" else 1.6)
         on = y is not None and k < min(3, L["shots"]) and y > mz + 0.2
-        if on and L["stop"] is not None and k > 0 and y > L["stop"] * SP - BR - 0.6 * k: y = L["stop"] * SP - BR - 0.6 * k if False else y; on = y < (L["stop"] - 0.5) * SP
+        if on and L["stop"] is not None and k > 0: on = y < (L["stop"] - 0.5) * SP
         set_tree(bd["o"], on)
         if not on: continue
         z = Z0
-        if k == 0 and st["sink"]: z = Z0 - (Z0 - TZ - 0.12) * smooth(st["sink"])
-        bd["o"].location = (0, y, z); bd["o"].scale = (sc_r, sc_l, sc_r); bd["o"].rotation_euler = (-(PI / 2) * smooth(st["sink"]) if k == 0 else 0, t * 25, 0)
+        if k == 0 and st["sink"]: z = Z0 - (Z0 - TZ - 0.5 * BULLETS[mine]["D"] * MM - 0.02) * smooth(st["sink"])
+        bd["o"].location = (0, y, z); bd["o"].rotation_euler = (-(PI / 2) * smooth(st["sink"]) if k == 0 else 0, t * 25, 0)
         stopped = L["stop"] is not None and k == 0 and y > L["stop"] * SP - BR
-        show(bd["trail"], not stopped); bd["trail"].scale = (1, 1, 1.6 / sc_l * 0.35)
-        bd["trail"].location.y = -0.6 - bd["trail"].scale.z / 2
+        show(bd["trail"], not stopped)
     tr = ctx["tracer"]; ton = st["phase"] == "B" and st["gun"] is not None and st["gun"] < 0.04
     show(tr, ton)
     if ton:

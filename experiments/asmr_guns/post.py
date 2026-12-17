@@ -47,16 +47,25 @@ def hud(img, t):
     text(d, (W / 2, 232), L["name"], 100 if len(L["name"]) < 13 else 84, fill=col, stroke=12)
     d.rounded_rectangle((52, 318, 452, 470), radius=28, fill=DARK)
     text(d, (252, 352), "CALIBER", 40, fill=(255, 190, 120), stroke=0); text(d, (252, 420), L["cal"], 62, stroke=0, path=P.NUM)
+    # the bullet itself, drawn from its real measurements: same scale on every level (5 px per mm)
+    Bk = T.BULLETS[T.GUN_BULLET[L["gun"]]]; pr = T.bullet_profile(Bk); sc = 5.0; bx0 = 66 + Bk["L"] * sc; byc = 522
+    pts = [(bx0 + z * sc, byc - r * sc) for r, z in pr] + [(bx0 + z * sc, byc + r * sc) for r, z in reversed(pr)]
+    d.polygon(pts, fill=(20, 16, 24)); d.line(pts + [pts[0]], fill=(20, 16, 24), width=12, joint="curve")
+    d.polygon(pts, fill=(206, 122, 62))
+    top = [(bx0 + z * sc, byc - r * sc * 0.55) for r, z in pr] + [(bx0 + z * sc, byc - r * sc * 0.9) for r, z in reversed(pr)]
+    d.polygon(top, fill=(240, 176, 120))
+    text(d, (bx0 + 16, byc), f"{Bk['D']:.1f} x {Bk['L']:.0f} mm".replace(".0 x", " x"), 34, fill=WHITE, stroke=6, anchor="lm", path=P.NUM)
     d.rounded_rectangle((W - 412, 318, W - 52, 470), radius=28, fill=DARK)
     text(d, (W - 232, 352), "BOTTLES", 40, fill=ICE, stroke=0)
     text(d, (W - 232, 420), f"{st['done']}/{T.NB}", 80, fill=GOLD if st["done"] else WHITE, stroke=0, path=P.NUM)
+    px = W - 232
     if p in ("C", "K"):      # slow-motion tag
-        d.rounded_rectangle((W / 2 - 215, 496, W / 2 + 215, 560), radius=30, fill=(20, 16, 24, 220))
-        if int(t * 3) % 2 == 0: d.ellipse((W / 2 - 190, 516, W / 2 - 166, 540), fill=RED)
-        text(d, (W / 2 + 14, 530), "SLOW MOTION", 44, fill=WHITE, stroke=0)
+        d.rounded_rectangle((px - 180, 490, px + 180, 554), radius=30, fill=(20, 16, 24, 220))
+        if int(t * 3) % 2 == 0: d.ellipse((px - 160, 510, px - 136, 534), fill=RED)
+        text(d, (px + 16, 524), "SLOW MOTION", 40, fill=WHITE, stroke=0)
     elif p == "B":
-        d.rounded_rectangle((W / 2 - 170, 496, W / 2 + 170, 560), radius=30, fill=(20, 16, 24, 220))
-        text(d, (W / 2, 530), "REAL SPEED", 44, fill=GOLD, stroke=0)
+        d.rounded_rectangle((px - 180, 490, px + 180, 554), radius=30, fill=(20, 16, 24, 220))
+        text(d, (px, 524), "REAL SPEED", 42, fill=GOLD, stroke=0)
 
     def cap(t0, t1, line1, line2=None, c1=WHITE, c2=ICE, y=0.76, s1=92, s2=66):
         if t0 <= t < t1:

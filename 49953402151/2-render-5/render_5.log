@@ -1,0 +1,14 @@
+[render] shard 5/6: 8 shots, 376 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s007 shop/medium 38f in 103s
+[render] s020 kitchen/closeup 35f in 107s
+[render] s026 classroom/dutch 46f in 194s
+[render] s029 kitchen/top 41f in 121s
+[render] s031 kitchen/closeup 65f in 186s
+[render] s036 classroom/closeup 40f in 175s
+[render] s039 classroom/crowd 44f in 187s
+[render] s040 classroom/medium 67f in 282s
+[render] shard 5/6: 3.60 s/frame
+
+real	22m34.684s
+user	88m28.483s
+sys	0m20.591s

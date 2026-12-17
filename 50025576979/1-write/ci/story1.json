@@ -1,0 +1,2353 @@
+{
+ "exact": true,
+ "force_layout": "full",
+ "structure": "mystery",
+ "needs_set": "seesaw",
+ "rule": "the whole town lives on one giant seesaw: 400 people on the low end in the mud, paid 1 coin per kilo gained and fined 10 per kilo lost; the high end is in the sun above the clouds; a bell at step 60 rings for anyone over 30 kilos",
+ "names": [
+  "Dot",
+  "Big Moe"
+ ],
+ "headline": "THE MUD END",
+ "youtube_title": "In This Town, Everybody Lives on a Giant Seesaw\u2026 \u2696\ufe0f #roblox",
+ "description": "One end is up in the sun. One end is down in the mud. Four hundred people get paid to eat, and nobody has ever seen who lives on the High End. The lightest kid in town went up to count them.\n\n#shorts #inthistown #roblox #robloxstory #plottwist #mystery #storytime #animation #funny #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#plottwist",
+  "#mystery",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Mud End or High End: which side would YOU be born on? And who stops Big Moe from sneezing? \ud83d\udc47",
+ "share_line": "Send this to the friend who would follow the cake \ud83c\udf70",
+ "tags": [
+  "roblox",
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "in this town",
+  "animated story",
+  "shorts",
+  "roblox animation",
+  "roblox shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "narrator_look": {
+  "skin": "#F3D2B3",
+  "shirt": "#2FA58A",
+  "pants": "#6B4A32",
+  "hat": "#2FA58A",
+  "hat_style": "hair",
+  "hair": "#D8A43A",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F3D2B3",
+    "shirt": "#2FA58A",
+    "pants": "#6B4A32",
+    "hat_style": "hair",
+    "hair": "#D8A43A",
+    "hair_style": "curly",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "31"
+  },
+  "dot": {
+   "kind": "kid",
+   "look": {
+    "skin": "#8D5A3B",
+    "shirt": "#E85C8A",
+    "pants": "#3D3F5C",
+    "hair": "#1E1410",
+    "hat_style": "hair",
+    "hair_style": "ponytail",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "moe": {
+   "kind": "person",
+   "look": {
+    "skin": "#E8B48A",
+    "shirt": "#D7263D",
+    "pants": "#2B2B36",
+    "hair": "#5A3A1E",
+    "hat_style": "hair",
+    "hair_style": "flat",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "300",
+   "body": "fat"
+  },
+  "boss": {
+   "kind": "elder",
+   "look": {
+    "skin": "#F6E3D0",
+    "shirt": "#FFFFFF",
+    "pants": "#F2E6C4",
+    "hat": "#FFC93B",
+    "hat_style": "tophat",
+    "hair": "#D9D9D9",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "27",
+   "body": "slim"
+  },
+  "slim": {
+   "kind": "person",
+   "look": {
+    "skin": "#F6E3D0",
+    "shirt": "#F7F2E2",
+    "pants": "#E9D9A8",
+    "hair": "#C9A24A",
+    "hat_style": "hair",
+    "hair_style": "bun",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "29",
+   "body": "slim"
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody lives on a giant seesaw.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "SEESAW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "One end is up in the sun. One end is down in the mud.",
+   "delivery": "flat, pointing",
+   "emph": [
+    "SUN",
+    "MUD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "far",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "I was born on the mud end. With four hundred others.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "FOURHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Nobody down here has ever seen the High End.",
+   "delivery": "low, curious",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "question"
+     ],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "They say the people up there are just better.",
+   "delivery": "repeating what he was told",
+   "emph": [
+    "BETTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "nod",
+      "expr": "calm",
+      "tag": "104"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "nod",
+      "expr": "calm",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "You see, down here, we get paid to eat.",
+   "delivery": "amused",
+   "emph": [
+    "PAIDTOEAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "grin",
+      "prop": "burger",
+      "prop_n": 3,
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Every Sunday is weigh-in. One coin for every kilo you gained.",
+   "delivery": "quick, listing",
+   "emph": [
+    "ONECOIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "money",
+      "prop_n": 4,
+      "tag": "+4"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Lose a kilo? You pay ten.",
+   "delivery": "colder",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "cry",
+      "expr": "sad",
+      "tag": "-1"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "no",
+      "expr": "angry",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Our hero is Big Moe. Three hundred kilos.",
+   "delivery": "proud, announcing",
+   "emph": [
+    "BIGMOE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "smug",
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Every Sunday, a basket comes down from the clouds. A trophy for Moe. And one cake.",
+   "delivery": "a strange detail, slower",
+   "emph": [
+    "BASKET",
+    "CAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "trophy",
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "grin",
+      "prop": "cake",
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "And me? Thirty-one kilos. The lightest kid in town.",
+   "delivery": "flat, embarrassed",
+   "emph": [
+    "THIRTYONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "sad",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "My friend Dot counts things. She counted the seesaw.",
+   "delivery": "fond",
+   "emph": [
+    "DOT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "prop": "book",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E85C8A",
+       "pants": "#3D3F5C",
+       "hair": "#1E1410",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [],
+     "spot": "low",
+     "tilt": true,
+     "with": [
+      {
+       "action": "eat",
+       "expr": "sad",
+       "prop": "burger",
+       "tag": "31",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two hundred steps. The middle is step one hundred.",
+   "delivery": "counting",
+   "emph": [
+    "ONEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [],
+     "spot": "far",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "prop": "book",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E85C8A",
+       "pants": "#3D3F5C",
+       "hair": "#1E1410",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "\"So why does nobody walk to the middle?\"",
+   "delivery": "quoting, sharp",
+   "emph": [
+    "THEMIDDLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E85C8A",
+       "pants": "#3D3F5C",
+       "hair": "#1E1410",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ],
+     "spot": "plank",
+     "tilt": true,
+     "with": [
+      {
+       "action": "think",
+       "expr": "neutral",
+       "tag": "31",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Because of the bell. Step sixty. A plate in the floor.",
+   "delivery": "explaining, uneasy",
+   "emph": [
+    "BELL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "tilt": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "look": {
+        "skin": "#8D5A3B",
+        "shirt": "#E85C8A",
+        "pants": "#3D3F5C",
+        "hair": "#1E1410",
+        "hat_style": "hair",
+        "hair_style": "ponytail",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Over thirty kilos, it rings.",
+   "delivery": "warning",
+   "emph": [
+    "THIRTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "tag": "95"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "plank",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "First try. Ding. Big Moe marched me home.",
+   "delivery": "quick, embarrassed",
+   "emph": [
+    "DING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "plank",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "spot": "low",
+     "tilt": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "tag": "31",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Second try, I held my breath. Ding.",
+   "delivery": "breathless, annoyed",
+   "emph": [
+    "DING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "scared",
+      "expr": "squeeze",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "plank",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "So I skipped dinner. Three nights. Dot ate mine.",
+   "delivery": "guilty, quick",
+   "emph": [
+    "THREENIGHTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "night",
+     "hero": {
+      "action": "eat",
+      "expr": "grin",
+      "prop": "burger",
+      "prop_n": 3,
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E85C8A",
+       "pants": "#3D3F5C",
+       "hair": "#1E1410",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "low",
+     "tilt": true,
+     "with": [
+      {
+       "action": "stare",
+       "expr": "sad",
+       "tag": "31",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Thirty kilos. No ding.",
+   "delivery": "whisper, amazed",
+   "emph": [
+    "NODING"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "grin",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "I walked up. Through the clouds. Into the sun.",
+   "delivery": "quiet, decided",
+   "emph": [
+    "UP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "mid",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "happy",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [],
+     "spot": "high",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "The High End. I counted them. Twelve.",
+   "delivery": "slow, stunned",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "shock",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none",
+      "tags": [
+       "29",
+       "28",
+       "27",
+       "29",
+       "26",
+       "28"
+      ]
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "high",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Twelve skinny people. Eating salad. Terrified of one gram.",
+   "delivery": "amused disbelief",
+   "emph": [
+    "SALAD",
+    "ONEGRAM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "scared",
+      "tag": "29",
+      "body": "slim",
+      "look": {
+       "skin": "#F6E3D0",
+       "shirt": "#F7F2E2",
+       "pants": "#E9D9A8",
+       "hair": "#C9A24A",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "eat",
+      "expr": "scared",
+      "hats": "none",
+      "tags": [
+       "29",
+       "28",
+       "27",
+       "29",
+       "26",
+       "28"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "high",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "tag": "29",
+      "body": "slim",
+      "look": {
+       "skin": "#F6E3D0",
+       "shirt": "#F7F2E2",
+       "pants": "#E9D9A8",
+       "hair": "#C9A24A",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "spot": "high",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "And one man, lowering a basket. A trophy. A cake. A note.",
+   "delivery": "low, the big detail",
+   "emph": [
+    "ANOTE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "basket",
+      "tag": "27",
+      "body": "slim",
+      "look": {
+       "skin": "#F6E3D0",
+       "shirt": "#FFFFFF",
+       "pants": "#F2E6C4",
+       "hat": "#FFC93B",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "high",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "prop": "letter",
+      "tag": "27",
+      "body": "slim",
+      "look": {
+       "skin": "#F6E3D0",
+       "shirt": "#FFFFFF",
+       "pants": "#F2E6C4",
+       "hat": "#FFC93B",
+       "hat_style": "tophat",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": [],
+     "spot": "high",
+     "tilt": true,
+     "with": [
+      {
+       "action": "idle",
+       "expr": "shock",
+       "tag": "30",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "\"Keep them at the tip, Moe.\"",
+   "delivery": "reading it, cold",
+   "emph": [
+    "THETIP"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "shock",
+      "prop": "letter",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "high",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "That's when I got it.",
+   "delivery": "small, slow",
+   "emph": [
+    "GOTIT"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "far",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "They are not up because they are better.",
+   "delivery": "slow, cold reveal",
+   "emph": [
+    "BETTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "scared",
+      "tag": "29",
+      "body": "slim",
+      "look": {
+       "skin": "#F6E3D0",
+       "shirt": "#F7F2E2",
+       "pants": "#E9D9A8",
+       "hair": "#C9A24A",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none",
+      "tags": [
+       "29",
+       "28",
+       "27",
+       "29",
+       "26",
+       "28"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "high",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "We are down because there are four hundred of us.",
+   "delivery": "the big idea",
+   "emph": [
+    "FOURHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Nobody would believe the lightest kid.",
+   "delivery": "honest",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "But they would follow a cake.",
+   "delivery": "a plan, grinning",
+   "emph": [
+    "CAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "grin",
+      "prop": "cake",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "high",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "I took it. I ran. Dot yelled the number. Ninety-seven.",
+   "delivery": "fast, punchy",
+   "emph": [
+    "NINETYSEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "grin",
+      "prop": "cake",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "spot": "high",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "book",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E85C8A",
+       "pants": "#3D3F5C",
+       "hair": "#1E1410",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Cake on step ninety-seven. Then Dot jumped on the bell.",
+   "delivery": "urgent",
+   "emph": [
+    "THEBELL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "grin",
+      "prop": "cake",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "mid",
+     "tilt": true
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "grin",
+      "look": {
+       "skin": "#8D5A3B",
+       "shirt": "#E85C8A",
+       "pants": "#3D3F5C",
+       "hair": "#1E1410",
+       "hat_style": "hair",
+       "hair_style": "ponytail",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "plank",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "Four hundred people came up. For cake.",
+   "delivery": "deadpan, delighted",
+   "emph": [
+    "FORCAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "grin",
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "crowd",
+     "move": "shake",
+     "fx": [],
+     "spot": "low",
+     "tilt": true
+    }
+   ]
+  },
+  {
+   "text": "The seesaw groaned. The High End came down. Screaming.",
+   "delivery": "big, slow",
+   "emph": [
+    "CAMEDOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "shock",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [],
+     "spot": "far",
+     "tilt": false
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "tag": "29",
+      "body": "slim",
+      "look": {
+       "skin": "#F6E3D0",
+       "shirt": "#F7F2E2",
+       "pants": "#E9D9A8",
+       "hair": "#C9A24A",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "scared",
+      "expr": "scared",
+      "hats": "none",
+      "tags": [
+       "29",
+       "28",
+       "27",
+       "29",
+       "26",
+       "28"
+      ]
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [],
+     "spot": "high",
+     "tilt": false
+    }
+   ]
+  },
+  {
+   "text": "Flat. Now everybody gets the sun. And cake.",
+   "delivery": "warm, proud",
+   "emph": [
+    "FLAT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "tag": "30",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ],
+     "spot": "mid",
+     "tilt": false,
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "happy",
+       "look": {
+        "skin": "#8D5A3B",
+        "shirt": "#E85C8A",
+        "pants": "#3D3F5C",
+        "hair": "#1E1410",
+        "hat_style": "hair",
+        "hair_style": "ponytail",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ],
+     "interact": "highfive"
+    },
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "cake",
+      "tag": "29",
+      "body": "slim",
+      "look": {
+       "skin": "#F6E3D0",
+       "shirt": "#F7F2E2",
+       "pants": "#E9D9A8",
+       "hair": "#C9A24A",
+       "hat_style": "hair",
+       "hair_style": "bun",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "mid",
+     "tilt": false
+    }
+   ]
+  },
+  {
+   "text": "Big Moe ate the first one whole. He regrets nothing.",
+   "delivery": "dry",
+   "emph": [
+    "NOTHING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "eat",
+      "expr": "smug",
+      "prop": "cake",
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "mid",
+     "tilt": false
+    }
+   ]
+  },
+  {
+   "text": "The seesaw never moves now.",
+   "delivery": "calm, final",
+   "emph": [
+    "NEVER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "calm",
+      "tag": "31",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#2FA58A",
+       "pants": "#6B4A32",
+       "hat_style": "hair",
+       "hair": "#D8A43A",
+       "hair_style": "curly",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far",
+     "tilt": false
+    }
+   ]
+  },
+  {
+   "text": "Unless Big Moe sneezes.",
+   "delivery": "flat, then worried",
+   "emph": [
+    "SNEEZES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "seesaw",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "squeeze",
+      "tag": "300",
+      "body": "fat",
+      "look": {
+       "skin": "#E8B48A",
+       "shirt": "#D7263D",
+       "pants": "#2B2B36",
+       "hair": "#5A3A1E",
+       "hat_style": "hair",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "scared",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "mid",
+     "tilt": false
+    }
+   ]
+  }
+ ],
+ "never_title": "",
+ "id": "2026-12-17-1",
+ "theme": "the whole town lives on a giant seesaw: 400 people on the mud end get paid to eat, 12 live in the sun",
+ "model": "claude-script",
+ "tease": true,
+ "title_style": "town"
+}

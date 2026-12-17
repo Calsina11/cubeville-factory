@@ -1,0 +1,15 @@
+[render] shard 3/6: 9 shots, 397 frames on AMD EPYC 9V74 80-Core Processor x4
+[render] s007 seesaw/medium 46f in 426s
+[render] s014 seesaw/closeup 68f in 715s
+[render] s018 seesaw/closeup 49f in 454s
+[render] s024 seesaw/medium 64f in 590s
+[render] s026 seesaw/wide 29f in 351s
+[render] s031 seesaw/high 42f in 266s
+[render] s044 seesaw/wide 36f in 197s
+[render] s047 seesaw/closeup 26f in 175s
+[render] s049 seesaw/wide 37f in 201s
+[render] shard 3/6: 8.50 s/frame
+
+real	56m13.175s
+user	219m59.084s
+sys	0m39.131s

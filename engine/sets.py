@@ -1418,7 +1418,7 @@ def _ss_strut(B, p0, p1, w, col):
     B.box((w[0], L, w[1]), ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2), col, 0.03, rot=(math.atan2(dz, dy), 0, 0), solid=False)
 
 
-def _ss_world(B, rnd, tilt, time, spot):
+def _ss_world(B, rnd, tilt, time, spot, stampede=0):
     """The seesaw in its own coordinates: step k centred at y = k-100.5, the low end (step 1) at -Y, pivot at y=0."""
     r = SS_RISE if tilt else 0.0; night = time == "night"
     wood = ("#B9864E", "#A9773F", "#C29158", "#9F6E3A")
@@ -1550,6 +1550,23 @@ def _ss_world(B, rnd, tilt, time, spot):
     B.box((2.2, 0.5, 0.5), (wx + 1.3, wy, ZH + 2.4), "#D8C9A3", 0, solid=False)
     B.cyl(0.6, 0.6, (wx + 2.3, wy, ZH - 0.3), "#C9A24A", r2=0.75, n=14, solid=False)
     B.box((0.06, 0.06, 30.0), (wx + 2.3, wy, ZH - 15.6), "#D8C9A3", 0, solid=False)
+    # ---- the stampede (18-dic, the cold open): the whole Mud End running up the plank after one cake. Block people (they are
+    # only seen from far away), thick near the low tip and thinning out towards a pink cake on step 97.
+    if stampede:
+        pr2 = random.Random(97); shirts = ("#E8553A", "#3A6FE8", "#3BB273", "#FFD43B", "#8E5AC8", "#F4A7C0", "#3FB6A8", "#FF8C3A", "#C8323C", "#FFFFFF")
+        skins = ("#F6C27E", "#E9B07A", "#C98B5A", "#8D5A3B", "#FAD4A6")
+        for q in range(int(stampede)):
+            k = int(2 + 90 * pr2.random() ** 1.6)
+            if k in land: zk = _ss_z((land[k][0] + land[k][1]) / 2.0, r)
+            else: zk = _ss_z(k, r)
+            x = pr2.uniform(-SS_W / 2 + 1.2, SS_W / 2 - 1.2); y = _ss_y(k) + pr2.uniform(-0.3, 0.3); f = pr2.uniform(0.9, 1.5); ln = pr2.uniform(-0.25, 0.1)
+            B.box((0.5 * f, 0.5, 0.9), (x, y, zk + 0.45), "#2F4A7A", 0.02, solid=False)
+            B.box((1.0 * f, 0.6, 1.0), (x, y + 0.1, zk + 1.4), shirts[q % len(shirts)], 0.05, rot=(ln, 0, 0), solid=False)
+            B.box((0.75, 0.75, 0.75), (x, y + 0.25, zk + 2.3), skins[q % len(skins)], 0.08, solid=False)
+            for sx in (-1, 1): B.box((0.3, 0.3, 0.9), (x + sx * (0.5 * f + 0.2), y + 0.3, zk + 1.9), shirts[q % len(shirts)], 0.03, rot=(-1.9, 0, 0), solid=False)
+        zc = _ss_z(100, r)
+        B.cyl(1.3, 1.1, (0, _ss_y(97), zc + 0.55), "#F4D6E0", n=18, solid=False); B.cyl(1.36, 0.25, (0, _ss_y(97), zc + 1.2), "#E85C8A", n=18, solid=False)
+        B.sphere(0.3, (0, _ss_y(97), zc + 1.55), mat("#D9472F", rough=0.4), n=8, solid=False)
     # ---- the cloud bank between steps ~110 and ~140 (only while it is tilted: flat, everybody gets the sun)
     if tilt:
         za, zb2 = _ss_z(110, r), _ss_z(140, r)
@@ -1573,7 +1590,7 @@ def set_seesaw(sc, B, time="day", seed=0, opts=None):
     B.sc_transp = False
     far = spot == "far"
     with B.at((1.29, 0.0, 0.0) if far else (0, 0, 0), rz=-0.128 if far else 0.0):      # 'far': the lens (it always looks +Y) stands right of the
-        ZH, Y0 = _ss_world(B, rnd, tilt, time, spot)                                     # low end looking up along the plank: mud bottom-left, sun top-right
+        ZH, Y0 = _ss_world(B, rnd, tilt, time, spot, int(o.get("stampede") or 0))                                     # low end looking up along the plank: mud bottom-left, sun top-right
     if B.sc_transp: sc["cv_transp"] = 22
     _sky_dressing(B, rnd, time, hills=False, n_clouds=10); K.mountains(B, rnd, y=360, n=8, color="#8FA3C4")
     amb = _amb(time); r = SS_RISE if tilt else 0.0

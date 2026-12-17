@@ -599,6 +599,7 @@ def sanitize(st):
             if set_ == "seesaw":    # the giant seesaw (seesaw_town.json): where on it, and whether it is still tilted (default) or flat
                 sp = str(s.get("spot") or "low").lower(); shot["spot"] = sp if sp in ("low", "far", "plank", "mid", "high") else "low"
                 shot["tilt"] = s.get("tilt") is not False
+                if s.get("stampede"): shot["stampede"] = max(10, min(400, int(s["stampede"])))      # the town running up the plank (far view)
                 if shot["spot"] in ("far", "plank"): shot["crowd"] = dict(crowd, count=0)
             if st.get("exact") and isinstance(s.get("float"), dict):      # gravity is off in this shot (engine/gravity.py; hand-written scripts only)
                 shot["float"] = json.loads(json.dumps(s["float"]))

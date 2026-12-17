@@ -380,7 +380,7 @@ def build_shot(spec):
     before = set(bpy.data.objects)
     set_seed = spec.get("set_seed", seed)
     A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL and not GP.on, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot"), fog=spec.get("fog"),
-                                                                    six=bool(spec.get("float")), sun=spec.get("sun"), lit=spec.get("lit"), wheat=spec.get("wheat"), jam=spec.get("jam"), tilt=spec.get("tilt")))
+                                                                    six=bool(spec.get("float")), sun=spec.get("sun"), lit=spec.get("lit"), wheat=spec.get("wheat"), jam=spec.get("jam"), tilt=spec.get("tilt"), stampede=spec.get("stampede")))
     if spec.get("mirror", wants_mirror(set_name, set_seed)):       # half of the layouts left<->right (variety between stories)
         mirror_set(B, A, [o for o in bpy.data.objects if o not in before])
     B.flush(set_name)

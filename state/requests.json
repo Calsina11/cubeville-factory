@@ -1,6 +1,12 @@
 {
  "queue": [
   {
+   "theme": "in this town, everybody gets exactly one wish at midnight on New Year's Eve... except the wishes are recycled from last year",
+   "structure": "loop",
+   "source": "ci-test loopfold",
+   "added": "2026-12-17"
+  },
+  {
    "theme": "the sun is a lamp on a giant clock hand; your birth month is your street; February gets 20 minutes",
    "structure": "mystery",
    "script": "sun_hand.json",

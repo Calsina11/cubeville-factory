@@ -223,6 +223,9 @@ Return ONLY JSON:
 
 
 DEAD_MODELS = set()
+QUOTA_UNTIL = {}        # model -> time.time() until which it is skipped (HTTP 429 "exceeded your current quota")
+QUOTA_SKIP = 600        # 17-dic (ci-test 50077195346): 3.5/3.6-flash answered 429 on EVERY draft; each draft still spent calls on them
+OVERLOAD_WAIT = (75,)   # every model 503/timeout at once ("high demand ... usually temporary"): wait and go round once more
 
 
 def _req(url, body=None, key=None, timeout=90):
@@ -332,15 +335,33 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
     if avoid_open:   # the last videos opened here: a new first frame keeps the feed from looking templated
         prompt += "\nVARIETY: the FIRST shot of line 1 must NOT use these sets (recent videos opened there): " + ", ".join(avoid_open) + "\n"
     if extra: prompt += "\n" + extra + "\n"
+    prompt += "\nNO ENGAGEMENT BAIT anywhere (lines, titles, description): never 'wait for it', 'watch till the end', 'follow for part 2', 'like and subscribe', 'comment below'.\n"
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 1.05}}
-    last = None; errs = []
+    errs = []
     # 17-dic (ci-test 50066432813): the newest models failed on EVERY draft and each failure cost up to 3 slow attempts,
     # so 4 drafts of one story took > 35 min and the 40-min 'write' job timed out. A model that failed all its attempts
     # once gets ONE attempt from then on (it may be only overloaded: 3.6-flash failed draft 1 and wrote draft 2), and
     # each failure is logged with the time it cost.
+    # 17-dic 16h (ci-test 50077195346, 14:35 UTC): every model was overloaded (503) or out of quota (429) for ~10 min and
+    # the only model that answered (flash-lite) wrote 29 s -> rendered for nothing. Now a model out of quota is skipped
+    # for QUOTA_SKIP s, and when EVERY model failed only with overload/timeouts we wait OVERLOAD_WAIT and go round again.
+    for rnd in range(len(OVERLOAD_WAIT) + 1):
+        out = _generate_round(key, models, body, sname, topic if sname == "levels" else None, errs)
+        if out: return out
+        if rnd < len(OVERLOAD_WAIT) and any(QUOTA_UNTIL.get(m, 0) < time.time() for m in models):
+            print(f"[story] every model failed (overload), waiting {OVERLOAD_WAIT[rnd]} s and trying again", flush=True)
+            time.sleep(OVERLOAD_WAIT[rnd])
+    last = errs[-1] if errs else None
+    print("[story] every model failed:\n  " + "\n  ".join(errs[-12:]), flush=True)
+    raise RuntimeError(f"Gemini failed: {last}")
+
+
+def _generate_round(key, models, body, sname, topic, errs):
     for m in models:
         t0 = time.time()
+        if QUOTA_UNTIL.get(m, 0) > t0:
+            continue
         for attempt in range(1 if m in DEAD_MODELS else 3):
             try:
                 r = _req(f"{API}/models/{m}:generateContent", body, key)
@@ -355,16 +376,20 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                     if sname == "levels": out["level_topic"] = topic
                 return out, m
             except urllib.error.HTTPError as e:
-                last = f"{m}: HTTP {e.code} {e.read()[:300]}"; errs.append(last[:220])
+                raw = e.read()[:300]
+                last = f"{m}: HTTP {e.code} {raw}"; errs.append(last[:220])
                 if e.code in (404, 400, 403): break
+                if e.code == 429 and b"quota" in raw.lower():      # out of quota: skip it for a while, never retry now
+                    QUOTA_UNTIL[m] = time.time() + QUOTA_SKIP
+                    print(f"[story] {m} out of quota, skipped for {QUOTA_SKIP // 60} min", flush=True); break
                 if e.code == 429 and attempt >= 1: break      # quota: move on to the next model instead of waiting
                 time.sleep(4 * (attempt + 1))
             except Exception as e:
                 last = f"{m}: {e}"; errs.append(last[:220]); time.sleep(3)
+        if QUOTA_UNTIL.get(m, 0) > time.time(): continue
         DEAD_MODELS.add(m)
         print(f"[story] {m} failed after {time.time() - t0:.0f} s, one try per draft from now on: {(errs or ['?'])[-1][:160]}", flush=True)
-    print("[story] every model failed:\n  " + "\n  ".join(errs), flush=True)
-    raise RuntimeError(f"Gemini failed: {last}")
+    return None
 
 
 def _pick(v, allowed, default):
@@ -428,8 +453,27 @@ def _wealth(d):
     except (TypeError, ValueError): return None
 
 
+# 17-dic 16h (hemeroteca 14h, Clutch: viewers scroll past engagement-bait clichés; YouTube: "inauthentic"/templated): these
+# phrases never reach the narration, the titles or the captions. Whole clause removed; a line left empty is dropped.
+CLICHE_RE = re.compile(r"[,;:\-\s]*\b(?:(?:make sure (?:to|you) |don'?t forget to )?(?:like (?:and|&) subscribe|subscribe (?:for more|to (?:my|our|the) channel))|"
+                       r"follow (?:me |us )?for (?:more|part \w+)|(?:watch|stay) (?:un)?till? the end|wait for it|"
+                       r"you won'?t believe (?:what happen(?:s|ed) next|this)|comment (?:below|down below)|smash (?:that|the) like)\b[^.!?:|]*[.!?:|]*",
+                       re.I)
+
+
+def strip_cliches(text):
+    t = CLICHE_RE.sub("", str(text or "")).strip(" ,;:-|")
+    return t[:1].upper() + t[1:]
+
+
 def sanitize(st):
     """Force every value into the engine's vocabulary so a creative model can't break a render."""
+    for ln in st.get("lines") or []:
+        if isinstance(ln, dict) and ln.get("text") and CLICHE_RE.search(str(ln["text"])):
+            print(f"[story] cliché removed: {str(ln['text'])[:80]!r}", flush=True); ln["text"] = strip_cliches(ln["text"])
+    for k in ("youtube_title", "town_title", "never_title", "title", "hook", "headline", "description", "first_comment"):
+        if isinstance(st.get(k), str) and CLICHE_RE.search(st[k]):
+            st[k] = strip_cliches(st[k]) or st[k]
     cast = {}
     for k, v in (st.get("cast") or {}).items() if isinstance(st.get("cast"), dict) else []:
         if isinstance(v, dict) and len(cast) < 12:
@@ -702,7 +746,7 @@ def main():
                plan_endings([t[2] or "underdog" for t in themes], hist.get("endings", []))]
     for k in sequels: endings[k] = "win"      # a Part 2 keeps the tone of the episode it continues
     print("[story] endings:", endings)
-    made = 0
+    made = 0; made_k = set()
     for i, (theme, brief, structure) in enumerate(themes):
         short = None; extra = ""; loop_extra = ""; loop_retry = None; end_extra = ending_order(endings[i])
         for attempt in range(4):
@@ -750,6 +794,11 @@ def main():
                 if short:      # keep whichever draft is closer to the 61-85 s window
                     w2 = sum(len(str(x.get("text", "")).split()) for x in (short[0].get("lines") or []) if isinstance(x, dict))
                     if abs(w2 - 305) < abs(nw - 305): st, model = short
+                # 17-dic 16h (ci-test 50077195346): after 4 drafts the only answer was a 29 s story from the fallback model and it
+                # was rendered (~55 min of runners) although it can never be published (golden rule 61-85 s). Under ~48 s = no story.
+                nw = sum(len(str(x.get("text", "")).split()) for x in (st.get("lines") or []) if isinstance(x, dict))
+                if i not in scripts and nw < int(MIN_WORDS * 0.75):
+                    raise RuntimeError(f"best draft has {nw} words (~{nw * 0.243:.0f} s), far under the 61-85 s rule: not rendering it")
                 if i in sequels:      # Part 2: the same characters with the same looks, the same narrator, "Part N" in the title
                     prev = sequels[i]; st["cast"] = {**(st.get("cast") if isinstance(st.get("cast"), dict) else {}), **(prev.get("cast") or {})}
                 st = sanitize(st)
@@ -789,12 +838,19 @@ def main():
                 hist.setdefault("names", []).extend([str(x)[:20] for x in (st.get("names") or [])][:8])
                 USED_NAMES[:] = hist["names"]
                 print(f"[story] {st['id']} ({model}): {st['youtube_title']}")
+                made_k.add(i)
                 break
             except Exception as e:
                 print(f"[story] attempt {attempt + 1} failed: {e}")
     if take:
-        req["queue"] = [r for r in req["queue"] if not any(r is t for t in take)]
-        req["done"] = (req.get("done", []) + [dict(r, used=today) for r in take])[-100:]
+        # 17-dic 16h: a requested theme whose story failed (Gemini down) stays in the queue for the next batch (twice at most),
+        # instead of being marked as used
+        done_ = [r for k, r in enumerate(take) if k in made_k]
+        for k, r in enumerate(take):
+            if k not in made_k: r["failed"] = int(r.get("failed", 0)) + 1
+        drop = [r for r in take if r in done_ or int(r.get("failed", 0)) >= 2]
+        req["queue"] = [r for r in req["queue"] if not any(r is t for t in drop)]
+        req["done"] = (req.get("done", []) + [dict(r, used=today) for r in done_])[-100:]
         json.dump(req, open(reqf, "w"), indent=1, ensure_ascii=False)
     hist["rules"] = hist["rules"][-300:]; hist["names"] = hist.get("names", [])[-200:]
     for k in ("structures", "level_topics", "openers", "endings"): hist[k] = hist.get(k, [])[-50:]

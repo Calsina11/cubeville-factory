@@ -500,11 +500,61 @@ def _music_whimsy(duration, seed, bpm=None, silences=()):
     return mix, n
 
 
-def music(duration, out_wav, seed=0, bpm=None, silences=(), mood=None):
+ONSET_HOP = 256; ONSET_SR = 22050
+_ONSETS = {}
+
+
+def bed_onsets(path):
+    """Onset-strength envelope of the music bed (spectral flux on a log spectrum, 11.6 ms per value, max = 1), cached."""
+    if path in _ONSETS: return _ONSETS[path]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(ONSET_SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32); h = ONSET_HOP; n = len(x) // h
+    win = np.lib.stride_tricks.sliding_window_view(np.pad(x, (512, 512)), 1024)[::h][:n] * np.hanning(1024)
+    L = np.log1p(10 * np.abs(np.fft.rfft(win, axis=1)))
+    E = np.r_[0.0, np.maximum(0, np.diff(L, axis=0)).sum(1)]
+    E = np.maximum.reduce([E, np.r_[0, E[:-1]], np.r_[E[1:], 0]])      # +-1 hop of tolerance (~12 ms: inside one video frame)
+    _ONSETS[path] = E / max(1e-9, E.max())
+    return _ONSETS[path]
+
+
+def beat_offset(path, hits, silences=(), search=1.5):
+    """17-dic 22h: cut ON the beat. The bed is fixed (Bernat's 'Saltarín'), but where it starts is free: try every start
+    offset in the first `search` s of the track (~1 bar) and keep the one whose strongest onsets fall on the edit's key
+    instants (hits = [(t, weight)]: the hook thump (weight >= 3 = must stay on an onset), whip/zoom cuts, plain cuts). Skipping < 1 bar keeps the track's
+    shape. Returns (offset_s, score, score_at_0, on_beat, n_hits)."""
+    E = bed_onsets(path); fps = ONSET_SR / ONSET_HOP; N = len(E)
+    hits = [(t, w) for t, w in hits if t >= 0 and not any(a - 0.05 <= t <= b + 0.05 for a, b in silences)]
+    if not hits or N < 10: return 0.0, 0.0, 0.0, 0, len(hits)
+    idx = np.array([t * fps for t, _ in hits]); w = np.array([w for _, w in hits])
+    def score(k):
+        return float((E[((idx + k).round().astype(int)) % N] * w).sum())
+    ks = np.arange(0, int(search * fps)); sc = np.array([score(k) for k in ks])
+    must = idx[w >= 3]       # weight >= 3 (the hook thump) must stay ON an onset: only offsets that keep it compete
+    if len(must):
+        ok = np.array([all(E[int(round(m + k)) % N] >= 0.35 for m in must) for k in ks])
+        if ok.any(): sc = np.where(ok, sc, -1.0)
+    best = int(ks[int(np.argmax(sc))])
+    if sc[best] < sc[0] * 1.05 and sc[0] >= 0: best = 0       # not worth moving the start
+    on = int((E[((idx + best).round().astype(int)) % N] >= 0.35).sum())
+    return best / fps, float(sc[best]), float(score(0)), on, len(hits)
+
+
+def music(duration, out_wav, seed=0, bpm=None, silences=(), mood=None, hits=()):
     bed = next((os.path.join(BED_DIR, f) for f in sorted(os.listdir(BED_DIR)) if f.startswith("bed.")), None) if os.path.isdir(BED_DIR) else None
     if bed:      # a fixed licensed/free track chosen by the owner: loop it to length, duck it to silence where the edit asks for it
         vol = "".join(f",volume=enable='between(t,{a:.2f},{b:.2f})':volume=0" for a, b in silences)
-        _run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", bed, "-t", f"{duration:.2f}", "-af", f"aresample=44100,loudnorm=I=-20:TP=-2{vol},afade=t=in:d=0.15", "-ac", "2", out_wav])
+        off = 0.0
+        if hits and os.environ.get("CV_BEATSYNC", "1") == "1":
+            try:
+                off, s1, s0, on, nh = beat_offset(bed, hits, silences)
+                print(f"[audio] beat sync: bed starts at {off:.3f} s (score {s0:.2f} -> {s1:.2f}, {on}/{nh} key cuts on an onset)")
+            except Exception as e:
+                print("[audio] beat sync skipped:", e); off = 0.0
+        # the offset is cut with atrim AFTER the loop, so a wrap still restarts at the track's real beginning
+        _run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", bed, "-af",
+              f"atrim=start={off:.4f}:duration={duration:.2f},asetpts=PTS-STARTPTS,aresample=44100,loudnorm=I=-20:TP=-2{vol},afade=t=in:d=0.15",
+              "-t", f"{duration:.2f}", "-ac", "2", out_wav])
         return out_wav
     rnd = np.random.default_rng(seed)
     if mood not in STYLES and mood != "whimsy":     # no mood given: the 'tin-tin' carousel is the house sound (2 in 7)

@@ -212,6 +212,11 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
     shake = anchors.get("shake", 0.0)
     WF = whip_frames(fps)
     if frames < 2 * WF + 3: whip_in = whip_out = 0      # too short to whip both ends cleanly
+    upv = sidev.cross(vdir); upv = upv.normalized() if upv.length > 1e-4 else Vector((0, 0, 1))
+
+    def _whip_vec(w):
+        if abs(w) == 2: return upv * (0.85 if w > 0 else -0.85)      # a tilt needs less travel to read as a swish
+        return sidev * w
 
     def make_states(move, outro=outro):
         states = []
@@ -260,10 +265,11 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
             # whip-pan transition: the aim accelerates sideways off the subject in the last frames (whip_out) and the next
             # shot arrives from the same direction, decelerating onto its subject (whip_in). Motion blur + the smear added
             # in assemble turn it into one continuous swish across the cut. Only the aim moves, so it never hits anything.
+            # +-1 = sideways pan; +-2 = vertical tilt (17-dic, backlog: whip variant), +2 = up, -2 = down.
             if whip_out and f > frames - WF:
-                k = ((f - (frames - WF)) / WF) ** 2; tg += sidev * whip_out * dist * 1.15 * k
+                k = ((f - (frames - WF)) / WF) ** 2; tg += _whip_vec(whip_out) * dist * 1.15 * k
             if whip_in and f <= WF:
-                k = (1 - (f - 1) / WF) ** 2; tg -= sidev * whip_in * dist * 1.15 * k
+                k = (1 - (f - 1) / WF) ** 2; tg -= _whip_vec(whip_in) * dist * 1.15 * k
             amp = (0.05 if move == "shake" else 0.014) + 0.02 * shake
             dec = math.exp(-t * 1.6) if move == "shake" else 1.0
             nz = Vector((math.sin(t * 8.9 + 1) + math.sin(t * 21.8), math.sin(t * 12.7 + 2) + math.sin(t * 27.1), (math.sin(t * 7.0) + math.sin(t * 17.3 + 1)) * 0.7))

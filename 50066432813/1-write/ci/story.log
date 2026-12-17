@@ -1,0 +1,6 @@
+[story] models: ['gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite']
+[story] endings: ['backfire']
+[story] gemini-3.5-flash-lite wrote 13 lines / 85 words (~21 s), asking again for 275-325 words
+[story] gemini-3.6-flash wrote 38 lines / 254 words (~62 s), asking again for 275-325 words
+[story] gemini-3.5-flash-lite wrote 17 lines / 102 words (~25 s), asking again for 275-325 words
+[story] 2026-12-17-1 (gemini-3.6-flash): Never drop an apple in this supermarket 🍎

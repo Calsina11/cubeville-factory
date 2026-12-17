@@ -1,0 +1,96 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 124.7 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+[tts] tight line00_raw.wav: 4.65s -> 3.81s
+[tts] tight line01_raw.wav: 2.08s -> 1.35s
+[tts] tight line02_raw.wav: 4.92s -> 4.06s
+[tts] tight line03_raw.wav: 5.40s -> 4.56s
+[tts] tight line04_raw.wav: 6.03s -> 5.07s
+[tts] tight line05_raw.wav: 3.10s -> 2.35s
+[tts] tight line06_raw.wav: 4.42s -> 3.60s
+[tts] tight line07_raw.wav: 4.03s -> 3.20s
+[tts] tight line08_raw.wav: 4.15s -> 3.27s
+[tts] tight line09_raw.wav: 3.98s -> 3.19s
+[tts] tight line10_raw.wav: 5.35s -> 4.51s
+[tts] tight line11_raw.wav: 3.33s -> 2.53s
+[tts] tight line12_raw.wav: 2.40s -> 1.69s
+[tts] tight line13_raw.wav: 1.75s -> 1.11s
+[tts] tight line14_raw.wav: 3.42s -> 2.66s
+[tts] tight line15_raw.wav: 1.75s -> 1.10s
+[tts] tight line16_raw.wav: 2.83s -> 2.06s
+[tts] tight line17_raw.wav: 4.83s -> 3.95s
+[tts] tight line18_raw.wav: 4.75s -> 3.91s
+[tts] tight line19_raw.wav: 4.10s -> 3.28s
+[tts] tight line20_raw.wav: 4.42s -> 3.61s
+[tts] tight line21_raw.wav: 3.20s -> 2.40s
+[tts] tight line22_raw.wav: 3.65s -> 2.82s
+[tts] tight line23_raw.wav: 3.85s -> 3.05s
+[tts] tight line24_raw.wav: 4.05s -> 3.22s
+[tts] tight line25_raw.wav: 3.52s -> 2.74s
+[tts] tight line26_raw.wav: 2.55s -> 1.82s
+[tts] tight line27_raw.wav: 4.33s -> 3.49s
+[tts] tight line28_raw.wav: 3.58s -> 2.80s
+[tts] tight line29_raw.wav: 1.48s -> 0.85s
+[tts] tight line30_raw.wav: 2.42s -> 1.70s
+[tts] tight line31_raw.wav: 3.85s -> 3.01s
+[tts] tight line32_raw.wav: 4.47s -> 3.65s
+[tts] tight line33_raw.wav: 3.88s -> 3.05s
+[tts] tight line34_raw.wav: 4.67s -> 3.80s
+[tts] tight line35_raw.wav: 1.90s -> 1.26s
+[prepare] narration 91.5s is outside 61-85 s: re-narrating at x1.102
+[tts] tight line00_raw.wav: 4.65s -> 3.81s
+[tts] tight line01_raw.wav: 2.08s -> 1.36s
+[tts] tight line02_raw.wav: 4.92s -> 4.06s
+[tts] tight line03_raw.wav: 5.40s -> 4.56s
+[tts] tight line04_raw.wav: 6.03s -> 5.07s
+[tts] tight line05_raw.wav: 3.10s -> 2.35s
+[tts] tight line06_raw.wav: 4.42s -> 3.60s
+[tts] tight line07_raw.wav: 4.03s -> 3.20s
+[tts] tight line08_raw.wav: 4.15s -> 3.27s
+[tts] tight line09_raw.wav: 3.98s -> 3.19s
+[tts] tight line10_raw.wav: 5.35s -> 4.51s
+[tts] tight line11_raw.wav: 3.33s -> 2.53s
+[tts] tight line12_raw.wav: 2.40s -> 1.69s
+[tts] tight line13_raw.wav: 1.75s -> 1.11s
+[tts] tight line14_raw.wav: 3.42s -> 2.66s
+[tts] tight line15_raw.wav: 1.75s -> 1.11s
+[tts] tight line16_raw.wav: 2.83s -> 2.05s
+[tts] tight line17_raw.wav: 4.83s -> 3.95s
+[tts] tight line18_raw.wav: 4.75s -> 3.91s
+[tts] tight line19_raw.wav: 4.10s -> 3.28s
+[tts] tight line20_raw.wav: 4.42s -> 3.61s
+[tts] tight line21_raw.wav: 3.20s -> 2.40s
+[tts] tight line22_raw.wav: 3.65s -> 2.82s
+[tts] tight line23_raw.wav: 3.85s -> 3.04s
+[tts] tight line24_raw.wav: 4.05s -> 3.22s
+[tts] tight line25_raw.wav: 3.52s -> 2.74s
+[tts] tight line26_raw.wav: 2.55s -> 1.82s
+[tts] tight line27_raw.wav: 4.33s -> 3.49s
+[tts] tight line28_raw.wav: 3.58s -> 2.80s
+[tts] tight line29_raw.wav: 1.48s -> 0.85s
+[tts] tight line30_raw.wav: 2.42s -> 1.70s
+[tts] tight line31_raw.wav: 3.85s -> 3.01s
+[tts] tight line32_raw.wav: 4.47s -> 3.65s
+[tts] tight line33_raw.wav: 3.88s -> 3.05s
+[tts] tight line34_raw.wav: 4.67s -> 3.79s
+[tts] tight line35_raw.wav: 1.90s -> 1.26s
+[prepare] 36 lines, 54 shots, 83.5s, 2521 frames
+
+real	2m12.411s
+user	3m31.201s
+sys	0m14.581s

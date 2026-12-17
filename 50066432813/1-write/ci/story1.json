@@ -1,0 +1,1359 @@
+{
+ "rule": "everybody carries their shopping balanced on top of their head",
+ "names": [
+  "Benji",
+  "Miss Penny",
+  "Mayor Sterling"
+ ],
+ "headline": "THE HEAD BALANCING TOWN",
+ "youtube_title": "Never drop an apple in this supermarket \ud83c\udf4e",
+ "never_title": "Never drop an apple in this supermarket \ud83c\udf4e",
+ "description": "In this town, you balance your groceries on your head or you get banned from the store. Here is how I finally entered the grand dash.\n\n#shorts #inthistown #roblox #shopping #supermarket #lockedin #auramaxxing #relatable #comedy #animation #storytime #funny #cartoon #viral",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#shopping",
+  "#supermarket",
+  "#lockedin",
+  "#auramaxxing",
+  "#relatable",
+  "#comedy",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral"
+ ],
+ "first_comment": "What item would fall off your head first: a box of cereal, a loaf of bread, or a bag of rice? \ud83d\udc47",
+ "share_line": "Send this to a friend who always carries all groceries in one trip \ud83d\uded2",
+ "tags": [
+  "shorts",
+  "in this town",
+  "shopping",
+  "funny",
+  "story",
+  "animation",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "storytime",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "benji": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#3366cc",
+    "pants": "#111111",
+    "hat_style": "cap",
+    "hat": "#ff0000",
+    "hair": "#442200",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "penny": {
+   "kind": "person",
+   "look": {
+    "shirt": "#ff6699",
+    "pants": "#333333",
+    "hat_style": "none",
+    "hat": "#000000",
+    "hair": "#e6b800",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor_sterling": {
+   "kind": "person",
+   "look": {
+    "shirt": "#9900cc",
+    "pants": "#000000",
+    "hat_style": "tophat",
+    "hat": "#ffd700",
+    "hair": "#888888",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody carries their shopping balanced on top of their head.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODY",
+    "HEAD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "box"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "dramatic pause, deadpan",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Benji stacks five giant cereal boxes without using his hands once.",
+   "delivery": "fast, impressed",
+   "emph": [
+    "FIVE",
+    "HANDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "box",
+      "prop_n": 5,
+      "look": {
+       "shirt": "#3366cc",
+       "pants": "#111111",
+       "hat_style": "cap",
+       "hat": "#ff0000",
+       "hair": "#442200",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "CEREAL STACK",
+    "value": "5"
+   }
+  },
+  {
+   "text": "Miss Penny carries four golden loaves of bread while walking three energetic dogs.",
+   "delivery": "quick, deadpan escalation",
+   "emph": [
+    "FOUR",
+    "DOGS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "happy",
+      "prop": "bread",
+      "prop_n": 4,
+      "look": {
+       "shirt": "#ff6699",
+       "pants": "#333333",
+       "hat_style": "none",
+       "hat": "#000000",
+       "hair": "#e6b800",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "BREAD LOAVES",
+    "value": "4"
+   }
+  },
+  {
+   "text": "Mayor Sterling does full backflips while balancing forty heavy cans of soup on his top hat.",
+   "delivery": "absurd, building excitement",
+   "emph": [
+    "BACKFLIPS",
+    "FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "smug",
+      "prop": "box",
+      "prop_n": 5,
+      "wealth": 1,
+      "look": {
+       "shirt": "#9900cc",
+       "pants": "#000000",
+       "hat_style": "tophat",
+       "hat": "#ffd700",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SOUP CANS",
+    "value": "40"
+   }
+  },
+  {
+   "text": "Me? Twelve long years. Zero items balanced.",
+   "delivery": "tired, self-deprecating",
+   "emph": [
+    "TWELVEYEARS",
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ITEMS BALANCED",
+    "value": "0"
+   }
+  },
+  {
+   "text": "Every single time I attempt it, one small red apple rolls off.",
+   "delivery": "frustrated",
+   "emph": [
+    "REDAPPLE",
+    "OFF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "prop": "apple"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The whole grocery store freezes and gasps in absolute horror.",
+   "delivery": "dramatic whisper",
+   "emph": [
+    "GASPS",
+    "HORROR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then security politely escorts me straight into the parking lot.",
+   "delivery": "deadpan dry tone",
+   "emph": [
+    "SECURITY",
+    "PARKINGLOT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But this Saturday is the annual town Grand Grocery Dash.",
+   "delivery": "determined shift",
+   "emph": [
+    "GRANDGROCERYDASH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "happy",
+      "prop": "sign"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The champion wins a shiny golden shopping cart trophy and endless free snacks.",
+   "delivery": "excited hype",
+   "emph": [
+    "GOLDENTROPHY",
+    "SNACKS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I locked in for three full months of brutal training.",
+   "delivery": "intense, focused",
+   "emph": [
+    "LOCKEDIN",
+    "THREEMONTHS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Day one. Just one tiny orange.",
+   "delivery": "rhythmic, building up",
+   "emph": [
+    "DAYONE",
+    "ORANGE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "apple"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Stack. Stack. Stack.",
+   "delivery": "chanting rhythm",
+   "emph": [
+    "STACK",
+    "STACK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze",
+      "prop": "apple"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Day forty. Twenty heavy metal cans of tomatoes.",
+   "delivery": "escalating power",
+   "emph": [
+    "TWENTY",
+    "CANS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "squeeze",
+      "prop": "box",
+      "prop_n": 3
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "TOMATO CANS",
+    "value": "20"
+   }
+  },
+  {
+   "text": "Stack. Stack. Stack.",
+   "delivery": "chanting rhythm",
+   "emph": [
+    "STACK",
+    "STACK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "smug",
+      "prop": "box",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My neck achieved ultimate maximum aura.",
+   "delivery": "proud internet slang",
+   "emph": [
+    "MAXIMUMAURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "wealth": 3
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "NECK AURA",
+    "value": "999,999"
+   }
+  },
+  {
+   "text": "On race day, ninety furious shoppers lined up at register number one.",
+   "delivery": "fast event narrative",
+   "emph": [
+    "NINETY",
+    "REGISTERONE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "bag",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "RACERS",
+    "value": "90"
+   }
+  },
+  {
+   "text": "Mayor Sterling showed up balancing sixty towers of pasta on his head.",
+   "delivery": "deadpan detail",
+   "emph": [
+    "SIXTY",
+    "PASTA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "box",
+      "prop_n": 5,
+      "wealth": 1,
+      "look": {
+       "shirt": "#9900cc",
+       "pants": "#000000",
+       "hat_style": "tophat",
+       "hat": "#ffd700",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PASTA TOWER",
+    "value": "60"
+   }
+  },
+  {
+   "text": "Benji stacked thirty slippery jars of organic peanut butter.",
+   "delivery": "quick detail",
+   "emph": [
+    "THIRTYJARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "grin",
+      "prop": "box",
+      "prop_n": 4,
+      "look": {
+       "shirt": "#3366cc",
+       "pants": "#111111",
+       "hat_style": "cap",
+       "hat": "#ff0000",
+       "hair": "#442200",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PEANUT BUTTER",
+    "value": "30"
+   }
+  },
+  {
+   "text": "I stepped up to the starting tape carrying forty bags of brown rice.",
+   "delivery": "confident escalation",
+   "emph": [
+    "FORTYBAGS",
+    "RICE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "bag",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "RICE BAGS",
+    "value": "40"
+   }
+  },
+  {
+   "text": "The manager blew the loud golden starter horn.",
+   "delivery": "action trigger",
+   "emph": [
+    "STARTERHORN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "happy",
+      "prop": "bag",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Benji slipped on a rogue wet banana peel in aisle three.",
+   "delivery": "chaos narration",
+   "emph": [
+    "SLIPPED",
+    "BANANAPEEL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "prop": "box",
+      "look": {
+       "shirt": "#3366cc",
+       "pants": "#111111",
+       "hat_style": "cap",
+       "hat": "#ff0000",
+       "hair": "#442200",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Thirty jars crashed down in a sticky peanut butter tsunami.",
+   "delivery": "fast crash joke",
+   "emph": [
+    "CRASHED",
+    "TSUNAMI"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "cry",
+      "look": {
+       "shirt": "#3366cc",
+       "pants": "#111111",
+       "hat_style": "cap",
+       "hat": "#ff0000",
+       "hair": "#442200",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 1,
+      "action": "facepalm",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Sterling tried to sprint under the low spinning ceiling fan.",
+   "delivery": "building tension",
+   "emph": [
+    "CEILINGFAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "scared",
+      "prop": "box",
+      "prop_n": 4,
+      "wealth": 1,
+      "look": {
+       "shirt": "#9900cc",
+       "pants": "#000000",
+       "hat_style": "tophat",
+       "hat": "#ffd700",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "His tall pasta tower clipped the spinning wooden blades.",
+   "delivery": "deadpan disaster",
+   "emph": [
+    "CLIPPED",
+    "BLADES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "look": {
+       "shirt": "#9900cc",
+       "pants": "#000000",
+       "hat_style": "tophat",
+       "hat": "#ffd700",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Down went sixty boxes of spaghetti.",
+   "delivery": "short punchline",
+   "emph": [
+    "SIXTYBOXES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "sad",
+      "prop": "box",
+      "look": {
+       "shirt": "#9900cc",
+       "pants": "#000000",
+       "hat_style": "tophat",
+       "hat": "#ffd700",
+       "hair": "#888888",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I nonchalantly jogged straight past the wreckage toward the finish banner.",
+   "delivery": "cool, nonchalant",
+   "emph": [
+    "NONCHALANTLY",
+    "FINISHBANNER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "bag",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Forty heavy rice bags remained completely motionless.",
+   "delivery": "triumphant statement",
+   "emph": [
+    "MOTIONLESS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "prop": "bag",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "STILL STANDING",
+    "value": "40"
+   }
+  },
+  {
+   "text": "Zero drops.",
+   "delivery": "whisper pause beat",
+   "emph": [
+    "ZERODROPS"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "bag",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The whole crowd went wild with cheering.",
+   "delivery": "excited crowd reaction",
+   "emph": [
+    "WENTWILD"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "supermarket",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The manager placed the heavy golden cart crown upon my head.",
+   "delivery": "proud victory",
+   "emph": [
+    "GOLDENCROWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "crown",
+      "wealth": 1
+     },
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "sparkles"
+     ],
+     "with": [
+      {
+       "action": "clap",
+       "expr": "happy",
+       "look": {
+        "shirt": "#9900cc",
+        "pants": "#000000",
+        "hat_style": "tophat",
+        "hat": "#ffd700",
+        "hair": "#888888",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "sidehug"
+    }
+   ]
+  },
+  {
+   "text": "Then he handed me the mandatory crown responsibility contract.",
+   "delivery": "sudden shift, ominous",
+   "emph": [
+    "CONTRACT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "shock",
+      "prop": "file"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The town champion must carry everyone's heavy bags forever.",
+   "delivery": "dry realization",
+   "emph": [
+    "EVERYONESBAGS",
+    "FOREVER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "sad",
+      "prop": "bag",
+      "prop_n": 6,
+      "cond": "dirty"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Now every morning I carry ninety groceries and one small red apple.",
+   "delivery": "deadpan callback",
+   "emph": [
+    "NINETYGROCERIES",
+    "REDAPPLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "prop": "apple"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "wave",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "DAILY HAUL",
+    "value": "91"
+   }
+  },
+  {
+   "text": "My neck is officially cooked.",
+   "delivery": "deadpan ending",
+   "emph": [
+    "OFFICIALLYCOOKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "ending_type": "backfire",
+ "id": "2026-12-17-1",
+ "theme": "shopping",
+ "model": "gemini-3.6-flash",
+ "tease": true,
+ "town_title": "In this town, everybody balances shopping on their head \ud83d\uded2",
+ "title_style": "never",
+ "headline_mode": "full"
+}

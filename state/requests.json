@@ -1,18 +1,18 @@
 {
  "queue": [
   {
-   "theme": "the whole town lives on a giant seesaw: 400 people on the mud end get paid to eat, 12 live in the sun",
-   "structure": "mystery",
-   "script": "seesaw_town.json",
-   "source": "guionista",
-   "added": "2026-12-17"
-  },
-  {
    "theme": "the sun is a lamp on a giant clock hand; your birth month is your street; February gets 20 minutes",
    "structure": "mystery",
    "script": "sun_hand.json",
    "source": "guionista",
    "added": "2026-12-16"
+  },
+  {
+   "theme": "the whole town lives on a giant seesaw: 400 people on the mud end get paid to eat, 12 live in the sun",
+   "structure": "mystery",
+   "script": "seesaw_town.json",
+   "source": "guionista",
+   "added": "2026-12-17"
   },
   {
    "theme": "nobody in this town ever pays full price",

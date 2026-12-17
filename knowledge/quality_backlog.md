@@ -331,3 +331,11 @@ Dentro de lo absurdo, **la imagen tiene que decir lo mismo que la frase**: si di
     - `crowd.tags` con signo y unidades ya funciona ("+4", "-1"); estaría bien un sufijo "KG" pequeño opcional en las placas de esta historia.
 - **Aviso**: el primer plano del vídeo vuelve a salir en el set `city` genérico por la entrada `dive` de `plan.py` (ya apuntado el 16-dic con el reloj): en un mundo-estructura el fotograma 0 debería ser el set de la historia.
 - Caza de outliers: sigue sin poder verse ningún vídeo ni abrirse las listas `/videos/` nuevas de vidIQ (permiso sin responder). Las fichas 9-10 (Blocko) llevan cifras y títulos, no contenido.
+
+## Nota 2026-12-17 05:20 (ejecución programada)
+- [x] Set `seesaw` + cuerpos `fat`/`slim` + entrada en el set del mundo (ci-test 49970822122). `seesaw_town.json` encolado.
+- [ ] **Aviso de contenido (para Bernat)**: en `seesaw_town.json` el niño narrador se salta la cena tres noches para bajar de 30 kg ("So I skipped dinner. Three nights."). Con un público joven, YouTube puede leerlo como incitar a dejar de comer. Propuesta de cambio de 1 frase que mantiene el giro: "So I took off my boots, my coat and my backpack." (pesar menos sin dejar de comer). No se ha cambiado: decide Bernat o el guionista antes de que salga en tanda.
+- [ ] Seesaw: la cesta colgando de la cuerda en `low` (hoy solo en el torno de arriba), prop `salad` (hoy `apple`), sufijo "KG" en las placas, la campana se balancea con `fx: exclaim`.
+- [ ] Seesaw `far` con `tilt:false`: la cámara alta enseña el tablón plano como un puente corto; probar un plano más lateral para que se lea "ahora está plano".
+- [ ] (hemeroteca 17-dic, Toluna) Repetir la regla/número clave como insignia en el giro (marca "dinámica"), no solo en el titular inicial.
+- [ ] (hemeroteca 17-dic, Uppsala) No subir más el nivel de SFX/thump; si se prueba algo, más contraste (silencio antes del golpe), no más volumen.

@@ -149,8 +149,8 @@ class Song:
 
 
 # ---------------------------------------------------------------- 1. Saltarin
-def saltarin():
-    s = Song("01_saltarin", 160)
+def saltarin(name="01_saltarin", form="ABC"):
+    s = Song(name, 160)
     s.inst(0, 13, 115)        # xilofono
     s.inst(1, 45, 105, 50)    # pizzicato
     s.inst(2, 58, 110)        # tuba
@@ -169,9 +169,14 @@ def saltarin():
     full = {KICK: [(0, 105), (2, 100)], SNARE: [(1, 80), (3, 85)], HAT: [(i * .5, 50 + 20 * (i % 2 == 0)) for i in range(8)], WOODH: [(1.5, 60), (3.5, 60)]}
     t = 0
     s.oompah(t, ["C", "C"], 2, 1); s.drums(t, 2, wood, 0); t += 8
-    s.oompah(t, A, 2, 1); s.drums(t, 8, wood); s.mel(0, t, mA, 105, gate=.6); t += 32
-    s.oompah(t, B, 2, 1); s.drums(t, 8, full); s.mel(3, t, mB, 95, gate=.8, double=(4, 12)); t += 32
-    s.oompah(t, A, 2, 1); s.drums(t, 8, full); s.mel(0, t, mA, 108, gate=.6, double=(3, 0)); s.arp(t, A, 4, 6, 42, .5); t += 32
+    for k, sec in enumerate(form):
+        if sec == "A":
+            s.oompah(t, A, 2, 1); s.drums(t, 8, wood if k == 0 else full); s.mel(0, t, mA, 105, gate=.6)
+        elif sec == "B":
+            s.oompah(t, B, 2, 1); s.drums(t, 8, full); s.mel(3, t, mB, 95, gate=.8, double=(4, 12))
+        else:
+            s.oompah(t, A, 2, 1); s.drums(t, 8, full); s.mel(0, t, mA, 108, gate=.6, double=(3, 0)); s.arp(t, A, 4, 6, 42, .5)
+        t += 32
     s.hit(t, "C", (0, 1, 2))
     s.write()
 
@@ -370,5 +375,6 @@ def funky():
 
 
 if __name__ == "__main__":
+    saltarin("saltarin_largo", "ABCBABCBC")
     for f in (saltarin, silbidito, sigiloso, arcade, marimba, circo, funky):
         f()

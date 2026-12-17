@@ -301,7 +301,8 @@ def set_snow(sc, B, time="day", seed=0, opts=None):
     K.clouds(B, rnd, time, n=8)
     if night: K.stars(B, rnd)
     K.sun_disc(B, time)
-    return dict(hero=(0, 0, 0.03), zone=[(-12, 12, 0.6, 11.0, 0.03)], lanes=[(0, 9.6, 0, -3.0)], wide=(0, 10, 4.0), ambient=["snow"], festive=True)
+    return dict(hero=(0, 0, 0.03), zone=[(-12, 12, 0.6, 11.0, 0.03)], lanes=[(0, 9.6, 0, -3.0)], wide=(0, 10, 4.0), ambient=["snow"], festive=True,
+                strolls=[(12.6, -15, -4.6, 0.0), (12.6, 4.6, 15, 0.0), (23.4, -16, 16, 0.0)])      # 17-dic: villagers strolling either side of the big tree / past the lit houses
 
 
 def set_pool(sc, B, time="day", seed=0, opts=None):
@@ -353,7 +354,8 @@ def set_pool(sc, B, time="day", seed=0, opts=None):
         K.point((0, 13, 1.5), "#7FD3F5", 3000, 3.0)
     _sky_dressing(B, rnd, time, n_clouds=8)
     return dict(hero=(0, -2.6, 0.0), zone=[(-14, 14, -2.2, 3.0, 0.0)],
-                lanes=[(0, 3.2, 0, -10.0)], swim=[(0, 15.5, 0, 6.0)], water_z=-0.35, wide=(0, 11, 1.5), ambient=_amb(time, day=()))
+                lanes=[(0, 3.2, 0, -10.0)], swim=[(0, 15.5, 0, 6.0)], water_z=-0.35, wide=(0, 11, 1.5), ambient=_amb(time, day=()),
+                strolls=[(25.0, -13, 13, 0.0)])      # 17-dic: bathers walking along the far deck, between the pool and the cabanas
 
 
 # ================================================================ indoor

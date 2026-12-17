@@ -1,0 +1,13 @@
+[render] shard 5/6: 7 shots, 361 frames on Intel(R) Xeon(R) 6973P-C x4
+[render] s011 shop/profile 41f in 162s
+[render] s014 bedroom/closeup 64f in 262s
+[render] s020 street/high 50f in 244s
+[render] s034 office/closeup 66f in 214s
+[render] s038 gym/profile 40f in 185s
+[render] s041 park/medium 48f in 171s
+[render] s042 snow/closeup 52f in 284s
+[render] shard 5/6: 4.22 s/frame
+
+real	25m21.930s
+user	99m5.270s
+sys	0m24.449s

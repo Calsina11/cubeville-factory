@@ -996,12 +996,12 @@ def set_hill(sc, B, time="day", seed=0, opts=None):
 
 
 # ---------------------------------------------------------------- the fog bridge (guion fog_bridge.json, guionista 16-dic)
-def _fog_mat(time, side=None):
+def _fog_mat(time, side=None, band=None):
     """Cheap fog card (hemeroteca 16-dic, 'fog cards'): emission + transparency, alpha from 3D noise in world space x a vertical
     fade, so stacked cards read as one fog bank. No volume shader, no light sampling (emission only)."""
     import bpy
     from build import _mats, _new_mat, hexcol
-    key = f"fogcard:{time}:{side}"
+    key = f"fogcard:{time}:{side}:{band}"
     if key in _mats: return _mats[key]
     col, strength, a = {"day": ("#EEF2F6", 1.05, 0.5), "sunset": ("#F4D6C4", 0.95, 0.5), "night": ("#5A6480", 0.55, 0.42)}.get(time, ("#EEF2F6", 1.0, 0.5))
     m, nt, b = _new_mat(key)
@@ -1013,9 +1013,14 @@ def _fog_mat(time, side=None):
     nt.links.new(geo.outputs["Position"], nz.inputs["Vector"])
     rmp = nt.nodes.new("ShaderNodeMapRange"); rmp.inputs["From Min"].default_value = 0.3; rmp.inputs["From Max"].default_value = 0.7
     rmp.inputs["To Min"].default_value = 0.35; rmp.inputs["To Max"].default_value = 1.0; nt.links.new(nz.outputs[0], rmp.inputs["Value"])
-    vz = nt.nodes.new("ShaderNodeMapRange"); vz.inputs["From Min"].default_value = 15.0; vz.inputs["From Max"].default_value = 6.0      # thins out above the booth
+    b0, b1, t1, t0 = band or (None, None, 6.0, 15.0)      # band: (bottom clear, bottom full, top full, top clear) heights
+    vz = nt.nodes.new("ShaderNodeMapRange"); vz.inputs["From Min"].default_value = t0; vz.inputs["From Max"].default_value = t1      # thins out above the booth
     nt.links.new(sep.outputs["Z"], vz.inputs["Value"])
     m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; nt.links.new(rmp.outputs[0], m1.inputs[0]); nt.links.new(vz.outputs[0], m1.inputs[1])
+    if b0 is not None:      # a cloud layer in mid air (set_seesaw): also thins out towards its underside, no hard card edge below
+        vb = nt.nodes.new("ShaderNodeMapRange"); vb.interpolation_type = "SMOOTHSTEP"; vb.inputs["From Min"].default_value = b0; vb.inputs["From Max"].default_value = b1
+        nt.links.new(sep.outputs["Z"], vb.inputs["Value"])
+        m1c = nt.nodes.new("ShaderNodeMath"); m1c.operation = "MULTIPLY"; nt.links.new(m1.outputs[0], m1c.inputs[0]); nt.links.new(vb.outputs[0], m1c.inputs[1]); m1 = m1c
     if side:      # (world axis, centre, half length): the bank thins out softly towards its two ends, no hard card edge
         ax, c0, half = side
         d = nt.nodes.new("ShaderNodeMath"); d.operation = "SUBTRACT"; nt.links.new(sep.outputs[ax.upper()], d.inputs[0]); d.inputs[1].default_value = c0
@@ -1393,6 +1398,202 @@ def set_clock(sc, B, time="night", seed=0, opts=None):
     return dict(hero=(0, 0, 0.1), zone=[(-9, -2.4, 1.5, 4.5, 0.1), (2.4, 9, 1.5, 4.5, 0.1)], lanes=[(0, -10, 0, 0)], wide=(0, 40, 6.0), ambient=amb)
 
 
+# ---------------------------------------------------------------- the giant seesaw (guion seesaw_town.json, guionista 17-dic 03:44)
+SS_N, SS_W, SS_A = 200, 16.0, math.radians(17.0)       # steps (1 m each, horizontal), width, tilt
+SS_RISE = math.tan(SS_A)
+SS_PZ = 0.4 + 99.5 * SS_RISE                            # height of the pivot: step 1 sits just above the mud when tilted
+SS_BELL, SS_MID = (57, 63), (94, 106)                   # flat landings (characters stand level on them)
+
+
+def _ss_y(k): return k - 100.5                           # centre of step k (1..200)
+
+
+def _ss_z(k, r): return SS_PZ + _ss_y(k) * r              # top of step k
+
+
+def _ss_strut(B, p0, p1, w, col):
+    """A plank/beam from p0 to p1 (in the y-z plane), w = (width, thickness)."""
+    dy, dz = p1[1] - p0[1], p1[2] - p0[2]; L = math.hypot(dy, dz)
+    B.box((w[0], L, w[1]), ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2), col, 0.03, rot=(math.atan2(dz, dy), 0, 0), solid=False)
+
+
+def _ss_world(B, rnd, tilt, time, spot):
+    """The seesaw in its own coordinates: step k centred at y = k-100.5, the low end (step 1) at -Y, pivot at y=0."""
+    r = SS_RISE if tilt else 0.0; night = time == "night"
+    wood = ("#B9864E", "#A9773F", "#C29158", "#9F6E3A")
+    land = {k: L for L in (SS_BELL, SS_MID) for k in range(L[0], L[1] + 1)}
+    # ---- the steps: each one a block (top flat), so people stand level; the two landings are single flat platforms
+    for k in range(1, SS_N + 1):
+        if k in land: continue
+        h = r + 1.6
+        B.box((SS_W, 1.0 - 0.04, h), (0, _ss_y(k), _ss_z(k, r) - h / 2), wood[(k * 7) % 4], 0.03, solid=False)
+    for (a, b) in (SS_BELL, SS_MID):
+        n = b - a + 1; zc = _ss_z((a + b) / 2.0, r); h = n / 2 * r + r + 1.6
+        B.box((SS_W, n * 1.0 - 0.04, h), (0, (_ss_y(a) + _ss_y(b)) / 2, zc - h / 2), "#B07E46", 0.03, solid=False)
+    # the plank's underside (a long beam under all the steps) and its iron edge bands
+    y0, y1 = _ss_y(1) - 0.5, _ss_y(SS_N) + 0.5
+    off = r + 1.6 + 0.4
+    _ss_strut(B, (0, y0, SS_PZ + y0 * r - off), (0, y1, SS_PZ + y1 * r - off), (SS_W + 0.6, 1.2), tex_mat("planks", "#7A5534", "#6B4A2D", scale=1.2, axis="y"))
+    for sx in (-1, 1): _ss_strut(B, (sx * (SS_W / 2 + 0.32), y0, SS_PZ + y0 * r - off + 0.2), (sx * (SS_W / 2 + 0.32), y1, SS_PZ + y1 * r - off + 0.2), (0.12, 0.5), mat("#4A4C55", rough=0.4, metal=0.8))
+    # ---- rails: posts every 5 steps, two ropes along each slope segment; the landings get their own level rails
+    for sx in (-1, 1):
+        X = sx * (SS_W / 2 - 0.2)
+        for k in range(1, SS_N + 1, 5):
+            z = _ss_z(land[k][0] + (land[k][1] - land[k][0]) / 2.0, r) if k in land else _ss_z(k, r)
+            B.box((0.28, 0.28, 2.3), (X, _ss_y(k), z + 1.15), WOOD_D, 0.03, tag="rail")
+        segs = [(1, SS_BELL[0] - 1), (SS_BELL[1] + 1, SS_MID[0] - 1), (SS_MID[1] + 1, SS_N)]
+        for (a, b) in segs:
+            for dz in (1.1, 2.05):
+                _ss_strut(B, (X, _ss_y(a) - 0.5, _ss_z(a, r) - 0.5 * r + dz), (X, _ss_y(b) + 0.5, _ss_z(b, r) + 0.5 * r + dz), (0.1, 0.1), "#D8C9A3")
+        for (a, b) in (SS_BELL, SS_MID):
+            zc = _ss_z((a + b) / 2.0, r)
+            for dz in (1.1, 2.05): B.box((0.1, (b - a + 1) * 1.0, 0.1), (X, (_ss_y(a) + _ss_y(b)) / 2, zc + dz), "#D8C9A3", 0, solid=False)
+    # ---- painted step numbers (every tenth, and the ones said aloud: 60, 97, 100), readable from the low end
+    for k in sorted(set(range(10, SS_N + 1, 10)) | {60, 97, 100}):
+        z = _ss_z((land[k][0] + land[k][1]) / 2.0, r) if k in land else _ss_z(k, r)
+        ds = str(k); dh = 0.8; dw = 0.6; x0 = -SS_W / 2 + 1.4
+        for i, ch in enumerate(ds):
+            with B.at((x0 + i * dw, _ss_y(k), z + 0.005), rot=(-math.pi / 2, 0, 0)):
+                K.digit7(B, int(ch), (0, 0, 0), h=dh, color="#F4F1E8", t=0.11)
+    # ---- the pivot: a wedge of rock and an iron axle
+    pr = SS_PZ - 2.6
+    with B.at((0, 0, 0), rot=(math.pi / 4, 0, 0)):
+        B.box((26, pr * math.sqrt(2), pr * math.sqrt(2)), (0, 0, 0), tex_mat("noise", "#8F8577", "#7D7366", scale=1.5), 0.3, solid=False)
+    B.block(-13, 13, -pr, pr, 0, pr * 0.5, tag="rock")
+    B.cyl(1.4, SS_W + 6, (0, 0, SS_PZ - 2.9), mat("#3E4048", rough=0.35, metal=0.9), n=20, rot=(0, math.pi / 2, 0), solid=False)
+    for sx in (-1, 1): B.cyl(2.0, 0.5, (sx * (SS_W / 2 + 3.2), 0, SS_PZ - 2.9), mat("#C9A646", rough=0.3, metal=0.9), n=20, rot=(0, math.pi / 2, 0), solid=False)
+    # ---- the bell at step 60: a red plate across the landing, an arch with a bronze bell and the limit
+    yb = _ss_y(60); zb = _ss_z(60, r)
+    B.box((SS_W - 1.2, 1.4, 0.06), (0, yb, zb + 0.03), "#D7263D", 0.01, solid=False)
+    for sx in (-1, 1): B.box((0.6, 0.6, 7.4), (sx * 6.4, yb + 2.4, zb + 3.7), "#6E4A2E", 0.04, tag="arch")
+    B.box((13.6, 0.7, 0.8), (0, yb + 2.4, zb + 7.6), "#6E4A2E", 0.04, solid=False)
+    B.box((4.4, 0.3, 1.5), (0, yb + 2.0, zb + 9.0), "#262833", 0.04, solid=False)
+    _sign_text(B, "30 KG", (0, yb + 1.8, zb + 9.0), 1.0, "#FFD54A", face=-1, emit=0.6)
+    B.box((0.12, 0.12, 1.2), (0, yb + 2.4, zb + 6.7), "#2B2B30", 0, solid=False)
+    B.cyl(0.55, 1.5, (0, yb + 2.4, zb + 5.5), mat("#C9933A", rough=0.3, metal=0.9), r2=1.05, n=20, rot=(math.pi, 0, 0), solid=False)
+    B.sphere(0.2, (0, yb + 2.4, zb + 4.65), mat("#6B4A2B", rough=0.5, metal=0.6), n=8, solid=False)
+    # ---- Mud End (on the ground round the low tip): mud, puddles, dark houses, the weigh-in scale, trophies, long tables
+    mud = tex_mat("noise", "#6B4E36", "#5A402B", scale=2.5)
+    B.cyl(70, 0.2, (0, -112, -0.06), mud, n=40, solid=False)
+    for q in range(16):
+        px, py = rnd.uniform(-40, 40), rnd.uniform(-150, -80)
+        if abs(px) < 11 and -130 < py < -98: continue
+        B.cyl(rnd.uniform(1.2, 3.2), 0.04, (px, py, 0.05), mat("#7C6A55", rough=0.08), n=18, solid=False)
+    hw = ("#5E4632", "#4F3A29", "#6B4F38")
+    for i, y in enumerate((-126.0, -114.0, -102.0, -90.0)):
+        for side in (-1, 1):
+            K.house(B, (side * 25.0, y, 0), w=5.5, d=5, h=4.0, wall=hw[(i + side) % 3], roof="#3E3A36", rz=(-math.pi / 2 if side > 0 else math.pi / 2),
+                    night=night, rnd=random.Random(i * 13 + side), s=1.1)
+    # the scale (left of the tip) with its law
+    sx0, sy0 = -13.5, -104.0
+    B.box((4.6, 3.6, 0.5), (sx0, sy0, 0.25), mat("#8C8F96", rough=0.35, metal=0.8), 0.05, tag="scale")
+    B.box((0.4, 0.4, 3.6), (sx0, sy0 + 1.5, 2.3), "#5A5D66", 0.03, solid=False)
+    B.cyl(1.1, 0.3, (sx0, sy0 + 1.35, 4.6), "#F4F1E8", n=24, rot=(math.pi / 2, 0, 0), solid=False)
+    B.box((0.08, 0.05, 0.9), (sx0 + 0.2, sy0 + 1.15, 4.75), "#D7263D", 0, rot=(0, 0.6, 0), solid=False)
+    B.box((7.6, 0.3, 2.6), (sx0, sy0 + 2.6, 7.2), "#262833", 0.04, solid=False)
+    for sx in (-1, 1): B.box((0.3, 0.3, 6.0), (sx0 + sx * 3.4, sy0 + 2.7, 3.0), WOOD_D, 0.02, tag="post")
+    _sign_text(B, "SUNDAY WEIGH-IN", (sx0, sy0 + 2.4, 7.8), 0.62, "#FFE7A3", face=-1, emit=0.6)
+    _sign_text(B, "1 KILO = 1 COIN", (sx0, sy0 + 2.4, 6.7), 0.62, "#FFD54A", face=-1, emit=0.6)
+    # the podium and Moe's trophy shelf (right of the tip)
+    px0 = 13.5
+    for i, (w, h) in enumerate(((2.2, 1.6), (2.2, 2.4), (2.2, 1.1))):
+        B.box((w, 2.0, h), (px0 + (i - 1) * 2.2, sy0, h / 2), ("#C0C4CC", "#FFC93B", "#C98A3E")[i], 0.04, tag="podium")
+    B.box((6.6, 1.0, 0.18), (px0, sy0 + 2.2, 4.4), WOOD_D, 0, solid=False)
+    for sx in (-1, 1): B.box((0.2, 0.9, 4.4), (px0 + sx * 3.2, sy0 + 2.2, 2.2), WOOD_D, 0, tag="post")
+    for q in range(6):
+        tx = px0 - 2.6 + q * 1.04
+        B.cyl(0.18, 0.35, (tx, sy0 + 2.2, 4.66), mat("#FFC93B", rough=0.25, metal=0.9), n=10, solid=False)
+        B.cyl(0.32, 0.55, (tx, sy0 + 2.2, 5.1), mat("#FFC93B", rough=0.25, metal=0.9), r2=0.16, n=14, rot=(math.pi, 0, 0), solid=False)
+    # long tables piled with food, both sides
+    for side in (-1, 1):
+        tx = side * 17.5
+        B.box((2.4, 9.0, 0.22), (tx, -116.0, 1.5), "#8A5A33", 0.03, tag="table")
+        for ly in (-119.8, -112.2):
+            for lx in (-0.9, 0.9): B.box((0.18, 0.18, 1.4), (tx + lx, ly, 0.7), WOOD_D, 0, solid=False)
+        for q in range(8):
+            fy = -119.6 + q * 1.0
+            kind = q % 3
+            if kind == 0: B.sphere(0.36, (tx, fy, 1.85), mat("#C98A3E", rough=0.7), scale=(1.3, 0.9, 0.7), n=10, solid=False)
+            elif kind == 1: B.cyl(0.42, 0.45, (tx, fy, 1.83), "#F4D6E0", n=14, solid=False); B.cyl(0.44, 0.08, (tx, fy, 2.08), "#E85C8A", n=14, solid=False)
+            else: B.sphere(0.32, (tx, fy, 1.8), mat("#D9472F", rough=0.5), n=10, solid=False)
+    # ---- High End (a level deck off the high tip): twelve golden armchairs, three white houses, salad, the basket winch
+    ZH = _ss_z(SS_N, r); Y0 = _ss_y(SS_N) + 0.5
+    B.box((42, 32, 1.2), (0, Y0 + 16, ZH - 0.6), tex_mat("planks", "#E9DFC8", "#DCCFB3", scale=1.0, axis="y"), 0.04, solid=False)
+    for sx in (-1, 1):
+        _ss_strut(B, (sx * 14, _ss_y(170), _ss_z(170, r) - off - 0.6), (sx * 14, Y0 + 30, ZH - 1.2), (1.4, 1.4), WOOD_D)
+        for q in range(9): B.box((0.22, 0.22, 1.2), (sx * 20.6, Y0 + 1.5 + q * 3.6, ZH + 0.6), "#FFC93B", 0.02, tag="rail")
+        B.box((0.12, 30.5, 0.12), (sx * 20.6, Y0 + 16, ZH + 1.15), "#FFC93B", 0, solid=False)
+    gold = mat("#FFC93B", rough=0.25, metal=0.85); red = mat("#B3202A", rough=0.6)
+    for row, yy in enumerate((Y0 + 10.5, Y0 + 15.0)):
+        for i in range(6):
+            cx = -12.5 + i * 5.0
+            B.box((2.0, 1.8, 0.7), (cx, yy, ZH + 0.75), red, 0.08, tag="seat")
+            B.box((2.2, 2.0, 0.3), (cx, yy, ZH + 0.25), gold, 0.05, solid=False)
+            B.box((2.2, 0.4, 2.6), (cx, yy + 0.9, ZH + 1.6), gold, 0.08, solid=False)
+            for ax in (-1, 1): B.box((0.3, 1.8, 0.6), (cx + ax * 1.05, yy, ZH + 1.35), gold, 0.05, solid=False)
+            B.box((0.7, 0.7, 0.1), (cx + 1.8, yy - 0.4, ZH + 0.05), "#F4F7FF", 0.02, solid=False)          # a little bathroom scale by each chair
+    for i, x in enumerate((-13.0, 0.0, 13.0)):
+        K.house(B, (x, Y0 + 24.5, ZH), w=5.5, d=5, h=4.4, wall="#F7F4EC", roof="#E3B341", rz=0.0, night=night, rnd=random.Random(70 + i), s=1.0)
+    for side in (-1, 1):
+        tx, ty = side * 16.0, Y0 + 5.5
+        B.box((2.4, 3.4, 0.16), (tx, ty, ZH + 1.45), "#F7F4EC", 0.03, tag="table")
+        for lx in (-0.9, 0.9): B.box((0.14, 0.14, 1.4), (tx + lx, ty, ZH + 0.7), "#E3B341", 0, solid=False)
+        for q in range(3):
+            B.cyl(0.42, 0.28, (tx, ty - 1.1 + q * 1.1, ZH + 1.66), "#FFFFFF", r2=0.3, n=14, rot=(math.pi, 0, 0), solid=False)
+            for g in range(4): B.sphere(0.16, (tx + rnd.uniform(-0.18, 0.18), ty - 1.1 + q * 1.1 + rnd.uniform(-0.18, 0.18), ZH + 1.86), mat(("#5FA048", "#7CC85E")[g % 2], rough=0.8), n=8, solid=False)
+    wx, wy = 18.6, Y0 + 3.0       # the winch at the right edge, its rope going down into the clouds
+    for dy in (-1.0, 1.0): B.box((0.3, 0.3, 2.6), (wx, wy + dy, ZH + 1.3), WOOD_D, 0.02, tag="winch")
+    B.cyl(0.45, 2.2, (wx, wy, ZH + 2.2), "#8A5A33", n=14, rot=(math.pi / 2, 0, 0), solid=False)
+    B.box((1.6, 0.12, 0.12), (wx - 0.8, wy - 1.1, ZH + 2.2), WOOD_D, 0, solid=False)
+    B.box((0.06, 0.06, 2.4), (wx + 2.3, wy, ZH + 1.1), "#D8C9A3", 0, solid=False)
+    B.box((2.2, 0.5, 0.5), (wx + 1.3, wy, ZH + 2.4), "#D8C9A3", 0, solid=False)
+    B.cyl(0.6, 0.6, (wx + 2.3, wy, ZH - 0.3), "#C9A24A", r2=0.75, n=14, solid=False)
+    B.box((0.06, 0.06, 30.0), (wx + 2.3, wy, ZH - 15.6), "#D8C9A3", 0, solid=False)
+    # ---- the cloud bank between steps ~110 and ~140 (only while it is tilted: flat, everybody gets the sun)
+    if tilt:
+        za, zb2 = _ss_z(110, r), _ss_z(140, r)
+        cm = _fog_mat(time, side=("x", 0.0, 95.0), band=(za - 18.0, za - 6.0, zb2 + 2.0, zb2 + 12.0))
+        for q in range(7):
+            k = 108 + q * 5; yc = _ss_y(k)
+            B.box((190, 0.02, 44), (0, yc, _ss_z(k, r)), cm, 0, solid=False)
+        B.sc_transp = True
+    return ZH, Y0
+
+
+def set_seesaw(sc, B, time="day", seed=0, opts=None):
+    """The giant seesaw (seesaw_town.json): a 200-step plank on a rock wedge; the low end in the mud (400 people, a weigh-in scale,
+    food), a cloud bank in the middle, the high end in the sun (twelve golden armchairs, a basket winch). opts['tilt'] (default True)
+    = still tilted; False = flat (the ending: no clouds). opts['spot']: 'low' (Mud End plaza, the plank rising behind) | 'far' (the
+    whole seesaw, NOBODY on screen) | 'plank' (the bell landing, step 60) | 'mid' (the middle landing, steps 97 and 100) | 'high'."""
+    rnd = random.Random(seed); o = opts or {}
+    spot = str(o.get("spot") or "low").lower(); tilt = o.get("tilt") is not False
+    K.outdoor_light(sc, time)
+    B.box((1600, 1600, 0.4), (0, 0, -0.33), tex_mat("noise", "#7FB86A", "#71AA5D", scale=7), 0, solid=False)
+    B.sc_transp = False
+    far = spot == "far"
+    with B.at((1.29, 0.0, 0.0) if far else (0, 0, 0), rz=-0.128 if far else 0.0):      # 'far': the lens (it always looks +Y) stands right of the
+        ZH, Y0 = _ss_world(B, rnd, tilt, time, spot)                                     # low end looking up along the plank: mud bottom-left, sun top-right
+    if B.sc_transp: sc["cv_transp"] = 22
+    _sky_dressing(B, rnd, time, hills=False, n_clouds=10); K.mountains(B, rnd, y=360, n=8, color="#8FA3C4")
+    amb = _amb(time); r = SS_RISE if tilt else 0.0
+    if spot == "far":       # the lens stands in the field right of the low end and looks up along the plank: mud bottom-left, sun top-right
+        return dict(hero=(0.0, -134.1, 1.7 if tilt else 33.7), zone=[], lanes=[], wide=(0.0, 114.3, 59.7 if tilt else 25.7), ambient=amb, hide_hero=True, climb=True, force_kind="wide")
+    if spot == "plank":
+        zb = _ss_z(60, r) + 0.08; yb = _ss_y(60) - 1.0
+        return dict(hero=(0.0, yb, zb), zone=[], lanes=[(0, _ss_y(SS_BELL[0]) - 0.2, 0, yb)], wide=(0, _ss_y(90), zb + 4.0), ambient=amb, climb=True)
+    if spot == "mid":
+        zm = _ss_z((SS_MID[0] + SS_MID[1]) / 2.0, r) + 0.08; ym = -1.0
+        return dict(hero=(0.0, ym, zm), zone=[(-7.4, -2.4, ym + 1.0, ym + 5.4, zm), (2.4, 7.4, ym + 1.0, ym + 5.4, zm)],
+                    lanes=[(0, _ss_y(SS_MID[0]) + 0.2, 0, ym)], wide=(0, 12.0, zm + 3.0), ambient=amb, climb=True)
+    if spot == "high":
+        hz = ZH + 0.08; hy = Y0 + 5.0
+        return dict(hero=(0.0, hy, hz), zone=[(-11.0, -3.0, hy + 1.6, hy + 3.6, hz), (3.0, 11.0, hy + 1.6, hy + 3.6, hz)],
+                    lanes=[(-12.0, hy + 2.6, 0.0, hy)], wide=(0, Y0 + 25.0, hz + 3.0), ambient=amb, climb=True)
+    hy = -113.0
+    return dict(hero=(0.0, hy, 0.1), zone=[(-10.0, -2.6, hy + 2.0, -101.5, 0.1), (2.6, 10.0, hy + 2.0, -101.5, 0.1)],
+                lanes=[(0, hy - 11.0, 0, hy)], wide=(0, -60.0, 8.0), ambient=amb)
+
+
 FLOOR_STYLE = {      # level 1 = penthouse ... 8 = the pit. wall, floor a/b, light key, window width
     1: ("#FFF6DC", "#F5EFE2", "#E9E0CF", 1.15, 11.0), 2: ("#F1E6FF", "#EFE7DA", "#E2D8C8", 1.1, 8.0), 3: ("#DDEEFA", "#D9B98C", "#CBA878", 1.0, 6.0),
     4: ("#E3F2DA", "#C9A27A", "#B98F66", 0.95, 4.5), 5: ("#EADCC0", "#B98B5E", "#AC7F53", 0.85, 3.4), 6: ("#CFC2A6", "#A68762", "#987A56", 0.7, 2.6),
@@ -1541,14 +1742,14 @@ def set_hospital(sc, B, time="indoor", seed=0, opts=None):
 
 SETS = {
     "hospital": set_hospital,
-    "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge, "clock": set_clock,
+    "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge, "clock": set_clock, "seesaw": set_seesaw,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock")
+OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock", "seesaw")
 
 
 # ---------------------------------------------------------------- mirrored layouts

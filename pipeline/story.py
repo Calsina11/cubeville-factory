@@ -12,7 +12,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill", "bridge", "clock"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill", "bridge", "clock", "seesaw"]
 MIN_WORDS, MAX_WORDS = 262, 345      # ~64 s .. ~84 s: measured 0.243 s per word (ci 49657664809: 334 words = 81.2 s) at ~4.1 words/s (tight pauses since 15-dic)
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
@@ -277,7 +277,7 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
         stext = stext.replace("has a {level_topic}", ("has an " if topic[0] in "aeiouAEIOU" else "has a ") + topic).replace("{level_topic}", topic)
         theme = f"{topic} level"
     prompt = PROMPT.format(structure_name=sname, structure=stext, names=", ".join(USED_NAMES[-80:]) or "none", theme=theme, brief=("\nMANDATORY CONCEPT from the channel owner (follow it, keep it satirical and family-friendly, "
-                                               "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(x for x in SETS if x not in ("bridge", "clock")), times=", ".join(TIMES),
+                                               "no real people or brands, never real financial advice): " + brief) if brief else "", used="; ".join(used[-60:]) or "none", sets=", ".join(x for x in SETS if x not in ("bridge", "clock", "seesaw")), times=", ".join(TIMES),
                            actions=", ".join(ACTIONS), exprs=", ".join(EXPRS), cams=", ".join(CAMS), moves=", ".join(MOVES),
                            props=", ".join(PROPS), fx=", ".join(FX))
     if sname == "world":      # the longest we allow: Bernat's golden rule is 61-85 s for every video
@@ -385,6 +385,7 @@ def sanitize(st):
             if c_: cast[str(k).strip().lower()[:24]]["cond"] = c_
             t_ = _tag(v.get("tag"))
             if t_: cast[str(k).strip().lower()[:24]]["tag"] = t_
+            if v.get("body") in ("fat", "slim", "thin"): cast[str(k).strip().lower()[:24]]["body"] = "slim" if v["body"] == "thin" else v["body"]
     alltext = " ".join(str(l.get("text", "")) for l in (st.get("lines") or []) if isinstance(l, dict)).lower()
     for k in cast:      # "Nia the chef", "Orla the police officer": the job is worn in every shot of that character
         m_ = re.search(r"\b" + re.escape(k) + r",?\s+(?:is\s+)?the\s+(chef|cook|doctor|nurse|police|cop|officer|firefighter|fireman|teacher|lifeguard|astronaut)\b", alltext)
@@ -425,6 +426,9 @@ def sanitize(st):
             if hc: hero["cond"] = hc
             ht = _tag(h.get("tag")) or (cast.get(who) or {}).get("tag") or ((cast.get("narrator") or {}).get("tag") if narr and not (st.get("exact") and h.get("who") in (None, "")) else None)
             if ht: hero["tag"] = ht
+            hb = (cast.get(who) or {}).get("body") or ((cast.get("narrator") or {}).get("body") if narr else None)
+            if h.get("body") in ("fat", "slim", "thin"): hb = "slim" if h["body"] == "thin" else h["body"]
+            if hb: hero["body"] = hb
             if who in cast: hero["look"] = dict(cast[who]["look"]); hero["kind"] = cast[who]["kind"]
             elif isinstance(h.get("look"), dict): hero["look"] = _look(h["look"])
             withs = []
@@ -442,6 +446,8 @@ def sanitize(st):
                 if wc: one["cond"] = wc
                 wt = _tag(wv.get("tag")) or (cast.get(wid) or {}).get("tag") or ((cast.get("narrator") or {}).get("tag") if wid in ("narrator", "me", "hero") else None)
                 if wt: one["tag"] = wt
+                wb = (cast.get(wid) or {}).get("body") or ((cast.get("narrator") or {}).get("body") if wid in ("narrator", "me", "hero") else None)
+                if wb: one["body"] = wb
                 if wid in ("narrator", "me", "hero"):
                     if not who or who in ("narrator", "me", "hero"): continue
                     one["narrator"] = True
@@ -486,6 +492,10 @@ def sanitize(st):
                 shot["lit"] = bool(s.get("lit")); shot["wheat"] = bool(s.get("wheat"))
                 shot["jam"] = bool(s.get("jam")) or (shot["spot"] == "gears" and "between the gears" in text.lower())
                 if shot["spot"] in ("far", "roof", "hand", "gears"): shot["crowd"] = dict(crowd, count=0)
+            if set_ == "seesaw":    # the giant seesaw (seesaw_town.json): where on it, and whether it is still tilted (default) or flat
+                sp = str(s.get("spot") or "low").lower(); shot["spot"] = sp if sp in ("low", "far", "plank", "mid", "high") else "low"
+                shot["tilt"] = s.get("tilt") is not False
+                if shot["spot"] in ("far", "plank"): shot["crowd"] = dict(crowd, count=0)
             if set_ == "tower" and s.get("climb"):      # somebody hangs on the facade beside the window of that floor
                 try: shot["climb"] = max(1, min(8, int(s["climb"]))); shot["crowd"] = dict(crowd, count=0)
                 except (TypeError, ValueError): pass

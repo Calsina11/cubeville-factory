@@ -180,6 +180,12 @@ def wealth_look(level, rnd, look=None):
 CONDS = ("wet", "dirty", "cold", "hurt", "sleepy", "chef", "doctor", "police", "firefighter", "teacher", "lifeguard", "astronaut", "pale")
 
 
+def _body_fp(f, body):
+    """Footprint of a 'fat' body (build.BODY_SCALE): wider and deeper, same height."""
+    if body != "fat": return f
+    return (f[0] * 1.42, f[1] * 1.3) + tuple(f[2:])
+
+
 def cond_look(cond, look):
     """What happened to somebody / what they work as, seen on the body (VISUAL TRUTH): soaked, muddy, freezing, bandaged,
     in pyjamas; chef, doctor, police, firefighter, teacher, lifeguard, astronaut. Returns (look, extras) for build.character."""
@@ -369,7 +375,7 @@ def build_shot(spec):
     before = set(bpy.data.objects)
     set_seed = spec.get("set_seed", seed)
     A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot"), fog=spec.get("fog"),
-                                                                    sun=spec.get("sun"), lit=spec.get("lit"), wheat=spec.get("wheat"), jam=spec.get("jam")))
+                                                                    sun=spec.get("sun"), lit=spec.get("lit"), wheat=spec.get("wheat"), jam=spec.get("jam"), tilt=spec.get("tilt")))
     if spec.get("mirror", wants_mirror(set_name, set_seed)):       # half of the layouts left<->right (variety between stories)
         mirror_set(B, A, [o for o in bpy.data.objects if o not in before])
     B.flush(set_name)
@@ -422,7 +428,7 @@ def build_shot(spec):
     def hero_foot(tight):
         f = AC.footprint(act, tight=tight, seated=False, prop=hprop)
         if act2: f = tuple(max(a, b) for a, b in zip(f, AC.footprint(act2, tight=tight, prop=hprop)))
-        return f
+        return _body_fp(f, hs.get("body"))
     ots_turn = (spec.get("camera") == "ots" and int(cs.get("count", 0) or 0) > 0 and not A.get("audience_front") and not seated
                 and not travel and act not in ("sleep", "swim", "fall", "pushup"))
     if ots_turn: hero_yaw = math.pi      # over-the-shoulder: the hero turns to face the crowd behind him, the camera looks past his back
@@ -494,11 +500,12 @@ def build_shot(spec):
         look_d, wx = wealth_look(hs["wealth"], random.Random(seed + 5), look_d); hex_ += wx
     if hs.get("cond") in CONDS and hkind != "robot":
         look_d, wx = cond_look(hs["cond"], look_d); hex_ = [e for e in hex_ if not (e == "scarf" and "scarf" in wx)] + wx
+    if hs.get("body") in ("fat", "slim") and hkind != "robot": hex_ = [e for e in hex_ if e != "thin"] + [hs["body"]]
     hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=hex_, kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
     tag_req = []      # (rig, text, size, tall): numbers floating over heads, made once the camera exists
     crowd_tag_req = []      # bystanders' numbers: dropped if they would overlap a more important plate on screen
-    if hs.get("tag"): tag_req.append((hero, hs["tag"], KINDS[hkind][0] * (1.5 if hkind == "baby" else 1.0), look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
+    if hs.get("tag") and not A.get("hide_hero"): tag_req.append((hero, hs["tag"], KINDS[hkind][0] * (1.5 if hkind == "baby" else 1.0), look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
     head_drop = (1 - KINDS[hkind][0]) * CAM.HEAD       # a kid's face is lower: the camera and everybody's eyes follow
 
     # ---------------- companions: the other characters this line talks about stand next to the hero ("with")
@@ -514,7 +521,7 @@ def build_shot(spec):
             wa = w.get("action") if w.get("action") in AC.POSES and w.get("action") not in AC.TRAVEL + ("sleep", "swim", "pushup", "fall", "sit", "study", "spin") else "idle"
             wp = w.get("prop") if w.get("prop") in PROP_KINDS else None
             wk = w.get("kind") if w.get("kind") in KINDS else "person"
-            ft = tuple(v * max(0.75, KINDS[wk][0]) for v in AC.footprint(wa, tight=True, prop=wp)); want = first if j == 0 else -first
+            ft = _body_fp(tuple(v * max(0.75, KINDS[wk][0]) for v in AC.footprint(wa, tight=True, prop=wp)), w.get("body")); want = first if j == 0 else -first
             for (dx, dy, turn) in [(q[0], q[1], t_) for t_ in (0.4, 0.0) for q in sorted(slots, key=lambda q: (q[0] * want < 0, slots.index(q)))]:
                 x, y = H[0] + dx, H[1] + dy
                 yaw = max(-turn, min(turn, face_yaw((x, y), (H[0], H[1]))))
@@ -667,6 +674,7 @@ def build_shot(spec):
         wex = list(KINDS[c["kind"]][1])
         if w.get("wealth") and c["kind"] != "robot": lk, wx_ = wealth_look(w["wealth"], random.Random(seed * 3 + j + 9), lk); wex += wx_
         if w.get("cond") in CONDS and c["kind"] != "robot": lk, wx_ = cond_look(w["cond"], lk); wex = [e for e in wex if e not in wx_] + wx_
+        if w.get("body") in ("fat", "slim") and c["kind"] != "robot": wex = [e for e in wex if e != "thin"] + [w["body"]]
         import zlib as _z
         r = make_char(f"with{j}", lk, c["pos"], w.get("expr", "happy"),
                       seed=int(spec.get("hero_seed", 1)) if w.get("narrator") else _z.crc32(json.dumps(w.get("look") or j, sort_keys=True).encode()) % 97,

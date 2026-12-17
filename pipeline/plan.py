@@ -13,7 +13,11 @@ ALT_CAM = {"closeup": "medium", "medium": "closeup", "full": "closeup", "wide": 
            "crowd": "closeup", "ots": "crowd", "top": "medium", "profile": "closeup", "high": "medium", "dutch": "closeup"}
 MOVES = ["push", "pull", "left", "right", "orbit", "push", "crane"]
 TRAVEL = ("walk", "run", "sneak", "swim")
-DIVE_SETS = ("city", "street", "park", "tower")      # outdoor town sets where landing in the main square still shows the place of the rule
+DIVE_SETS = ("city", "street", "park", "tower")
+# 17-dic (backlog 16-dic, clock/seesaw): a story built on its own world set opens IN that world, never on the generic city.
+# The dive lands in the set's plaza; any other first spot (far, the gears, a roof...) gets the punch-in instead.
+WORLD_DIVE = {"seesaw": ("low",), "bridge": ("gate", "other"), "hill": ("foot", "chair", "hay"),
+              "clock": ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")}      # outdoor town sets where landing in the main square still shows the place of the rule
 
 
 def plan_shots(story, timeline, seed=0):
@@ -72,8 +76,11 @@ def plan_shots(story, timeline, seed=0):
         h0 = shots[0].get("hero") or {}
         if h0.get("action") in ("sit", "study", "sleep", "swim", "pushup") or shots[0].get("with"): opening = "punch"
         if shots[0].get("set") == "tower": opening = "dive"; shots[0].pop("with", None)      # the one-building town is always introduced from the sky
+        w0 = WORLD_DIVE.get(shots[0].get("set"))
+        if w0 is not None and opening == "dive" and shots[0].get("spot", w0[0]) not in w0: opening = "punch"
     split = False
-    if shots and opening == "dive" and shots[0].get("set") not in DIVE_SETS:
+    world = shots and shots[0].get("set") in WORLD_DIVE
+    if shots and opening == "dive" and shots[0].get("set") not in DIVE_SETS and not world:
         # 15-dic: the rule happens somewhere else (office, kitchen...): the dive over the town must not replace the place that
         # SHOWS the rule. Dive for ~1.6 s, then cut to the writer's own set for the rest of line 1 (or no dive if no room).
         same_line = len(shots) > 1 and shots[1].get("_line") == shots[0].get("_line")
@@ -91,7 +98,7 @@ def plan_shots(story, timeline, seed=0):
     if shots and opening == "dive":
         # fly in from the sky over the whole town and land on the narrator in the main square
         s0 = shots[0]
-        town = "tower" if s0.get("set") == "tower" else "city"
+        town = s0.get("set") if (s0.get("set") == "tower" or world) else "city"
         s0["set"] = town; s0["time"] = s0.get("time") if s0.get("time") in ("day", "sunset", "night") else "day"
         s0["camera"] = rnd.choice(("medium", "medium", "low", "full")); s0["move"] = "dive"
         if h0.get("action") in TRAVEL: h0["action"] = "talk"
@@ -185,7 +192,7 @@ def _loop_outro(story, shots, opening):
     if not (echo or same): return
     if echo and not same:
         if first.get("spot") == "far" or last.get("spot") == "far": return      # empty establishing shots never take the punchline
-        for k in ("set", "spot", "time", "fog", "lit", "sun"):
+        for k in ("set", "spot", "time", "fog", "lit", "sun", "tilt"):
             if k in first: last[k] = first[k]
             else: last.pop(k, None)
         last["set_seed"] = first.get("set_seed", last.get("set_seed"))

@@ -1,5 +1,5 @@
 {
- "status": "pending",
+ "status": "move",
  "duration": 71.2,
  "layout": null,
  "runner_style": null,
@@ -8,7 +8,7 @@
  "run_id": "49902567248",
  "idx": "1",
  "story_id": "2026-12-16-1",
- "title": "In This Town, Your Floor Decides Your Pay\u2026 \ud83c\udfe2",
+ "title": "In This Town, Your Floor Decides Your Pay… 🏢",
  "description": "This whole town is one building. Floor 1 earns $2,000 an hour. Floor 8 earns $1. One night, floor 8 found a rope.\n\n#shorts #inthistown #roblox #robloxstory #tower #plottwist #mystery #richvspoor #creepy #animation #storytime #funny #cartoon #viral",
  "tags": [
   "roblox story",
@@ -43,8 +43,8 @@
   "#cartoon",
   "#viral"
  ],
- "first_comment": "Who wrote the note: Nan, Bo\u2026 or the last Mr. Gold? \ud83d\udc47",
- "share_line": "Send this to the friend who would climb the rope \ud83e\udea2",
+ "first_comment": "Who wrote the note: Nan, Bo… or the last Mr. Gold? 👇",
+ "share_line": "Send this to the friend who would climb the rope 🪢",
  "structure": "mystery",
  "mood": "tense",
  "rule": "the whole town is one building and your floor decides your pay; the top floor is reached by a rope",
@@ -143,7 +143,8 @@
  },
  "part": 1,
  "message_id": 42,
- "caption": "\ud83c\udfac <b>In This Town, Your Floor Decides Your Pay\u2026 \ud83c\udfe2</b>\nRegla: the whole town is one building and your floor decides your pay; the top floor is reached by a rope\n\u23f1 71s \u00b7 #1",
+ "caption": "🎬 <b>In This Town, Your Floor Decides Your Pay… 🏢</b>\nRegla: the whole town is one building and your floor decides your pay; the top floor is reached by a rope\n⏱ 71s · #1",
  "created": "2026-12-16T22:36:10Z",
- "slot": "2026-12-17T10:30"
+ "slot": "2026-12-17T10:00",
+ "approved_by": "Bernat en el chat 17-dic 09:16: la torre a las 16"
 }

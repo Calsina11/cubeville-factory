@@ -1,0 +1,1440 @@
+{
+ "rule": "everybody bakes their homework",
+ "names": [
+  "Kian",
+  "Lyra",
+  "Principal Cobb"
+ ],
+ "headline": "HOMEWORK YOU CAN EAT",
+ "youtube_title": "Never eat your homework in this town \ud83e\udd50",
+ "never_title": "Never eat your homework in this town \ud83e\udd50",
+ "description": "Everyone in town bakes their school assignments into gourmet meals. Would you eat your math test?\n\n#shorts #inthistown #roblox #homework #baking #schoollife #relatable #funny #animation #storytime #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#homework",
+  "#baking",
+  "#schoollife",
+  "#relatable",
+  "#funny",
+  "#animation",
+  "#storytime",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which homework dish are you eating first: chocolate history cake or algebra onion rings? \ud83d\udc47",
+ "share_line": "Send this to your friend who bakes instead of studying \ud83e\uddc1",
+ "tags": [
+  "homework",
+  "school",
+  "baking",
+  "in this town",
+  "shorts",
+  "comedy",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "kian": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#1e90ff",
+    "pants": "#333333",
+    "hat_style": "cap",
+    "hat": "#ff4500",
+    "hair": "#4a2e00",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "lyra": {
+   "kind": "kid",
+   "look": {
+    "shirt": "#ff69b4",
+    "pants": "#111111",
+    "hat_style": "hair",
+    "hair": "#f0e68c",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "cobb": {
+   "kind": "person",
+   "look": {
+    "shirt": "#2e8b57",
+    "pants": "#000000",
+    "hat_style": "none",
+    "hair": "#808080",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody bakes their homework.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EVERYBODYBAKES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "dramatic whisper",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "file"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Look at Kian in the cafe.",
+   "delivery": "pointing out detail",
+   "emph": [
+    "KIAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "happy",
+      "prop": "cake",
+      "look": {
+       "shirt": "#1e90ff",
+       "pants": "#333333",
+       "hat_style": "cap",
+       "hat": "#ff4500",
+       "hair": "#4a2e00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He baked his history essay into a giant chocolate cake.",
+   "delivery": "impressed deadpan",
+   "emph": [
+    "CHOCOLATECAKE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "grin",
+      "prop": "cake",
+      "look": {
+       "shirt": "#1e90ff",
+       "pants": "#333333",
+       "hat_style": "cap",
+       "hat": "#ff4500",
+       "hair": "#4a2e00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Look at Lyra by the shop.",
+   "delivery": "pointing out detail",
+   "emph": [
+    "LYRA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "cookie",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#111111",
+       "hat_style": "hair",
+       "hair": "#f0e68c",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "She fried her algebra sheet into crisp golden onion rings.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "ONIONRINGS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "laugh",
+      "prop": "cookie",
+      "prop_n": 3,
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#111111",
+       "hat_style": "hair",
+       "hair": "#f0e68c",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Even Principal Cobb got involved.",
+   "delivery": "building excitement",
+   "emph": [
+    "PRINCIPALCOBB"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "pizza",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He turned the school budget into a ninety-pound pepperoni pizza.",
+   "delivery": "absurd reveal",
+   "emph": [
+    "PEPPERONIPIZZA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "pizza",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "WEIGHT",
+    "value": "90LBS"
+   }
+  },
+  {
+   "text": "Everyone in school is locked in on flavor maxxing.",
+   "delivery": "using slang deadpan",
+   "emph": [
+    "LOCKEDIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "cake",
+      "look": {
+       "shirt": "#1e90ff",
+       "pants": "#333333",
+       "hat_style": "cap",
+       "hat": "#ff4500",
+       "hair": "#4a2e00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "orbit",
+     "fx": [],
+     "with": [
+      {
+       "action": "eat",
+       "expr": "happy",
+       "prop": "cookie",
+       "look": {
+        "shirt": "#ff69b4",
+        "pants": "#111111",
+        "hat_style": "hair",
+        "hair": "#f0e68c",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But I bring plain white paper.",
+   "delivery": "proud and dry",
+   "emph": [
+    "PLAINPAPER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "calm",
+      "prop": "file"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Just black ink, lined margins, and one shiny red stapler.",
+   "delivery": "meticulous detail",
+   "emph": [
+    "REDSTAPLER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "file"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The kids say I have zero aura.",
+   "delivery": "dry slang",
+   "emph": [
+    "ZEROAURA"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 2,
+      "action": "point",
+      "expr": "laugh",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "smug",
+       "look": {
+        "shirt": "#1e90ff",
+        "pants": "#333333",
+        "hat_style": "cap",
+        "hat": "#ff4500",
+        "hair": "#4a2e00",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "AURA",
+    "value": "0"
+   }
+  },
+  {
+   "text": "They call my backpack a paper recycling bin.",
+   "delivery": "deadpan insult",
+   "emph": [
+    "RECYCLINGBIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "walk",
+      "expr": "calm",
+      "prop": "bag"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "laugh",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I have submitted nine hundred paper essays.",
+   "delivery": "flexing facts",
+   "emph": [
+    "NINEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "study",
+      "expr": "smug",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PAPERS",
+    "value": "900"
+   }
+  },
+  {
+   "text": "My grade point average is a perfect four point zero.",
+   "delivery": "confident brag",
+   "emph": [
+    "FOURPOINTZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "GPA",
+    "value": "4.0"
+   }
+  },
+  {
+   "text": "Zero calories, zero frosting, zero dishes to wash.",
+   "delivery": "rapid-fire list",
+   "emph": [
+    "ZERODISHES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then the school board got greedy.",
+   "delivery": "escalating tension",
+   "emph": [
+    "GREEDY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "angry",
+      "prop": "microphone",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They passed a brand new rule on Tuesday morning.",
+   "delivery": "serious announcement",
+   "emph": [
+    "NEWRULE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "angry",
+      "prop": "sign",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "All book reports must be served as three-course meals.",
+   "delivery": "escalating absurdly",
+   "emph": [
+    "THREECOURSEMEALS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "prop": "cake",
+      "cond": "chef",
+      "look": {
+       "shirt": "#1e90ff",
+       "pants": "#333333",
+       "hat_style": "cap",
+       "hat": "#ff4500",
+       "hair": "#4a2e00",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Science projects must come with hot gravy and mashed potatoes.",
+   "delivery": "crazier escalation",
+   "emph": [
+    "HOTGRAVY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "shock",
+      "prop": "potato",
+      "cond": "chef",
+      "look": {
+       "shirt": "#ff69b4",
+       "pants": "#111111",
+       "hat_style": "hair",
+       "hair": "#f0e68c",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "If your fraction homework tastes bland, you get weekend detention.",
+   "delivery": "dramatic ultimatum",
+   "emph": [
+    "DETENTION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "angry",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cry",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "push",
+     "fx": [
+      "anger"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "For the first time ever, I was forced to cook.",
+   "delivery": "reluctant pivot",
+   "emph": [
+    "FORCEDTOCOOK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "night",
+     "hero": {
+      "action": "think",
+      "expr": "scared",
+      "prop": "bread",
+      "cond": "dirty"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I mixed flour, water, and my geography paper in a bowl.",
+   "delivery": "describing chaos",
+   "emph": [
+    "GEOGRAPHYPAPER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze",
+      "prop": "bread",
+      "cond": "dirty"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I accidentally poured in three whole cups of salt.",
+   "delivery": "deadpan mistake reveal",
+   "emph": [
+    "THREECUPS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "night",
+     "hero": {
+      "action": "facepalm",
+      "expr": "shock",
+      "cond": "dirty"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It came out of the oven looking like a gray brick.",
+   "delivery": "visual description",
+   "emph": [
+    "GRAYBRICK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "On Monday morning, I handed the brick to Principal Cobb.",
+   "delivery": "building suspense",
+   "emph": [
+    "HANDEDTHEBRICK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "angry",
+       "look": {
+        "shirt": "#2e8b57",
+        "pants": "#000000",
+        "hat_style": "none",
+        "hair": "#808080",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "He raised his heavy fork and took a gigantic bite.",
+   "delivery": "slow tension buildup",
+   "emph": [
+    "GIGANTICBITE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "squeeze",
+      "prop": "rock",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silence",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "His fork snapped directly in half.",
+   "delivery": "shocking truth",
+   "emph": [
+    "SNAPPEDINHALF"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "shock",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "A cloud of flour blew out of his left ear.",
+   "delivery": "deadpan visual comedy",
+   "emph": [
+    "LEFTEAR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "no",
+      "expr": "squeeze",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "facepalm",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The whole classroom stopped breathing.",
+   "delivery": "tense pause",
+   "emph": [
+    "STOPPEDBREATHING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But then Principal Cobb slammed his fist on the desk.",
+   "delivery": "sudden dramatic turn",
+   "emph": [
+    "SLAMMEDHISFIST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "grin",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He said my salty brick cured his ten-year hiccup streak.",
+   "delivery": "bizarre twist reveal",
+   "emph": [
+    "CUREDHISHICCUPS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "rock",
+      "wealth": 3,
+      "look": {
+       "shirt": "#2e8b57",
+       "pants": "#000000",
+       "hat_style": "none",
+       "hair": "#808080",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town is obsessed with my salty paper bricks.",
+   "delivery": "smug success",
+   "emph": [
+    "OBSESSED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "rock"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Kian trades me five gourmet pies for my shiny red stapler.",
+   "delivery": "callback payoff",
+   "emph": [
+    "REDSTAPLER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "prop": "file"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "prop": "pizza",
+       "look": {
+        "shirt": "#1e90ff",
+        "pants": "#333333",
+        "hat_style": "cap",
+        "hat": "#ff4500",
+        "hair": "#4a2e00",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ],
+     "interact": "shake"
+    }
+   ]
+  },
+  {
+   "text": "My desk is overflowing with nine hundred baked cakes.",
+   "delivery": "rich and triumphant",
+   "emph": [
+    "NINEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "smug",
+      "prop": "cake",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 3,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "CAKES",
+    "value": "900"
+   }
+  },
+  {
+   "text": "In this town, nobody bakes their homework... except me.",
+   "delivery": "perfect looping line",
+   "emph": [
+    "NOBODYBAKES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "grin",
+      "prop": "cake"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "loop",
+ "id": "2026-12-17-1",
+ "theme": "homework",
+ "model": "gemini-3.6-flash",
+ "tease": true,
+ "town_title": "In this town, everybody bakes their homework \ud83e\uddc1",
+ "title_style": "never"
+}

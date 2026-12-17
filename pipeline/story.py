@@ -678,7 +678,9 @@ def sanitize(st):
     for h in base[:3] + topic[:7] + base[3:]:
         if h not in tags_all: tags_all.append(h)
     st["hashtags"] = tags_all[:14]
-    st["description"] = (desc + "\n\n" + " ".join(st["hashtags"])).strip()[:4800]
+    # 17-dic (AIR "17 hacks", 3-dic-2026 + vidIQ 16-dic): YouTube shows 3 hashtags and 3-5 is the useful range -> the
+    # description carries 5 (#shorts #inthistown #roblox + 2 of the topic); the full list stays for Instagram's caption.
+    st["description"] = (desc + "\n\n" + " ".join(st["hashtags"][:int(os.environ.get("CV_DESC_TAGS", "5"))])).strip()[:4800]
     hl = re.sub(r"[^A-Za-z0-9 '?!.,]", "", str(st.get("headline") or "")).strip().upper()
     if not (2 <= len(hl.split()) <= 7):
         hl = re.sub(r"[^A-Za-z0-9 ']", "", str(st.get("rule") or "")).strip().upper()

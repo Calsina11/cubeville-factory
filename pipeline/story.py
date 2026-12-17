@@ -545,6 +545,13 @@ def sanitize(st):
             val = re.sub(r"[^A-Z0-9.,+?\-∞ ]", "", str(b["value"]).upper()).strip()[:13]
             lab = re.sub(r"[^A-Z0-9 ]", "", str(b.get("label") or "LEVEL").upper()).strip()[:14] or "LEVEL"
             if val: line["badge"] = {"label": lab, "value": val}
+        # 17-dic (meme "In my hood, everybody… but not me", 14.9 M views since 5-dic: the joke lives in the calm pose on the
+        # turn). On the early "...except me" line the narrator strikes an unbothered shrug instead of standing idle/talking.
+        if len(lines) < 3 and shots and re.search(r"\b(?:except|but not|not) me\b", text, re.I) and os.environ.get("CV_EXCEPT_POSE", "1") != "0":
+            h0 = shots[-1]["hero"]
+            if h0["action"] in ("idle", "talk", "stare") and not h0.get("action2") and not shots[-1].get("interact") and not h0.get("prop"):
+                h0["action"] = "shrug"
+                if h0.get("expr") in ("happy", "neutral", "calm"): h0["expr"] = "smug"
         lines.append(line)
     if len(lines) < 8: raise ValueError("story too short")
     st["lines"] = lines
@@ -707,6 +714,9 @@ def main():
                     st["town_title"] = st["youtube_title"]; st["youtube_title"] = st["never_title"]
                 else: ts = "town"
                 st["title_style"] = ts
+                # 17-dic (hemeroteca Emplifi: on-screen text beyond the captions cost -6 % at 10 s in voiced videos): headline A/B.
+                # 'short' = the hook headline fades out after the first sentence; 'full' = it stays. Parity offset from tease/title.
+                if st.get("headline_mode") not in ("full", "short"): st["headline_mode"] = "short" if (k_ // 4) % 2 == 1 else "full"
                 if mix == "alternate":
                     st["layout"] = "split" if k_ % 2 == 0 else "full"
                     if st.get("force_layout") in ("split", "full"): st["layout"] = st["force_layout"]      # a hand-written world story built around a big set asks for the full frame

@@ -609,6 +609,46 @@ def sfx_ding(out_wav):
     _write(out_wav, np.stack([sig, sig], 1)); return out_wav
 
 
+def sfx_foley(kind, out_wav, seed=0):
+    """Short synthetic foley for the hero's verb (see engine.actions.sfx_beats): one sound per kind, cartoony but soft,
+    so it reads as the character making the noise, not as an edit effect. Royalty-free by construction."""
+    rnd = np.random.default_rng(seed + sum(map(ord, kind)))
+    def env(L, a, d): t = np.arange(L) / SR; return t, np.minimum(1, t / a) * np.exp(-t / d)
+    if kind in ("step", "stomp", "land"):        # footfall: low knock + a bit of grit; stomp/land heavier
+        L = int(0.22 * SR); t, e = env(L, 0.001, {"step": 0.03, "stomp": 0.06, "land": 0.05}[kind])
+        f0 = {"step": 140, "stomp": 70, "land": 90}[kind]
+        sig = np.sin(2 * np.pi * (f0 + 160 * np.exp(-t * 60)) * t) * e + rnd.standard_normal(L) * np.exp(-t * 180) * 0.25
+        sig *= 0.5 if kind == "step" else 0.6
+    elif kind == "thud":                         # whole body hits the floor: low body + a rattle tail
+        L = int(0.5 * SR); t, e = env(L, 0.002, 0.11)
+        sig = np.tanh(2.2 * (np.sin(2 * np.pi * (55 + 120 * np.exp(-t * 30)) * t) * e
+                             + rnd.standard_normal(L) * np.exp(-t * 60) * 0.3)) * 0.9
+    elif kind == "jump":                         # cartoon boing: rising pitch with a wobble
+        L = int(0.3 * SR); t, e = env(L, 0.004, 0.12)
+        f = 220 + 520 * (t / t[-1]) ** 0.7; ph = 2 * np.pi * np.cumsum(f * (1 + 0.06 * np.sin(2 * np.pi * 28 * t))) / SR
+        sig = np.sin(ph) * e * 0.5
+    elif kind == "crunch":                       # a bite: 3-4 quick bursts of band-limited noise
+        L = int(0.25 * SR); t = np.arange(L) / SR; sig = np.zeros(L); n = rnd.standard_normal(L)
+        n = n - np.concatenate([[0], n[:-1]])    # first difference = brighter, crispier noise
+        for k in range(4):
+            st = 0.012 + k * 0.045 + rnd.uniform(0, 0.01); sig += n * np.exp(-np.clip(t - st, 0, None) * 90) * (t >= st) * (0.6 - 0.1 * k)
+        sig *= 0.45
+    elif kind == "gulp":                         # a gulp: short falling 'bloop' with formant-ish second partial
+        L = int(0.22 * SR); t, e = env(L, 0.006, 0.06)
+        f = 420 * np.exp(-t * 6); ph = 2 * np.pi * np.cumsum(f) / SR
+        sig = (np.sin(ph) + 0.35 * np.sin(2.7 * ph)) * e * 0.55
+    elif kind == "slap":                         # high five: sharp crack + short skin body
+        L = int(0.2 * SR); t = np.arange(L) / SR
+        sig = rnd.standard_normal(L) * np.exp(-t * 140) * 0.55 + np.sin(2 * np.pi * 380 * t) * np.exp(-t * 60) * 0.3
+    elif kind == "tap":                          # handshake / hand-over: soft pat
+        L = int(0.14 * SR); t = np.arange(L) / SR
+        sig = (rnd.standard_normal(L) * 0.3 + np.sin(2 * np.pi * 260 * t)) * np.exp(-t * 70) * 0.45
+    else:                                        # swish (spin): short airy whoosh
+        L = int(0.32 * SR); t = np.arange(L) / SR
+        sig = rnd.standard_normal(L) * np.sin(2 * np.pi * (500 + 3000 * t / t[-1]) * t) * np.sin(np.pi * t / t[-1]) ** 2 * 0.3
+    _write(out_wav, np.stack([sig, sig], 1)); return out_wav
+
+
 def _write(path, stereo):
     data = (np.clip(stereo, -1, 1) * 32767).astype(np.int16)
     with wave.open(path, "wb") as w:

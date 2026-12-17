@@ -1,0 +1,81 @@
+name: reassemble
+# Owner's order: re-edit a finished video from the artifacts of its produce run (e.g. new background music) and, if asked,
+# replace its scheduled post. The code of the original run is used (ref), only assets/music comes from main.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "produce run that rendered the video", required: true}
+      story: {description: "story number in that run", default: "1"}
+      ref: {description: "commit of that run (code used to assemble)", required: true}
+      slot: {description: "optional: replace the scheduled post, YYYY-MM-DDTHH:MM in post_timezone", default: ""}
+      resend: {description: "suffix for a new upload id", default: "9"}
+permissions:
+  contents: write
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  reassemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.ref }}"}
+      - name: Music + queue item from main
+        run: |
+          git fetch -q --depth 1 origin main
+          git checkout FETCH_HEAD -- assets/music state/queue/${{ inputs.run_id }}-${{ inputs.story }}.json
+          ls -la assets/music
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: out, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: renders-${{ inputs.story }}-*
+          path: out/work${{ inputs.story }}/renders
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Assemble
+        run: |
+          set -o pipefail
+          python pipeline/run_story.py assemble out/work${{ inputs.story }} out/cubeville_${{ inputs.story }}.mp4 2>&1 | tee -a /tmp/job.log
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/cubeville_${{ inputs.story }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.story }}
+          path: out/cubeville_${{ inputs.story }}.mp4
+          retention-days: 14
+      - name: Replace the scheduled post
+        if: inputs.slot != ''
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          SLOT: ${{ inputs.slot }}
+          ITEM: state/queue/${{ inputs.run_id }}-${{ inputs.story }}.json
+          VIDEO: out/cubeville_${{ inputs.story }}.mp4
+          RESEND: ${{ inputs.resend }}
+        run: |
+          python - <<'PY' 2>&1 | tee -a /tmp/job.log
+          import os, sys, json, datetime, requests
+          sys.path.insert(0, "pipeline")
+          import approve
+          item = json.load(open(os.environ["ITEM"]))
+          when = datetime.datetime.fromisoformat(os.environ["SLOT"]).replace(tzinfo=approve.TZ)
+          if when < datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=8):
+              raise SystemExit("[swap] too late: the old post stays as it is")
+          old = (item.get("upload_response") or {}).get("job_id")
+          item["resend"] = os.environ["RESEND"]
+          res = approve.upload(item, os.environ["VIDEO"], when, only=item.get("only"))
+          print("[swap] new", json.dumps(res)[:500], flush=True)
+          if old and res.get("success") is not False:
+              d = requests.delete("https://api.upload-post.com/api/uploadposts/schedule/" + str(old),
+                                  headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}, timeout=60)
+              print("[swap] cancel old", old, d.status_code, d.text[:200], flush=True)
+          PY
+      - name: Copy for review (ci-results/<run_id>/review-N/)
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p out/review
+          ffmpeg -v error -y -i out/cubeville_${{ inputs.story }}.mp4 -vf scale=720:-2 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 96k out/review/video_${{ inputs.story }}.mp4
+          .github/scripts/report.sh review-${{ inputs.story }} out/review/video_${{ inputs.story }}.mp4 /tmp/job.log

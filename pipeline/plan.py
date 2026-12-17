@@ -132,7 +132,13 @@ def plan_shots(story, timeline, seed=0):
     for j in whips:
         if len(used) >= max(1, min(3, len(shots) // 9)): break
         if any(abs(j - u) < 4 for u in used): continue
-        d = rnd.choice((-1, 1)); shots[j - 1]["whip_out"] = d; shots[j]["whip_in"] = d; used.append(j)
+        d = rnd.choice((-1, 1))
+        # 17-dic: 1 of every 3 whips is a vertical whip-tilt (more variety; up when the next shot opens wide/high, down
+        # otherwise). Never with a top-down camera (no 'up' to tilt to). CV_WHIP_TILT=0 off, =1 every whip (ci-test).
+        wt = _os.environ.get("CV_WHIP_TILT", "")
+        if wt != "0" and "top" not in (shots[j - 1].get("camera"), shots[j].get("camera")) and (wt == "1" or rnd.random() < 0.34):
+            d = 2 if shots[j].get("camera") in ("wide", "high") else rnd.choice((2, -2))
+        shots[j - 1]["whip_out"] = d; shots[j]["whip_in"] = d; used.append(j)
     # zoom-through transitions (14-dic): 1-2 other line changes get a punch-in zoom with radial blur through the cut
     # (assemble.py, render cost 0). Never next to a whip, the hook, a silence or the final punchline.
     zooms = [j for j in range(3, len(shots) - 2) if shots[j]["_line"] != shots[j - 1]["_line"]

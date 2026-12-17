@@ -657,6 +657,11 @@ def build_shot(spec):
     track = AC.animate(hero, act, 1, frames, fps, seed=seed, vary=0.0, t0=t0, action2=act2, look=hero_look, look_w=hero_look_w, speech=speech,
                        base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight, mirror=bool(inter_c and inter_c["hmirror"]),
                        t_off=float(spec.get("act_t", 0.0)) if act in AC.ONE_SHOT else 0.0, **kw)
+    if not A.get("hide_hero"):      # foley on the verb: the edit drops a hit on the exact frame of the landing / bite / slap / step
+        sw_ = dur * 0.5 if act2 else dur
+        bts = AC.sfx_beats(act, dur, t0, float(spec.get("act_t", 0.0)), kw, hi=min(dur, sw_ + 0.14))
+        if act2: bts += AC.sfx_beats(act2, dur, t0, 0.0, kw, lo=sw_, shift=sw_)
+        info["sfx"] = bts
     key_faces(hero, AC.face_track(hs.get("expr", "happy"), 1, frames, fps, seed=seed, expr2=hs.get("expr2"), speech=speech,
                                   talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk"),
                                   glance=0.0 if act in ("sleep", "cry") else (0.45 if hs.get("expr", "happy") in ("smug", "neutral", "angry", "shock", "scared") else 0.2)), 1, frames)
@@ -847,6 +852,10 @@ def main():
         json.dump(dict(id=spec.get("id"), info=ctx["info"], found=found), open(os.path.join(out, "audit.json"), "w"))
         if "--still" not in sys.argv and "--strip" not in sys.argv: return
     if only: sc.frame_start, sc.frame_end = only
+    try:      # foley beats of the hero's action (shot seconds) for assemble.action_sounds
+        json.dump(ctx["info"].get("sfx", []), open(os.path.join(out, "sfx.json"), "w"))
+    except Exception as e:
+        print("[director] sfx.json skipped:", e)
     try:      # readable set signs on screen (frames 1 and middle; x right, y up, 0..1): the badge in captions.py steps aside
         os.makedirs(out, exist_ok=True)
         fm = max(1, int(spec["frames"]) // 2); sr = _sign_rects(ctx["cam"], [1, fm], sc)

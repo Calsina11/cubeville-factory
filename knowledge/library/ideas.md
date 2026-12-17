@@ -103,3 +103,36 @@ Nombres vetados (ya usados por otros canales): ver `reference_world_story.md`.
 - **Patrón de**: ficha 1 (una amenaza física que se ve venir desde el plano 1: la arena) + ficha 2 (un contador visible que el final reinterpreta).
 
 **Orden recomendado**: 8 (set `seesaw`: un tablón inclinado con dos grupos de casas, una roca y un banco de nubes; reutiliza las cartas de niebla de `bridge`) → 9 (reutiliza el sistema de rodillos que giran de `hill`) → 10.
+
+## 2026-12-17 (pasada 11:44) · patrones de los estudios E1-E4 de `outliers.md` + fichas 1 y 10
+
+### ⭐ 11. LA GARRA DEL MEDIODÍA — LA MEJOR de esta pasada · guion escrito: `state/scripts/claw_noon.json` · falta el set `claw` (pedido en `quality_backlog.md`)
+- **Estructura**: el pueblo vive DENTRO de una máquina de gancho gigante: una caja de cristal con casas, un montón de cojines en el centro (el Pile), un raíl en el techo con una garra de metal de tres dedos, y en una esquina la rampa de salida (el Chute) con el cartel "WINNERS". Fuera del cristal, el panel de la máquina: palanca, botón rojo y un reloj.
+- **Regla con cifras**: cada día a las 12 baja la garra y coge a UNO. Si te lleva hasta el Chute (60 segundos de viaje), sales. Siempre suelta a los 3 segundos. 40 años, 4 ganadores. La garra "no puede coger una cabeza, es demasiado redonda", así que todos llevan un sombrero con asa: 50 monedas, de Mr. Grip. Se cobra 1 moneda al día. Cada caída rompe el asa: otros 50.
+- **Qué gana y pierde cada uno**: el pueblo pierde 50 días de sueldo por intento; Mr. Grip vende asas; los 4 ganadores eran sus primos.
+- **Secreto**: la garra nunca suelta: las asas vienen CORTADAS por la mitad de fábrica (las de los primos eran de acero). Y nadie maneja la garra: fuera hay un temporizador.
+- **Personajes**: el narrador (0 sombreros; su abuela le teje una bufanda cada invierno: tiene nueve) y Lu (lleva 11 sombreros comprados; "A scarf is not a handle"). Mr. Grip. Gran.
+- **Giros**: (1) Lu, sombrero nº 12: "One. Two. Three. Snap." y todos aplauden "So close!"; (2) de noche, el asa está cortada, y las cientos del montón, igual; (3) el pueblo se ríe: "Mr. Grip made these himself" — "Exactly"; los cuatro ganadores eran primos; (4) nueve inviernos de bufandas atadas en un lazo gordo, los dos dentro: "Four."; (5) fuera: palanca, botón, reloj; nadie jugaba.
+- **Última frase**: "Then Gran sold him a scarf." / "Fifty coins." (el precio del principio, ahora al revés; Mr. Grip se cae 99 veces con sus propias asas).
+- **Comentario que pide**: "Handle hat or Gran's scarf: what would YOU wear at noon?"
+- **Patrón de**: ficha 10 y fichas 1-2 (algo que todo niño ha vivido con el cuerpo: la máquina de gancho SIEMPRE suelta) + E2 (un objeto de desecho contable desmonta la versión oficial: las asas rotas) + E4 (la herramienta del final es una prenda que lleva puesta desde el principio) + E3 (la victoria sale de leer la regla al pie de la letra: la garra necesita algo que agarrar, no un sombrero). No se copia ninguna historia: ninguna de las leídas tiene máquina, garra ni asas.
+
+### 12. LA MONTAÑA DE ESCALERAS Y TOBOGANES
+- **Estructura**: una ladera con 100 casillas numeradas en zigzag (cada casilla, una terraza con su casa), 3 escaleras de madera y 8 toboganes; en la casilla 100, la casa del alcalde y una torre desde la que se tira cada mañana un dado gigante que rueda ladera abajo.
+- **Regla con cifras**: cada mañana todo el pueblo avanza lo que diga el dado. Caes en tobogán: bajas. Caes en escalera: subes. Hay que llegar a la 100 EXACTA para ser alcalde; el alcalde lleva 31 años. Usar una escalera sin caer en ella cuesta 200 monedas.
+- **Secreto**: los ocho toboganes acaban en la misma casilla, la 13, donde está la tienda del alcalde. Y el dado no tiene cuatro: tiene dos unos. Desde la 96 (donde todos acaban atascados) no se puede sacar un 4.
+- **Personajes**: Nell (narradora, 9 años en la casilla 13: conoce cada tobogán) y Pico, que lleva apuntadas en una libreta las 300 últimas tiradas.
+- **Giros**: (1) la libreta: 300 tiradas, ningún cuatro; (2) tres intentos de llegar (tobogán de la 98, el de la 62, pagar una escalera con todos sus ahorros y caer al día siguiente); (3) suben de noche y miran el dado: dos unos; (4) no lo cambian: Nell, que es la que más toboganes ha bajado, sube por un TOBOGÁN al revés hasta la 99 y espera un uno. Hay dos.
+- **Última frase**: "The mayor rolled a one this morning. He lives on thirteen now."
+- **Patrón de**: E3 (el resquicio de la regla leída al pie de la letra) + E1 (ir en la dirección contraria a todo el pueblo) + ficha 7 (un juego que el espectador ya conoce). Oportuna para Año Nuevo ("this year I'm getting to 100").
+
+### 13. LA BAÑERA
+- **Estructura**: el pueblo está en el fondo de una bañera gigante de porcelana: casas sobre pilotes, un grifo de latón enorme en la pared que gotea, marcas de nivel pintadas en la pared, y en el centro de la plaza un tapón de goma negro del tamaño de una casa con una cadena que sube hasta el borde.
+- **Regla con cifras**: el grifo suelta una gota por minuto; el agua sube un palmo al año. Cada familia paga 2 monedas a la semana al Guardián del Tapón por "achicar". Cada 5 años todos suben la casa un pilote: 300 monedas. "Nunca toques la cadena: el tapón es lo único que nos sostiene."
+- **Secreto**: debajo del tapón no hay vacío: hay un desagüe que da a un valle seco. El Guardián no achica nada: vende los pilotes. Y el grifo se cierra desde arriba con una vuelta.
+- **Personajes**: Otis (narrador, el más bajo de su clase: el agua ya le llega a la barbilla) y Mara, que colecciona lo que baja flotando del grifo: hojas secas… de árboles que en la bañera no existen.
+- **Giros**: (1) las hojas de Mara: arriba hay un sitio con árboles; (2) tres intentos de mover el tapón (empujar, cuerda, todo el curso tirando: la cadena sube hasta el borde, hay que tirar desde arriba); (3) Otis trepa la cadena: desde el borde ve el valle y el grifo con su llave; (4) cierra el grifo UNA vuelta y tira de la cadena: el remolino se lleva los pilotes del Guardián.
+- **Última frase**: "The tub has been dry for a year. We kept the plug. It's a very good slide."
+- **Patrón de**: ficha 1 (amenaza física que se ve subir desde el plano 1: el agua) + E2 (un desecho que no debería existir, las hojas, prueba que fuera hay otra cosa) + ficha 10 (experiencia de cuerpo que todo niño conoce: el tapón de la bañera).
+
+**Orden recomendado**: 11 (set `claw`: una caja de cristal con casas ya existentes dentro, un montón, un raíl y una garra; el personaje colgado reutiliza `climb` de `tower`) → 12 (reutiliza la ladera de `hill`; con fecha: Año Nuevo) → 13.

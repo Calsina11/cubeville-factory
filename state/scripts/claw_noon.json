@@ -1,0 +1,2263 @@
+{
+ "exact": true,
+ "force_layout": "full",
+ "structure": "mystery",
+ "needs_set": "claw",
+ "rule": "the town lives inside a giant glass box; every day at noon a claw grabs one person and always drops them after three seconds; everybody buys fifty-coin handle hats from Mr. Grip",
+ "names": [
+  "Lu",
+  "Mr. Grip",
+  "Gran"
+ ],
+ "headline": "THE CLAW ALWAYS LETS GO",
+ "youtube_title": "In This Town, a Giant Claw Grabs One of Us Every Day… 🕹️ #roblox",
+ "description": "Every day at noon a giant claw comes down and grabs one of us. Reach the chute and you win. It always lets go after three seconds. Forty years, four winners. Then I picked up a broken handle.",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#clawmachine",
+  "#plottwist",
+  "#mystery",
+  "#storytime"
+ ],
+ "first_comment": "Handle hat or Gran's scarf: what would YOU wear at noon? 👇",
+ "share_line": "Send this to the friend who never wins the claw machine 🕹️",
+ "tags": [
+  "roblox",
+  "roblox story",
+  "claw machine",
+  "plot twist",
+  "mystery",
+  "in this town",
+  "animated story"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "narrator_look": {
+  "skin": "#A86B45",
+  "shirt": "#E0457B",
+  "pants": "#2E4057",
+  "hat": "#E0457B",
+  "hat_style": "hair",
+  "hair": "#151515",
+  "hair_style": "curly",
+  "pattern": [
+   "knit",
+   "#E0457B",
+   "#F6E7C8"
+  ],
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "scarf": "#F2B544",
+   "look": {
+    "skin": "#A86B45",
+    "shirt": "#E0457B",
+    "pants": "#2E4057",
+    "hat": "#E0457B",
+    "hat_style": "hair",
+    "hair": "#151515",
+    "hair_style": "curly",
+    "pattern": [
+     "knit",
+     "#E0457B",
+     "#F6E7C8"
+    ]
+   }
+  },
+  "lu": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#3BA7C9",
+    "pants": "#5B4636",
+    "hat": "#D9D9D9",
+    "hat_style": "handle",
+    "hair": "#B5562B",
+    "hair_style": "ponytail"
+   }
+  },
+  "grip": {
+   "kind": "person",
+   "body": "fat",
+   "look": {
+    "skin": "#E8B48A",
+    "shirt": "#5B2A86",
+    "pants": "#1F1F2B",
+    "hat": "#5B2A86",
+    "hat_style": "tophat",
+    "hair": "#2B2B2B"
+   }
+  },
+  "gran": {
+   "kind": "elder",
+   "look": {
+    "skin": "#A86B45",
+    "shirt": "#F2B544",
+    "pants": "#6B4A32",
+    "hair": "#E6E6E6",
+    "hat_style": "hair",
+    "hair_style": "bun",
+    "pattern": [
+     "knit",
+     "#F2B544",
+     "#D7263D"
+    ]
+   }
+  },
+  "towny": {
+   "kind": "person",
+   "look": {
+    "skin": "#F3D2B3",
+    "shirt": "#4CAF6D",
+    "pants": "#3D3F5C",
+    "hat": "#D9D9D9",
+    "hat_style": "handle",
+    "hair": "#5A3A1E"
+   }
+  },
+  "bare": {
+   "kind": "person",
+   "look": {
+    "skin": "#8D5A3B",
+    "shirt": "#F08A24",
+    "pants": "#2B2B36",
+    "hat_style": "none",
+    "hair": "#1E1410"
+   }
+  },
+  "cousin": {
+   "kind": "person",
+   "body": "fat",
+   "look": {
+    "skin": "#E8B48A",
+    "shirt": "#8E6BB8",
+    "pants": "#1F1F2B",
+    "hat": "#9AA3AD",
+    "hat_style": "handle",
+    "hair": "#2B2B2B"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, a giant claw comes down from the sky every day at noon.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "CLAW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "claw": "down"
+    },
+    {
+     "set": "claw",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "claw": "down"
+    }
+   ]
+  },
+  {
+   "text": "It grabs one of us.",
+   "delivery": "flat",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "claw": "down",
+     "grab": "hero"
+    }
+   ]
+  },
+  {
+   "text": "If it carries you to the chute, you win. You get out.",
+   "delivery": "explaining, hopeful",
+   "emph": [
+    "CHUTE",
+    "OUT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "air",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [],
+     "grab": "hero"
+    },
+    {
+     "set": "claw",
+     "spot": "chute",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "point",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But the claw always lets go.",
+   "delivery": "colder",
+   "emph": [
+    "ALWAYS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "air",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "fall",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [],
+     "claw": "open",
+     "snapped": true
+    }
+   ]
+  },
+  {
+   "text": "One. Two. Three. Drop.",
+   "delivery": "counting, then flat",
+   "emph": [
+    "DROP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SECONDS",
+    "value": "3"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "claw": "down",
+     "grab": "hero"
+    },
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "handle"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "claw": "up",
+     "snapped": true
+    }
+   ]
+  },
+  {
+   "text": "Forty years. Four winners.",
+   "delivery": "dry",
+   "emph": [
+    "FOUR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WINNERS",
+    "value": "4"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "chute",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "handle"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody knows who sends the claw.",
+   "delivery": "low, curious",
+   "emph": [
+    "WHO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "question"
+     ],
+     "claw": "up"
+    }
+   ]
+  },
+  {
+   "text": "You see, the claw can't grab a head. Too round.",
+   "delivery": "amused",
+   "emph": [
+    "TOO ROUND"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "bare",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "claw": "down",
+     "bare": true
+    }
+   ]
+  },
+  {
+   "text": "So everybody wears a handle hat. Fifty coins, from Mr. Grip.",
+   "delivery": "listing, a little bitter",
+   "emph": [
+    "HANDLE HAT",
+    "FIFTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "HANDLE HAT",
+    "value": "50"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "stall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "grip",
+      "action": "talk",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "crowd",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "We earn one coin a day.",
+   "delivery": "tired, matter-of-fact",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "A DAY",
+    "value": "1"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "shrug",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "When the claw drops you, your handle snaps. So you buy another.",
+   "delivery": "quick, like a rule",
+   "emph": [
+    "SNAPS",
+    "ANOTHER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [],
+     "claw": "up",
+     "snapped": true
+    },
+    {
+     "set": "claw",
+     "spot": "stall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "towny",
+      "action": "talk",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "grip",
+       "action": "laugh",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": "give",
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": [],
+     "snapped": true
+    }
+   ]
+  },
+  {
+   "text": "My friend Lu has bought eleven.",
+   "delivery": "dry",
+   "emph": [
+    "ELEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "HATS",
+    "value": "11"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "shrug",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I have zero. I have a scarf. My gran knits me one every winter.",
+   "delivery": "honest, a bit embarrassed",
+   "emph": [
+    "ZERO",
+    "SCARF"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "bare": true
+    },
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gran",
+      "action": "talk",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "scarf",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Lu says, \"A scarf is not a handle.\"",
+   "delivery": "quoting, teasing",
+   "emph": [
+    "NOT A HANDLE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "point",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then came Lu's turn. Top of the pile. Hat number twelve.",
+   "delivery": "building",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "HAT",
+    "value": "12"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "claw": "down"
+    }
+   ]
+  },
+  {
+   "text": "One. Two. Three. Snap.",
+   "delivery": "counting, then sharp",
+   "emph": [
+    "SNAP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SECONDS",
+    "value": "3"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "claw": "down",
+     "grab": "hero"
+    },
+    {
+     "set": "claw",
+     "spot": "air",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "claw": "open",
+     "snapped": true
+    }
+   ]
+  },
+  {
+   "text": "She landed on her face. Everybody clapped. \"So close!\"",
+   "delivery": "deadpan, amused",
+   "emph": [
+    "SO CLOSE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "fall",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "snapped": true
+    },
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "crowd",
+     "move": "right",
+     "fx": [],
+     "snapped": true
+    }
+   ]
+  },
+  {
+   "text": "That night I picked up her handle.",
+   "delivery": "quiet",
+   "emph": [
+    "HANDLE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "handle",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It was cut. Halfway through. Before it ever broke.",
+   "delivery": "slow, the big detail",
+   "emph": [
+    "CUT",
+    "BEFORE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "handle",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ],
+     "insert": "cut_handle"
+    }
+   ]
+  },
+  {
+   "text": "I checked the pile. Hundreds of handles. Every one, cut the same.",
+   "delivery": "faster, alarmed",
+   "emph": [
+    "EVERY ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "handle",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    },
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": "handle",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The claw never lets go. The handles do.",
+   "delivery": "slow, cold reveal",
+   "emph": [
+    "HANDLES"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "claw": "up"
+    }
+   ]
+  },
+  {
+   "text": "I told the town. They laughed. \"Mr. Grip made these himself.\"",
+   "delivery": "annoyed, quoting them",
+   "emph": [
+    "LAUGHED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": "handle",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"Exactly,\" I said.",
+   "delivery": "flat",
+   "emph": [
+    "EXACTLY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "handle",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I asked about the four winners. All four were his cousins.",
+   "delivery": "dry, counting",
+   "emph": [
+    "COUSINS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "COUSINS",
+    "value": "4"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    },
+    {
+     "set": "claw",
+     "spot": "chute",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "grip",
+      "action": "wave",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "cousin",
+       "action": "wave",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "smug",
+      "hats": "steel"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Their handles were steel.",
+   "delivery": "low",
+   "emph": [
+    "STEEL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "chute",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "cousin",
+      "action": "stare",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Lu stopped laughing.",
+   "delivery": "short",
+   "emph": [
+    "STOPPED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "We had no steel. We had nine winters of scarves.",
+   "delivery": "warming up",
+   "emph": [
+    "NINE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SCARVES",
+    "value": "9"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "scarf",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "gran",
+       "action": "nod",
+       "expr": "happy",
+       "prop": "scarf"
+      },
+      {
+       "who": "lu",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "We tied them into one fat loop. Stood on the pile. Both of us inside.",
+   "delivery": "quick, planning",
+   "emph": [
+    "ONE FAT LOOP",
+    "BOTH"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "huss",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "scarf",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "nod",
+       "expr": "grin",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    },
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "stare",
+       "expr": "scared",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "claw": "down",
+     "loop": true
+    }
+   ]
+  },
+  {
+   "text": "Noon. One. Two. Three.",
+   "delivery": "tense, counting",
+   "emph": [
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SECONDS",
+    "value": "3"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "scared",
+       "expr": "scared",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "claw": "down",
+     "grab": "both",
+     "loop": true
+    }
+   ]
+  },
+  {
+   "text": "Four.",
+   "delivery": "one breath, amazed",
+   "emph": [
+    "FOUR"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": {
+    "label": "SECONDS",
+    "value": "4"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "air",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "shock",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "grab": "both",
+     "loop": true
+    }
+   ]
+  },
+  {
+   "text": "Sixty seconds later, it dropped us in the chute.",
+   "delivery": "relieved, laughing",
+   "emph": [
+    "SIXTY",
+    "CHUTE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SECONDS",
+    "value": "60"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "air",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "cheer",
+       "expr": "laugh",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [],
+     "grab": "both",
+     "loop": true
+    },
+    {
+     "set": "claw",
+     "spot": "chute",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "cheer",
+       "expr": "laugh",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "loop": true
+    }
+   ]
+  },
+  {
+   "text": "Outside there was a joystick. A red button. And a clock.",
+   "delivery": "slow, puzzled",
+   "emph": [
+    "JOYSTICK",
+    "CLOCK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "out",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "lu",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody was playing. It was on a timer.",
+   "delivery": "low, the answer",
+   "emph": [
+    "NOBODY",
+    "TIMER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "out",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "question"
+     ],
+     "insert": "timer"
+    }
+   ]
+  },
+  {
+   "text": "So now we play.",
+   "delivery": "decided, a grin",
+   "emph": [
+    "WE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "out",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "lu",
+      "action": "cheer",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "point",
+       "expr": "grin",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "stick": true
+    }
+   ]
+  },
+  {
+   "text": "One grab a day. Gran knits the loops. Nobody drops.",
+   "delivery": "warm, proud",
+   "emph": [
+    "NOBODY DROPS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "square",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gran",
+      "action": "talk",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "scarf",
+      "prop_count": 4,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "claw",
+     "spot": "air",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "bare",
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [],
+     "grab": "hero",
+     "loop": true,
+     "bare": true
+    }
+   ]
+  },
+  {
+   "text": "Mr. Grip went last. He wore his own handles.",
+   "delivery": "amused",
+   "emph": [
+    "HIS OWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "pile",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "grip",
+      "action": "stare",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "grin",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "claw": "down",
+     "handles": 3
+    }
+   ]
+  },
+  {
+   "text": "He dropped ninety-nine times.",
+   "delivery": "deadpan, delighted",
+   "emph": [
+    "NINETY-NINE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "DROPS",
+    "value": "99"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "air",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "grip",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [],
+     "claw": "open",
+     "snapped": true
+    }
+   ]
+  },
+  {
+   "text": "Then Gran sold him a scarf.",
+   "delivery": "sweet",
+   "emph": [
+    "GRAN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "stall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gran",
+      "action": "talk",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "scarf",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "grip",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": "give",
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "stall": "gran"
+    }
+   ]
+  },
+  {
+   "text": "Fifty coins.",
+   "delivery": "flat, final",
+   "emph": [
+    "FIFTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SCARF",
+    "value": "50"
+   },
+   "shots": [
+    {
+     "set": "claw",
+     "spot": "stall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gran",
+      "action": "stare",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "handle"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "stall": "gran"
+    }
+   ]
+  }
+ ]
+}

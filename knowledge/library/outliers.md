@@ -118,6 +118,7 @@ Se estudia y se copia la **estructura**, nunca la obra (ni frases, ni personajes
 ## Pendiente (necesita a Bernat)
 - Las cuatro fichas están sin gancho, sin beats y sin lore porque no se pudo VER ningún vídeo. Con el navegador del ordenador de Bernat abierto durante una pasada (tarea con "Require this computer") se ven en silencio con subtítulos y se completan estas mismas fichas (no hacer fichas nuevas de estos vídeos: completar estas).
 - (17-dic) De Blocko falta la lista completa de vídeos y VER "Slowpoke" e "Inside Voice" (fichas 9-10): con el navegador de Bernat se completan esas dos fichas, no se hacen nuevas.
+- (17-dic, 11:44) **Cuarta pasada seguida sin poder ver un solo vídeo.** Lo que desbloquea todo: que la tarea del guionista corra con el navegador del ordenador de Bernat ("Require this computer") o que Bernat pegue aquí 3-5 enlaces de Reels/Shorts que le parezcan outliers, con las vistas que ve él.
 - Canales del nicho a los que aún no se ha podido llegar por falta de URL de estadísticas: KELNI, Akira's Diary, "In This Town" (el de 974K), inmytown, @neyroblox23, @kipstoriess, @talesbyyoshi. Si Bernat pega sus enlaces de canal en `state/requests.json` o en este archivo, la siguiente pasada los mide.
 
 ### 2026-12-16 (12:40 UTC) · Fórmula "…Then We Switch": 16-23× la mediana del canal
@@ -163,3 +164,54 @@ Se estudia y se copia la **estructura**, nunca la obra (ni frases, ni personajes
 
 ### Lo que añade esta pasada a la lista de tendencias
 8. **Héroe-número**: en Blocko y Bloxtory el protagonista es una persona con un rasgo medible encima (velocidad, "0 suscriptores") y el canal repite personaje. Con TeamDeam (inicial del nombre) y nuestros propios datos (los dos mejores Reels y el mejor Short son los de un número por persona) ya son cuatro fuentes en la misma dirección. Sigue siendo indicio: de Blocko no hay lista completa ni se ha visto un vídeo.
+
+---
+
+## Pasada 17-dic (11:44 Madrid) · NINGÚN outlier nuevo con cifras; por primera vez, CONTENIDO leído (resúmenes con minutaje de 4 recopilaciones)
+
+**Resultado honesto de la caza**: en esta pasada no ha salido ningún vídeo del nicho que cumpla "×5 la mediana de su propio canal" con los vídeos de la mediana a la vista. No se añade ninguna ficha de outlier (no se inventa ninguna). Lo que sí hay, y no había en ninguna pasada anterior, es **lectura de historias enteras**: videohighlight.com publica resúmenes con minutaje de recopilaciones "In This Town / In This World". Son resúmenes hechos por IA (la propia web avisa de errores), sin canal, fecha ni vistas, así que **no sirven para decir cuál funcionó mejor**: sirven para ver cómo están construidas. Se apuntan como "estudios de estructura", no como outliers.
+
+**Fuentes** (consultadas 17-dic-2026): https://videohighlight.com/v/SH5icP5HeFE · https://videohighlight.com/v/eSgAF00pUfk · https://videohighlight.com/v/CB2aoMPP2dU · https://videohighlight.com/v/kL6g4iGoXKs · https://virlo.ai/agents/roblox-storytelling-cg2spb ("Updated 3 December 2026").
+
+### Recuento: de ~50 historias resumidas, las que tienen ESTRUCTURA FÍSICA
+Unas 14 de ~50 tienen una estructura física que ordena el pueblo (edificio, tren, ciudad de cristal, luna, puerta, montaña, taller); el resto son una regla sobre el cuerpo o una criatura (mentir encoge, abrazar cambia la edad, la radio de las 3:33). Las recopilaciones mezclan todo, así que este recuento no dice qué tipo rinde más; para eso siguen valiendo las fichas 1-10.
+
+### Estudio E1 · "El edificio donde está prohibido subir" (eSgAF00pUfk, 04:43-07:04, ~2:20)
+- **Estructura física**: un edificio enorme con escaleras vigiladas y un mundo subterráneo debajo. **Regla**: subir está prohibido; hay guardias. **Cifra**: los guardias cambian de turno a medianoche.
+- **Personajes**: el narrador (quiere recuperar a su padre) y el padre (subió a por medicinas y lo cogieron al bajar).
+- **Beats (minutaje del resumen)**: 04:57 capturan al padre · 05:15 el narrador vigila el cambio de turno · 05:33 en vez de subir, BAJA: los capturados son obligados a hacer de guardias · 06:28 lo descubren en una sala de máscaras y pantallas · 06:47 canta la canción de los suyos en mitad del caos y saca a todos.
+- **Pregunta**: ¿qué les pasa a los que suben? Se cierra en 05:33 (≈35 % de la historia) y la sustituye "¿cómo los saca?".
+- **Detalles plantados que vuelven**: el turno de medianoche, las máscaras, la canción.
+- **Estructura que se puede copiar**: el héroe va en la dirección contraria a la que mira todo el pueblo, y los que hacen cumplir la regla son sus víctimas.
+
+### Estudio E2 · "La ciudad de cristal bajo tierra" (eSgAF00pUfk, 41:54-44:29, ~2:35)
+- **Estructura física**: una ciudad de cristal enterrada; arriba "todo se quemó". **Regla**: nadie sube; patrullan los guardianes (Warden Lloyd).
+- **Beats**: 42:12 normas y patrullas · 42:32 caen LATAS DE REFRESCO desde arriba: lo de la profundidad y el fuego no cuadra · 43:09 el narrador guía a la gente hacia arriba · 44:09 llegan al sol: fuera nunca se destruyó nada.
+- **Detalle plantado**: las latas. Es la prueba física, pequeña y tonta, de que la historia oficial es mentira.
+- **Estructura que se puede copiar**: un objeto de desecho que no debería existir desmonta el lore del sistema. (En el guion de hoy: los mangos rotos del montón, todos cortados igual.)
+
+### Estudio E3 · "Los pasos contados" (eSgAF00pUfk, 02:22-04:43, ~2:20)
+- Sin estructura física, pero es la regla con cifra mejor usada del lote: cada persona tiene un contador de pasos; a cero, las piernas se vuelven piedra. **Cifra**: le quedan 300 pasos el día que cumple diez años; vive en una carretilla.
+- **Beats**: 02:58 la carretilla · 03:17 el carrito de su hermana rueda hacia el río; corre más de la cuenta · 04:12 descubre que solo cuentan los pies y la salva haciendo el pino · 04:27 el pueblo entero empieza a andar con las manos.
+- **Estructura que se puede copiar**: la victoria sale de leer la regla al pie de la letra (un resquicio), no de romperla; y el pueblo adopta la solución en el último plano.
+
+### Estudio E4 · "Los gigantes y la montaña" (eSgAF00pUfk, 53:54-56:04, ~2:10)
+- **Estructura física**: una montaña (Old Bald Mountain). **Regla con cifra**: los niños crecen más altos que las casas hasta los 18; esa noche encogen para siempre; la víspera suben a su padre a hombros a ver amanecer.
+- **Beats**: 54:10 el rito · 54:47 ventisca, el padre cae a una grieta · 55:06 se acaba el tiempo antes de encoger · 55:25 ya pequeño, cabe donde un gigante no · 55:44 lo saca con la bufanda como cuerda.
+- **Estructura que se puede copiar**: lo que la regla te QUITA es justo lo que resuelve el final; y la herramienta es una prenda que llevaba puesta desde el principio.
+
+### Lo que NO se ha visto de estos cuatro
+Gancho de los 2 primeros segundos (imagen y sonido), frases literales, planos, duración exacta y, sobre todo, vistas: nada de eso sale en los resúmenes. Análisis menos fiable que una ficha con vídeo.
+
+### Canales mirados en esta pasada y descartados (para no repetir)
+- **Xanxiety Roblox** (@xanxietyroblox, 572K, vidIQ "Dec 17, 2026"): clips de Brookhaven en español, mediana 248,1K, máximo reciente 1,2 M (×4,9). No es del nicho y no llega a ×5.
+- **Todd Roblox** (@toddroblox, 2,91 M; vidIQ, copia 5-dic): dramas de Brookhaven/Adopt Me; 48 subidas (oct-2024 a jul-2025), mediana 27.164, máximo 134.973 (×4,97). Parado desde jul-2025. Sin outlier.
+- **Bloxtory** (@blox_tory): sigue sin lista completa (la pestaña `/videos/` no se abre). vidIQ da sus propias puntuaciones a los cuatro de "Noob" (×13 a ×60), no recalculables aquí.
+- No son del nicho: Nexus (@nexus_roblox, PLS DONATE), ISHOWROBLOX (@aicontroled), "story" (@story.foryou-k9x), Roman and Sharon Shorts, Yt.NezRoblox (datos de 2025), Short Stories (2024), Noob Roblox Story (página sin datos).
+- **No se abren hoy**: @tom2026-s9w, @zuby666, @TheTownSays/videos y socialcounts de `Q8-R0jjr8X4` (permiso sin responder o error).
+- **Virlo** (3-dic) lista vídeos disparados del nicho en Instagram y TikTok (@doom_scroll707 8,1 M, @vette_tv 4,5 M, @unemployedsteve 3,6 M, @bellhollow.stories 1,5 M, @TheTownSays 388,4K…), pero sin título ni mediana del creador, e Instagram/TikTok no se leen desde la nube. Sirven como lista de canales que Bernat puede abrir desde su navegador.
+
+### Lo que añade esta pasada a la lista de tendencias (con la salvedad de que no hay vistas)
+9. En las historias con estructura física que se han podido leer, el secreto casi nunca es "magia": es **quién maneja la estructura y qué gana** (los guardias son los capturados; fuera nunca ardió nada). Coincide con lo que pide Bernat.
+10. La prueba del engaño es **un objeto pequeño y contable** que el espectador ya ha visto antes del giro (latas, aceite negro del farolero, la canción).
+11. Duración de cada historia dentro de las recopilaciones: ~2:10-2:40. Las nuestras van a 61-85 s por regla de Bernat: caben la regla, UN intento fallido enseñado, el secreto y el final; no caben tres intentos largos.

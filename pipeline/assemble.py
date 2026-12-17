@@ -318,7 +318,9 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     missing = [s["id"] for s in shots if not glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg"))]
     if len(missing) > max(2, len(shots) // 5):
         raise RuntimeError(f"too many missing shots: {missing}")
-    TN = max(6, round(fps_i * 0.42))      # flash-forward length (frames); the last 4 smear like a rewind into shot 1
+    # Flash-forward length (frames); the last 4 smear like a rewind into shot 1. 17-dic ("1k jail" study): 0.42 s was a
+    # blink nobody could read with the sound off -> a full second of the climax, "explain it later". CUBE_TEASE_S overrides.
+    TN = max(6, round(fps_i * float(os.environ.get("CUBE_TEASE_S", "1.0"))))
     tease = None
     tz = os.environ.get("CUBE_TEASE", "1")      # 0 = never, force = always (ci-test), else the story's A/B flag
     if (story.get("tease") or tz == "force") and tz != "0" and shots and shots[0]["frames"] > TN + 8:

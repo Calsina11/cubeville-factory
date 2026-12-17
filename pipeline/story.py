@@ -817,7 +817,9 @@ def main():
                 mix = CONFIG_.get("layout_mix")
                 k_ = len(hist.get("rules", []))
                 if mix != "alternate":      # 16-dic 21:51 Bernat: everything full screen -> the flash-forward A/B keeps running on its own (1 of every 2)
-                    st["tease"] = bool(st["tease"]) if "tease" in st else k_ % 2 == 1      # a hand-written script may choose
+                    # 17-dic, Bernat ("1k jail", Tested for Creators, 3,098 Shorts): the first second decides if the seed
+                    # audience swipes -> the climax opens EVERY video (A/B closed). A hand-written script may still say no.
+                    st["tease"] = bool(st["tease"]) if "tease" in st else True
                 # 17-dic (hemeroteca GalloBloX: "Nunca…" 217k vs 21-34k "En este pueblo…" in the same channel): title A/B.
                 # Half the stories go out with the 2nd-person warning title ("Never…"); the narration still opens with "In this
                 # town". Its parity is offset from `tease` so the two A/B tests do not overlap. A hand-written script may choose.
@@ -832,7 +834,7 @@ def main():
                 if mix == "alternate":
                     st["layout"] = "split" if k_ % 2 == 0 else "full"
                     if st.get("force_layout") in ("split", "full"): st["layout"] = st["force_layout"]      # a hand-written world story built around a big set asks for the full frame
-                    st["tease"] = (k_ // 2) % 2 == 1      # 16-dic: flash-forward hook in half the videos, balanced over split/full (A/B)
+                    st["tease"] = bool(st["tease"]) if "tease" in st else True      # 17-dic: always (see above)
                     if st["layout"] == "split": st["runner_style"] = ("perfect", "crash", "police", "nocoins", "caught")[(k_ // 2) % 5]
                 json.dump(st, open(os.path.join(out, f"story{i + 1}.json"), "w"), indent=1)
                 hist["rules"].append(st.get("rule", "")); made += 1

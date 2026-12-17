@@ -19,6 +19,7 @@ import actions as AC
 import camera as CAM
 import collide as CO
 import fx as FX
+import gravity as GV
 
 FPS = 24
 
@@ -371,14 +372,15 @@ def build_shot(spec):
     set_name = spec.get("set", "street") if spec.get("set") in SETS else "street"
     tm = set_time(set_name, spec.get("time", "day"))
     hs = dict(spec.get("hero", {}) or {}); cs = dict(spec.get("crowd", {}) or {})
+    GP = GV.Plan(spec, frames, fps, t0)      # "float": gravity is off in this shot (engine/gravity.py)
     act = hs.get("action", "idle") if hs.get("action") in AC.POSES else "idle"
     act2 = hs.get("action2") if hs.get("action2") in AC.POSES and hs.get("action2") not in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall") else None
 
     B = Batch()
     before = set(bpy.data.objects)
     set_seed = spec.get("set_seed", seed)
-    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot"), fog=spec.get("fog"),
-                                                                    sun=spec.get("sun"), lit=spec.get("lit"), wheat=spec.get("wheat"), jam=spec.get("jam"), tilt=spec.get("tilt")))
+    A = SETS[set_name](sc, B, time=tm, seed=set_seed, opts=dict(hero_sits=act in ("sit", "study"), traffic=act not in AC.TRAVEL and not GP.on, level=spec.get("level"), climb=spec.get("climb"), spot=spec.get("spot"), fog=spec.get("fog"),
+                                                                    six=bool(spec.get("float")), sun=spec.get("sun"), lit=spec.get("lit"), wheat=spec.get("wheat"), jam=spec.get("jam"), tilt=spec.get("tilt")))
     if spec.get("mirror", wants_mirror(set_name, set_seed)):       # half of the layouts left<->right (variety between stories)
         mirror_set(B, A, [o for o in bpy.data.objects if o not in before])
     B.flush(set_name)
@@ -506,6 +508,7 @@ def build_shot(spec):
     if hs.get("body") in ("fat", "slim") and hkind != "robot": hex_ = [e for e in hex_ if e != "thin"] + [hs["body"]]
     hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=hex_, kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
+    hfn = GP.add("hero", hero["root"], H, KINDS[hkind][0], 1)
     tag_req = []      # (rig, text, size, tall): numbers floating over heads, made once the camera exists
     crowd_tag_req = []      # bystanders' numbers: dropped if they would overlap a more important plate on screen
     if hs.get("tag") and not A.get("hide_hero"): tag_req.append((hero, hs["tag"], KINDS[hkind][0] * (1.5 if hkind == "baby" else 1.0), look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
@@ -547,6 +550,10 @@ def build_shot(spec):
         if act == "sleep": return (A["bed"]["pos"][0] + (-3.9 if A.get("mirror") else 3.9), A["bed"]["pos"][1], A["bed"]["pos"][2] + 0.5 - CAM.HEAD)
         if act == "pushup": return (H[0] + math.sin(hero_yaw) * 2.4, H[1] - math.cos(hero_yaw) * 2.4, hz + 1.5 - CAM.HEAD)
         return (H[0], H[1], H[2] - head_drop)
+    if hfn:      # floating hero: the camera follows his head wherever the lift takes it
+        _ha = hero_at
+        def hero_at(f):
+            b = _ha(f); d = GV.head_shift(hfn, f, CAM.HEAD - head_drop); return (b[0] + d[0], b[1] + d[1], b[2] + d[2])
     pred = {f: hero_at(f) + (0.0,) for f in range(1, frames + 1)}
     hero_head = lambda f: (pred[f][0], pred[f][1], pred[f][2] + CAM.HEAD)
 
@@ -554,6 +561,7 @@ def build_shot(spec):
     walkers = []
     n_walk = int(spec.get("walkers", -1))
     if n_walk < 0: n_walk = rnd.choice((0, 1, 1, 2)) if A.get("strolls") and frames >= 20 and not A.get("narrow") else 0
+    if GP.on: n_walk = 0
     if n_walk:
         wfoot = AC.footprint("walk")
         strolls = list(A.get("strolls", [])); rnd.shuffle(strolls)
@@ -569,7 +577,7 @@ def build_shot(spec):
     info["walkers"] = len(walkers)
 
     # ---------------- crowd placement (positions only)
-    n_req = max(0, min(int(cs.get("count", 0) or 0), 16))
+    n_req = max(0, min(int(cs.get("count", 0) or 0), 26 if GP.on else 16))
     ca = cs.get("action", "idle") if cs.get("action") in AC.POSES else "idle"
     if ca in AC.TRAVEL + ("sleep", "fall", "spin", "pushup", "swim", "study"): ca = "cheer" if ca == "spin" else "idle"
     crowd = []      # dicts: pos, yaw, action, seat
@@ -602,6 +610,9 @@ def build_shot(spec):
             if q is None: continue
             crowd.append(dict(pos=q, yaw=yaw, action=a, seat=None)); W.add(f"npc{len(crowd) - 1}", q[0], q[1], q[2], yaw, ft)
     crowd_pts = [c["pos"] for c in crowd]
+    if GP.on and GP.crowd and GP.crowd["mode"] != "ground" and GP.liftoff is None:
+        ch_ = GP.crowd.get("h"); ch_ = sum(ch_) / 2 if isinstance(ch_, (list, tuple)) else float(ch_ or 3.2)
+        crowd_pts = [(p_[0], p_[1], p_[2] + ch_) for p_ in crowd_pts]
     info["crowd"] = len(crowd)
 
     # ---------------- camera
@@ -689,6 +700,7 @@ def build_shot(spec):
                       seed=int(spec.get("hero_seed", 1)) if w.get("narrator") else _z.crc32(json.dumps(w.get("look") or j, sort_keys=True).encode()) % 97,
                       size=KINDS[c["kind"]][0], extras=wex, kind=c["kind"])
         r["root"].rotation_euler.z = c["yaw"]
+        GP.add(f"with{j}", r["root"], c["pos"], KINDS[c["kind"]][0], 100 + j)
         if w.get("tag"): tag_req.append((r, w["tag"], KINDS[c["kind"]][0] * (1.5 if c["kind"] == "baby" else 1.0), lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
         sw_f = rnd.randint(frames // 3, max(frames // 3 + 1, 2 * frames // 3))
         def wlook(f, sw_f=sw_f, j=j):
@@ -735,6 +747,7 @@ def build_shot(spec):
             tv = ctags[i % len(ctags)] if isinstance(ctags, list) else random.Random(seed * 41 + i).choice(FX.TAG_NUMS)
             crowd_tag_req.append((r, tv, c_sz, lk.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
         r["root"].rotation_euler.z = c["yaw"]
+        GP.add(f"npc{i}", r["root"], c["pos"], c_sz, seed * 3 + i * 17 + 5)
         glance = rnd.random() < 0.3; g0 = rnd.randint(4, max(5, frames - 8)); g1 = g0 + rnd.randint(8, 16)
         offs = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.2, 0.3))
         def look(f, glance=glance, g0=g0, g1=g1, offs=offs):
@@ -804,6 +817,10 @@ def build_shot(spec):
         FX.ambient(amb, frames, (H[0], H[1], hz), random.Random(spec.get("set_seed", seed)), fps, t0=t0, bounds=A.get("bounds"))
     if A.get("traffic"): FX.traffic(A["traffic"], frames, fps, t0)
     if A.get("spin"): FX.spinners(A["spin"], frames, fps, t0, maker=(_gear if A.get("spin_maker") == "gear" else None))      # set_clock "gears": the twelve gears turn
+    if GP.on:
+        GP.hero_base = H; GP.hero_rig = hero; GP.bake(); info["float"] = len(GP.items)
+        if GP.liftoff is not None and 0.0 <= float(GP.liftoff) < dur - 0.05:      # everybody leaves the ground: one swish on that frame
+            info["sfx"] = sorted(list(info.get("sfx") or []) + [(round(float(GP.liftoff), 3), "swish")])
     sc["cv_info"] = json.dumps(info)
     return sc, dict(chars=chars, obs=B.obs, allow=allow_map, info=info, cam=cam, world=W, track=track)
 

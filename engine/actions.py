@@ -369,6 +369,25 @@ def a_swim(c, t):
                 neck=(-0.75, 0, 0.3 * math.sin(u)), look=0.0, loose=0.0)
 
 
+def a_float(c, t):
+    """Weightless and used to it: arms drift out, legs dangle and paddle slowly (engine/gravity.py does the lift)."""
+    u = c.cyc(t) * 1.6; v = c.var % 3
+    a = 0.55 + 0.2 * v
+    return dict(roll=0.06 * math.sin(u * 0.7), twist=0.08 * math.sin(u * 0.5 + 1), lean=0.05 * math.sin(u * 0.6),
+                aL=(0.25 * math.sin(u * 0.8), a + 0.22 * math.sin(u), 0), aR=(0.25 * math.sin(u * 0.8 + 2), a + 0.22 * math.sin(u + 1.7), 0),
+                lL=(0.32 * math.sin(u * 0.9), 0.08), lR=(-0.32 * math.sin(u * 0.9), 0.08),
+                neck=(0.04 * math.sin(u * 0.7), 0.05 * math.sin(u * 0.5), 0), flat=0.0, loose=0.3)
+
+
+def a_flail(c, t):
+    """Weightless and NOT used to it: arms windmill, legs run in the air."""
+    u = (c.t0 + t) * 9.0
+    return dict(roll=0.14 * math.sin(u * 0.5), twist=0.16 * math.sin(u * 0.45 + 1), lean=0.12 * math.sin(u * 0.4),
+                aL=(0.9 + 0.9 * math.sin(u), 1.15 + 0.55 * math.sin(u * 0.9 + 1), 0), aR=(0.9 + 0.9 * math.sin(u + 2.4), 1.15 + 0.55 * math.sin(u * 0.9 + 3.2), 0),
+                lL=(0.75 * math.sin(u * 1.1), 0.14), lR=(-0.75 * math.sin(u * 1.1), 0.14),
+                neck=(-0.1 + 0.08 * math.sin(u), 0.06 * math.sin(u * 0.7), 0), flat=0.0, loose=0.0)
+
+
 # ---------------------------------------------------------------- two-character interactions
 # Both characters play the SAME function with the same timing; the director places them so that, at CONTACT_T, the active
 # hand of one touches the active hand of the other (see director: hand matching with hand_local()). The active hand is
@@ -498,7 +517,7 @@ POSES = {
     "sit": a_sit, "study": a_study, "sleep": a_sleep, "fall": a_fall, "spin": a_spin, "wave": a_wave, "stare": a_stare,
     "laugh": a_laugh, "phone": a_phone,
     "nod": a_nod, "no": a_no, "think": a_think, "cry": a_cry, "scared": a_scared, "bow": a_bow, "eat": a_eat, "drink": a_drink,
-    "stomp": a_stomp, "pushup": a_pushup, "sneak": a_sneak, "swim": a_swim,
+    "stomp": a_stomp, "pushup": a_pushup, "sneak": a_sneak, "swim": a_swim, "float": a_float, "flail": a_flail,
 }
 ACTIONS = POSES   # name kept for callers that only need the vocabulary
 TRAVEL = ("walk", "run", "sneak", "swim")
@@ -513,6 +532,8 @@ try:
 except Exception:
     _FP = {"wide": {}, "tight": {}}
 _FALLBACK = (3.0, 2.3, 2.0)
+for _k in ("wide", "tight"):      # weightless poses (engine/gravity.py) take the room of a cheer
+    for _a in ("float", "flail"): _FP[_k].setdefault(_a, _FP[_k].get("cheer", _FALLBACK))
 PROP_PAD = {"umbrella": 1.3, "sign": 0.5, "balloon": 0.4, "broom": 0.4, "bag": 0.3, "basket": 0.35, "cat": 0.35, "dog": 0.35, "box": 0.35, "bigfish": 1.5, "shark": 2.7, "rod": 0.4}
 
 
@@ -573,6 +594,7 @@ CROWD_MIX = {
     "jump": (("jump", 4), ("cheer", 2)),
     "wave": (("wave", 4), ("cheer", 1)),
     "cry": (("cry", 4), ("facepalm", 1)),
+    "float": (("float", 6), ("wave", 1), ("phone", 1), ("talk", 1)),
 }
 
 

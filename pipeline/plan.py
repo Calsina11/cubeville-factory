@@ -1,5 +1,5 @@
 """Turn story + narration timeline into a list of renderable shots (with frame counts)."""
-import copy, random
+import copy, random, re
 
 import json as _json, os as _os
 try:
@@ -65,6 +65,19 @@ def plan_shots(story, timeline, seed=0):
             if n > 1 and acts[0] in TRAVEL and len(set(acts)) == 1 and len({x.get("set") for x in specs}) == 1:
                 s["part"] = [k, n]      # one continuous walk / run filmed from n angles: each shot covers its slice of the path
             s["_line"] = seg["i"]; s["_sil"] = bool(seg.get("silence"))
+            fl = s.get("float")
+            if isinstance(fl, dict):      # gravity off (engine/gravity.py): the lift-off happens ONCE, on its word; a climb is shared by the angles
+                lo = fl.get("liftoff")
+                if lo is not None:
+                    if isinstance(lo, str):
+                        key = re.sub(r"[^A-Z0-9]", "", lo.upper())
+                        lo_abs = next((w["start"] for w in seg.get("words", []) if re.sub(r"[^A-Z0-9]", "", str(w.get("w", "")).upper()).startswith(key)), seg["start"] + dur * 0.5)
+                    else: lo_abs = seg["start"] + float(lo)
+                    fl["liftoff"] = round(lo_abs - t, 3)      # seconds from this shot's start (negative = already in the air)
+                for who in ("hero", "with", "crowd"):
+                    hc = fl.get(who)
+                    if isinstance(hc, dict) and hc.get("rise") and n > 1:
+                        a_, b_ = hc["rise"]; hc["rise"] = [round(a_ + (b_ - a_) * k / n, 2), round(a_ + (b_ - a_) * (k + 1) / n, 2)]
             shots.append(s); t += d
     # hook: never open on a slow wide establishing shot (retention cliff); vary the opening look every story
     # variety: the writer tends to repeat medium/closeup; never let three shots in a row share the same framing
@@ -81,6 +94,7 @@ def plan_shots(story, timeline, seed=0):
         if shots[0].get("set") == "tower": opening = "dive"; shots[0].pop("with", None)      # the one-building town is always introduced from the sky
         w0 = WORLD_DIVE.get(shots[0].get("set"))
         if w0 is not None and opening == "dive" and shots[0].get("spot", w0[0]) not in w0: opening = "punch"
+        if story.get("opening") == "keep": opening = "keep"      # the script's own first shot IS the hook (climax in frame 0)
     split = False
     world = shots and shots[0].get("set") in WORLD_DIVE
     if shots and opening == "dive" and shots[0].get("set") not in DIVE_SETS and not world:
@@ -115,6 +129,8 @@ def plan_shots(story, timeline, seed=0):
         s0 = shots[0]; s0["camera"] = rnd.choice(("medium", "profile", "full")); s0["move"] = "pull"
         if not s0.get("with"): s0["hero"] = dict(h0, action="walk"); s0["hero"].pop("action2", None)
         s0["hook"] = True
+    elif shots and opening == "keep":
+        shots[0]["hook"] = True
     elif shots:
         intro = rnd.choice([("closeup", "push"), ("closeup", "orbit"), ("low", "push"), ("low", "orbit"),
                             ("medium", "left"), ("medium", "right"), ("top", "pull"), ("closeup", "shake")])

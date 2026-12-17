@@ -1,0 +1,1355 @@
+{
+ "rule": "recycled New Year wishes",
+ "names": [
+  "Otto",
+  "Kira",
+  "Chef Nico",
+  "Officer Bruno",
+  "Arlo",
+  "Mayor Brock"
+ ],
+ "headline": "RECYCLED WISHES ONLY",
+ "youtube_title": "Never accept a recycled wish in this town \ud83d\udce6",
+ "never_title": "Never accept a recycled wish in this town \ud83d\udce6",
+ "description": "Everyone gets someone else's used wish at midnight. But my trash wish saved the whole frozen town.\n\n#shorts #inthistown #roblox #newyear #recycledwishes #chalant #shortstory #funny #animation #storytime #cartoon #viral #fyp",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#newyear",
+  "#recycledwishes",
+  "#chalant",
+  "#shortstory",
+  "#funny",
+  "#animation",
+  "#storytime",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Which recycled wish are you taking: 90 warm pies or 99 gold trophies? \ud83d\udc47",
+ "share_line": "Send this to your friend whose wishes always backfire \ud83c\udf86",
+ "tags": [
+  "in this town",
+  "short story",
+  "viral shorts",
+  "recycled wishes",
+  "new year",
+  "shorts",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "otto": {
+   "kind": "person",
+   "look": {
+    "shirt": "#22C55E",
+    "pants": "#1E293B",
+    "hat_style": "party",
+    "hat": "#FACC15",
+    "hair": "#78350F",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "kira": {
+   "kind": "person",
+   "look": {
+    "shirt": "#EC4899",
+    "pants": "#0F172A",
+    "hat_style": "hair",
+    "hat": "#000000",
+    "hair": "#F59E0B",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "nico": {
+   "kind": "person",
+   "look": {
+    "shirt": "#FFFFFF",
+    "pants": "#334155",
+    "hat_style": "chef",
+    "hat": "#FFFFFF",
+    "hair": "#1E1B4B",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "bruno": {
+   "kind": "person",
+   "look": {
+    "shirt": "#1D4ED8",
+    "pants": "#1E293B",
+    "hat_style": "cap",
+    "hat": "#1E3A8A",
+    "hair": "#451A03",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "arlo": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#6B7280",
+    "pants": "#374151",
+    "hat_style": "party",
+    "hat": "#EF4444",
+    "hair": "#9CA3AF",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "mayor_brock": {
+   "kind": "person",
+   "look": {
+    "shirt": "#7E22CE",
+    "pants": "#1E1B4B",
+    "hat_style": "tophat",
+    "hat": "#581C87",
+    "hair": "#312E81",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody receives a recycled wish at midnight on New Year's Eve.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "RECYCLEDWISH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral",
+      "cond": "cold"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Everybody gets someone else's old wish... except me.",
+   "delivery": "smug and dry",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug",
+      "cond": "cold"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "dance",
+      "expr": "laugh",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Three years ago, Otto wished for infinite warm pie.",
+   "delivery": "explaining simply",
+   "emph": [
+    "INFINITE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "burger",
+      "prop_n": 3,
+      "look": {
+       "shirt": "#22C55E",
+       "pants": "#1E293B",
+       "hat_style": "party",
+       "hat": "#FACC15",
+       "hair": "#78350F",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So last midnight, Kira got ninety warm pies dropped onto her bed.",
+   "delivery": "deadpan reveal",
+   "emph": [
+    "NINETY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "burger",
+      "prop_n": 4,
+      "cond": "sleepy",
+      "look": {
+       "shirt": "#EC4899",
+       "pants": "#0F172A",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#F59E0B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "RECYCLED PIES",
+    "value": "90"
+   }
+  },
+  {
+   "text": "Chef Nico wished for a giant pet fish five years ago.",
+   "delivery": "casual story line",
+   "emph": [
+    "GIANTFISH"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "beach",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "grin",
+      "prop": "fish",
+      "cond": "chef",
+      "look": {
+       "shirt": "#FFFFFF",
+       "pants": "#334155",
+       "hat_style": "chef",
+       "hat": "#FFFFFF",
+       "hair": "#1E1B4B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So Officer Bruno woke up hugging a giant fish in the park.",
+   "delivery": "deadpan escalation",
+   "emph": [
+    "HUGGING"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "prop": "bigfish",
+      "cond": "police",
+      "look": {
+       "shirt": "#1D4ED8",
+       "pants": "#1E293B",
+       "hat_style": "cap",
+       "hat": "#1E3A8A",
+       "hair": "#451A03",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And old Arlo wished to look cool.",
+   "delivery": "quick setup",
+   "emph": [
+    "LOOKCOOL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "dance",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "look": {
+       "shirt": "#6B7280",
+       "pants": "#374151",
+       "hat_style": "party",
+       "hat": "#EF4444",
+       "hair": "#9CA3AF",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So now thirty people in the cafe must wear giant party hats.",
+   "delivery": "absurd reveal",
+   "emph": [
+    "THIRTYPEOPLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "sit",
+      "expr": "neutral",
+      "prop": "coffee",
+      "look": {
+       "shirt": "#6B7280",
+       "pants": "#374151",
+       "hat_style": "party",
+       "hat": "#EF4444",
+       "hair": "#9CA3AF",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "sit",
+      "expr": "squeeze",
+      "hats": "party"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "PARTY HATS",
+    "value": "30"
+   }
+  },
+  {
+   "text": "I get wish number seven every single time.",
+   "delivery": "building up narrator's quirk",
+   "emph": [
+    "NUMBERSEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "WISH ID",
+    "value": "7"
+   }
+  },
+  {
+   "text": "It is the exact recycled wish from five years ago.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "FIVEYEARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "think",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "One single cold potato.",
+   "delivery": "flat punchline",
+   "emph": [
+    "COLDPOTATO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "prop": "potato"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every midnight, my hands get one potato.",
+   "delivery": "resigned tone",
+   "emph": [
+    "ONEPOTATO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "sad",
+      "prop": "potato",
+      "cond": "cold"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But this year, the recycling rules got way stricter.",
+   "delivery": "shifting tone, tension rising",
+   "emph": [
+    "WAYSTRICTER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "shock",
+      "cond": "cold"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Mayor Brock locked in the fast speed.",
+   "delivery": "fast panic pace",
+   "emph": [
+    "FASTSPEED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "angry",
+      "look": {
+       "shirt": "#7E22CE",
+       "pants": "#1E1B4B",
+       "hat_style": "tophat",
+       "hat": "#581C87",
+       "hair": "#312E81",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Wishes recycled every five seconds.",
+   "delivery": "escalating quickly",
+   "emph": [
+    "FIVESECONDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "run",
+      "expr": "scared",
+      "cond": "cold"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Kira got five hundred coffee mugs.",
+   "delivery": "rapid fire visual gag",
+   "emph": [
+    "FIVEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "squeeze",
+      "prop": "coffee",
+      "prop_n": 5,
+      "look": {
+       "shirt": "#EC4899",
+       "pants": "#0F172A",
+       "hat_style": "hair",
+       "hat": "#000000",
+       "hair": "#F59E0B",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "MUGS",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Officer Bruno got ninety-nine golden trophies.",
+   "delivery": "rapid fire visual gag 2",
+   "emph": [
+    "NINETYNINE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "prop": "trophy",
+      "prop_n": 5,
+      "cond": "police",
+      "look": {
+       "shirt": "#1D4ED8",
+       "pants": "#1E293B",
+       "hat_style": "cap",
+       "hat": "#1E3A8A",
+       "hair": "#451A03",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "TROPHIES",
+    "value": "99"
+   }
+  },
+  {
+   "text": "The street filled with nine hundred thousand floating party balloons.",
+   "delivery": "huge climax setup",
+   "emph": [
+    "NINEHUNDREDTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "prop": "balloon",
+      "prop_n": 6,
+      "look": {
+       "shirt": "#22C55E",
+       "pants": "#1E293B",
+       "hat_style": "party",
+       "hat": "#FACC15",
+       "hair": "#78350F",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "BALLOONS",
+    "value": "900,000"
+   }
+  },
+  {
+   "text": "The town panicked and dragged me to the wish machine.",
+   "delivery": "dramatic turn",
+   "emph": [
+    "DRAGGEDME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "huss",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "point",
+      "expr": "angry",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "angry",
+       "look": {
+        "shirt": "#7E22CE",
+        "pants": "#1E1B4B",
+        "hat_style": "tophat",
+        "hat": "#581C87",
+        "hair": "#312E81",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mayor Brock forced me to pull the master wish lever.",
+   "delivery": "high stakes whisper",
+   "emph": [
+    "FORCEDME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "stomp",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "point",
+       "expr": "angry",
+       "look": {
+        "shirt": "#7E22CE",
+        "pants": "#1E1B4B",
+        "hat_style": "tophat",
+        "hat": "#581C87",
+        "hair": "#312E81",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "...",
+   "delivery": "silent beat line",
+   "emph": [],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "shock",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "look": {
+        "shirt": "#7E22CE",
+        "pants": "#1E1B4B",
+        "hat_style": "tophat",
+        "hat": "#581C87",
+        "hair": "#312E81",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The machine exploded into five thousand cold potatoes.",
+   "delivery": "shocked reveal",
+   "emph": [
+    "FIVETHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "prop": "potato",
+      "prop_n": 5
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "snow"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "SPUDS",
+    "value": "5,000"
+   }
+  },
+  {
+   "text": "Everyone stared at the giant brown pile in shock.",
+   "delivery": "deadpan pause",
+   "emph": [
+    "GIANTBROWNPILE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "prop": "potato"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "look": {
+        "shirt": "#EC4899",
+        "pants": "#0F172A",
+        "hat_style": "hair",
+        "hat": "#000000",
+        "hair": "#F59E0B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But then the whole town realized something.",
+   "delivery": "intriguing pivot",
+   "emph": [
+    "REALIZED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "night",
+     "hero": {
+      "action": "point",
+      "expr": "shock",
+      "look": {
+       "shirt": "#7E22CE",
+       "pants": "#1E1B4B",
+       "hat_style": "tophat",
+       "hat": "#581C87",
+       "hair": "#312E81",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "think",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Cold potatoes were the only power source for our frozen winter generator.",
+   "delivery": "triumphant explanation",
+   "emph": [
+    "POWERSOURCE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "potato"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I plugged four cold potatoes into the main machine.",
+   "delivery": "heroic action",
+   "emph": [
+    "PLUGGEDFOUR"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "office",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "grin",
+      "prop": "potato",
+      "prop_n": 4
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every heater in town roared back to life.",
+   "delivery": "excited payoff",
+   "emph": [
+    "ROARED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Kira traded ten warm pies for just one potato.",
+   "delivery": "callback payoff 1",
+   "emph": [
+    "TENWARMPIES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "potato"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "prop": "burger",
+       "look": {
+        "shirt": "#EC4899",
+        "pants": "#0F172A",
+        "hat_style": "hair",
+        "hat": "#000000",
+        "hair": "#F59E0B",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "Officer Bruno gave me five golden trophies for two spuds.",
+   "delivery": "callback payoff 2",
+   "emph": [
+    "FIVETROPHIES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "prop": "potato",
+      "prop_n": 2
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "prop": "trophy",
+       "look": {
+        "shirt": "#1D4ED8",
+        "pants": "#1E293B",
+        "hat_style": "cap",
+        "hat": "#1E3A8A",
+        "hair": "#451A03",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "Now I am the most chalant mogul in town.",
+   "delivery": "smug flexing",
+   "emph": [
+    "CHALANTMOGUL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "sunglasses",
+      "wealth": 1
+     },
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "People line up every single New Year's Eve.",
+   "delivery": "proud statement",
+   "emph": [
+    "LINEUP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "grin",
+      "wealth": 1
+     },
+     "crowd": {
+      "count": 7,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody wants a magic wish anymore.",
+   "delivery": "confident deadpan",
+   "emph": [
+    "NOBODYWANTS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "smug",
+      "prop": "potato",
+      "wealth": 1
+     },
+     "crowd": {
+      "count": 3,
+      "action": "laugh",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "In this town, nobody receives a recycled wish at midnight on New Year's Eve... except me.",
+   "delivery": "perfect looping final line",
+   "emph": [
+    "EXCEPTME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "wink",
+      "prop": "potato",
+      "cond": "cold"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "party"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "snow"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "loop",
+ "id": "2026-12-17-1",
+ "theme": "in this town, everybody gets exactly one wish at midnight on New Year's Eve... except the wishes are recycled from last year",
+ "model": "gemini-3.5-flash",
+ "tease": true,
+ "town_title": "In this town, everybody gets a recycled New Year wish \ud83c\udf86",
+ "title_style": "never"
+}

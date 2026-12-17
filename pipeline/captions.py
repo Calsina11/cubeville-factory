@@ -90,6 +90,14 @@ def line_signs(shots, renders_dir):
     return out
 
 
+def headline_mode(story):
+    """'full' = the hook headline stays the whole video; 'short' = it fades out after the first sentence (~3-4.5 s).
+    CV_HEADLINE=full|short forces it (ci-test); else the story's A/B flag (story.py)."""
+    f = os.environ.get("CV_HEADLINE", "")
+    if f in ("full", "short"): return f
+    return "short" if story.get("headline_mode") == "short" else "full"
+
+
 def build_ass(timeline, story, out_path, font="Luckiest Guy", y=None, shots=None, renders_dir=None):
     sp = _split()
     signs = line_signs(shots, renders_dir) if not sp else {}      # split screen: the badge sits over the gameplay
@@ -125,8 +133,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         words = hl.split(); half = (len(words) + 1) // 2
         l1, l2 = " ".join(words[:half]), " ".join(words[half:])
         txt = l1 + (r"\N{\c&H3BD4FF&}" + l2 if l2 else "")
-        end = timeline[-1]["end"] if timeline else 60
-        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end + 1)},Head,,0,0,0,,{{\\fad(120,0)\\fscx60\\fscy60\\t(0,180,\\fscx105\\fscy105)\\t(180,260,\\fscx100\\fscy100)}}{txt}")
+        end = (timeline[-1]["end"] if timeline else 60) + 1
+        fade_out = 0
+        if headline_mode(story) == "short":      # A/B (Emplifi 2026: extra on-screen text -6 % at 10 s in voiced videos):
+            first = timeline[0]["end"] if timeline else 3.5      # the hook headline leaves once the opening sentence is said
+            end, fade_out = min(4.5, max(2.8, first)), 250
+        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(end)},Head,,0,0,0,,{{\\fad(120,{fade_out})\\fscx60\\fscy60\\t(0,180,\\fscx105\\fscy105)\\t(180,260,\\fscx100\\fscy100)}}{txt}")
     for seg in timeline:
         b = story["lines"][seg["i"]].get("badge") if seg["i"] < len(story["lines"]) else None
         if b: ev += badge_events(b, seg["start"], seg["end"], signs.get(seg["i"]))

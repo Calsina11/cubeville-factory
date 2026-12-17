@@ -106,16 +106,20 @@ def runner_bottom(total, seed, workdir):
     return out, hud
 
 
-def _smear(src, dst, amt):
-    """Horizontal motion smear (box blur along x, up to ~9 % of the width) for whip-pan frames."""
+def _smear(src, dst, amt, vertical=False):
+    """Motion smear for whip-pan frames: box blur along x (up to ~9 % of the width), or along y for a whip-tilt
+    (up to ~6 % of the height, about the same number of pixels)."""
     import numpy as np
     from PIL import Image
     a = np.asarray(Image.open(src).convert("RGB"), dtype=np.float32)
-    r = max(1, int(a.shape[1] * 0.09 * amt))
+    if vertical: a = a.transpose(1, 0, 2)
+    r = max(1, int(a.shape[1] * (0.06 if vertical else 0.09) * amt))
     p = np.pad(a, ((0, 0), (r + 1, r), (0, 0)), mode="edge")
     c = np.cumsum(p, axis=1)
     out = (c[:, 2 * r + 1:] - c[:, :-2 * r - 1]) / (2 * r + 1)
-    Image.fromarray(np.clip(out[:, :a.shape[1]], 0, 255).astype(np.uint8)).save(dst, quality=94)
+    out = out[:, :a.shape[1]]
+    if vertical: out = out.transpose(1, 0, 2)
+    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(dst, quality=94)
 
 
 TILT_CAMS = ("wide", "high")       # establishing / high-angle shots get the miniature ("toy town") look
@@ -345,11 +349,12 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
                 continue
             amt = 0.0     # whip-pan smear strength: ramps up into the cut and back down after it
             if si == 0 and tease and i < TN + 3: amt = (1 - (i - TN + 1) / 4) ** 2     # ...and lands in shot 1
-            if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2
-            if s.get("whip_in") and i < WF: amt = max(amt, (1 - i / WF) ** 2)
+            vert = False
+            if s.get("whip_out") and i >= F - WF: amt = ((i - (F - WF) + 1) / WF) ** 2; vert = abs(s["whip_out"]) == 2
+            if s.get("whip_in") and i < WF: amt = max(amt, (1 - i / WF) ** 2); vert = vert or abs(s["whip_in"]) == 2
             zm = zoom_at(i, F, s, ZF) if amt <= 0.05 else None
             hit = _impact_at((k - 1) / fps_i, hits, final=fin) if amt <= 0.05 and not zm else None
-            if amt > 0.05: _smear(fr, dst, amt)
+            if amt > 0.05: _smear(fr, dst, amt, vertical=vert)
             elif zm and zm[0] > 1.003: _zoomblur(fr, dst, *zm)
             elif hit: _impact(fr, dst, *hit)
             else: os.symlink(os.path.abspath(fr), dst)

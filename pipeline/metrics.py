@@ -52,7 +52,7 @@ def ab_summary(videos):
     """Median views at 72 h per A/B arm (tease, layout, structure) and platform, so the arms compare videos of the same age."""
     import statistics
     out = {}
-    for key in ("tease", "layout", "structure", "title_style"):
+    for key in ("tease", "layout", "structure", "title_style", "headline_mode"):
         arms = {}
         for v in videos:
             a = v.get("at72h")
@@ -117,7 +117,7 @@ def collect():
                     print("[metrics] cached", rid, str(e)[:100])
             v["platforms"] = plats
             v["mood"] = it.get("mood")
-            for k_ in ("layout", "runner_style", "tease", "title_style", "duration", "model"):
+            for k_ in ("layout", "runner_style", "tease", "title_style", "headline_mode", "duration", "model"):
                 if it.get(k_) is not None: v[k_] = it.get(k_)
             v.setdefault("history", []).append({"t": v["fetched_at"], **{n: x.get("views") for n, x in plats.items()}})
             v["history"] = v["history"][-40:]

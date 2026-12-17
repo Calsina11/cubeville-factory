@@ -714,6 +714,9 @@ def main():
                     st["town_title"] = st["youtube_title"]; st["youtube_title"] = st["never_title"]
                 else: ts = "town"
                 st["title_style"] = ts
+                # 17-dic (hemeroteca Emplifi: on-screen text beyond the captions cost -6 % at 10 s in voiced videos): headline A/B.
+                # 'short' = the hook headline fades out after the first sentence; 'full' = it stays. Parity offset from tease/title.
+                if st.get("headline_mode") not in ("full", "short"): st["headline_mode"] = "short" if (k_ // 4) % 2 == 1 else "full"
                 if mix == "alternate":
                     st["layout"] = "split" if k_ % 2 == 0 else "full"
                     if st.get("force_layout") in ("split", "full"): st["layout"] = st["force_layout"]      # a hand-written world story built around a big set asks for the full frame

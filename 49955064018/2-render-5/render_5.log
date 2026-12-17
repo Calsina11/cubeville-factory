@@ -1,0 +1,9 @@
+[render] shard 5/6: 3 shots, 131 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s003 snow/wide 46f in 337s
+[render] s005 snow/wide 46f in 317s
+[render] s018 snow/full 39f in 303s
+[render] shard 5/6: 7.30 s/frame
+
+real	15m56.665s
+user	61m44.533s
+sys	0m14.236s

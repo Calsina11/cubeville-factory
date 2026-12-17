@@ -206,6 +206,7 @@ Return ONLY JSON:
   "headline": "<2-6 WORD HOOK shown on screen during the whole video, CAPS, creates curiosity, e.g. 'NOBODY HERE IS REAL' or 'I'M THE ONLY ONE WHO CARES'>",
   "youtube_title": "<max 70 chars, starts with 'In this town', may end with one emoji>",
   "never_title": "<max 60 chars, the same premise as a 2nd-person WARNING that starts with 'Never', concrete and tied to THIS rule, may end with one emoji, e.g. 'Never land in bin 7 here 🎯' or 'Never tell this town your real age'>",
+  "you_title": "<max 60 chars, the same premise put on the VIEWER, starting with 'If you' or 'When you', concrete and tied to THIS rule, may end with one emoji, e.g. 'If you lie here, you grow a block 📏' or 'When you land in bin 7 in this town'>",
   "description": "<hook sentence + 1 line that makes people comment, no hashtags here>",
   "hashtags": ["6-8 specific hashtags for THIS story's topic, lowercase, e.g. #larping #nonchalant #gymtok"],
   "first_comment": "<a 'Which…' or 'What…' question with 2-3 CONCRETE options taken from THIS story, so replying takes one word, e.g. 'Which neighbour are you: the 200X guy or the one at 15,000? 👇' or 'What rule would break you first: no talking or no sitting? 👇'. Never a yes/no question, never 'comment below'>",
@@ -467,12 +468,15 @@ def strip_cliches(text):
     return t[:1].upper() + t[1:]
 
 
+TITLE_ARMS = ("town", "never", "you")
+
+
 def sanitize(st):
     """Force every value into the engine's vocabulary so a creative model can't break a render."""
     for ln in st.get("lines") or []:
         if isinstance(ln, dict) and ln.get("text") and CLICHE_RE.search(str(ln["text"])):
             print(f"[story] cliché removed: {str(ln['text'])[:80]!r}", flush=True); ln["text"] = strip_cliches(ln["text"])
-    for k in ("youtube_title", "town_title", "never_title", "title", "hook", "headline", "description", "first_comment"):
+    for k in ("youtube_title", "town_title", "never_title", "you_title", "title", "hook", "headline", "description", "first_comment"):
         if isinstance(st.get(k), str) and CLICHE_RE.search(st[k]):
             st[k] = strip_cliches(st[k]) or st[k]
     cast = {}
@@ -658,6 +662,8 @@ def sanitize(st):
     st["youtube_title"] = str(st.get("youtube_title") or ("In this town, " + st.get("rule", "")))[:95]
     nt = re.sub(r"\s+", " ", str(st.get("never_title") or "")).strip()
     st["never_title"] = nt[:80] if re.match(r"(?i)never\b", nt) and 12 <= len(nt) <= 80 else ""
+    yt = re.sub(r"\s+", " ", str(st.get("you_title") or "")).strip()
+    st["you_title"] = yt[:80] if re.match(r"(?i)(?:if|when) you\b", yt) and 14 <= len(yt) <= 80 else ""
     tags = [str(t).strip("#")[:30] for t in (st.get("tags") or [])]
     for t in ("shorts", "in this town", "roblox", "roblox animation", "roblox story", "roblox shorts", "animated story", "animation", "storytime", "funny", "cartoon"):
         if t not in [x.lower() for x in tags]: tags.append(t)
@@ -823,9 +829,12 @@ def main():
                 # 17-dic (hemeroteca GalloBloX: "Nunca…" 217k vs 21-34k "En este pueblo…" in the same channel): title A/B.
                 # Half the stories go out with the 2nd-person warning title ("Never…"); the narration still opens with "In this
                 # town". Its parity is offset from `tease` so the two A/B tests do not overlap. A hand-written script may choose.
-                ts = st.get("title_style") if st.get("title_style") in ("town", "never") else ("never" if (k_ // 2) % 2 == 1 else "town")
-                if ts == "never" and st.get("never_title") and i not in sequels:
-                    st["town_title"] = st["youtube_title"]; st["youtube_title"] = st["never_title"]
+                # 17-dic 20h (hemeroteca Clean Capture: 9 of 13 explanatory animated Shorts > 60 M open with "If/When you…"):
+                # 3rd arm 'you'. The rotation over pairs of stories is town, never, you (env CV_TITLE forces one arm).
+                ts = st.get("title_style") if st.get("title_style") in TITLE_ARMS else (os.environ.get("CV_TITLE") if os.environ.get("CV_TITLE") in TITLE_ARMS else TITLE_ARMS[(k_ // 2) % 3])
+                alt = st.get("never_title") if ts == "never" else st.get("you_title") if ts == "you" else ""
+                if alt and i not in sequels:
+                    st["town_title"] = st["youtube_title"]; st["youtube_title"] = alt
                 else: ts = "town"
                 st["title_style"] = ts
                 # 17-dic (hemeroteca Emplifi: on-screen text beyond the captions cost -6 % at 10 s in voiced videos): headline A/B.

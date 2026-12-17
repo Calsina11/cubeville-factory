@@ -10,6 +10,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QDIR = os.path.join(ROOT, "state", "queue")
 
 
+# 17-dic: the outcome kind is shown to the owner, so his ✅/❌ also tell which endings he likes (state/queue keeps it).
+ENDING_ES = {"win": "gana", "backfire": "le sale el tiro por la culata", "glorious_fail": "fracaso glorioso",
+             "culprit": "el narrador era la causa", "upstaged": "otro le roba el final", "draw": "empate absurdo"}
+
 def tg_copy(src, dst):
     """Telegram bots may upload max 50 MB: send a lighter 720p copy, keep the full one for YouTube."""
     subprocess.run(["ffmpeg", "-y", "-i", src, "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "veryfast",
@@ -39,7 +43,8 @@ def main():
     # owner sees it, but it is queued as "too_short"/"too_long": no button, no auto-approval, never uploaded.
     bad = "too_short" if dur < 61.0 else ("too_long" if dur > 85.5 else None)
     cap = (f"🎬 <b>{story['youtube_title']}</b>\n"
-           f"Regla: {story.get('rule', '')}\n⏱ {dur:.0f}s · #{idx}")
+           f"Regla: {story.get('rule', '')}\n⏱ {dur:.0f}s · #{idx}"
+           + (f" · {story.get('structure') or '?'} / final: {ENDING_ES.get(story.get('ending_type'), story.get('ending_type'))}" if story.get("ending_type") else ""))
     if bad: cap += f"\n\n⛔ <b>No se publica</b>: dura {dur:.0f}s y la regla es 61-85s."
     msg = tg.send_video(st, small, cap, buttons=None if bad else [[{"text": "✅ Publicar", "callback_data": f"ok|{key}"},
                                                   {"text": "❌ Descartar", "callback_data": f"no|{key}"}]])

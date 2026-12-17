@@ -1,0 +1,15 @@
+[render] shard 0/6: 9 shots, 398 frames on Intel(R) Xeon(R) 6973P-C x4
+[render] s000 seesaw/low 32f in 152s
+[render] s002 seesaw/wide 39f in 177s
+[render] s017 seesaw/medium 31f in 172s
+[render] s027 seesaw/low 27f in 83s
+[render] s034 seesaw/wide 57f in 235s
+[render] s036 seesaw/high 56f in 330s
+[render] s037 seesaw/medium 45f in 220s
+[render] s039 seesaw/low 39f in 96s
+[render] s048 seesaw/medium 72f in 230s
+[render] shard 0/6: 4.26 s/frame
+
+real	28m16.294s
+user	110m28.374s
+sys	0m28.240s

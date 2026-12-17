@@ -1,0 +1,44 @@
+name: asmr-render
+# Renders the ASMR experiment named in experiments/asmr_current.txt (experiments/<name>/scene.py) in 20 parallel shards.
+# Runs on push to the experiment branch when the commit message contains [render]; frames come back as artifacts.
+on:
+  push:
+    branches: [claude/project-thread-lmq5nx, claude/project-thread-qyi8fr, claude/project-thread-3wzlpw]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with: {blender: "true"}
+      - name: Render
+        run: |
+          export EXP=$(cat experiments/asmr_current.txt)
+          N=$(python3 -c "import sys; import os,sys; sys.path.insert(0,'experiments/'+os.environ['EXP']); import timeline; print(timeline.FRAMES)")
+          per=$(( (N + 19) / 20 )); lo=$(( ${{ matrix.shard }} * per + 1 )); hi=$(( lo + per - 1 )); [ $hi -gt $N ] && hi=$N
+          echo "frames $lo-$hi of $N"
+          ARGS=$(cat experiments/$EXP/render_args.txt 2>/dev/null || echo "--res 720 --samples 10")
+          SEL="--frames $lo-$hi"
+          if [ -s experiments/render_only.txt ]; then      # second pass: only these ranges (shards that ran out of time), spread over the 20 shards
+            SEL="--list $(python3 -c "
+          import sys
+          fr=[f for r in open('experiments/render_only.txt').read().strip().split(',') for f in range(int(r.split('-')[0]), int(r.split('-')[1])+1)]
+          print(','.join(str(x) for x in fr[${{ matrix.shard }}::20]))")"
+          fi
+          echo "$SEL"
+          python experiments/$EXP/scene.py out $SEL $ARGS 2>&1 | grep -E "^frame|Error|error" | tail -200
+          ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asmr-${{ matrix.shard }}
+          path: out
+          retention-days: 3

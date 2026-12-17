@@ -153,7 +153,11 @@ def main(out):
         import tempfile
         sys.path.insert(0, os.path.join(HERE, "..", "..", "pipeline"))
         import audio as A
-        mp = os.path.join(tempfile.mkdtemp(), "bed.wav"); A.music(T.DURATION + 1.0, mp, seed=7, bpm=150, mood="upbeat")
+        mp = os.path.join(tempfile.mkdtemp(), "bed.wav"); track = os.path.join(HERE, "..", "..", "assets", "music", "saltarin.mp3")
+        if os.path.exists(track):      # the owner's chosen theme ("Saltarín", 17-dic): looped to length
+            import subprocess
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", track, "-t", "%.2f" % (T.DURATION + 1.0), "-ac", "2", "-ar", "44100", mp], check=True)
+        else: A.music(T.DURATION + 1.0, mp, seed=7, bpm=150, mood="upbeat")
         m, sr = sf.read(mp, dtype="float32", always_2d=True); m = signal.resample_poly(m, SR, sr, axis=0).astype(np.float32).T[:, :N]
         m = np.pad(m, ((0, 0), (0, N - m.shape[1])))
         slow = np.zeros(N, np.float32)
@@ -161,7 +165,7 @@ def main(out):
         k = int(0.25 * SR); slow = np.convolve(slow, np.ones(k, np.float32) / k, mode="same")
         dull = np.stack([S.lp(m[0], 900), S.lp(m[1], 900)]).astype(np.float32)
         m = m * (1 - slow) + dull * slow * 0.8
-        m *= 0.036 / (np.sqrt(np.mean(m ** 2)) + 1e-12)
+        m *= 0.042 / (np.sqrt(np.mean(m ** 2)) + 1e-12)
         fade = np.clip((T.DURATION + 0.6 - tt) / 1.2, 0, 1)
         x = x + m * fade
     except Exception as e:

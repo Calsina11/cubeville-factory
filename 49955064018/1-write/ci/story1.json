@@ -1,0 +1,495 @@
+{
+ "id": "strolls-test",
+ "rule": "everybody gets a trophy just for showing up",
+ "youtube_title": "In this town, everyone gets a trophy... except me \ud83c\udfc6",
+ "description": "In this town, everybody gets a trophy just for showing up. Everybody except me. #shorts #inthistown #animation #story",
+ "tags": [
+  "in this town",
+  "animation",
+  "story",
+  "funny",
+  "shorts"
+ ],
+ "festive": false,
+ "lines": [
+  {
+   "text": "In this town, everybody gets a trophy just for showing up.",
+   "emph": [
+    "TROPHY"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "camera": "wide",
+     "move": "push",
+     "walkers": 2
+    }
+   ],
+   "delivery": "deadpan, matter-of-fact"
+  },
+  {
+   "text": "Everybody... except me.",
+   "emph": [
+    "ME"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "walkers": 2
+    }
+   ],
+   "delivery": "dramatic pause, a bit bitter"
+  },
+  {
+   "text": "Tim tied his shoes. Trophy.",
+   "emph": [
+    "TROPHY"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [
+      "confetti"
+     ],
+     "walkers": 2
+    }
+   ],
+   "delivery": "fast and sarcastic"
+  },
+  {
+   "text": "Sarah woke up before noon. Trophy.",
+   "emph": [
+    "TROPHY"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "sunset",
+     "hero": {
+      "action": "jump",
+      "expr": "laugh",
+      "prop": "trophy",
+      "look": {
+       "shirt": "#F4A7C0",
+       "pants": "#3A3A48",
+       "hat_style": "hair",
+       "hair": "#B5541E",
+       "pattern": [
+        "dots",
+        "#F4A7C0",
+        "#FFFFFF"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "walkers": 2
+    }
+   ],
+   "delivery": "fast and sarcastic"
+  },
+  {
+   "text": "Even the mailman got one for walking.",
+   "emph": [
+    "MAILMAN"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "grin",
+      "prop": "trophy",
+      "look": {
+       "shirt": "#3A6FE8",
+       "pants": "#2E2E3A",
+       "hat_style": "cap",
+       "hat": "#3A6FE8",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "wide",
+     "move": "pull",
+     "walkers": 2
+    }
+   ],
+   "delivery": "amused, mocking"
+  },
+  {
+   "text": "Me? I've been showing up for twelve years.",
+   "emph": [
+    "TWELVE"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "sit",
+      "expr": "calm"
+     },
+     "camera": "full",
+     "move": "push",
+     "walkers": 2
+    }
+   ],
+   "delivery": "frustrated, building up"
+  },
+  {
+   "text": "Zero trophies.",
+   "emph": [
+    "ZERO"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "sunset",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "sit",
+      "expr": "calm"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "walkers": 2
+    }
+   ],
+   "delivery": "flat, defeated"
+  },
+  {
+   "text": "So I made a plan. If showing up isn't enough, I'll show up harder.",
+   "emph": [
+    "HARDER"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "study",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "full",
+     "move": "push",
+     "walkers": 2
+    },
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "closeup",
+     "move": "push",
+     "walkers": 2
+    }
+   ],
+   "delivery": "determined, getting fired up"
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "emph": [
+    "HUSS"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "lift",
+      "expr": "angry"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "walkers": 2
+    }
+   ],
+   "delivery": "breathing hard, intense"
+  },
+  {
+   "text": "I showed up to the gym at four A M.",
+   "emph": [
+    "4AM"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "sunset",
+     "hero": {
+      "action": "lift",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "wide",
+     "move": "push",
+     "walkers": 2
+    }
+   ],
+   "delivery": "proud and intense"
+  },
+  {
+   "text": "I showed up to school before the teacher.",
+   "emph": [
+    "BEFORE"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0
+     },
+     "camera": "full",
+     "move": "push",
+     "walkers": 2
+    }
+   ],
+   "delivery": "speeding up, excited"
+  },
+  {
+   "text": "I showed up to my own birthday party twice.",
+   "emph": [
+    "TWICE"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "festive": true,
+     "hero": {
+      "action": "dance",
+      "expr": "laugh",
+      "look": {
+       "hat_style": "party"
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "walkers": 2
+    }
+   ],
+   "delivery": "smug"
+  },
+  {
+   "text": "Then came the big day. The Showing Up Awards.",
+   "emph": [
+    "AWARDS"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "clap",
+      "expr": "happy"
+     },
+     "camera": "full",
+     "move": "push",
+     "walkers": 2
+    }
+   ],
+   "delivery": "dramatic announcer build-up"
+  },
+  {
+   "text": "And the winner is...",
+   "emph": [
+    "WINNER"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "shock"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "walkers": 2
+    }
+   ],
+   "delivery": "whispering, suspense"
+  },
+  {
+   "text": "Me. One trophy.",
+   "emph": [
+    "ONE"
+   ],
+   "pause_after": 0.9,
+   "silence": true,
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "laugh"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "walkers": 2
+    }
+   ],
+   "delivery": "quiet, emotional, then proud"
+  },
+  {
+   "text": "Finally, I showed up.",
+   "emph": [
+    "FINALLY"
+   ],
+   "shots": [
+    {
+     "set": "pool",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "clap",
+      "expr": "happy"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "walkers": 2
+    }
+   ],
+   "delivery": "satisfied, calm"
+  },
+  {
+   "text": "But the next morning, everybody else got two.",
+   "emph": [
+    "TWO"
+   ],
+   "shots": [
+    {
+     "set": "snow",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "jump",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "camera": "full",
+     "move": "shake",
+     "fx": [
+      "confetti"
+     ],
+     "walkers": 2
+    }
+   ],
+   "delivery": "shocked, deadpan punchline"
+  }
+ ]
+}

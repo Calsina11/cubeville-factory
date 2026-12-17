@@ -181,18 +181,34 @@ def zoom_at(i, F, s, ZF):
     return None
 
 
-def _motion(frames):
-    """Per-frame motion energy of a rendered shot: mean absolute difference between consecutive frames, measured on
-    small greyscale thumbnails (JPEG draft decode, ~2 ms a frame). e[i] = change from frame i-1 to i (e[0] = 0)."""
+def _motion(frames, R=4):
+    """Per-frame LOCAL motion energy of a rendered shot (what the characters do, not what the camera does), measured on
+    small greyscale thumbnails (JPEG draft decode). e[i] = change from frame i-1 to i (e[0] = 0).
+    17-dic 20h: the raw frame difference ranked a slow pan or an orbit around a talking hero above a jump (local test:
+    pan 2.6 / orbit 5.0 / jump 4.1). Now frame i-1 is first aligned to frame i by the best integer shift (|dx|,|dy| <= R
+    thumbnail px: pans, tracking, crane), then the residual is averaged per block and the median block (uniform change:
+    zoom, light, leftover camera) is subtracted from the mean of the top 25 % blocks -> pan 4.1 / orbit 10.6 / jump 13.8.
+    CV_TEASE_MOTION=raw = the old measure."""
     import numpy as np
     from PIL import Image
+    raw = os.environ.get("CV_TEASE_MOTION") == "raw"
     prev = None; out = []
     for f in frames:
         im = Image.open(f); im.draft("L", (im.width // 8, im.height // 8))
         a = np.asarray(im.convert("L").resize((90, 160)), dtype=np.float32)
-        out.append(0.0 if prev is None else float(np.abs(a - prev).mean())); prev = a
+        if prev is None: out.append(0.0)
+        elif raw: out.append(float(np.abs(a - prev).mean()))
+        else:
+            ref = prev[R:160 - R, R:90 - R]; best = None
+            for dy in range(-R, R + 1):
+                for dx in range(-R, R + 1):
+                    d = np.abs(a[R + dy:160 - R + dy, R + dx:90 - R + dx] - ref)
+                    m = float(d.mean())
+                    if best is None or m < best[0]: best = (m, d)
+            bl = np.sort(best[1][:150, :80].reshape(10, 15, 8, 10).mean(axis=(1, 3)).ravel())
+            out.append(float(max(0.0, bl[-len(bl) // 4:].mean() - bl[len(bl) // 2])))
+        prev = a
     return out
-
 
 def tease_source(shots, timeline, renders_dir, n):
     """Flash-forward hook: the first second shows n frames of the most striking moment of the second half -- never the
@@ -232,7 +248,7 @@ def tease_source(shots, timeline, renders_dir, n):
             for a in range(lo, hi - n + 1, 2):
                 m = sum(e[a + 1:a + n]) / max(1, n - 1)
                 hit = sum(1 for bt in beats if a / fps <= bt < (a + n) / fps and bt > 0)
-                sc = (m + 1.5 * min(hit, 2)) * (0.55 if faceless(s) else 1.0) * (1 + 0.15 * s["start"] / total)
+                sc = (m + (1.5 if os.environ.get("CV_TEASE_MOTION") == "raw" else 3.5) * min(hit, 2)) * (0.55 if faceless(s) else 1.0) * (1 + 0.15 * s["start"] / total)
                 if best is None or sc > best[0]: best = (sc, s["id"], fr[a:a + n], m, hit)
         if best:
             print(f"[assemble] flash-forward from {best[1]} (motion {best[3]:.1f}, {best[4]} foley beats, score {best[0]:.1f})")

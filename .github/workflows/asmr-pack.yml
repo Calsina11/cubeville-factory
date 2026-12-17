@@ -32,6 +32,12 @@ jobs:
           python experiments/$EXP/sound.py asmr.wav
           python experiments/$EXP/post.py frames asmr.wav $EXP.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 $EXP.mp4
+          # background music (owner, 17-dic): track 1 under the ASMR, quiet but audible; looped, fades out with the video
+          if [ -f experiments/music/asmr_bg.mp3 ]; then
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $EXP.mp4)
+            ffmpeg -v error -y -i $EXP.mp4 -stream_loop -1 -i experiments/music/asmr_bg.mp3 -filter_complex "[1:a]volume=-11dB,afade=t=in:d=0.6,afade=t=out:st=$(python -c "print($D-1.5)"):d=1.5[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.97[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t $D music.mp4
+            mv music.mp4 $EXP.mp4; ffprobe -v error -show_entries format=duration -of csv=p=0 $EXP.mp4
+          fi
       - name: Store on asmr-assets
         run: |
           EXP=$(cat experiments/asmr_current.txt)

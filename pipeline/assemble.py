@@ -1,5 +1,5 @@
 """Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
-import os, sys, glob, subprocess, json, random
+import os, re, sys, glob, subprocess, json, random
 from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, sfx_foley, _dur
 from layout import split as _split
 
@@ -499,4 +499,35 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
            "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart",
            "-t", f"{total + 0.4:.2f}", out_mp4]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    peak_guard(out_mp4)
     return out_mp4
+
+
+def audio_peak_db(path):
+    """Highest decoded sample peak (dBFS, any channel) of a file's audio track, or None."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "astats=measure_perchannel=none:measure_overall=Peak_level",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    vals = [float(m) for m in re.findall(r"Peak level dB:\s*(-?[\d.]+|-inf)", r.stderr) if m != "-inf"]
+    return max(vals) if vals else None
+
+
+def peak_guard(out_mp4, ceiling=-1.0, tol=0.3):
+    """Clipping guard on the FINAL file. Single-pass loudnorm (dynamic) + the AAC encoder can overshoot its TP target:
+    the 17-dic ci-test decoded at +1.9 dBFS with ~2,700 samples > 1.0 (audible crackle on phones, and platforms re-encode
+    on top). If the decoded peak is above `ceiling` + `tol`, the audio alone is re-encoded with a fixed gain drop and a
+    hard limiter (video stream copied, ~2 s). CV_PEAK_GUARD=0 turns it off."""
+    if os.environ.get("CV_PEAK_GUARD", "1") == "0": return None
+    pk = audio_peak_db(out_mp4)
+    if pk is None or pk <= ceiling + tol:
+        print(f"[assemble] audio peak {pk} dBFS (ok)"); return pk
+    src, after, gain = out_mp4 + ".src.mp4", pk, 0.0
+    os.replace(out_mp4, src)
+    for gain in (0.0, -1.0, -2.0):          # limiter alone keeps the loudness; only if AAC still overshoots, drop the gain a bit
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-map", "0:v", "-map", "0:a", "-c:v", "copy",
+                        "-af", f"volume={gain:.1f}dB,alimiter=limit={10 ** ((ceiling - 0.5) / 20):.3f}:attack=1:release=60:level=disabled",
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", out_mp4], check=True)
+        after = audio_peak_db(out_mp4)
+        if after is None or after <= ceiling + tol: break
+    os.remove(src)
+    print(f"[assemble] audio peak {pk:.2f} dBFS -> {after} dBFS (guard: limiter {ceiling - 0.5:.1f} dBFS, gain {gain:+.1f} dB)")
+    return after

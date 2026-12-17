@@ -225,6 +225,7 @@ Return ONLY JSON:
 DEAD_MODELS = set()
 QUOTA_UNTIL = {}        # model -> time.time() until which it is skipped (HTTP 429 "exceeded your current quota")
 QUOTA_SKIP = 600        # 17-dic (ci-test 50077195346): 3.5/3.6-flash answered 429 on EVERY draft; each draft still spent calls on them
+T_START = time.time()   # the 'write' job has 60 min for a whole batch: the overload wait is only used in its first 20 min
 OVERLOAD_WAIT = (75,)   # every model 503/timeout at once ("high demand ... usually temporary"): wait and go round once more
 
 
@@ -349,7 +350,7 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
     for rnd in range(len(OVERLOAD_WAIT) + 1):
         out = _generate_round(key, models, body, sname, topic if sname == "levels" else None, errs)
         if out: return out
-        if rnd < len(OVERLOAD_WAIT) and any(QUOTA_UNTIL.get(m, 0) < time.time() for m in models):
+        if rnd < len(OVERLOAD_WAIT) and time.time() - T_START < 1200 and any(QUOTA_UNTIL.get(m, 0) < time.time() for m in models):
             print(f"[story] every model failed (overload), waiting {OVERLOAD_WAIT[rnd]} s and trying again", flush=True)
             time.sleep(OVERLOAD_WAIT[rnd])
     last = errs[-1] if errs else None

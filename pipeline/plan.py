@@ -38,6 +38,9 @@ def plan_shots(story, timeline, seed=0):
             if base.get("with"): seq = ["profile" if base.get("camera") != "profile" and base.get("set") != "stage" else "low", "low", "full"]; base["with_in"] = False   # same people, new angle: no second pop-in
             base["camera"] = seq[extra % len(seq)]; extra += 1
             base["move"] = rnd.choice(MOVES)
+            # 17-dic (CG Boost, "disconnected camera moves"): two sideways moves in a row keep the same screen direction,
+            # so the slide reads as one continuous move through the cut instead of a bounce
+            if base["move"] in ("left", "right") and specs[-1].get("move") in ("left", "right"): base["move"] = specs[-1]["move"]
             specs.append(base)
         # order: keep the writer's shots first, extra angles interleaved
         n = len(specs); t = seg["start"]

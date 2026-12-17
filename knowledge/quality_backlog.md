@@ -19,6 +19,9 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [x] Whoosh en el segundo 0 bajo el punch-in; coches cruzando la calle al fondo (carril reservado en colisiones).
 
 ## Pendiente (prioridad de arriba abajo)
+- [x] (17-dic 01h) Final en bucle (`outro` rise/back) cuando la última frase repite la primera; ci-test 49934805514. SIGUIENTE: (a) que el prompt de `loop` pida el eco en la ÚLTIMA frase (hoy Gemini lo puso en la penúltima y remató con otra cosa); (b) con `tease` el bucle cae en 0,42 s y no en 0 → medir `loop` como brazo en `ab_72h` y quitar `tease` donde haya `outro` si gana.
+- [ ] (hemeroteca 17-dic, NROnimation) "Behind The Scenes" de 20-30 s de un vídeo que pase de ~1.000 vistas (set vacío `far`, preview sin texturas → render final): vídeo nuevo y barato.
+- [ ] (hemeroteca 17-dic, Fanpage Karma) Caption/first_comment que empuje a ENVIAR ("send this to…"); y preguntar a Bernat si activa la traducción con IA de Meta al español en los Reels.
 - [ ] (hemeroteca 16-dic 22h, Toptal/vidIQ) A/B de duración: 1 de cada 5 historias con guion corto (~130 palabras, ~35 s) frente a ~70 s; juzgar con `ab_72h` (añadir `duration` como brazo por tramos). Ahorra render.
 - [ ] (hemeroteca 16-dic 22h, vidIQ) Hashtags: las descripciones llevan 10-13; probar 3 en YouTube. Y no estrenar los mejores el 24-25 ni el 31-dic/1-ene (festivos EE. UU.).
 - [ ] CRON 16-dic 22h: el último approve por "schedule" fue a las 18:12 UTC (nada en 3,5 h; status-now 49911974171). Sigue de respaldo esta tarea + await-approval.

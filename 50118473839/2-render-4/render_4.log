@@ -1,0 +1,15 @@
+[render] shard 4/6: 9 shots, 410 frames on AMD EPYC 9V74 80-Core Processor x4
+[render] s011 clock/closeup 38f in 288s
+[render] s014 clock/low 42f in 293s
+[render] s016 clock/high 47f in 304s
+[render] s019 clock/profile 41f in 218s
+[render] s020 clock/closeup 56f in 383s
+[render] s032 clock/top 36f in 257s
+[render] s034 clock/profile 46f in 221s
+[render] s038 clock/wide 54f in 330s
+[render] s043 clock/medium 50f in 388s
+[render] shard 4/6: 6.54 s/frame
+
+real	44m42.535s
+user	174m54.871s
+sys	0m34.897s

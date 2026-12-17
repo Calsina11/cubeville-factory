@@ -38,7 +38,7 @@ STRUCTURES = {
     "underdog": """1. Rule: "In this town, everybody <does X>." then "Everybody... except me." (hook in the FIRST line)
 2. Proof: exactly 3 examples of named locals living the rule, one line each; the third is the most absurd.
 3. The narrator's problem with a concrete number ("Twelve years. Zero ...").
-4. The plan + a grind montage with a 3-beat chant line (e.g. "Huss. Huss. Huss." or one invented for this story).
+4. The plan + a grind montage with a 3-beat chant line invented for this story from its own verb (e.g. "Whisk. Whisk. Whisk."; never "Huss" - that sound is past its peak).
 5. The big day (an event, contest or moment everyone watches).
 6. The win: short line with a number, then a silent beat ("silence": true on that line).
 7. A callback line to an earlier joke.

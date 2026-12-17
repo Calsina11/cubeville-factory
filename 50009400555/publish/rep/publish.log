@@ -1,0 +1,4 @@
+[cancel] delete f855153569954a31b709e833527a6cfc 200 {"success":true,"message":"Job f855153569954a31b709e833527a6cfc cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video asmr_pan.mp4 36610483 bytes
+{"success": true, "job_id": "e1f1372b60cc44f1aff8517e610f03c0", "scheduled_date": "2026-12-17T11:00:00-05:00", "request_id": "cubeville-asmr-ice-ball-vs-pan-v1b-1-youtube-instagram"}

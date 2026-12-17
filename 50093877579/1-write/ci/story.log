@@ -1,0 +1,38 @@
+[story] models: ['gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite']
+[story] structures: ['absurd']
+[story] endings: ['glorious_fail']
+[story] gemini-4-hydrogen failed after 215 s, one try per draft from now on: gemini-4-hydrogen: The read operation timed out
+[story] gemini-3.6-flash failed after 199 s, one try per draft from now on: gemini-3.6-flash: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually t
+[story] gemini-3.5-flash out of quota, skipped for 10 min
+[story] gemini-flash-lite-latest failed after 30 s, one try per draft from now on: gemini-flash-lite-latest: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are u
+[story] gemini-3.5-flash-lite failed after 30 s, one try per draft from now on: gemini-3.5-flash-lite: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usua
+[story] every model failed (overload), waiting 75 s and trying again
+[story] gemini-4-hydrogen failed after 93 s, one try per draft from now on: gemini-4-hydrogen: The read operation timed out
+[story] gemini-3.6-flash failed after 93 s, one try per draft from now on: gemini-3.6-flash: The read operation timed out
+[story] gemini-flash-lite-latest failed after 19 s, one try per draft from now on: gemini-flash-lite-latest: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are u
+[story] gemini-3.5-flash-lite wrote 1 lines / 9 words (~2 s), asking again for 275-325 words
+[story] gemini-4-hydrogen out of quota, skipped for 10 min
+[story] gemini-3.6-flash out of quota, skipped for 10 min
+[story] gemini-flash-lite-latest failed after 6 s, one try per draft from now on: gemini-flash-lite-latest: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are u
+[story] gemini-3.5-flash-lite failed after 50 s, one try per draft from now on: gemini-3.5-flash-lite: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usua
+[story] every model failed (overload), waiting 75 s and trying again
+[story] gemini-flash-lite-latest failed after 6 s, one try per draft from now on: gemini-flash-lite-latest: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are u
+[story] gemini-3.5-flash-lite failed after 5 s, one try per draft from now on: gemini-3.5-flash-lite: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usua
+[story] every model failed:
+  gemini-4-hydrogen: HTTP 429 b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.
+  gemini-3.6-flash: HTTP 429 b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g
+  gemini-flash-lite-latest: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "
+  gemini-3.5-flash-lite: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "UNA
+  gemini-3.5-flash-lite: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "UNA
+  gemini-3.5-flash-lite: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "UNA
+  gemini-flash-lite-latest: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "
+  gemini-3.5-flash-lite: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "UNA
+[story] new draft failed, keeping the previous one
+[story] gemini-3.5-flash-lite wrote 1 lines / 9 words (~2 s), asking again for 275-325 words
+[story] gemini-flash-lite-latest wrote 16 lines / 109 words (~27 s), asking again for 275-325 words
+[story] gemini-flash-lite-latest failed after 36 s, one try per draft from now on: gemini-flash-lite-latest: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are u
+[story] gemini-3.5-flash-lite failed after 5 s, one try per draft from now on: gemini-3.5-flash-lite: HTTP 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usua
+[story] every model failed (overload), waiting 75 s and trying again
+[story] gemini-3.5-flash out of quota, skipped for 10 min
+[story] attempt 4 failed: best draft has 109 words (~26 s), far under the 61-85 s rule: not rendering it
+no stories generated

@@ -49,7 +49,7 @@ STRUCTURES = {
 4. Escalation: the rule gets stricter, 3-4 lines, each bigger than the last.
 5. The narrator is forced to try it once; it goes wrong in a specific, visual way (silent beat line, "silence": true).
 6. Twist: the town realises the narrator was right OR the narrator secretly loves it.
-7. LAST line: echo the first line almost word for word but flipped, so the video loops seamlessly back to the start.""",
+7. LAST line: echo the first line almost word for word but flipped, so the video loops seamlessly back to the start. It is the very last item of "lines": nothing after it (no extra punchline, no silent beat).""",
     "mystery": """1. Rule in the FIRST line, stated as a creepy-funny fact: "In this town, nobody <does X>." / "everybody <does X>... at 3 a.m."
 2. Everybody follows it without explaining why: 3 named locals, the third absurd.
 3. The narrator is the only one who asks why; one concrete number (days, attempts, clues).
@@ -205,6 +205,7 @@ Return ONLY JSON:
   "names": ["every character name used in the story"],
   "headline": "<2-6 WORD HOOK shown on screen during the whole video, CAPS, creates curiosity, e.g. 'NOBODY HERE IS REAL' or 'I'M THE ONLY ONE WHO CARES'>",
   "youtube_title": "<max 70 chars, starts with 'In this town', may end with one emoji>",
+  "never_title": "<max 60 chars, the same premise as a 2nd-person WARNING that starts with 'Never', concrete and tied to THIS rule, may end with one emoji, e.g. 'Never land in bin 7 here 🎯' or 'Never tell this town your real age'>",
   "description": "<hook sentence + 1 line that makes people comment, no hashtags here>",
   "hashtags": ["6-8 specific hashtags for THIS story's topic, lowercase, e.g. #larping #nonchalant #gymtok"],
   "first_comment": "<a 'Which…' or 'What…' question with 2-3 CONCRETE options taken from THIS story, so replying takes one word, e.g. 'Which neighbour are you: the 200X guy or the one at 15,000? 👇' or 'What rule would break you first: no talking or no sitting? 👇'. Never a yes/no question, never 'comment below'>",
@@ -538,6 +539,8 @@ def sanitize(st):
     if len(lines) < 8: raise ValueError("story too short")
     st["lines"] = lines
     st["youtube_title"] = str(st.get("youtube_title") or ("In this town, " + st.get("rule", "")))[:95]
+    nt = re.sub(r"\s+", " ", str(st.get("never_title") or "")).strip()
+    st["never_title"] = nt[:80] if re.match(r"(?i)never\b", nt) and 12 <= len(nt) <= 80 else ""
     tags = [str(t).strip("#")[:30] for t in (st.get("tags") or [])]
     for t in ("shorts", "in this town", "roblox", "roblox animation", "roblox story", "roblox shorts", "animated story", "animation", "storytime", "funny", "cartoon"):
         if t not in [x.lower() for x in tags]: tags.append(t)
@@ -586,6 +589,16 @@ def sequel_brief(prev):
             + "New escalation and a NEW twist; do not retell part 1.")
 
 
+def loop_echo(st):
+    """Share of words the LAST spoken line has in common with the first one (same measure as plan._words / _loop_outro)."""
+    def w(t):
+        return set(x for x in re.findall(r"[a-z']+", (t or "").lower()) if len(x) > 2 and x not in ("the", "and", "this", "town", "everybody", "everyone"))
+    ls = [str(x.get("text", "")) for x in (st.get("lines") or []) if isinstance(x, dict) and str(x.get("text", "")).strip() and not x.get("silence")]
+    if len(ls) < 4: return 1.0
+    a, b = w(ls[0]), w(ls[-1])
+    return len(a & b) / max(1, len(a | b)) if a else 1.0
+
+
 def main():
     n = int(sys.argv[1]); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     key = os.environ["GEMINI_API_KEY"]
@@ -614,17 +627,17 @@ def main():
         print("[story] structures:", plan)
     made = 0
     for i, (theme, brief, structure) in enumerate(themes):
-        short = None; extra = ""
+        short = None; extra = ""; loop_extra = ""; loop_retry = None
         for attempt in range(4):
             try:
                 try:
                     if i in scripts:
                         st, model = json.load(open(scripts[i])), "claude-script"; st.setdefault("structure", structure)
                     else: st, model = generate(key, theme, hist["rules"], models, brief, structure,
-                                         recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])), extra=extra)
+                                         recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])), extra=(extra + " " + loop_extra).strip())
                 except Exception:
-                    if not short: raise
-                    print("[story] longer draft failed, keeping the short one", flush=True); st, model = short
+                    if not (short or loop_retry): raise
+                    print("[story] new draft failed, keeping the previous one", flush=True); st, model = short or loop_retry[:2]
                 # 15-dic: the flash-lite fallback (night quota) wrote 12 lines / 30 s although the prompt asks for 24-30.
                 # Too short -> one more draft with an explicit length order; keep the longer of the two.
                 nl = len([x for x in (st.get("lines") or []) if isinstance(x, dict)])
@@ -640,6 +653,23 @@ def main():
                     extra = (f"LENGTH CHECK: a previous draft of this story had {nw} words (~{nw * 0.235:.0f} seconds) and was rejected: the video must last 61-85 seconds. "
                              f"Write 32-40 lines and 275-325 words: every beat of the structure gets its lines; add concrete examples and one more obstacle, never filler.")
                     continue
+                # 17-dic: a 'loop' story only loops if its LAST spoken line echoes the first (plan._loop_outro needs >= 40 % shared
+                # words to bring the last shot back to the opening frame). ci-test 49934805514: Gemini put the echo in the
+                # second-to-last line and closed on another punchline -> no loop. One more draft with an explicit order; if that
+                # one fails too, the better of the two is kept (never more than one extra model call for this).
+                if (st.get("structure") or structure) == "loop" and i not in scripts and not loop_retry and attempt < 3:
+                    sim = loop_echo(st)
+                    if sim < 0.4:
+                        loop_retry = (st, model, sim)
+                        print(f"[story] loop: last line shares {sim:.0%} of the first line's words, asking for the echo at the very end", flush=True)
+                        first = next((str(x.get("text", "")) for x in (st.get("lines") or []) if isinstance(x, dict) and str(x.get("text", "")).strip()), "")
+                        loop_extra = (
+                            f"LOOP CHECK: a previous draft did not end on the echo. The VERY LAST line of 'lines' must repeat the first line "
+                            f"(\"{first[:120]}\") almost word for word, flipped by the story's twist, and nothing may come after it: "
+                            f"no extra punchline, no silent line. Keep every other beat.")
+                        continue
+                if loop_retry and loop_retry[2] > loop_echo(st) and abs(sum(len(str(x.get("text", "")).split()) for x in (loop_retry[0].get("lines") or []) if isinstance(x, dict)) - 305) < 80:
+                    st, model = loop_retry[0], loop_retry[1]
                 if short:      # keep whichever draft is closer to the 61-85 s window
                     w2 = sum(len(str(x.get("text", "")).split()) for x in (short[0].get("lines") or []) if isinstance(x, dict))
                     if abs(w2 - 305) < abs(nw - 305): st, model = short
@@ -659,6 +689,14 @@ def main():
                 k_ = len(hist.get("rules", []))
                 if mix != "alternate":      # 16-dic 21:51 Bernat: everything full screen -> the flash-forward A/B keeps running on its own (1 of every 2)
                     st["tease"] = bool(st["tease"]) if "tease" in st else k_ % 2 == 1      # a hand-written script may choose
+                # 17-dic (hemeroteca GalloBloX: "Nunca…" 217k vs 21-34k "En este pueblo…" in the same channel): title A/B.
+                # Half the stories go out with the 2nd-person warning title ("Never…"); the narration still opens with "In this
+                # town". Its parity is offset from `tease` so the two A/B tests do not overlap. A hand-written script may choose.
+                ts = st.get("title_style") if st.get("title_style") in ("town", "never") else ("never" if (k_ // 2) % 2 == 1 else "town")
+                if ts == "never" and st.get("never_title") and i not in sequels:
+                    st["town_title"] = st["youtube_title"]; st["youtube_title"] = st["never_title"]
+                else: ts = "town"
+                st["title_style"] = ts
                 if mix == "alternate":
                     st["layout"] = "split" if k_ % 2 == 0 else "full"
                     if st.get("force_layout") in ("split", "full"): st["layout"] = st["force_layout"]      # a hand-written world story built around a big set asks for the full frame

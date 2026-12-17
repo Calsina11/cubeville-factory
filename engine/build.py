@@ -357,6 +357,9 @@ HEAD = (1.46, 1.34, 1.34)      # width, depth, height of the head block
 FACE_Y = -HEAD[1] / 2 - 0.008
 
 
+BODY_SCALE = {"fat": (1.42, 1.3), "slim": (0.76, 0.8), "thin": (0.76, 0.8)}      # x, y of the whole rig (director scales footprints the same)
+
+
 def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants="#2F4A7A", hat="#E8553A", hat_style="cap",
               hair="#5A3A1E", pattern=None, logo=None, expr="happy", shoes=None, sleeves="long", hair_style=None, variant=0,
               size=1.0, extras=(), kind="person"):
@@ -610,7 +613,12 @@ def character(name="hero", loc=(0, 0, 0), skin="#F6C27E", shirt="#3BB273", pants
             cyl(name + f"_bolt{sx}", 0.2, 0.1, (sx * 0.5, -0.45, 1.35), mat("#FFD43B", emit=0.8), torso, rot=(math.pi / 2, 0, 0), n=10)
         box(name + "_panel", (0.9, 0.06, 0.5), (0, -0.44, 0.7), None, torso, 0.03, mat("#23232C", rough=0.3))
         for k in range(3): box(name + f"_led{k}", (0.16, 0.08, 0.16), (-0.28 + k * 0.28, -0.46, 0.7), None, torso, 0.03, mat(("#7CE38B", "#FFD43B", "#FF6B6B")[k], emit=2.0))
-    root.scale = (size * 0.76, size * 0.8, size) if "thin" in extras else (size, size, size)
+    if "fat" in extras and not robot:      # guionista 17-dic (seesaw): a big round belly in the shirt colour + a belt that follows it
+        sphere(name + "_belly", 0.78, (0, -0.3, 0.7), shirt_m, torso, scale=(1.0, 0.62, 0.92))
+        box(name + "_bbelt", (1.3, 0.2, 0.16), (0, -0.62, 0.1), None, torso, 0.05, pants_m)
+    sx_, sy_ = BODY_SCALE.get(next((e for e in ("fat", "slim", "thin") if e in extras), ""), (1.0, 1.0))
+    root.scale = (size * sx_, size * sy_, size)
+    if "fat" in extras: neck.scale = (0.8, 0.84, 1.0)      # the body gets wide, the head only a little (it stays readable)
     if "baby" in extras: neck.scale = (1.4, 1.4, 1.4)      # big head on a tiny body reads as "baby" (Disney Research IDC'16)
     rig = dict(face_y=face_y, root=root, hips=hips, torso=torso, neck=neck, size=size, armL=arms["L"], armR=arms["R"], legL=legs["L"], legR=legs["R"], footL=legs["footL"], footR=legs["footR"],
                faces={}, handL=arms["handL"], handR=arms["handR"], name=name, expr=expr)

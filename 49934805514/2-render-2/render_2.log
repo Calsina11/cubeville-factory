@@ -1,0 +1,16 @@
+[render] shard 2/6: 10 shots, 440 frames on Intel(R) Xeon(R) 6973P-C x4
+[render] s001 city/medium 53f in 219s
+[render] s005 bedroom/medium 69f in 189s
+[render] s015 bedroom/medium 27f in 74s
+[render] s016 bedroom/closeup 32f in 93s
+[render] s027 bedroom/low 43f in 116s
+[render] s028 bedroom/closeup 42f in 132s
+[render] s029 bedroom/medium 38f in 105s
+[render] s040 street/dutch 40f in 141s
+[render] s046 park/full 50f in 136s
+[render] s047 park/closeup 46f in 168s
+[render] shard 2/6: 3.12 s/frame
+
+real	22m51.926s
+user	89m5.864s
+sys	0m27.707s

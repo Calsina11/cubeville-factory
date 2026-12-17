@@ -1877,7 +1877,17 @@
      "instagram": 1096
     }
    ],
-   "mood": null
+   "mood": null,
+   "at72h": {
+    "age_h": 72.3,
+    "from": "history",
+    "youtube": {
+     "views": 11
+    },
+    "instagram": {
+     "views": 1096
+    }
+   }
   },
   {
    "request_id": "cubeville-49132372826-1",
@@ -1957,13 +1967,21 @@
      "youtube": 5
     }
    ],
-   "mood": null
+   "mood": null,
+   "at72h": {
+    "age_h": 72.8,
+    "from": "history",
+    "youtube": {
+     "views": 5
+    }
+   }
   }
  ],
- "updated": "2026-12-16T21:42:10+00:00",
+ "updated": "2026-12-17T01:10:24+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
   "youtube": 2237,
   "instagram": 7315
- }
+ },
+ "ab_72h": {}
 }

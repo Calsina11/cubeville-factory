@@ -308,6 +308,9 @@ def render_settings(sc, preview=False):
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
     sc.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; sc.cycles.denoising_prefilter = 'FAST'
     sc.render.use_persistent_data = True
+    # 17-dic 20h (iRender tips + own A/B, 4 sets x 4 frames x 2 runs at 720p): our scenes have few lights, so the light
+    # tree only adds overhead: off = 8-17 % less time per frame, PSNR 34-41 dB vs on, same temporal flicker. CV_LIGHTTREE=1 restores it.
+    sc.cycles.use_light_tree = env("CV_LIGHTTREE", "0") == "1"
     sc.render.use_motion_blur = env("CV_MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.32
     w, h = (360, 640) if preview else (720, 1280)
     if _split_layout(): w, h = (360, 320) if preview else (720, 640)     # split screen: story on the top half only (9:8)

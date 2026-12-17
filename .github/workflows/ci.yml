@@ -25,6 +25,7 @@ jobs:
       - name: Checks + story + narration
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORY_SKIP_REQUESTS: "1"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
         run: |

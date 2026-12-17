@@ -247,9 +247,16 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
                 k = (max(0.0, t - (D - T)) / T) ** 3
                 l = l + (Vector((pos.x * 0.3 + side_pref * 2.0, pos.y - 84.0, pos.z + 52.0)) - pos) * k
                 roll += 0.12 * k * side_pref
-            elif outro == "back":     # the hook's punch-in in reverse over the last ~0.5 s
+            elif outro and outro.startswith("back"):     # the hook's punch-in in reverse over the last ~0.5 s
+                # "back" = full reverse (0.55 of the distance, like the hook); "back:0.3" = a shorter pull for tight rooms;
+                # "back:up" = rise instead of retreating (interiors where pulling back would go through a wall / desks)
                 D = (frames - 1) / fps; k = _ease_in3(max(0.0, t - (D - 0.5)) / 0.5)
-                l -= vdir * dist * 0.55 * k; l.z -= 0.9 * k; roll += 0.09 * k * side_pref
+                sc_ = outro.partition(":")[2]
+                if sc_ == "up":
+                    l -= vdir * dist * 0.12 * k; l.z += 1.1 * k
+                else:
+                    r_ = float(sc_ or 0.55); l -= vdir * dist * r_ * k; l.z -= 0.9 * (r_ / 0.55) * k
+                roll += 0.09 * k * side_pref
             # whip-pan transition: the aim accelerates sideways off the subject in the last frames (whip_out) and the next
             # shot arrives from the same direction, decelerating onto its subject (whip_in). Motion blur + the smear added
             # in assemble turn it into one continuous swish across the cut. Only the aim moves, so it never hits anything.
@@ -268,7 +275,10 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
 
     if move == "dive" and not anchors.get("dive"): move = "push"
     if outro == "rise" and not anchors.get("dive"): outro = "back"
-    tries = [(mv, outro) for mv in (move, "push", "static")] + ([(mv, None) for mv in (move, "push", "static")] if outro else [])
+    # 17-dic: the loop outro used to be dropped whole when pulling back hit the room (ci-test 49953402151, classroom: the
+    # last 0.5 s stayed tight and the loop did not close). Before giving up, try shorter pulls and a vertical lift.
+    outs = [outro] + (["back:0.35", "back:0.2", "back:up"] if outro == "back" else []) + ([None] if outro else [])
+    tries = [(mv, oo) for oo in outs for mv in (move, "push", "static")]
     for mv, oo in tries:          # a sideways move (or the loop outro) that would brush a wall / shelf falls back to a safer one
         states = make_states(mv, oo)
         if not any(world.point_inside(tuple(st[0]), 0.4, min_h=4.0) for st in states): move = mv; outro = oo; break

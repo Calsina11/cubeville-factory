@@ -1,6 +1,6 @@
 """Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
 import os, sys, glob, subprocess, json, random
-from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, _dur
+from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, sfx_foley, _dur
 from layout import split as _split
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -275,6 +275,32 @@ def world_sounds(shots, fps):
     return out
 
 
+FOLEY_GAIN = {"step": 0.16, "stomp": 0.34, "land": 0.3, "thud": 0.62, "jump": 0.3, "crunch": 0.42, "gulp": 0.4, "slap": 0.55, "tap": 0.3, "swish": 0.35}
+
+
+def action_sounds(shots, renders_dir, workdir, avoid=()):
+    """Foley on the verb (Clico/CG Boost, hemeroteca 17-dic): the director writes, per shot, the instants where the hero's
+    action makes a sound (sfx.json: landing of a fall, each bite, the slap of a high five, footsteps...). Placed at shot
+    start + t; dropped within 0.12 s of an edit hit (`avoid`) so two sounds never pile on one frame. CV_FOLEY=0 = off."""
+    if os.environ.get("CV_FOLEY", "1") == "0": return []
+    out = []; files = {}
+    for s in shots:
+        try: beats = json.load(open(os.path.join(renders_dir, s["id"], "sfx.json")))
+        except Exception: continue
+        t0 = float(s.get("start", 0)); n_step = 0
+        for t, kind in beats:
+            if kind not in FOLEY_GAIN: continue
+            T = t0 + float(t)
+            if any(abs(T - a) < 0.12 for a in avoid): continue
+            if kind == "step":
+                n_step += 1
+                if n_step > 6: continue
+            if kind not in files: files[kind] = sfx_foley(kind, os.path.join(workdir, f"foley_{kind}.wav"))
+            out.append((T, files[kind], FOLEY_GAIN[kind], None))
+    if out: print(f"[assemble] foley: {len(out)} hits ({', '.join(sorted(set(k for k in files)))})")
+    return out
+
+
 def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, workdir, seed=0):
     rnd = random.Random(seed)
     seq = os.path.join(workdir, "seq"); os.makedirs(seq, exist_ok=True)
@@ -361,6 +387,7 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))
     events = [(t, p, g, None) for t, p, g in events]
     events += world_sounds(shots, fps_i)
+    events += action_sounds(shots, renders_dir, workdir, avoid=[e[0] for e in events])
     fps = str(int((shots[0].get("fps") if shots else 0) or 24))
     inputs = ["-framerate", fps, "-i", os.path.join(seq, "%06d.jpg"), "-i", narration, "-i", mus]
     for t, p, g, d in events: inputs += ["-i", p]

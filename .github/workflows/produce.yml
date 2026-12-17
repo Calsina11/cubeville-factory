@@ -38,7 +38,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60      # 17-dic: slow Gemini fallbacks took a single story > 35 min (ci-test 50066432813)
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       shards: ${{ steps.m.outputs.shards }}

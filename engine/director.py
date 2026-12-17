@@ -636,6 +636,7 @@ def build_shot(spec):
                 al = (px * dx + py * dy) / L; perp = abs(px * dy - py * dx) / L
                 if 0 < al < L - 1.6 and perp < 1.1 + 0.2 * al: c["hidden"] = True
     info["camera"] = (cp["kind"], cp["move"], round(cp["cost"], 1))
+    if spec.get("outro"): info["outro"] = cp.get("outro")      # which loop outro survived the collision check (None = dropped)
 
     # ---------------- hero animation
     hero_look_w = 0.0 if act in ("sleep", "swim", "pushup", "study") else (0.9 if cp["kind"] not in ("ots", "crowd", "profile") else 0.5)

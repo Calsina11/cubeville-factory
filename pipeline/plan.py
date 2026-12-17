@@ -38,6 +38,9 @@ def plan_shots(story, timeline, seed=0):
             if base.get("with"): seq = ["profile" if base.get("camera") != "profile" and base.get("set") != "stage" else "low", "low", "full"]; base["with_in"] = False   # same people, new angle: no second pop-in
             base["camera"] = seq[extra % len(seq)]; extra += 1
             base["move"] = rnd.choice(MOVES)
+            # 17-dic (CG Boost, "disconnected camera moves"): two sideways moves in a row keep the same screen direction,
+            # so the slide reads as one continuous move through the cut instead of a bounce
+            if base["move"] in ("left", "right") and specs[-1].get("move") in ("left", "right"): base["move"] = specs[-1]["move"]
             specs.append(base)
         # order: keep the writer's shots first, extra angles interleaved
         n = len(specs); t = seg["start"]
@@ -186,6 +189,14 @@ def _loop_outro(story, shots, opening):
     echo = bool(a) and len(a & b) / max(1, len(a | b)) >= 0.4      # the LAST line itself repeats line 1 (a 'loop' story whose
     # echo is the second-to-last line and ends on another punchline picture keeps that picture: ci-test 49934805514)
     first = shots[0]
+    # 17-dic: a long last line is split into 2+ angles (MAX_SHOT) and its last angle is often < 1.5 s, which silently
+    # dropped the loop (ci-test 49953402151: echo at the end, but no pull-back). Fold the last angle into the line's
+    # previous shot, so the loop shot holds the whole final line.
+    while (len(shots) > 2 and shots[-1].get("dur", 0) < 1.5 and shots[-2].get("_line") == shots[-1].get("_line")
+           and not shots[-1].get("_sil") and len(shots) > 6):
+        b = shots.pop(); a = shots[-1]
+        if b.get("speech"): a["speech"] = (a.get("speech") or []) + [[round(s0 + a["dur"], 3), round(s1 + a["dur"], 3)] for s0, s1 in b["speech"]]
+        a["dur"] = round(a["dur"] + b["dur"], 3)
     last = shots[-1]
     if last.get("dur", 0) < 1.5 or last.get("whip_in") or last.get("zoom_in"): return
     same = last.get("set") == first.get("set") and last.get("spot") == first.get("spot")

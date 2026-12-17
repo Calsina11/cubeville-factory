@@ -222,7 +222,10 @@ Return ONLY JSON:
 """
 
 
-def _req(url, body=None, key=None, timeout=120):
+DEAD_MODELS = set()
+
+
+def _req(url, body=None, key=None, timeout=90):
     data = json.dumps(body).encode() if body is not None else None
     r = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "x-goog-api-key": key})
     with urllib.request.urlopen(r, timeout=timeout) as resp:
@@ -332,8 +335,13 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 1.05}}
     last = None; errs = []
+    # 17-dic (ci-test 50066432813): the newest models failed on EVERY draft and each failure cost up to 3 slow attempts,
+    # so 4 drafts of one story took > 35 min and the 40-min 'write' job timed out. A model that failed all its attempts
+    # once gets ONE attempt from then on (it may be only overloaded: 3.6-flash failed draft 1 and wrote draft 2), and
+    # each failure is logged with the time it cost.
     for m in models:
-        for attempt in range(3):
+        t0 = time.time()
+        for attempt in range(1 if m in DEAD_MODELS else 3):
             try:
                 r = _req(f"{API}/models/{m}:generateContent", body, key)
                 txt = r["candidates"][0]["content"]["parts"][0]["text"]
@@ -342,6 +350,7 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                 if isinstance(out, list) and out and isinstance(out[0], dict): out = out[0]     # some models wrap the story in a list
                 if not isinstance(out, dict): raise ValueError("model returned no JSON object")
                 if isinstance(out, dict):
+                    DEAD_MODELS.discard(m)
                     out["structure"] = sname
                     if sname == "levels": out["level_topic"] = topic
                 return out, m
@@ -352,6 +361,8 @@ def generate(key, theme, used, models, brief="", structure=None, recent_topics=(
                 time.sleep(4 * (attempt + 1))
             except Exception as e:
                 last = f"{m}: {e}"; errs.append(last[:220]); time.sleep(3)
+        DEAD_MODELS.add(m)
+        print(f"[story] {m} failed after {time.time() - t0:.0f} s, one try per draft from now on: {(errs or ['?'])[-1][:160]}", flush=True)
     print("[story] every model failed:\n  " + "\n  ".join(errs), flush=True)
     raise RuntimeError(f"Gemini failed: {last}")
 

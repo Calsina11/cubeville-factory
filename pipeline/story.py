@@ -248,6 +248,50 @@ STRUCTURE_WEIGHTS = {"underdog": 3, "loop": 3, "mystery": 2, "heartfelt": 1, "le
 
 BATCH_MAX = {"levels": 2, "absurd": 2}     # owner's favourites may appear twice per batch, never back to back
 
+# 17-dic (hemeroteca, TeamYouTube/Veri): YouTube's own example of non-monetisable "inauthentic" content is "narrated
+# stories with only superficial differences" with the "same outcome". Every underdog/levels story ended the same way
+# (the narrator wins big). The OUTCOME is now planned like the structure: never the same as the last published story,
+# no repeats inside a batch, and only kinds that fit the structure (world keeps its 12-part ending; loop keeps its echo).
+ENDINGS = {
+    "win": "The narrator wins, exactly as the structure says.",
+    "backfire": "The narrator WINS, but the prize instantly becomes the new problem (the trophy is a duty, the title comes with a chore, "
+                "fame makes the rule apply to them twice). The final line shows the narrator stuck with it, deadpan.",
+    "glorious_fail": "The narrator LOSES the big moment in one clear, visual way - and that exact failure is what the town loves and copies. "
+                     "No secret win: the loss stays a loss, it simply becomes the new trend.",
+    "culprit": "Reveal near the end that the narrator (or their past self) accidentally CAUSED the rule in the first place; plant one clue in the "
+               "first third so it is fair. The town never finds out; the last line is the narrator quietly keeping the secret.",
+    "upstaged": "At the big moment one of the three named locals from the proof lines (normally the absurd third one) steals the ending with a "
+                "bigger, simpler result; the narrator ends as the audience. Keep it kind and funny, no humiliation.",
+    "draw": "The big test ends in an absurd TIE or a broken result (the scanner, judge or rule cannot decide); the town invents a silly new "
+            "rule on the spot to settle it, and that rule is the last line.",
+}
+ENDING_WEIGHTS = {"win": 2, "backfire": 2, "glorious_fail": 2, "culprit": 1, "upstaged": 1, "draw": 1}
+ENDING_FITS = {"underdog": ("win", "backfire", "glorious_fail", "culprit", "upstaged"),
+               "levels": ("win", "backfire", "draw", "upstaged", "culprit"),
+               "absurd": ("win", "backfire", "glorious_fail", "culprit", "draw"),
+               "mystery": ("win", "culprit", "backfire"),
+               "heartfelt": ("win", "upstaged"),
+               "loop": ("win", "backfire", "glorious_fail", "culprit"),
+               "world": ("win",)}
+
+
+def plan_endings(structures, recent):
+    """Outcome per story of a batch: fits its structure, never the same as the previous story (published or in this batch)
+    and no repeats inside the batch while another fitting outcome is left."""
+    out = []; prev = recent[-1] if recent else None; used = set()
+    for sname in structures:
+        fits = ENDING_FITS.get(sname, ("win",))
+        cand = [e for e in fits if e != prev and e not in used] or [e for e in fits if e != prev] or list(fits)
+        e = random.choices(cand, weights=[ENDING_WEIGHTS[x] for x in cand])[0]
+        out.append(e); used.add(e); prev = e
+    return out
+
+
+def ending_order(ending):
+    if ending in (None, "win") or ending not in ENDINGS: return ""
+    return ("ENDING (this OVERRIDES the win/reveal/twist beats of the structure where they conflict; keep every other beat, the silent "
+            "beat and the length): " + ENDINGS[ending] + " Make the outcome obvious on screen (actions and expressions), never explained.")
+
 
 def plan_structures(n, forced, recent):
     """Structure per story of a batch: weighted, but no repeat inside the batch (while there are structures left) and
@@ -642,16 +686,21 @@ def main():
         plan = plan_structures(n, [t[2] for t in themes], hist.get("structures", []))
         themes = [(t[0], t[1], plan[k]) for k, t in enumerate(themes)]
         print("[story] structures:", plan)
+    forced_end = os.environ.get("STORY_ENDING")
+    endings = [forced_end if forced_end in ENDINGS else e for e in
+               plan_endings([t[2] or "underdog" for t in themes], hist.get("endings", []))]
+    for k in sequels: endings[k] = "win"      # a Part 2 keeps the tone of the episode it continues
+    print("[story] endings:", endings)
     made = 0
     for i, (theme, brief, structure) in enumerate(themes):
-        short = None; extra = ""; loop_extra = ""; loop_retry = None
+        short = None; extra = ""; loop_extra = ""; loop_retry = None; end_extra = ending_order(endings[i])
         for attempt in range(4):
             try:
                 try:
                     if i in scripts:
                         st, model = json.load(open(scripts[i])), "claude-script"; st.setdefault("structure", structure)
                     else: st, model = generate(key, theme, hist["rules"], models, brief, structure,
-                                         recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])), extra=(extra + " " + loop_extra).strip())
+                                         recent_topics=hist.get("level_topics", [])[-12:], avoid_open=list(dict.fromkeys(hist.get("openers", [])[-3:])), extra=(end_extra + " " + extra + " " + loop_extra).strip())
                 except Exception:
                     if not (short or loop_retry): raise
                     print("[story] new draft failed, keeping the previous one", flush=True); st, model = short or loop_retry[:2]
@@ -698,6 +747,8 @@ def main():
                     if prev.get("narrator_look"): st["narrator_look"] = prev["narrator_look"]
                     if not re.search(r"part\s*\d", st.get("youtube_title", ""), re.I): st["youtube_title"] = (st["youtube_title"].rstrip() + f" (Part {part})")[:100]
                 hist.setdefault("structures", []).append(st.get("structure"))
+                st["ending_type"] = st.get("ending_type") if st.get("ending_type") in ENDINGS else (endings[i] if i not in scripts else "win")
+                hist.setdefault("endings", []).append(st["ending_type"])
                 if st.get("level_topic"): hist.setdefault("level_topics", []).append(st["level_topic"])
                 if opener_set(st): hist.setdefault("openers", []).append(opener_set(st))
                 st["id"] = f"{today}-{i + 1}"; st["theme"] = theme; st["model"] = model
@@ -735,7 +786,7 @@ def main():
         req["done"] = (req.get("done", []) + [dict(r, used=today) for r in take])[-100:]
         json.dump(req, open(reqf, "w"), indent=1, ensure_ascii=False)
     hist["rules"] = hist["rules"][-300:]; hist["names"] = hist.get("names", [])[-200:]
-    for k in ("structures", "level_topics", "openers"): hist[k] = hist.get(k, [])[-50:]
+    for k in ("structures", "level_topics", "openers", "endings"): hist[k] = hist.get(k, [])[-50:]
     os.makedirs(os.path.dirname(HISTORY), exist_ok=True); json.dump(hist, open(HISTORY, "w"), indent=1)
     if made == 0: raise SystemExit("no stories generated")
 

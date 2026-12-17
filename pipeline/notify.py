@@ -43,7 +43,7 @@ def main():
     if bad: cap += f"\n\n⛔ <b>No se publica</b>: dura {dur:.0f}s y la regla es 61-85s."
     msg = tg.send_video(st, small, cap, buttons=None if bad else [[{"text": "✅ Publicar", "callback_data": f"ok|{key}"},
                                                   {"text": "❌ Descartar", "callback_data": f"no|{key}"}]])
-    item = {"status": bad or "pending", "duration": round(dur, 1), "layout": story.get("layout"), "runner_style": story.get("runner_style"), "tease": bool(story.get("tease")), "title_style": story.get("title_style"), "headline_mode": story.get("headline_mode") or "full", "model": story.get("model"), "run_id": run_id, "idx": idx, "story_id": story.get("id"),
+    item = {"status": bad or "pending", "duration": round(dur, 1), "layout": story.get("layout"), "runner_style": story.get("runner_style"), "tease": bool(story.get("tease")), "title_style": story.get("title_style"), "headline_mode": story.get("headline_mode") or "full", "ending_type": story.get("ending_type"), "model": story.get("model"), "run_id": run_id, "idx": idx, "story_id": story.get("id"),
                        "title": story["youtube_title"], "description": story.get("description", ""),
                        "tags": story.get("tags", []), "hashtags": story.get("hashtags", []),
                        "first_comment": story.get("first_comment", ""), "share_line": story.get("share_line"),

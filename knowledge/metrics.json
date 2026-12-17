@@ -1,6 +1,44 @@
 {
  "videos": [
   {
+   "request_id": "cubeville-49902567248-1-r2",
+   "story_id": "2026-12-16-1",
+   "title": "In This Town, Your Floor Decides Your Pay… 🏢",
+   "published": "2026-12-17T10:00:00",
+   "structure": "mystery",
+   "fetched_at": "2026-12-17T17:43:51+00:00",
+   "platforms": {
+    "youtube": {
+     "views": 690,
+     "likes": 19,
+     "comments": 1,
+     "favorites": 0,
+     "url": "https://www.youtube.com/watch?v=gR_65UDWU08"
+    },
+    "instagram": {
+     "views": 200,
+     "likes": 0,
+     "comments": 1,
+     "shares": 0,
+     "saves": 0,
+     "reach": 139,
+     "reels_skip_rate": 22.2,
+     "url": "https://www.instagram.com/reel/DhDcz0tR2_D/"
+    }
+   },
+   "mood": "tense",
+   "tease": false,
+   "duration": 71.2,
+   "model": "claude-script",
+   "history": [
+    {
+     "t": "2026-12-17T17:43:51+00:00",
+     "youtube": 690,
+     "instagram": 200
+    }
+   ]
+  },
+  {
    "request_id": "cubeville-hill49768403961-1-r1",
    "story_id": "hill_drop",
    "title": "In This Town, You Jump Off a Mountain at 18… ⛰️",
@@ -1977,11 +2015,11 @@
    }
   }
  ],
- "updated": "2026-12-17T15:40:13+00:00",
+ "updated": "2026-12-17T17:43:51+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "youtube": 2237,
-  "instagram": 7315
+  "youtube": 2927,
+  "instagram": 7515
  },
  "ab_72h": {}
 }

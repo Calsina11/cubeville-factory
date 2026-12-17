@@ -1,0 +1,10 @@
+[render] shard 1/6: 4 shots, 187 frames on AMD EPYC 9V45 96-Core Processor x4
+[render] s002 park/closeup 48f in 242s
+[render] s006 classroom/medium 38f in 162s
+[render] s007 classroom/closeup 34f in 155s
+[render] s018 stage/low 67f in 409s
+[render] shard 1/6: 5.18 s/frame
+
+real	16m8.436s
+user	62m40.020s
+sys	0m18.812s

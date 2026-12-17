@@ -169,14 +169,15 @@ def _loop_outro(story, shots, opening):
     """17-dic (backlog 'bucle'; hemeroteca CapCut/Quarantine Zone: last frame = first frame -> the replay starts unnoticed).
     The last shot ends on the first frame's look: a dive-opened story flies back up into the sky ("rise"), a punch-in one plays
     the punch-in backwards ("back"). Only when it does not steal the punchline's picture:
-      - echo: the story is a 'loop' or its last spoken line repeats the first one -> the last shot moves to the first shot's
+      - echo: its last spoken line repeats the first one -> the last shot moves to the first shot's
         place (set/spot/time/crowd), keeping the hero's acting and companions of the punchline;
       - same place: the last shot is already where the video started (same set and spot)."""
     if len(shots) < 6 or _os.environ.get("CV_LOOP") == "0": return
     lines = [l for l in story.get("lines", []) if (l.get("text") or "").strip() and not l.get("silence")]
     if len(lines) < 4: return
     a, b = _words(lines[0]["text"]), _words(lines[-1]["text"])
-    echo = story.get("structure") == "loop" or (a and len(a & b) / max(1, len(a | b)) >= 0.4)
+    echo = bool(a) and len(a & b) / max(1, len(a | b)) >= 0.4      # the LAST line itself repeats line 1 (a 'loop' story whose
+    # echo is the second-to-last line and ends on another punchline picture keeps that picture: ci-test 49934805514)
     first = shots[0]
     last = shots[-1]
     if last.get("dur", 0) < 1.5 or last.get("whip_in") or last.get("zoom_in"): return

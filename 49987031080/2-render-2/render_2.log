@@ -1,0 +1,13 @@
+[render] shard 2/6: 7 shots, 361 frames on Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz x4
+[render] s001 snow/medium 54f in 404s
+[render] s012 cafe/crowd 46f in 300s
+[render] s018 street/wide 68f in 504s
+[render] s025 street/medium 61f in 419s
+[render] s028 snow/wide 38f in 257s
+[render] s037 gym/medium 44f in 349s
+[render] s043 snow/medium 50f in 368s
+[render] shard 2/6: 7.20 s/frame
+
+real	43m20.537s
+user	169m46.864s
+sys	0m32.215s

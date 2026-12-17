@@ -1,0 +1,4 @@
+[assemble] -> out/cubeville_1.mp4
+[swap] new {"success": true, "job_id": "265e40103a4c4f20a16a756d5370fbe6", "scheduled_date": "2026-12-17T10:00:00-05:00", "request_id": "cubeville-49902567248-1-r2"}
+[swap] cancel old 38545502040044179e256eaa82b243b3 200 {"success":true,"message":"Job 38545502040044179e256eaa82b243b3 cancelled and assets deleted.","credits_refunded":0}
+

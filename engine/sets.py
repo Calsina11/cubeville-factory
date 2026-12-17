@@ -817,7 +817,7 @@ def set_city(sc, B, time="day", seed=0, opts=None):
     B.cyl(4.2, 0.9, (0, 11, 0.45), "#B8B2A8", n=20, tag="fountain"); B.cyl(3.8, 0.1, (0, 11, 0.92), tex_mat("water", "#6FC3EA", "#9ADDF7", emit=0.25), n=20, solid=False)
     B.box((1.4, 1.4, 3.0), (0, 11, 1.9), "#CFCAC2", 0.07, solid=False)
     B.box((1.0, 0.6, 1.3), (0, 11, 4.0), mat("#C9A227", rough=0.3, metal=0.9), 0.07, solid=False); B.box((1.0, 0.9, 0.9), (0, 11, 5.1), mat("#C9A227", rough=0.3, metal=0.9), 0.14, solid=False)
-    K.town_hall(B, (0, 40, 0), night=night)
+    K.town_hall(B, (0, 40, 0), night=night, six=bool((opts or {}).get("six")))
     walls = ["#F4E3C1", "#CFE8F7", "#F7D6E0", "#D9F2D0", "#FFE7A8", "#E5D9F7", "#FFD9B8", "#EAD2C0"]
     roofs = ["#C8553D", "#3A6FE8", "#8E5AC8", "#3BB273", "#E0912F", "#4A4E69"]
     i = seed
@@ -1743,7 +1743,30 @@ def set_hospital(sc, B, time="indoor", seed=0, opts=None):
                 lanes=[(0, 6.4, 0, -1.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
 
 
+def set_sky(sc, B, time="night", seed=0, opts=None):
+    """Above the clouds (story 'gravity turns off at 6 PM'): no ground at all, a sea of clouds below, cloud towers far away,
+    stars and a big moon at night. People and lost things hang here on the shot's "float" (engine/gravity.py)."""
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    col = {"day": "#FFFFFF", "sunset": "#FFD9C2", "night": "#5A6CB0"}[time]; em = {"day": 0.25, "sunset": 0.3, "night": 0.16}[time]
+    m1 = mat(col, rough=1.0, emit=em); m2 = mat(shade(col, 0.9), rough=1.0, emit=em * 0.8)
+    for k in range(150):                              # the sea of clouds under everybody's feet
+        y = rnd.uniform(-22, 230); x = rnd.uniform(-1, 1) * (50 + y * 0.9); s = rnd.uniform(5, 11) * (1 + y / 160)
+        B.sphere(s, (x, y, -5.5 - s * 0.42 + rnd.uniform(-1.2, 0.5)), m1 if k % 3 else m2, scale=(1.5, 1.2, 0.5), n=10, solid=False)
+    for k in range(9):                                # cloud towers on the horizon
+        x = -150 + k * 37 + rnd.uniform(-8, 8); y = rnd.uniform(150, 230); s = rnd.uniform(12, 22)
+        for j in range(4): B.sphere(s * (1 - j * 0.18), (x + rnd.uniform(-5, 5), y, -4 + j * s * 0.55), m1, scale=(1.3, 1.0, 0.8), n=10, solid=False)
+    for k in range(7):                                # a few wisps at eye level, far away
+        x = rnd.uniform(-70, 70); y = rnd.uniform(60, 140); z = rnd.uniform(6, 30); s = rnd.uniform(3, 6)
+        for j in range(3): B.sphere(s * rnd.uniform(0.6, 1.0), (x + (j - 1) * s * 0.8, y, z), m2, scale=(1.4, 0.8, 0.5), n=10, solid=False)
+    if night: K.stars(B, rnd, n=110)
+    K.sun_disc(B, time)
+    z = 0.0
+    return dict(hero=(0, 2.8, z), zone=[(-11, 11, 4.2, 17.5, z)], wide=(0, 12, 4.0), ambient=[])
+
+
 SETS = {
+    "sky": set_sky,
     "hospital": set_hospital,
     "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge, "clock": set_clock, "seesaw": set_seesaw,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
@@ -1752,7 +1775,7 @@ SETS = {
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock", "seesaw")
+OUTDOOR = ("sky", "street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock", "seesaw")
 
 
 # ---------------------------------------------------------------- mirrored layouts

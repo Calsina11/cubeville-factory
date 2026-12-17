@@ -11,6 +11,8 @@ on:
     inputs:
       count: {description: "How many stories", default: "5"}
       story_file: {description: "Optional: path of a ready story JSON in the repo (skips Gemini)", default: ""}
+      script: {description: "Optional: a hand-written script in state/scripts (file name); cleaned like a requested script, no Gemini, queue untouched", default: ""}
+      review_only: {description: "true = only leave the video in ci-results/<run>/review-N/ (no Telegram, no queue)", default: "false"}
 
 permissions:
   contents: write
@@ -51,7 +53,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           mkdir -p out/stories
-          if [ -n "${{ inputs.story_file }}" ]; then cp "${{ inputs.story_file }}" out/stories/story1.json
+          if [ -n "${{ inputs.script }}" ]; then python pipeline/story.py --script "state/scripts/${{ inputs.script }}" out/stories/story1.json
+          elif [ -n "${{ inputs.story_file }}" ]; then cp "${{ inputs.story_file }}" out/stories/story1.json
           else python pipeline/story.py "$COUNT" out/stories; fi
       - name: Narration + shot plan
         run: |
@@ -71,6 +74,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: prep, path: out, retention-days: 1}
       - name: Save story history
+        if: inputs.script == ''
         run: .github/scripts/save_state.sh "story history" state/history.json state/requests.json
 
       - name: Report failure
@@ -152,7 +156,12 @@ jobs:
           ffmpeg -v error -y -i out/cubeville_${{ matrix.story }}.mp4 -vf scale=720:-2 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 96k out/review/video_${{ matrix.story }}.mp4
           cp out/prep/story${{ matrix.story }}.json out/review/ 2>/dev/null || cp out/story${{ matrix.story }}.json out/review/ 2>/dev/null || true
           .github/scripts/report.sh review-${{ matrix.story }} out/review/video_${{ matrix.story }}.mp4 out/review/story${{ matrix.story }}.json
+      - name: Full-quality copy for review (ci-results/<run_id>/final-N/)
+        if: inputs.review_only == 'true'
+        continue-on-error: true
+        run: .github/scripts/report.sh final-${{ matrix.story }} out/cubeville_${{ matrix.story }}.mp4 /tmp/job.log
       - name: Send to Telegram
+        if: inputs.review_only != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
@@ -170,7 +179,7 @@ jobs:
   await-approval:
     # right after the videos reach Telegram, react to ✅/❌ within ~30 s for up to 2.5 h (cron covers the rest)
     needs: [gate, assemble]
-    if: always() && needs.gate.outputs.go == 'true'
+    if: always() && needs.gate.outputs.go == 'true' && inputs.review_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 170
     concurrency: {group: state-writer, cancel-in-progress: false}

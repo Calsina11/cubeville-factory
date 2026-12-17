@@ -1,0 +1,2 @@
+[assemble] foley: 15 hits (jump, land, step)
+[assemble] -> out/ci/cubeville_test.mp4

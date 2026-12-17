@@ -1,0 +1,748 @@
+{
+ "rule": "Everybody has a main character energy level",
+ "names": [
+  "Toby",
+  "Marta",
+  "Mayor Rex",
+  "Grandma Dot"
+ ],
+ "headline": "MY ENERGY LEVEL BROKE THE TOWN",
+ "youtube_title": "Never check your energy level here \u26a1",
+ "never_title": "Never check your energy level here \u26a1",
+ "description": "My energy level broke the scanner. Which level are you on?\n\n#shorts #inthistown #roblox #energy #level #aura #town #challenge #story #comedy #animation #storytime #funny #cartoon",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#energy",
+  "#level",
+  "#aura",
+  "#town",
+  "#challenge",
+  "#story",
+  "#comedy",
+  "#animation",
+  "#storytime",
+  "#funny",
+  "#cartoon"
+ ],
+ "first_comment": "Which level are you: Toby's two hundred X or Grandma Dot's ??? \ud83d\udc47",
+ "share_line": "Send this to your friend with main character energy \u26a1",
+ "tags": [
+  "energy",
+  "level",
+  "scanner",
+  "town",
+  "badge",
+  "story",
+  "shorts",
+  "in this town",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "animation",
+  "storytime"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "toby": {
+   "kind": "person",
+   "look": {
+    "shirt": "#4A90E2",
+    "pants": "#333333",
+    "hat_style": "cap",
+    "hat": "#E74C3C",
+    "hair": "#4A3525",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "marta": {
+   "kind": "person",
+   "look": {
+    "shirt": "#E67E22",
+    "pants": "#555555",
+    "hat_style": "hair",
+    "hair": "#2C3E50",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "rex": {
+   "kind": "person",
+   "look": {
+    "shirt": "#27AE60",
+    "pants": "#222222",
+    "hat_style": "tophat",
+    "hat": "#111111",
+    "hair": "#7F8C8D",
+    "pattern": null,
+    "logo": false
+   }
+  },
+  "dot": {
+   "kind": "elder",
+   "look": {
+    "shirt": "#8E44AD",
+    "pants": "#666666",
+    "hat_style": "none",
+    "hair": "#BDC3C7",
+    "pattern": null,
+    "logo": false
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, everybody has a main character energy level.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ENERGYLEVEL"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody except me.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "EXCEPT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My little brother Toby? Two hundred X.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TWOHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": [],
+     "with": [
+      {
+       "action": "jump",
+       "expr": "happy",
+       "look": {
+        "shirt": "#4A90E2",
+        "pants": "#333333",
+        "hat_style": "cap",
+        "hat": "#E74C3C",
+        "hair": "#4A3525",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "200X"
+   }
+  },
+  {
+   "text": "The mailman Marta? Fifteen thousand.",
+   "delivery": "excited, building up",
+   "emph": [
+    "FIFTEENTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [],
+     "with": [
+      {
+       "action": "idle",
+       "expr": "smug",
+       "prop": "bag",
+       "look": {
+        "shirt": "#E67E22",
+        "pants": "#555555",
+        "hat_style": "hair",
+        "hair": "#2C3E50",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "15,000"
+   }
+  },
+  {
+   "text": "Mayor Rex? Ten million.",
+   "delivery": "excited, building up",
+   "emph": [
+    "TENMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "with": [
+      {
+       "action": "bow",
+       "expr": "smug",
+       "prop": "crown",
+       "look": {
+        "shirt": "#27AE60",
+        "pants": "#222222",
+        "hat_style": "tophat",
+        "hat": "#111111",
+        "hair": "#7F8C8D",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "10,000,000"
+   }
+  },
+  {
+   "text": "Grandma Dot? Nobody knows. The scanner exploded.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "EXPLODED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "shop",
+     "time": "indoor",
+     "hero": {
+      "action": "fall",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "???"
+   }
+  },
+  {
+   "text": "And my own level? Zero point five.",
+   "delivery": "tired and dramatic",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "sad",
+      "prop": "book"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "laugh",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "0.5"
+   }
+  },
+  {
+   "text": "The entire town pointed and laughed at me.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "LAUGHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "cry"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "point",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I started my glow up grind.",
+   "delivery": "excited, building up",
+   "emph": [
+    "GLOWUP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "pushup",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "First, I ate ten apples. Level ten.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "kitchen",
+     "time": "indoor",
+     "hero": {
+      "action": "eat",
+      "expr": "happy",
+      "prop": "apple"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "10"
+   }
+  },
+  {
+   "text": "Then, I balanced three books on my head. Level five hundred.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "FIVEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "smug",
+      "prop": "book",
+      "prop_n": 3
+     },
+     "crowd": {
+      "count": 2,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "left",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "500"
+   }
+  },
+  {
+   "text": "Next, I wore neon sunglasses inside. Level ninety thousand.",
+   "delivery": "excited, building up",
+   "emph": [
+    "NINETYTHOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "cafe",
+     "time": "indoor",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "sunglasses"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "90,000"
+   }
+  },
+  {
+   "text": "Finally, I ran backward up a slippery hill. Level nine million.",
+   "delivery": "excited, building up",
+   "emph": [
+    "NINEMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "hill",
+     "time": "day",
+     "hero": {
+      "action": "run",
+      "expr": "happy"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "foot"
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "9,000,000"
+   }
+  },
+  {
+   "text": "The big test arrived.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "BIGTEST"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "scared"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The whole town gathered around the grand scanner.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "WHOLETOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Total silence.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "SILENCE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "???"
+   }
+  },
+  {
+   "text": "My number flashed.",
+   "delivery": "excited, building up",
+   "emph": [
+    "FLASHED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Infinity.",
+   "delivery": "smug and proud",
+   "emph": [
+    "INFINITY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "idle",
+      "expr": "smug"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ],
+   "badge": {
+    "label": "ENERGY",
+    "value": "INFINITY"
+   }
+  },
+  {
+   "text": "The scanner was upside down.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "UPSIDEDOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "city",
+     "time": "sunset",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "facepalm",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "structure": "levels",
+ "level_topic": "main character energy",
+ "ending_type": "draw",
+ "id": "2026-12-17-1",
+ "theme": "money: the richest person in town got rich in the dumbest way",
+ "model": "gemini-3.5-flash-lite",
+ "tease": true,
+ "town_title": "In this town, everybody has a level \u26a1",
+ "title_style": "never",
+ "headline_mode": "full"
+}

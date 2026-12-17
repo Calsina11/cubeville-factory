@@ -232,6 +232,12 @@ def thing(kind, name, r):
     elif kind == "umbrella": K.umbrella(B, (0, 0, 0), pal[r.randrange(6)]); c = 1.5
     elif kind == "dog": _dog(B); c = 1.0
     elif kind == "bird": _bird(B); c = 0.6
+    elif kind == "loop":      # an empty rope belt: whoever wore it is gone
+        m = mat(ROPE, rough=0.9)
+        for sy in (-0.48, 0.48): B.box((1.8, 0.14, 0.26), (0, sy, 0.1), m, 0.03, solid=False)
+        for sx in (-0.9, 0.9): B.box((0.14, 1.06, 0.26), (sx, 0, 0.1), m, 0.03, solid=False)
+        B.box((1.5, 1.4, 0.5), (0, 0, 2.6), "#6B6B6B", 0.14, solid=False); B.box((1.5, 0.7, 0.14), (0, -0.95, 2.42), "#6B6B6B", 0.05, solid=False)      # his cap, still floating where his head was
+        c = 0.1
     elif kind == "bike": _bike(B, pal[r.randrange(6)]); c = 0.9
     elif kind == "piano": _piano(B); c = 1.2
     elif kind == "sock": _sock(B, pal[r.randrange(6)]); c = 0.5

@@ -57,6 +57,9 @@ jobs:
           elif [ -n "${{ inputs.story_file }}" ]; then cp "${{ inputs.story_file }}" out/stories/story1.json
           else python pipeline/story.py "$COUNT" out/stories; fi
       - name: Narration + shot plan
+        env:
+          # The channel's voice is Kokoro am_puck (this step has no Gemini key, so "gemini" falls to Kokoro: the tower video, 16-dic).
+          CV_TTS_STRICT: "1"      # 17-dic: Kokoro broke (torch 2.16.0) and a video went out to review with the espeak robot voice; now the job fails instead
         run: |
           set -o pipefail
           for f in out/stories/story*.json; do

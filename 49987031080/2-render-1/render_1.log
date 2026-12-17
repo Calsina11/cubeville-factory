@@ -1,0 +1,14 @@
+[render] shard 1/6: 8 shots, 396 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s000 snow/medium 56f in 275s
+[render] s007 beach/full 39f in 98s
+[render] s008 beach/closeup 35f in 117s
+[render] s015 bedroom/ots 70f in 193s
+[render] s019 office/dutch 47f in 134s
+[render] s024 street/medium 42f in 193s
+[render] s031 street/medium 49f in 229s
+[render] s040 street/wide 58f in 216s
+[render] shard 1/6: 3.68 s/frame
+
+real	24m16.293s
+user	95m0.794s
+sys	0m23.773s

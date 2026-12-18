@@ -663,7 +663,7 @@ def setup_scene():
 PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
               "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
               "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-              "potato", "apple", "cookie", "bread", "sushi", "file", "chalk", "shovel")
+              "potato", "apple", "cookie", "bread", "sushi", "file", "chalk", "shovel", "pebble", "snowball")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
@@ -812,6 +812,14 @@ def prop(kind, rig, side="R"):
         sphere("stone", 0.42, (0, 0, 0.12), mat("#8E8C88", rough=0.9), r, scale=(1.15, 0.9, 0.8))
         for sx in (-0.15, 0.15):
             sphere("eyew", 0.11, (sx, -0.33, 0.24), "#FFFFFF", r); sphere("eyep", 0.05, (sx + 0.02, -0.42, 0.22), "#111118", r)
+    elif kind == "pebble":   # a plain throwing stone (no eyes): "she threw a pebble over the gate"
+        r = empty("pebble", (0, -0.3, 0.1), h)
+        sphere("stone", 0.24, (0, 0, 0.1), mat("#9A968F", rough=0.85), r, scale=(1.2, 0.95, 0.8))
+        sphere("chip", 0.1, (0.12, -0.12, 0.2), mat("#B8B3AA", rough=0.8), r)
+    elif kind == "snowball":
+        r = empty("snowball", (0, -0.3, 0.1), h)
+        sphere("snow", 0.27, (0, 0, 0.1), mat("#F6F8FB", rough=0.95), r)
+        for k, (px, pz) in enumerate(((0.16, 0.24), (-0.18, 0.04), (0.05, -0.1))): sphere(f"clump{k}", 0.09, (px, -0.15, pz), mat("#E6EDF5", rough=1.0), r)
     elif kind in ("cat", "dog"):   # small blocky pet held against the chest, facing the camera
         fur, ear = ("#F2A65A", "#E07B39") if kind == "cat" else ("#C8935A", "#6B3A1E")
         r = empty(kind, (0, -0.45, 0.05), h)

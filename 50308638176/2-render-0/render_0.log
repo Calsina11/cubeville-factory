@@ -1,0 +1,15 @@
+[render] shard 0/6: 9 shots, 383 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s007 road/low 44f in 149s
+[render] s017 road/medium 72f in 236s
+[render] s020 road/high 38f in 128s
+[render] s029 road/closeup 39f in 164s
+[render] s047 road/wide 48f in 131s
+[render] s049 road/medium 34f in 134s
+[render] s050 road/medium 30f in 111s
+[render] s053 road/medium 42f in 108s
+[render] s055 road/high 36f in 135s
+[render] shard 0/6: 3.39 s/frame
+
+real	21m37.218s
+user	84m21.672s
+sys	0m24.760s

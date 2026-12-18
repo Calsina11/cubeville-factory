@@ -169,3 +169,38 @@ Nombres vetados (ya usados por otros canales): ver `reference_world_story.md`.
 - **Patrón de**: E3 (el resquicio: la regla dice "que toque el suelo") + ficha 12 (límite contable por persona: hojas por rama) + ficha 11 (el secreto se enseña: la cuerda).
 
 **Orden recomendado**: 14 (set `mill`: un molino con aspas que giran, reutiliza el giro de los rodillos de `hill`; un muro liso; la pared de entrenamiento de `hill` no hace falta) → 16 (un árbol con plataformas; reutiliza `climb` de `tower`) → 15 (interior, más barato de render).
+
+---
+
+## 2026-12-18 (pasada 11:44) · patrones de las fichas 13-15 de `outliers.md` (Gneef "1,000,000 Steps", MyBloxLife, BloxDaze "Penny DOUBLED")
+
+### ⭐ 17. LA CUESTA DEL DOBLE — LA MEJOR de esta pasada · guion escrito: `state/scripts/double_road.json` · falta el set `road` (pedido en `quality_backlog.md`)
+- **Estructura**: diez losas gigantes de piedra apiladas cuesta arriba como una escalera de gigante (cada losa, una terraza con sus casas; el número pintado en el frente). Entre losa y losa, una pared de 4 m que solo se sube con escalera de mano. Arriba, después de la 10, un muro con una puerta enorme: "11-20". Detrás (no se ve desde el pueblo), un tobogán que baja por la otra cara hasta un foso: la losa cero.
+- **Regla con cifras**: cada mañana sube el carro de la paga. Losa 1 = 1 moneda al día; cada losa paga el doble: 2, 4, 8… losa 10 = 512. Una escalera cuesta 1.000 días de tu paga y todas son de Mr. Toll ("You'll make it back double"). Detrás de la puerta, dicen, la losa 20 paga 524.288 al día.
+- **Qué gana y pierde cada uno**: Pop lleva 40 años y 9 escaleras pagadas para llegar a la 10; mañana cruza la puerta. Dot nunca salió de la 1: se gasta su moneda en tiza. Mr. Toll cobra cada escalera y la puerta le devuelve a la gente como mano de obra gratis.
+- **Secreto**: no hay losa 11. Hay un tobogán y, abajo, cientos de personas sacando del foso las monedas con las que se paga al pueblo.
+- **Personajes**: el narrador (losa 3, 4 monedas), Dot (losa 1, tiza, rayuela en todas partes), Pop (gorra roja, 512), Mr. Toll (chistera negra).
+- **Giros**: (1) Dot tira una piedra por encima de la puerta: se oye caer… y resbalar mucho rato ("Squares don't slide"); (2) trepan la puerta (él se cae dos veces; ella les pone tiza en las manos) y ven el tobogán y el foso; (3) Pop se ríe: "I paid for nine ladders, kid" — ha pagado demasiado para creerlo; (4) Dot lee el arco, "Every new square pays double… It doesn't say stone", pinta una casilla de tiza al lado de la 1 y salta: 2, 4… casilla 11 = 1.024, el doble que Pop; Pop baja; al atardecer todo el pueblo salta y Mr. Toll debe un millón al día a cada uno: huye por su propia puerta.
+- **Final ganado + escalofrío**: bajan sus escaleras al foso y salen todos. "We're on square thirty-one now. A billion coins a day. Each." / "Square zero is empty." / "But the cart still comes every morning." / **"And nobody asks who fills it."**
+- **Comentario que pide**: "Square 31 pays 1,073,741,824 a day. What does square 40 pay? Do the math".
+- **Patrón de**: ficha 13 (una cuenta que el espectador sigue solo + ganar leyendo la regla al pie de la letra + el pueblo entero adopta el gesto en un plano) + ficha 15 (doblar: 1, 2, 4… como escalada y como cebo de comentarios) + ficha 14 (la estructura es el SITIO donde alguien hace algo suyo: saltar a la rayuela) + ficha 12 (el número sobre la cabeza es una capacidad: la paga).
+
+### 18. EL RELOJ DE ARENA
+- **Estructura**: el pueblo vive en la mitad de abajo de un reloj de arena gigante de cristal; por el cuello cae un hilo de arena día y noche; en la pared, 30 rayas pintadas; fuera, una palanca enorme: la del Volteador.
+- **Regla con cifras**: cada 30 días el Volteador da la vuelta al reloj "para que no nos entierre": las casas se caen y se reconstruyen. Atar tu casa cuesta 5 monedas el metro de cuerda (una casa = 40 metros = 200 monedas); la cuerda solo la vende él. Bex no ata nada: vive en una tienda de campaña.
+- **Secreto**: el día 30 la mitad de arriba sigue MEDIO LLENA (se ve desde el plano 1 y nadie lo mira): la arena dura 60 días. Y el cuello se puede tapar: nunca hizo falta voltear nada.
+- **Personajes**: Nico (narrador, cuenta los días con rayas en su puerta: lleva 9 casas reconstruidas) y Bex (la tienda; "sand is soft, rope is expensive").
+- **Giros**: (1) Nico marca el nivel de arriba con la sombra a mediodía: día 30, por la mitad; (2) tres intentos de que el pueblo mire arriba (nadie mira: están atando); (3) suben por la pared atando las cuerdas de TODAS las casas en una sola; se rompe dos veces; (4) tapan el cuello con la tienda de Bex: la arena se para; el Volteador tira de la palanca y, con todas las casas atadas entre sí y al suelo, no puede con el peso.
+- **Última frase**: "It has been day thirty for a whole year."
+- **Patrón de**: ficha 13 (una cuenta que no cuadra y que el espectador puede comprobar en el plano 1) + ficha 1 (amenaza física con reloj incorporado) + E2 (la prueba está a la vista).
+
+### 19. EL RIZO
+- **Estructura**: una montaña rusa con UN solo rizo gigante en medio del pueblo: abajo las casas, arriba (al final de la vía) las tiendas y el trabajo. Un único vagón de 12 asientos. Debajo del rizo, una red enorme con una caseta: la de Mr. Brake.
+- **Regla con cifras**: el vagón es la única forma de subir: 3 monedas el viaje, 40 segundos. En el rizo, todo lo que se cae de los bolsillos cae a la red, y "lo que toca la red es de la red". Mr. Brake revende cada tarde lo caído (tus propias llaves: 10 monedas). El pueblo pierde de media 7 cosas al día.
+- **Secreto**: la ropa del pueblo (que cose la sastrería de Mr. Brake) lleva los bolsillos al revés; y detrás del rizo hay una vía recta tapada con tablones: el rizo no hace falta.
+- **Personajes**: el narrador (ha comprado sus llaves 31 veces) y Uma, que vende cordel y lo lleva todo atado a la muñeca (nunca ha perdido nada; se ríen de ella).
+- **Giros**: (1) Uma descose un bolsillo: la abertura mira hacia abajo; (2) tres viajes de prueba: bolsillos cosidos (se abren), mano en el bolsillo (se suelta en el rizo), todo atado con cordel (funciona); (3) el pueblo entero sube atado: la red se queda vacía una semana; (4) Mr. Brake sube por primera vez a ver qué pasa, sin cordel: se le caen las llaves de la caseta… y él detrás.
+- **Última frase**: "What touches the net belongs to the net. We charge ten coins to see him."
+- **Patrón de**: ficha 14 (la estructura récord como sitio donde el héroe hace algo con el cuerpo) + ficha 13 (el resquicio: la regla dice "lo que TOCA la red") + ficha 10 (experiencia que todo niño ha vivido: lo que se te cae en una atracción).
+
+**Orden recomendado de esta pasada**: 17 (guion ya escrito y comprobado con decorado de sustitución; el set son 10 losas, un muro con puerta, un foso y suelo liso para las casillas de tiza) → 19 (reutiliza la idea de vía/raíl) → 18 (necesita cristal curvo y "voltear" el mundo: el más caro).

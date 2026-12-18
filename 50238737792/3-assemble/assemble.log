@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/run_story.py", line 119, in <module>
+    do_assemble(sys.argv[2], sys.argv[3])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/run_story.py", line 106, in do_assemble
+    assemble(story, shots, timeline, os.path.join(wd, "audio", "narration.wav"), os.path.join(wd, "renders"),
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             os.path.join(wd, "captions.ass"), out, wd, seed=zlib.crc32(story.get("id", "x").encode()) % 10_000)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cubeville-factory/cubeville-factory/pipeline/assemble.py", line 410, in assemble
+    raise RuntimeError(f"too many missing shots: {missing}")
+RuntimeError: too many missing shots: ['s000', 's001', 's002', 's003', 's004', 's005', 's006', 's007', 's008', 's009', 's010', 's011', 's012', 's013', 's014', 's015', 's016', 's017', 's018']

@@ -213,7 +213,7 @@ def spinners(items, frames, fps=24, t0=0.0, maker=None):
 TAG_NUMS = ("5,000", "12,000", "25,000", "40,000", "80,000", "120,000", "250,000", "310,000", "500,000", "75,000", "8,000", "150,000")
 
 
-def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False, close=False, shift=(0.0, 0.0, 0.0)):
+def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False, close=False, shift=(0.0, 0.0, 0.0), text2=None, switch=None):
     """A number floating over somebody's head (what they are worth, their score, their level...).
     It rides on the neck (so it follows walks, bows and jumps) but stays upright and always turns its face to the camera
     (Track To with world-Z up), bobs gently and casts no shadow. Text: digits / , . ? + - $ (max 13 chars)."""
@@ -234,9 +234,16 @@ def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False, close=F
     if font(): cu.font = font()
     cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     o = bpy.data.objects.new("tagtxt", cu); bpy.context.scene.collection.objects.link(o)
-    w = (0.34 * len(text) - 0.1 * text.count(",") + 0.5) * s
+    texts = [(o, cu, text)]
+    if text2 and switch and 1 < int(switch) < frames:      # 18-dic (double_road): the number changes ON the jump (1 -> 2, 512 -> 1,024)
+        text2 = str(text2)[:13]
+        cu2 = bpy.data.curves.new("tagtxt2", 'FONT'); cu2.body = text2; cu2.size = cu.size; cu2.extrude = 0.02
+        if font(): cu2.font = font()
+        cu2.align_x = 'CENTER'; cu2.align_y = 'CENTER'
+        o2 = bpy.data.objects.new("tagtxt2", cu2); bpy.context.scene.collection.objects.link(o2); texts.append((o2, cu2, text2))
+    w = max((0.34 * len(t_) - 0.1 * t_.count(",") + 0.5) * s for (_, _, t_) in texts)
     try:      # plate width from the real glyphs (DejaVu digits are wider than Bfont's)
-        bpy.context.view_layer.update(); tw = o.dimensions.x
+        bpy.context.view_layer.update(); tw = max(ob_.dimensions.x for (ob_, _, _) in texts)
         if tw > 0.05: w = tw + 0.42 * s
     except Exception: pass
     plate = box("tagplate", (w, 0.1, 0.7 * s), (0, 0, 0), None, e, 0.06, mat("#1B1B26", rough=0.6, emit=0.15))
@@ -254,8 +261,17 @@ def tag(rig, text, cam, size=1.0, frames=24, fps=24, seed=0, tall=False, close=F
         pin = box("tagpin", (0.1 * s, 0.06, L), (cx, 0.0, cz), None, e, 0.0, mat(fg, rough=0.5, emit=0.6), rot=(0.0, th, 0.0))
     else:
         pin = box("tagpin", (0.12 * s, 0.06, 0.32 * s), (0, 0.0, -0.5 * s), None, e, 0.0, mat(fg, rough=0.5, emit=0.6))
-    cu.materials.append(mat(fg, emit=1.1)); o.parent = e; o.location = (0, -0.075, 0); o.rotation_euler = (math.pi / 2, 0, 0)
-    for ob in (plate, rim, pin, o):
+    for (ob_, cu_, _) in texts:
+        cu_.materials.append(mat(fg, emit=1.1)); ob_.parent = e; ob_.location = (0, -0.075, 0); ob_.rotation_euler = (math.pi / 2, 0, 0)
+    if len(texts) > 1:      # swap the text on frame `switch`, the plate pops (x1.35) as the new number lands
+        sw = int(switch); o2 = texts[1][0]
+        for f_, a_, b_ in ((1, False, True), (sw - 1, False, True), (sw, True, False)):
+            o.hide_render = a_; o.hide_viewport = a_; o.keyframe_insert("hide_render", frame=f_); o.keyframe_insert("hide_viewport", frame=f_)
+            o2.hide_render = b_; o2.hide_viewport = b_; o2.keyframe_insert("hide_render", frame=f_); o2.keyframe_insert("hide_viewport", frame=f_)
+        for f_, k_ in ((sw - 1, 1.0), (sw + 1, 1.35), (sw + 5, 1.0)):
+            e.scale = (k_, k_, k_); e.keyframe_insert("scale", frame=f_)
+        e.scale = (1.0, 1.0, 1.0)
+    for ob in (plate, rim, pin) + tuple(t_[0] for t_ in texts):
         if close and tall: ob.location.y -= 0.9      # -Y faces the camera (Track To)
         try: ob.visible_shadow = False
         except Exception: pass

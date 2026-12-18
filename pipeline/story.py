@@ -540,6 +540,7 @@ def sanitize(st):
             if hc: hero["cond"] = hc
             ht = _tag(h.get("tag")) or (cast.get(who) or {}).get("tag") or ((cast.get("narrator") or {}).get("tag") if narr and not (st.get("exact") and h.get("who") in (None, "")) else None)
             if ht: hero["tag"] = ht
+            if ht and _tag(h.get("tag2")): hero["tag2"] = _tag(h.get("tag2"))      # 18-dic: the plate changes to this number on the jump
             hb = (cast.get(who) or {}).get("body") or ((cast.get("narrator") or {}).get("body") if narr else None)
             if h.get("body") in ("fat", "slim", "thin"): hb = "slim" if h["body"] == "thin" else h["body"]
             if hb: hero["body"] = hb

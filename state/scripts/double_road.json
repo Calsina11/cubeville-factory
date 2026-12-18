@@ -1791,7 +1791,8 @@
       "prop": "chalk",
       "prop_count": 1,
       "state": null,
-      "tag": "2"
+      "tag": "1",
+      "tag2": "2"
      },
      "with": [
       {
@@ -1842,7 +1843,8 @@
       "prop": "chalk",
       "prop_count": 1,
       "state": null,
-      "tag": "1,024"
+      "tag": "512",
+      "tag2": "1,024"
      },
      "with": [],
      "interact": null,
@@ -1950,7 +1952,8 @@
       "prop": null,
       "prop_count": 1,
       "state": null,
-      "tag": "1,024"
+      "tag": "512",
+      "tag2": "1,024"
      },
      "with": [
       {

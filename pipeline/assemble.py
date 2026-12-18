@@ -369,7 +369,7 @@ def world_sounds(shots, fps):
     return out
 
 
-FOLEY_GAIN = {"step": 0.16, "stomp": 0.34, "land": 0.3, "thud": 0.62, "jump": 0.3, "crunch": 0.42, "gulp": 0.4, "slap": 0.55, "tap": 0.3, "swish": 0.35}
+FOLEY_GAIN = {"step": 0.16, "stomp": 0.34, "land": 0.3, "thud": 0.62, "jump": 0.3, "crunch": 0.42, "gulp": 0.4, "slap": 0.55, "tap": 0.3, "swish": 0.35, "coin": 0.34}
 
 
 def action_sounds(shots, renders_dir, workdir, avoid=()):
@@ -389,7 +389,7 @@ def action_sounds(shots, renders_dir, workdir, avoid=()):
             if kind == "step":
                 n_step += 1
                 if n_step > 6: continue
-            if kind not in files: files[kind] = sfx_foley(kind, os.path.join(workdir, f"foley_{kind}.wav"))
+            if kind not in files: files[kind] = (sfx_coin(os.path.join(workdir, "foley_coin.wav")) if kind == "coin" else sfx_foley(kind, os.path.join(workdir, f"foley_{kind}.wav")))
             out.append((T, files[kind], FOLEY_GAIN[kind], None))
     if out: print(f"[assemble] foley: {len(out)} hits ({', '.join(sorted(set(k for k in files)))})")
     return out

@@ -566,6 +566,7 @@ def build_shot(spec):
     hero = make_char("hero", look_d, H, hs.get("expr", "happy"), seed=hseed, size=KINDS[hkind][0], extras=hex_, kind=hkind)
     hero["root"].rotation_euler.z = hero_yaw
     tag_req = []      # (rig, text, size, tall): numbers floating over heads, made once the camera exists
+    tag_switch = None
     crowd_tag_req = []      # bystanders' numbers: dropped if they would overlap a more important plate on screen
     if hs.get("tag") and not A.get("hide_hero"): tag_req.append((hero, hs["tag"], KINDS[hkind][0] * (1.5 if hkind == "baby" else 1.0), look_d.get("hat_style") in ("tophat", "chef", "party", "veil", "helmet", "space")))
     head_drop = (1 - KINDS[hkind][0]) * CAM.HEAD       # a kid's face is lower: the camera and everybody's eyes follow
@@ -723,6 +724,11 @@ def build_shot(spec):
         sw_ = dur * 0.5 if act2 else dur
         bts = AC.sfx_beats(act, dur, t0, float(spec.get("act_t", 0.0)), kw, hi=min(dur, sw_ + 0.14))
         if act2: bts += AC.sfx_beats(act2, dur, t0, 0.0, kw, lo=sw_, shift=sw_)
+        if hs.get("tag") and hs.get("tag2") and frames >= 12:      # 18-dic: the plate changes number on the jump (apex of the first hop) with a coin clink
+            jt = [t for t, k in bts if k == "jump"]
+            sw_t = (jt[0] + 0.25) if jt else dur * 0.5
+            tag_switch = max(2, min(frames - 3, int(round(sw_t * fps)) + 1)); bts = bts + [(round((tag_switch - 1) / fps, 3), "coin")]
+            info["tag_switch"] = tag_switch
         info["sfx"] = bts
     key_faces(hero, AC.face_track(hs.get("expr", "happy"), 1, frames, fps, seed=seed, expr2=hs.get("expr2"), speech=speech,
                                   talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk"),
@@ -830,8 +836,9 @@ def build_shot(spec):
         if tag_shift: info["tags_shifted"] = len(tag_shift)
         tag_req = tag_req + kept_
     for k_, (rig_, txt_, sz_, tall_) in enumerate(tag_req):
+        two = rig_ is hero and tag_switch and hs.get("tag2")
         FX.tag(rig_, txt_, cam, size=sz_, frames=frames, fps=fps, seed=seed * 13 + k_, tall=tall_, close=cp["kind"] in ("closeup", "low"),
-               shift=tag_shift.get(k_, (0.0, 0.0, 0.0)))
+               shift=tag_shift.get(k_, (0.0, 0.0, 0.0)), text2=hs.get("tag2") if two else None, switch=tag_switch if two else None)
     info["tags"] = len(tag_req)
 
     # ---------------- effects

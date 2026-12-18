@@ -15,6 +15,12 @@
    "added": "2026-12-17"
   },
   {
+   "theme": "ten giant stone squares up one hill: square 1 pays 1 coin a day and every square pays double; Mr. Toll owns every ladder; nobody who walks through the gate after square 10 comes back",
+   "structure": "mystery",
+   "script": "double_road.json",
+   "source": "guionista"
+  },
+  {
    "theme": "nobody in this town ever pays full price",
    "brief": "Absurd: every shop, the bus and even the mayor negotiate everything; trend 'He wanna pay full price' (Dec 2026).",
    "structure": "absurd"

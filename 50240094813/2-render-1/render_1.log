@@ -1,0 +1,9 @@
+[render] shard 1/6: 3 shots, 136 frames on AMD EPYC 9V74 80-Core Processor x4
+[render] s012 gym/low 44f in 294s
+[render] s015 stage/wide 63f in 418s
+[render] s018 stage/ots 29f in 186s
+[render] shard 1/6: 6.60 s/frame
+
+real	14m58.141s
+user	58m14.749s
+sys	0m14.326s

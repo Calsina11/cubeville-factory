@@ -136,3 +136,36 @@ Nombres vetados (ya usados por otros canales): ver `reference_world_story.md`.
 - **Patrón de**: ficha 1 (amenaza física que se ve subir desde el plano 1: el agua) + E2 (un desecho que no debería existir, las hojas, prueba que fuera hay otra cosa) + ficha 10 (experiencia de cuerpo que todo niño conoce: el tapón de la bañera).
 
 **Orden recomendado**: 11 (set `claw`: una caja de cristal con casas ya existentes dentro, un montón, un raíl y una garra; el personaje colgado reutiliza `climb` de `tower`) → 12 (reutiliza la ladera de `hill`; con fecha: Año Nuevo) → 13.
+
+## 2026-12-18 (pasada 03:44) · patrones de las fichas 11-12 y los estudios E5-E6 de `outliers.md`
+
+### ⭐ 14. EL MOLINO QUE SE SOPLA — LA MEJOR de esta pasada · guion escrito: `state/scripts/blow_mill.json` · falta el set `mill` (pedido en `quality_backlog.md`)
+- **Estructura**: un molino de viento gigante en mitad de un valle sin viento; delante, el Campo de Soplar con filas pintadas en el suelo y 400 personas soplando; detrás, el Muro, de 40 metros, con una puerta atrancada con UNA barra de hierro y una grieta al pie; al lado, la casa de Mr. Gust, con la única bandera del pueblo que ondea (y un tubo que va del Muro a la bandera).
+- **Regla con cifras**: el molino solo gira si soplan. 1.000 vueltas al día hacen el pan. Cada uno lleva su contador: 100 soplidos = 1 rebanada. Mr. Gust cuenta las vueltas y se queda la mitad. "No wind, no storms": el Muro "protege" al pueblo.
+- **Qué gana y pierde cada uno**: Big Bo, 9.000 soplidos = 90 rebanadas: es el héroe del pueblo. El narrador, 12: no puede ni apagar sus velas de cumpleaños. Mr. Gust no sopla y come la mitad de todo.
+- **Secreto**: detrás del Muro hay viento de sobra (los árboles están tumbados). El Muro no deja fuera las tormentas: deja dentro el trabajo de Mr. Gust. Y él tiene un tubo para su bandera.
+- **Personajes**: el narrador (hace molinillos de papel que nunca han girado; se los regala a Bo) y Big Bo (le da rebanadas). Mr. Gust.
+- **Giros**: (1) una noche, al pie del Muro, el molinillo gira: hay una grieta; (2) plan entrenado con la propia regla: Bo sopla y él sube con un paraguas: 2 metros, 20, y a la tercera noche (Bo coge aire un minuto entero) 40; (3) arriba: viento, y el tubo hasta la bandera; (4) la barra de la puerta pesa demasiado para él y Bo no quiere: "If the wind blows, who needs me?"; (5) le pone un molinillo en la grieta: gira solo. Bo nunca había visto moverse nada gratis. UN soplido: la barra vuela.
+- **Última frase**: "And on my birthday, the wind blew out all twelve candles." / "I'm counting that." (su contador pasa de 12 a 13).
+- **Comentario que pide**: "How many candles can YOU blow out in one breath? That's your counter."
+- **Patrón de**: ficha 11 (una parte de la estructura que "no es para nosotros", con frontera, y el secreto ENSEÑADO con una prueba pequeña: la grieta y el molinillo) + ficha 12 (el contador es una capacidad: da de comer) + E5 (un recurso que se gasta todo el vídeo para otros y al final de una vez para uno mismo) + fichas 1-2 y 10 (algo que todo niño ha hecho con el cuerpo: soplar las velas). No se copia ninguna historia: ninguna de las leídas tiene molino, soplidos ni muro.
+
+### 15. LA PARED DE LOS MIL CAJONES
+- **Estructura**: una pared de 20 metros llena de cajones numerados del 1 al 1.000, como un casillero de correos gigante, con escaleras de mano con ruedas; cada vecino nace con una llave con su número. Detrás de la pared, un pasillo estrecho que nadie ha visto.
+- **Regla con cifras**: cada mañana tu cajón trae lo que necesitas para el día; cada noche dejas dentro "las gracias": la mitad de lo que has hecho. El cajón 1 (el del alcalde) mide diez veces más de fondo. Los de arriba del todo (del 900 al 1.000) reciben poco y raro: a Kit, el 999, le llega cada día UN calcetín.
+- **Secreto**: la pared no fabrica nada: lo que te llega es lo que otro dejó anoche. Lo reparte desde el pasillo una sola persona, la que nació con la llave 0. Y el reparto no es al azar: el cajón 1 se llena primero.
+- **Personajes**: el narrador (su llave dice 0 y no existe el cajón 0: lleva doce años comiendo de lo que le sobra a Kit) y Kit (999; guarda 4.000 calcetines sueltos). La señora Hatch, la del pasillo, que también tenía la llave 0 hace 60 años.
+- **Giros**: (1) la llave 0 abre una rendija en el zócalo de la pared; (2) dentro: Hatch, sola, cargando mil cajones; "the wall doesn't make anything"; (3) ella le pasa el carrito: le toca; tres noches de reparto mal hecho (todo al 500, nada al 12, el pueblo se enfada con la pared); (4) la cuarta noche reparte al revés, empezando por el 1.000.
+- **Última frase**: "The mayor got one sock this morning. He's waiting for the other one."
+- **Patrón de**: ficha 11 y su control (ser la excepción es que te reclutan, y quien manda estuvo en tu sitio; mejor como LUGAR con puerta que como objeto) + E3 (ganar usando la regla al pie de la letra).
+
+### 16. EL ÁRBOL DEL DINERO
+- **Estructura**: un solo árbol gigante con las casas colgadas de las ramas; las hojas son los billetes. Abajo, el suelo, que es del alcalde, y su casa con sótano junto al tronco.
+- **Regla con cifras**: solo puedes coger hojas de TU rama. Las ramas de arriba dan 100 hojas al día; las de abajo, 3. Hoja que toca el suelo, hoja del alcalde. Y en este pueblo el otoño llega cuatro veces al año: en una noche se cae todo.
+- **Secreto**: el otoño es una cuerda: va del tronco al sótano del alcalde, que sacude el árbol cuatro noches al año. El padre de Juno cobra 50 hojas por tirar.
+- **Personajes**: el narrador (rama más baja; su abuela le dejó un paraguas roto que se abre del revés) y Juno (rama 2; su padre "trabaja de noche").
+- **Giros**: (1) una hoja con una marca de cuerda; (2) siguen la cuerda hasta el sótano y ven quién tira; (3) entrenan a coger hojas al vuelo con el paraguas del revés: se le escapa, el viento, se rompe una varilla; (4) no cortan la cuerda: avisan a todo el pueblo de CUÁNDO es el próximo otoño. Esa noche hay 300 paraguas abiertos del revés bajo el árbol.
+- **Última frase**: "The mayor owns the ground. We haven't let a single leaf touch it."
+- **Patrón de**: E3 (el resquicio: la regla dice "que toque el suelo") + ficha 12 (límite contable por persona: hojas por rama) + ficha 11 (el secreto se enseña: la cuerda).
+
+**Orden recomendado**: 14 (set `mill`: un molino con aspas que giran, reutiliza el giro de los rodillos de `hill`; un muro liso; la pared de entrenamiento de `hill` no hace falta) → 16 (un árbol con plataformas; reutiliza `climb` de `tower`) → 15 (interior, más barato de render).

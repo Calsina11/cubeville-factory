@@ -1,0 +1,2401 @@
+{
+ "exact": true,
+ "force_layout": "full",
+ "structure": "mystery",
+ "needs_set": "mill",
+ "rule": "there is no wind, so 400 townspeople blow on the giant windmill every morning: 1,000 turns a day, 100 blows = 1 slice of bread, the miller keeps half; a 40-metre wall behind the mill 'keeps the storms out'",
+ "names": [
+  "Big Bo",
+  "Mr. Gust"
+ ],
+ "headline": "WE BLOW",
+ "youtube_title": "In This Town, We Blow on the Windmill… 🌬️ #roblox",
+ "description": "There is no wind here, so four hundred of us blow on the windmill every morning. One hundred blows, one slice of bread. Mr. Gust keeps half. And he has the only flag in town that waves.",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#plottwist",
+  "#mystery",
+  "#storytime"
+ ],
+ "first_comment": "How many candles can YOU blow out in one breath? That's your counter. 👇",
+ "share_line": "Send this to the friend with the biggest lungs 🌬️",
+ "tags": [
+  "roblox",
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "in this town",
+  "animated story"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "narrator_look": {
+  "skin": "#F0C8A0",
+  "shirt": "#8CC63F",
+  "pants": "#5B4B8A",
+  "hat": "#8CC63F",
+  "hat_style": "hair",
+  "hair": "#B5341F",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "tag": "12",
+   "look": {
+    "skin": "#F0C8A0",
+    "shirt": "#8CC63F",
+    "pants": "#5B4B8A",
+    "hat_style": "hair",
+    "hair": "#B5341F",
+    "hair_style": "flat"
+   }
+  },
+  "bo": {
+   "kind": "kid",
+   "tag": "9,000",
+   "body": "fat",
+   "look": {
+    "skin": "#8D5A3B",
+    "shirt": "#3A6FE8",
+    "pants": "#2B2B36",
+    "hair": "#1E1410",
+    "hat_style": "hair",
+    "hair_style": "spiky"
+   }
+  },
+  "gust": {
+   "kind": "elder",
+   "body": "thin",
+   "look": {
+    "skin": "#F6E3D0",
+    "shirt": "#F2EFE6",
+    "pants": "#B8AE98",
+    "hair": "#D9D9D9",
+    "hat_style": "none"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, the windmill only turns if we blow on it.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "BLOW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "blow",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "blow",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "There is no wind here. There never was.",
+   "delivery": "flat",
+   "emph": [
+    "NO WIND"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "blow",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "So every morning, four hundred of us line up and blow.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "FOUR HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "BLOWERS",
+    "value": "400"
+   },
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "blow",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "blow",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "crowd",
+     "move": "crane",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "A thousand turns a day makes the bread.",
+   "delivery": "explaining, quick",
+   "emph": [
+    "THOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TURNS",
+    "value": "1,000"
+   },
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "balcony",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gust",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Mr. Gust counts them. He keeps half.",
+   "delivery": "dry",
+   "emph": [
+    "HALF"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "balcony",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gust",
+      "action": "nod",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "balcony",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gust",
+      "action": "eat",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "We each have a counter. One hundred blows, one slice.",
+   "delivery": "listing",
+   "emph": [
+    "ONE SLICE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "blow",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": [],
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Big Bo does nine thousand a day.",
+   "delivery": "impressed, announcing",
+   "emph": [
+    "NINE THOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "bo",
+      "action": "blow",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "red"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Ninety slices. He's our hero.",
+   "delivery": "proud",
+   "emph": [
+    "HERO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "bo",
+      "action": "cheer",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 6,
+      "state": "red"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Me? Twelve.",
+   "delivery": "small, flat",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "blow",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "I can't even blow out my birthday candles.",
+   "delivery": "embarrassed",
+   "emph": [
+    "CANDLES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "blow",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "bo",
+       "action": "laugh",
+       "expr": "laugh",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "candles": "lit",
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Bo is my best friend. He gives me slices. I give him pinwheels.",
+   "delivery": "warm, quick",
+   "emph": [
+    "PINWHEELS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "bo",
+      "action": "talk",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "idle",
+       "expr": "happy",
+       "prop": "pinwheel"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "bo",
+      "action": "stare",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "pinwheel",
+      "prop_count": 4,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "They have never spun.",
+   "delivery": "deadpan",
+   "emph": [
+    "NEVER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "pinwheel",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "spin": false,
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Behind the mill stands the Wall. Forty meters.",
+   "delivery": "lower, curious",
+   "emph": [
+    "THE WALL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "WALL",
+    "value": "40 M"
+   },
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "crane",
+     "fx": [],
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "\"No wind, no storms,\" says Mr. Gust. \"You're welcome.\"",
+   "delivery": "quoting, pompous",
+   "emph": [
+    "NO STORMS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "house",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gust",
+      "action": "talk",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "sign",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "nod",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Mr. Gust has the only flag in town that waves.",
+   "delivery": "noticing, slow",
+   "emph": [
+    "WAVES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "house",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gust",
+      "action": "idle",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "flag": "wave",
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "house",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "flag": "wave",
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "He says it's a good flag.",
+   "delivery": "deadpan",
+   "emph": [
+    "GOOD FLAG"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "house",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gust",
+      "action": "shrug",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "flag": "wave",
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Then one night, under the Wall, my pinwheel spun.",
+   "delivery": "hushed, surprised",
+   "emph": [
+    "SPUN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "pinwheel",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": [],
+     "spin": false,
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "pinwheel",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ],
+     "spin": true,
+     "crack": true,
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "There was a crack. Cold air came through.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "CRACK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "crack": true,
+     "insert": "crack",
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "I had to see the other side.",
+   "delivery": "decided",
+   "emph": [
+    "OTHER SIDE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "So Bo blew. And I held an umbrella.",
+   "delivery": "plain, like a normal plan",
+   "emph": [
+    "UMBRELLA"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "blow",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "red"
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "idle",
+       "expr": "scared",
+       "prop": "umbrella"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "jump",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "umbrella",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "lift": 2,
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "First night. Two meters. Then the ground.",
+   "delivery": "fast beats",
+   "emph": [
+    "TWO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "NIGHT 1",
+    "value": "2 M"
+   },
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "umbrella",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [],
+     "lift": 2,
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Second night. Twenty. Bo ran out of air.",
+   "delivery": "fast beats, wincing",
+   "emph": [
+    "TWENTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "NIGHT 2",
+    "value": "20 M"
+   },
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "umbrella",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "lift": 20,
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Third night, he breathed in for a whole minute.",
+   "delivery": "building",
+   "emph": [
+    "WHOLE MINUTE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "lift",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "red"
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "idle",
+       "expr": "scared",
+       "prop": "umbrella"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "inhale": true,
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Forty meters. I landed on top.",
+   "delivery": "relieved, amazed",
+   "emph": [
+    "ON TOP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "NIGHT 3",
+    "value": "40 M"
+   },
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "top",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "umbrella",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "sparkles"
+     ],
+     "lift": 40,
+     "wind": true
+    }
+   ]
+  },
+  {
+   "text": "On the other side, the trees were lying down.",
+   "delivery": "slow, stunned",
+   "emph": [
+    "LYING DOWN"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "beyond",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "wind": true
+    },
+    {
+     "set": "mill",
+     "spot": "top",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "wind": true
+    }
+   ]
+  },
+  {
+   "text": "Wind. More than four hundred people could blow in a year.",
+   "delivery": "awed",
+   "emph": [
+    "WIND"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "top",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "pinwheel",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "orbit",
+     "fx": [],
+     "spin": true,
+     "wind": true
+    }
+   ]
+  },
+  {
+   "text": "And a pipe. From the Wall, straight to Mr. Gust's flag.",
+   "delivery": "cold, pointing it out",
+   "emph": [
+    "A PIPE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "top",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": [],
+     "insert": "pipe",
+     "wind": true
+    },
+    {
+     "set": "mill",
+     "spot": "house",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "gust",
+      "action": "sleep",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "zzz"
+     ],
+     "flag": "wave",
+     "pipe": true,
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "The Wall wasn't keeping storms out. It was keeping his job in.",
+   "delivery": "slow, cold reveal",
+   "emph": [
+    "HIS JOB"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "balcony",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gust",
+      "action": "nod",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "far",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "There was a gate. One iron bar. Too heavy for me.",
+   "delivery": "frustrated",
+   "emph": [
+    "IRON BAR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "push",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "gate": "shut",
+     "wind": false
+    },
+    {
+     "set": "mill",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "gate": "shut",
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "I told Bo. Bo went quiet.",
+   "delivery": "careful",
+   "emph": [
+    "QUIET"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "talk",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "gate": "shut",
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "\"If the wind blows,\" he said, \"who needs me?\"",
+   "delivery": "quoting, small voice",
+   "emph": [
+    "WHO NEEDS ME"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "think",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "gate": "shut",
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "I put a pinwheel in the crack. It spun by itself.",
+   "delivery": "gentle",
+   "emph": [
+    "BY ITSELF"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "bo",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "crack": true,
+     "pinwheel_in_crack": true,
+     "spin": true,
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "Bo had never seen anything move for free.",
+   "delivery": "soft, a little sad",
+   "emph": [
+    "FOR FREE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "wall",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "crack": true,
+     "pinwheel_in_crack": true,
+     "spin": true,
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "He took one breath. The biggest of his life.",
+   "delivery": "building, held",
+   "emph": [
+    "ONE BREATH"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "lift",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "red"
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "scared",
+       "expr": "scared",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "inhale": true,
+     "gate": "shut",
+     "wind": false
+    }
+   ]
+  },
+  {
+   "text": "The bar flew. The gate opened.",
+   "delivery": "two hard beats",
+   "emph": [
+    "FLEW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "blow",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "red"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "gate": "open",
+     "bar": "fly",
+     "wind": true
+    },
+    {
+     "set": "mill",
+     "spot": "far",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "gate": "open",
+     "wind": true
+    }
+   ]
+  },
+  {
+   "text": "Every hat in town left at once.",
+   "delivery": "deadpan",
+   "emph": [
+    "EVERY HAT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "laugh",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "none",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": [],
+     "hats_fly": true,
+     "wind": true
+    }
+   ]
+  },
+  {
+   "text": "The mill turned all night. Nobody blew.",
+   "delivery": "calm, satisfied",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "sit",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "bo",
+       "action": "sit",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "sleep",
+      "expr": "calm",
+      "hats": "none",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [
+      "zzz"
+     ],
+     "wind": true
+    }
+   ]
+  },
+  {
+   "text": "Mr. Gust still counts turns. Bo sells kites. Bo is richer.",
+   "delivery": "dry, quick",
+   "emph": [
+    "RICHER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "balcony",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "gust",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "wind": true
+    },
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "bo",
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": "kite",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ],
+     "wind": true
+    }
+   ]
+  },
+  {
+   "text": "And on my birthday, the wind blew out all twelve candles.",
+   "delivery": "warm, proud",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "candles": "out",
+     "wind": true
+    },
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "bo",
+      "action": "clap",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "310",
+       "420",
+       "505",
+       "280",
+       "610",
+       "390",
+       "450",
+       "530"
+      ]
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ],
+     "wind": true
+    }
+   ]
+  },
+  {
+   "text": "I'm counting that.",
+   "delivery": "smug little whisper",
+   "emph": [
+    "COUNTING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "mill",
+     "spot": "field",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "wink",
+      "expr2": null,
+      "action2": null,
+      "prop": "pinwheel",
+      "prop_count": 1,
+      "state": null,
+      "tag": "13"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spin": true,
+     "wind": true
+    }
+   ]
+  }
+ ]
+}

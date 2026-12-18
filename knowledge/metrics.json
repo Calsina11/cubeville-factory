@@ -6,23 +6,23 @@
    "title": "In This Town, Your Floor Decides Your Pay… 🏢",
    "published": "2026-12-17T10:00:00",
    "structure": "mystery",
-   "fetched_at": "2026-12-18T01:40:17+00:00",
+   "fetched_at": "2026-12-18T05:40:21+00:00",
    "platforms": {
     "youtube": {
-     "views": 1317,
+     "views": 1337,
      "likes": 17,
      "comments": 1,
      "favorites": 0,
      "url": "https://www.youtube.com/watch?v=gR_65UDWU08"
     },
     "instagram": {
-     "views": 439,
-     "likes": 6,
+     "views": 723,
+     "likes": 16,
      "comments": 1,
      "shares": 0,
      "saves": 0,
-     "reach": 329,
-     "reels_skip_rate": 26.1,
+     "reach": 551,
+     "reels_skip_rate": 26.4,
      "url": "https://www.instagram.com/reel/DhDcz0tR2_D/"
     }
    },
@@ -45,11 +45,16 @@
      "t": "2026-12-18T01:40:17+00:00",
      "youtube": 1317,
      "instagram": 439
+    },
+    {
+     "t": "2026-12-18T05:40:21+00:00",
+     "youtube": 1337,
+     "instagram": 723
     }
    ],
    "outlier": {
-    "youtube": 131.7,
-    "instagram": 2.57
+    "youtube": 133.7,
+    "instagram": 4.23
    }
   },
   {
@@ -2119,11 +2124,11 @@
    }
   }
  ],
- "updated": "2026-12-18T03:40:02+00:00",
+ "updated": "2026-12-18T05:40:21+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "youtube": 3554,
-  "instagram": 7754
+  "youtube": 3574,
+  "instagram": 8038
  },
  "ab_72h": {}
 }

@@ -213,6 +213,8 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
     WF = whip_frames(fps)
     if frames < 2 * WF + 3: whip_in = whip_out = 0      # too short to whip both ends cleanly
     upv = sidev.cross(vdir); upv = upv.normalized() if upv.length > 1e-4 else Vector((0, 0, 1))
+    va = max(0.0, min(0.5, 1 - 15.0 / lens))     # vertigo: share of the distance to travel (lens never below 15 mm)
+    if move == "vertigo" and (travel or hook or va < 0.25): move = "push"
 
     def _whip_vec(w):
         if abs(w) == 2: return upv * (0.85 if w > 0 else -0.85)      # a tilt needs less travel to read as a swish
@@ -237,6 +239,12 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
                 l += Vector((0, 0, 1.0)) * (1.6 * amt * (0.5 - e)) + sidev * 1.0 * amt * (e - 0.5) * side_pref + vdir * dist * 0.08 * e
             elif move == "shake":
                 l += vdir * dist * 0.1 * _back(min(1.0, t / 0.25))
+            elif move == "vertigo":
+                # 18-dic (hemeroteca Digital Production 13-nov-2026, dolly zoom): dolly IN towards the face while the lens
+                # widens by the same ratio -> the face keeps its size and the town behind it stretches away. Used once per
+                # video on the reveal (plan.py). Settles in <= 1.3 s, then holds. Render cost 0.
+                Tv = max(0.5, min(1.3, (frames - 1) / fps * 0.85)); ev = _ease(min(1.0, t / Tv))
+                l += vdir * dist * va * ev; ln = lens * (1 - va * ev)
             if kind == "dutch": roll += 0.13 * side_pref
             if move == "dive":      # opening: drop out of the sky along the avenue and land on the framing (fast at first, soft landing)
                 T = max(0.5, min(1.35, (frames / fps) * 0.8))

@@ -1,6 +1,6 @@
 """Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
 import os, re, sys, glob, subprocess, json, random
-from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, sfx_foley, _dur
+from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, sfx_foley, sfx_swell, _dur
 from layout import split as _split
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -479,6 +479,10 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     events.append((t_land, sfx_punch(os.path.join(workdir, "punch.wav")), 0.7))   # ...and a low thump when it lands
     if tease: events.append((max(0.0, t_land - 0.16), wh, 0.6))                   # rewind swish
     pu2 = os.path.join(workdir, "punch.wav")
+    for s in shots:      # 18-dic: the dolly-zoom reveal (plan._vertigo) swells in as the background stretches away
+        if s.get("vertigo") and os.environ.get("CV_VERTIGO_SFX", "1") != "0":
+            vd = max(0.5, min(1.3, s.get("dur", 1.0) * 0.85))
+            events.append((s["start"], sfx_swell(os.path.join(workdir, "swell.wav"), vd, seed), 0.38))
     events += [(t, pu2, 0.32) for t in hits]     # soft thump under every impact punch (key word)
     if fin is not None:                          # punchline slam: deep boom + thump, in the music drop-out
         events += [(fin, bo, 0.75), (fin, pu2, 0.6)]

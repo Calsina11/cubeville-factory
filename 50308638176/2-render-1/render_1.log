@@ -1,0 +1,16 @@
+[render] shard 1/6: 10 shots, 409 frames on AMD EPYC 9V74 80-Core Processor x4
+[render] s001 road/wide 29f in 120s
+[render] s002 road/wide 45f in 186s
+[render] s003 road/low 42f in 221s
+[render] s006 road/medium 48f in 251s
+[render] s008 road/low 37f in 181s
+[render] s022 road/closeup 27f in 170s
+[render] s024 road/closeup 41f in 253s
+[render] s041 road/high 35f in 177s
+[render] s045 road/closeup 39f in 218s
+[render] s048 road/low 66f in 311s
+[render] shard 1/6: 5.10 s/frame
+
+real	34m47.763s
+user	135m46.043s
+sys	0m34.440s

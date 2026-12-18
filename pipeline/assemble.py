@@ -210,6 +210,33 @@ def _motion(frames, R=4):
         prev = a
     return out
 
+HEADLINE_BAND = (1 - 390 / 1920, 1 - 170 / 1920)      # captions.py: the 2-line hook headline, 170-390 px from the top (y up)
+
+
+def _head_hidden(path, n_frames, s=None):
+    """Per rendered frame: True when the hero's head sits behind the hook headline (director head.json: [frame, x0, y0,
+    x1, y1] every 2 frames, y up). 'Behind' = at least 40 % of the head box (cap included)'s height inside the headline band while the
+    head is on screen. Frames are matched by index (renders are f_0001.. from frame 1). [] when there is no head.json
+    (older renders / CV_HEAD_TRACK=0) -> no penalty. 18-dic ci sun_hand: the flash-forward picked a `jump` in a `low`
+    shot and frame 0 of the video showed the head right behind "20 MINUTES OF SUN"."""
+    if os.environ.get("CV_TEASE_HEAD") == "0": return []
+    try: tr = json.load(open(path))
+    except Exception: return []
+    lo, hi = HEADLINE_BAND; flag = {}
+    for r in tr:
+        if len(r) < 5: flag[r[0]] = False; continue
+        f, x0, y0, x1, y1 = r[:5]
+        on = x1 > 0.04 and x0 < 0.96 and y1 > 0 and y0 < 1
+        inside = max(0.0, min(y1, hi) - max(y0, lo)) / max(1e-3, y1 - y0)
+        flag[f] = on and inside >= 0.4
+    if not flag: return []
+    keys = sorted(flag); out = []
+    F = float((s or {}).get("frames") or n_frames)
+    for i in range(n_frames):
+        f = 1 + i * F / max(1, n_frames); k = min(keys, key=lambda q: abs(q - f)); out.append(flag[k])
+    return out
+
+
 def tease_source(shots, timeline, renders_dir, n):
     """Flash-forward hook: the first second shows n frames of the most striking moment of the second half -- never the
     last line, so the punchline is not spoiled -- before the video rewinds into shot 1.
@@ -240,6 +267,7 @@ def tease_source(shots, timeline, renders_dir, n):
             fps = len(fr) / max(1e-3, float(s.get("frames") or len(fr))) * float(s.get("fps") or 24)
             try: beats = [b[0] for b in json.load(open(os.path.join(renders_dir, s["id"], "sfx.json")))]
             except Exception: beats = []
+            hidden = _head_hidden(os.path.join(renders_dir, s["id"], "head.json"), len(fr), s)
             # the engine's whip-pan / zoom-through frames at the shot edges are camera blur, not action: skip them, and
             # clip one-frame spikes (a pop, a flash) to 3x the shot's median so steady action wins over a single jump
             med = sorted(e)[len(e) // 2] or 0.1; e = [min(x, 3 * med) for x in e]
@@ -249,9 +277,11 @@ def tease_source(shots, timeline, renders_dir, n):
                 m = sum(e[a + 1:a + n]) / max(1, n - 1)
                 hit = sum(1 for bt in beats if a / fps <= bt < (a + n) / fps and bt > 0)
                 sc = (m + (1.5 if os.environ.get("CV_TEASE_MOTION") == "raw" else 3.5) * min(hit, 2)) * (0.55 if faceless(s) else 1.0) * (1 + 0.15 * s["start"] / total)
-                if best is None or sc > best[0]: best = (sc, s["id"], fr[a:a + n], m, hit)
+                hd = sum(hidden[a:a + n]) / n if hidden else 0.0
+                sc *= 1 - 0.8 * hd          # the hero's head behind the hook headline in the video's first second
+                if best is None or sc > best[0]: best = (sc, s["id"], fr[a:a + n], m, hit, hd)
         if best:
-            print(f"[assemble] flash-forward from {best[1]} (motion {best[3]:.1f}, {best[4]} foley beats, score {best[0]:.1f})")
+            print(f"[assemble] flash-forward from {best[1]} (motion {best[3]:.1f}, {best[4]} foley beats, head under headline {best[5]:.0%}, score {best[0]:.1f})")
             return best[2]
     for s in [s for s in pool if not faceless(s)] + [s for s in pool if faceless(s)]:
         fr = sorted(glob.glob(os.path.join(renders_dir, s["id"], "f_*.jpg")))

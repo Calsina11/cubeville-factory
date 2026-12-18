@@ -266,6 +266,8 @@ def tts(text, out_wav, backend, delivery=""):
                 return tts_kokoro(text, out_wav, voice="am_michael")
             except Exception as e2:
                 print("[tts] kokoro fallback failed:", e2)
+                # 17-dic (run 50111640402): torch 2.16.0 broke Kokoro and a whole video was narrated by espeak (robot voice)
+                if os.environ.get("CV_TTS_STRICT") == "1": raise RuntimeError(f"kokoro voice failed and CV_TTS_STRICT=1 (no robot fallback): {e2!r}")
     tts_espeak(text, out_wav)
     return None
 

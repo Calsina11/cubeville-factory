@@ -817,7 +817,7 @@ def set_city(sc, B, time="day", seed=0, opts=None):
     B.cyl(4.2, 0.9, (0, 11, 0.45), "#B8B2A8", n=20, tag="fountain"); B.cyl(3.8, 0.1, (0, 11, 0.92), tex_mat("water", "#6FC3EA", "#9ADDF7", emit=0.25), n=20, solid=False)
     B.box((1.4, 1.4, 3.0), (0, 11, 1.9), "#CFCAC2", 0.07, solid=False)
     B.box((1.0, 0.6, 1.3), (0, 11, 4.0), mat("#C9A227", rough=0.3, metal=0.9), 0.07, solid=False); B.box((1.0, 0.9, 0.9), (0, 11, 5.1), mat("#C9A227", rough=0.3, metal=0.9), 0.14, solid=False)
-    K.town_hall(B, (0, 40, 0), night=night)
+    K.town_hall(B, (0, 40, 0), night=night, six=bool((opts or {}).get("six")))
     walls = ["#F4E3C1", "#CFE8F7", "#F7D6E0", "#D9F2D0", "#FFE7A8", "#E5D9F7", "#FFD9B8", "#EAD2C0"]
     roofs = ["#C8553D", "#3A6FE8", "#8E5AC8", "#3BB273", "#E0912F", "#4A4E69"]
     i = seed
@@ -1418,7 +1418,7 @@ def _ss_strut(B, p0, p1, w, col):
     B.box((w[0], L, w[1]), ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2), col, 0.03, rot=(math.atan2(dz, dy), 0, 0), solid=False)
 
 
-def _ss_world(B, rnd, tilt, time, spot):
+def _ss_world(B, rnd, tilt, time, spot, stampede=0):
     """The seesaw in its own coordinates: step k centred at y = k-100.5, the low end (step 1) at -Y, pivot at y=0."""
     r = SS_RISE if tilt else 0.0; night = time == "night"
     wood = ("#B9864E", "#A9773F", "#C29158", "#9F6E3A")
@@ -1550,6 +1550,23 @@ def _ss_world(B, rnd, tilt, time, spot):
     B.box((2.2, 0.5, 0.5), (wx + 1.3, wy, ZH + 2.4), "#D8C9A3", 0, solid=False)
     B.cyl(0.6, 0.6, (wx + 2.3, wy, ZH - 0.3), "#C9A24A", r2=0.75, n=14, solid=False)
     B.box((0.06, 0.06, 30.0), (wx + 2.3, wy, ZH - 15.6), "#D8C9A3", 0, solid=False)
+    # ---- the stampede (18-dic, the cold open): the whole Mud End running up the plank after one cake. Block people (they are
+    # only seen from far away), thick near the low tip and thinning out towards a pink cake on step 97.
+    if stampede:
+        pr2 = random.Random(97); shirts = ("#E8553A", "#3A6FE8", "#3BB273", "#FFD43B", "#8E5AC8", "#F4A7C0", "#3FB6A8", "#FF8C3A", "#C8323C", "#FFFFFF")
+        skins = ("#F6C27E", "#E9B07A", "#C98B5A", "#8D5A3B", "#FAD4A6")
+        for q in range(int(stampede)):
+            k = int(2 + 90 * pr2.random() ** 1.6)
+            if k in land: zk = _ss_z((land[k][0] + land[k][1]) / 2.0, r)
+            else: zk = _ss_z(k, r)
+            x = pr2.uniform(-SS_W / 2 + 1.2, SS_W / 2 - 1.2); y = _ss_y(k) + pr2.uniform(-0.3, 0.3); f = pr2.uniform(0.9, 1.5); ln = pr2.uniform(-0.25, 0.1)
+            B.box((0.5 * f, 0.5, 0.9), (x, y, zk + 0.45), "#2F4A7A", 0.02, solid=False)
+            B.box((1.0 * f, 0.6, 1.0), (x, y + 0.1, zk + 1.4), shirts[q % len(shirts)], 0.05, rot=(ln, 0, 0), solid=False)
+            B.box((0.75, 0.75, 0.75), (x, y + 0.25, zk + 2.3), skins[q % len(skins)], 0.08, solid=False)
+            for sx in (-1, 1): B.box((0.3, 0.3, 0.9), (x + sx * (0.5 * f + 0.2), y + 0.3, zk + 1.9), shirts[q % len(shirts)], 0.03, rot=(-1.9, 0, 0), solid=False)
+        zc = _ss_z(100, r)
+        B.cyl(1.3, 1.1, (0, _ss_y(97), zc + 0.55), "#F4D6E0", n=18, solid=False); B.cyl(1.36, 0.25, (0, _ss_y(97), zc + 1.2), "#E85C8A", n=18, solid=False)
+        B.sphere(0.3, (0, _ss_y(97), zc + 1.55), mat("#D9472F", rough=0.4), n=8, solid=False)
     # ---- the cloud bank between steps ~110 and ~140 (only while it is tilted: flat, everybody gets the sun)
     if tilt:
         za, zb2 = _ss_z(110, r), _ss_z(140, r)
@@ -1573,7 +1590,7 @@ def set_seesaw(sc, B, time="day", seed=0, opts=None):
     B.sc_transp = False
     far = spot == "far"
     with B.at((1.29, 0.0, 0.0) if far else (0, 0, 0), rz=-0.128 if far else 0.0):      # 'far': the lens (it always looks +Y) stands right of the
-        ZH, Y0 = _ss_world(B, rnd, tilt, time, spot)                                     # low end looking up along the plank: mud bottom-left, sun top-right
+        ZH, Y0 = _ss_world(B, rnd, tilt, time, spot, int(o.get("stampede") or 0))                                     # low end looking up along the plank: mud bottom-left, sun top-right
     if B.sc_transp: sc["cv_transp"] = 22
     _sky_dressing(B, rnd, time, hills=False, n_clouds=10); K.mountains(B, rnd, y=360, n=8, color="#8FA3C4")
     amb = _amb(time); r = SS_RISE if tilt else 0.0
@@ -1946,9 +1963,30 @@ def set_road(sc, B, time="day", seed=0, opts=None):
                     lanes=[(RD_CHX, hy + 6.6, RD_CHX, hy)], wide=(RD_CHX - 20.0, 60.0, 20.0), ambient=amb)
     return dict(hero=(0.0, 0.0, 0.1), zone=[(-13.0, -3.0, -1.0, 6.5, 0.1), (3.0, 13.0, -1.0, 6.5, 0.1)], lanes=[(0.0, 8.0, 0.0, 0.0)],
                 wide=(0.0, 60.0, 22.0), ambient=amb, strolls=[(5.0, -12.0, 12.0, 0.1)])
+def set_sky(sc, B, time="night", seed=0, opts=None):
+    """Above the clouds (story 'gravity turns off at 6 PM'): no ground at all, a sea of clouds below, cloud towers far away,
+    stars and a big moon at night. People and lost things hang here on the shot's "float" (engine/gravity.py)."""
+    rnd = random.Random(seed); night = time == "night"
+    K.outdoor_light(sc, time)
+    col = {"day": "#FFFFFF", "sunset": "#FFD9C2", "night": "#5A6CB0"}[time]; em = {"day": 0.25, "sunset": 0.3, "night": 0.16}[time]
+    m1 = mat(col, rough=1.0, emit=em); m2 = mat(shade(col, 0.9), rough=1.0, emit=em * 0.8)
+    for k in range(150):                              # the sea of clouds under everybody's feet
+        y = rnd.uniform(-22, 230); x = rnd.uniform(-1, 1) * (50 + y * 0.9); s = rnd.uniform(5, 11) * (1 + y / 160)
+        B.sphere(s, (x, y, -5.5 - s * 0.42 + rnd.uniform(-1.2, 0.5)), m1 if k % 3 else m2, scale=(1.5, 1.2, 0.5), n=10, solid=False)
+    for k in range(9):                                # cloud towers on the horizon
+        x = -150 + k * 37 + rnd.uniform(-8, 8); y = rnd.uniform(150, 230); s = rnd.uniform(12, 22)
+        for j in range(4): B.sphere(s * (1 - j * 0.18), (x + rnd.uniform(-5, 5), y, -4 + j * s * 0.55), m1, scale=(1.3, 1.0, 0.8), n=10, solid=False)
+    for k in range(7):                                # a few wisps at eye level, far away
+        x = rnd.uniform(-70, 70); y = rnd.uniform(60, 140); z = rnd.uniform(6, 30); s = rnd.uniform(3, 6)
+        for j in range(3): B.sphere(s * rnd.uniform(0.6, 1.0), (x + (j - 1) * s * 0.8, y, z), m2, scale=(1.4, 0.8, 0.5), n=10, solid=False)
+    if night: K.stars(B, rnd, n=110)
+    K.sun_disc(B, time)
+    z = 0.0
+    return dict(hero=(0, 2.8, z), zone=[(-11, 11, 4.2, 17.5, z)], wide=(0, 12, 4.0), ambient=[])
 
 
 SETS = {
+    "sky": set_sky,
     "hospital": set_hospital,
     "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge, "clock": set_clock, "seesaw": set_seesaw, "road": set_road,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
@@ -1957,7 +1995,7 @@ SETS = {
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock", "seesaw", "road")
+OUTDOOR = ("sky", "street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock", "seesaw", "road")
 
 
 # ---------------------------------------------------------------- mirrored layouts

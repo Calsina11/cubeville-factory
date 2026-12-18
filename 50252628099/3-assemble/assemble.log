@@ -1,0 +1,4 @@
+[audio] beat sync: bed starts at 0.209 s (score 14.21 -> 17.56, 23/77 key cuts on an onset)
+[assemble] foley: 13 hits (crunch, jump, step, stomp, thud)
+[assemble] audio peak -0.16 dBFS -> -1.323766 dBFS (guard: limiter -1.5 dBFS, gain +0.0 dB)
+[assemble] -> out/ci/cubeville_test.mp4

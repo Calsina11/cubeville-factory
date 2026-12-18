@@ -45,6 +45,8 @@ def plan_shots(story, timeline, seed=0):
         # 18-dic (Ramdam 15-dic / NewEngen: "show the relaxed norm, then CUT on 'except me'"): a line with "except" after its
         # first words gets its picture cut exactly on that word -- the town first (crowd / wide), the hero from "except" on
         exc = _except_cut(seg, specs) if not seg.get("silence") and _os.environ.get("CV_EXCEPT_CUT", "1") != "0" else None
+        if "except" in str(line.get("text", "")).lower():
+            print(f"[plan] except-cut line {seg['i']}: {exc} (seg {seg['start']}-{seg['end']}, words {[(w.get('w'), w.get('start')) for w in seg.get('words', [])][:6]}, {len(specs)} shots)", flush=True)
         if exc is not None and len(specs) == 1 and seg["i"] > 0:      # never on line 1: the opening hook owns shot 1
             a_ = copy.deepcopy(specs[0]); crowd_n = int((a_.get("crowd") or {}).get("count", 0) or 0)
             a_["camera"] = "crowd" if crowd_n >= 3 else "wide"; a_["move"] = rnd.choice(("left", "right", "pull"))

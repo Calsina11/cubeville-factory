@@ -647,6 +647,19 @@ def sfx_whoosh(out_wav, seed=0):
     _write(out_wav, np.stack([sig, sig], 1)); return out_wav
 
 
+def sfx_swell(out_wav, dur=1.1, seed=0):
+    """18-dic: rising 'vertigo' swell under the dolly-zoom shot (plan._vertigo): airy noise + a tone gliding up a fifth,
+    swelling in like a reversed cymbal and cut short with a 60 ms fade, so it peaks as the dolly zoom settles."""
+    rnd = np.random.default_rng(seed + 7); L = int(dur * SR); t = np.arange(L) / SR; x = t / t[-1]
+    env = x ** 2.2 * np.minimum(1.0, (t[-1] - t) / 0.06)
+    noise = rnd.standard_normal(L); noise = noise - 0.85 * np.concatenate([[0], noise[:-1]])      # brighter as it rises
+    f = 220 * 1.5 ** x; ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = np.sin(ph) * 0.5 + np.sin(2 * ph) * 0.2 + np.sin(3.01 * ph) * 0.1
+    sig = (noise * 0.18 * (0.4 + 0.6 * x) + tone * 0.35) * env
+    left = sig * (1 - 0.15 * x); right = sig * (1 - 0.15 * (1 - x))
+    _write(out_wav, np.stack([left, right], 1)); return out_wav
+
+
 def sfx_boom(out_wav):
     L = int(0.9 * SR); t = np.arange(L) / SR
     sig = np.sin(2 * np.pi * (40 + 60 * np.exp(-t * 8)) * t) * np.exp(-t * 4) * 0.9

@@ -20,7 +20,7 @@ SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
 TIMES = ["day", "sunset", "night", "indoor"]
 ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm",
            "shock", "sit", "study", "sleep", "fall", "spin", "wave", "stare", "laugh", "phone",
-           "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim"]
+           "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim", "dig"]
 EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "neutral", "smug", "cry", "scared", "wink"]
 CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top", "profile", "high", "dutch"]
 HATS = ("hair", "cap", "beanie", "party", "none", "tophat", "veil", "chef")
@@ -29,7 +29,7 @@ MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
          "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-         "potato", "apple", "cookie", "bread", "sushi", "file", "chalk"]
+         "potato", "apple", "cookie", "bread", "sushi", "file", "chalk", "shovel"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger", "giant"]
 USED_NAMES = []
 # Story skeletons, rotated per story: one fixed template for every video reads as "templated storylines" (YouTube

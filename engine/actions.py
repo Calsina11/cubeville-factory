@@ -183,6 +183,22 @@ def a_lift(c, t):
                 neck=(-0.15, 0, 0), lean=-0.03 * up, sq=1 - 0.03 * (1 - up), look=0.4, loose=0.0)
 
 
+def a_dig(c, t):
+    """Shovelling (double_road: 'Square zero. Hundreds of people, digging coins'): both hands on the shaft, knees bend and the
+    blade drives down in front (0-0.34), the load is levered up (0.34-0.56), swung over the shoulder with a twist and tossed
+    (0.56-0.72), then back. ~1.15 s a scoop; each character has its own phase so a crowd never digs in step."""
+    p = (c.cyc(t) / 1.15) % 1.0
+    drive = smooth(p / 0.3) * (1 - smooth((p - 0.34) / 0.22))           # bent over, blade in the ground
+    up = smooth((p - 0.34) / 0.22) * (1 - smooth((p - 0.72) / 0.28))     # load raised
+    toss = bell(p, 0.64, 0.07)                                          # flick at the top of the swing
+    tw = 0.32 * smooth((p - 0.46) / 0.2) * (1 - smooth((p - 0.74) / 0.26))
+    hit = bell(p, 0.3, 0.035)                                           # the blade bites: tiny jolt
+    a = 0.7 - 0.1 * drive + 1.1 * up + 0.3 * toss
+    return dict(hz=-0.26 * drive - 0.06 * hit, lean=0.1 + 0.48 * drive - 0.08 * up, twist=tw, roll=0.05 * up,
+                aR=(a, 0.12 + 0.1 * up, 0), aL=(a - 0.3 + 0.1 * up, 0.05 + 0.25 * up, 0),
+                neck=(0.18 * drive - 0.12 * up, 0, 0), sq=1 - 0.05 * hit, look=0.35, loose=0.0)
+
+
 def a_jump(c, t):
     T = 0.95 / c.speed; p = ((t + c.phase * 0.2) % T) / T
     if p < 0.22:    # crouch (anticipation)
@@ -498,7 +514,7 @@ POSES = {
     "sit": a_sit, "study": a_study, "sleep": a_sleep, "fall": a_fall, "spin": a_spin, "wave": a_wave, "stare": a_stare,
     "laugh": a_laugh, "phone": a_phone,
     "nod": a_nod, "no": a_no, "think": a_think, "cry": a_cry, "scared": a_scared, "bow": a_bow, "eat": a_eat, "drink": a_drink,
-    "stomp": a_stomp, "pushup": a_pushup, "sneak": a_sneak, "swim": a_swim,
+    "stomp": a_stomp, "pushup": a_pushup, "sneak": a_sneak, "swim": a_swim, "dig": a_dig,
 }
 ACTIONS = POSES   # name kept for callers that only need the vocabulary
 TRAVEL = ("walk", "run", "sneak", "swim")
@@ -513,7 +529,7 @@ try:
 except Exception:
     _FP = {"wide": {}, "tight": {}}
 _FALLBACK = (3.0, 2.3, 2.0)
-PROP_PAD = {"umbrella": 1.3, "sign": 0.5, "balloon": 0.4, "broom": 0.4, "bag": 0.3, "basket": 0.35, "cat": 0.35, "dog": 0.35, "box": 0.35, "bigfish": 1.5, "shark": 2.7, "rod": 0.4}
+PROP_PAD = {"umbrella": 1.3, "sign": 0.5, "balloon": 0.4, "broom": 0.4, "bag": 0.3, "basket": 0.35, "cat": 0.35, "dog": 0.35, "box": 0.35, "bigfish": 1.5, "shark": 2.7, "rod": 0.4, "shovel": 0.6}
 
 
 def sfx_beats(action, dur, t0=0.0, t_off=0.0, kw=None, lo=0.0, hi=None, shift=0.0, vmax=8):
@@ -543,6 +559,7 @@ def sfx_beats(action, dur, t0=0.0, t_off=0.0, kw=None, lo=0.0, hi=None, shift=0.
     elif action == "stomp": cyc_hits(1 / 3.4, 0.64, "stomp")
     elif action == "eat": cyc_hits(1.1, 0.32, "crunch")
     elif action == "drink": cyc_hits(1.8, 0.35, "gulp")
+    elif action == "dig": cyc_hits(1.15, 0.3, "thud")
     elif action == "spin": at(0.14 * max(0.8, min(dur, 1.6)), "swish")
     elif action == "highfive": at(CONTACT_T, "slap")
     elif action in ("shake", "give"): at(CONTACT_T, "tap")

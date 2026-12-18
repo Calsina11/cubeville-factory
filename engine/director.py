@@ -487,6 +487,7 @@ def build_shot(spec):
         else: hero_yaw = ok
     if act in ("fall", "pushup", "sleep", "swim") and hs.get("prop") in AC.PROP_PAD: hs.pop("prop")     # nobody falls or swims holding an umbrella
     hprop = hs.get("prop") if hs.get("prop") in PROP_KINDS else None
+    if act == "dig": hprop = "shovel"
     def hero_foot(tight):
         f = AC.footprint(act, tight=tight, seated=False, prop=hprop)
         if act2: f = tuple(max(a, b) for a, b in zip(f, AC.footprint(act2, tight=tight, prop=hprop)))
@@ -650,11 +651,12 @@ def build_shot(spec):
             if len(crowd) >= n_req: break
             a = AC.crowd_variant(ca, rnd)
             if A.get("narrow") and a not in NARROW_OK: a = "idle"
-            cprop = cs.get("prop") if cs.get("prop") in PROP_KINDS else None
+            cprop = "shovel" if a == "dig" else (cs.get("prop") if cs.get("prop") in PROP_KINDS else None)
             ft = AC.footprint(a, tight=True, prop=cprop)
             yaw = face_yaw((x, y), (H[0], H[1]))
             if not front: yaw = max(-0.95, min(0.95, yaw)) if abs(yaw) < 2.2 else max(-0.5, min(0.5, AC._wrap(yaw - math.pi) * -0.4))
             if cs.get("look_at") == "camera" and not front: yaw *= 0.3
+            if a == "dig": yaw = rnd.uniform(-0.75, 0.75)       # diggers work their own patch: the blade never reaches toward the hero
             q = (x, y, z) if W.free(x, y, z, yaw, ft, pad=0.15) else None
             if q is None:
                 a = "idle"; ft = AC.footprint(a, tight=True, prop=cprop)     # try a calmer reaction that needs less room
@@ -662,6 +664,7 @@ def build_shot(spec):
             if q is None: continue
             crowd.append(dict(pos=q, yaw=yaw, action=a, seat=None)); W.add(f"npc{len(crowd) - 1}", q[0], q[1], q[2], yaw, ft)
     crowd_pts = [c["pos"] for c in crowd]
+    if crowd: info["crowd_acts"] = {a: sum(1 for c in crowd if c["action"] == a) for a in sorted({c["action"] for c in crowd})}
     info["crowd"] = len(crowd)
 
     # ---------------- camera
@@ -677,7 +680,7 @@ def build_shot(spec):
     if A.get("force_kind"): kind = A["force_kind"]      # set_bridge "far": the establishing shot is always the wide one
     cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, group=group, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0), outro=spec.get("outro"),
-                  head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow"))
+                  head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow", "dig"))
     cam_pos = CAM.positions(cp)
     if A.get("hide_hero"):      # an establishing shot of the place with nobody in it (set_hill spot "far")
         for o in bpy.data.objects:
@@ -734,6 +737,7 @@ def build_shot(spec):
                                   talk=(act == "talk" and not speech and not custom_look) or (custom_look and act == "talk"),
                                   glance=0.0 if act in ("sleep", "cry") else (0.45 if hs.get("expr", "happy") in ("smug", "neutral", "angry", "shock", "scared") else 0.2)), 1, frames)
     pr = hs.get("prop") if not inter_c else None
+    if act == "dig" and os.environ.get("CV_DIG_SHOVEL", "1") != "0": pr = "shovel"     # both hands are on the shaft: nothing else fits
     if act == "lift" and not pr: barbell(hero)
     elif pr in PROP_KINDS: (prop_n(pr, hero, hs["prop_n"]) if int(hs.get("prop_n") or 1) > 1 and pr not in HEAD_PROPS and pr not in AC.PROP_PAD else prop(pr, hero))
     give_from = prop(gprop, hero, side="L" if inter_c["hmirror"] else "R") if (inter_c and gprop) else None
@@ -773,7 +777,8 @@ def build_shot(spec):
                        var=rnd.randint(0, 11), delay=0.15 * (j + 1) if c["action"] in AC.ONE_SHOT else 0.0,
                        appear=(0.1 + 0.2 * j) if spec.get("with_in", True) and frames > 14 else None)
         key_faces(r, AC.face_track(w.get("expr", "happy"), 1, frames, fps, seed=seed * 5 + j, expr2=w.get("expr2"), talk=c["action"] == "talk"), 1, frames)
-        if c["prop"]: prop(c["prop"], r)
+        if c["action"] == "dig" and os.environ.get("CV_DIG_SHOVEL", "1") != "0": prop("shovel", r)
+        elif c["prop"]: prop(c["prop"], r)
         if give_from is not None and j == 0:
             hand_over(give_from, prop(gprop, r, side="L" if c.get("mirror") else "R"), AC.CONTACT_T + 0.06 - float(spec.get("act_t", 0.0)), frames, fps)
         chars[f"with{j}"] = r["root"]; allow_map[f"with{j}"] = set()
@@ -812,7 +817,8 @@ def build_shot(spec):
                    look=look, look_w=0.85 if c["action"] not in ("phone", "cry", "facepalm") else 0.2, base=c["pos"], base_yaw=c["yaw"],
                    var=rnd.randint(0, 11), seated=c["seat"], seat_h=c["seat"] or 1.35, tight=True)
         key_faces(r, AC.face_track(expr, 1, frames, fps, seed=seed * 7 + i, talk=c["action"] == "talk", glance=0.0 if glance else 0.5), 1, frames)
-        if cs.get("prop") in PROP_KINDS and c["action"] not in ("clap", "phone", "facepalm", "cry", "think", "lift") \
+        if c["action"] == "dig" and os.environ.get("CV_DIG_SHOVEL", "1") != "0": prop("shovel", r)
+        elif cs.get("prop") in PROP_KINDS and c["action"] not in ("clap", "phone", "facepalm", "cry", "think", "lift") \
                 and not (c["seat"] and cs["prop"] in AC.PROP_PAD): prop(cs["prop"], r)     # no umbrellas / signs for people sitting in rows
         elif c["action"] == "phone": prop("phone", r)
         chars[f"npc{i}"] = r["root"]; allow_map[f"npc{i}"] = {"seat", "desk"} if c["seat"] else set()

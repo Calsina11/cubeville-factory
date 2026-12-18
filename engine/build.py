@@ -663,7 +663,7 @@ def setup_scene():
 PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
               "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
               "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-              "potato", "apple", "cookie", "bread", "sushi", "file", "chalk")
+              "potato", "apple", "cookie", "bread", "sushi", "file", "chalk", "shovel")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
@@ -777,6 +777,14 @@ def prop(kind, rig, side="R"):
         wm = mat("#F7F7F2", rough=0.95)
         cyl("stick", 0.15, 0.85, (0, 0, 0.3), wm, r); cyl("tip", 0.15, 0.12, (0, 0, 0.78), wm, r, r2=0.11)
         for k in range(5): sphere("dust", 0.06, (0.18 * math.cos(k * 1.3), -0.12, -0.05 + 0.08 * math.sin(k * 1.3)), wm, r)
+    elif kind == "shovel":     # double_road (square zero): long wooden shaft, D-grip, steel blade; tilted so the blade is down in front
+        r = empty("shovel", (0.05, -0.2, 0.0), h)
+        t = empty("shovel_tilt", (0, 0, 0), r); t.rotation_euler.x = -0.55
+        steel = mat("#8F949C", rough=0.4, metal=0.85)
+        box("shaft", (0.17, 0.17, 2.3), (0, 0, -0.85), "#B07A3A", t, 0.03); box("grip", (0.5, 0.14, 0.14), (0, 0, 0.34), "#6B3A1E", t, 0.03)
+        box("neck", (0.22, 0.14, 0.3), (0, 0, -2.1), None, t, 0.02, steel); box("blade", (0.95, 0.09, 1.0), (0, -0.02, -2.7), None, t, 0.08, steel)
+        box("dirt", (0.75, 0.24, 0.3), (0, -0.12, -2.95), "#5A4030", t, 0.08)
+        for k in range(3): box("coin", (0.2, 0.2, 0.05), (-0.22 + 0.22 * k, -0.24, -2.82 + 0.05 * k), None, t, 0.02, gold)     # square zero digs coins
     elif kind == "broom":
         r = empty("broom", (0, -0.3, 0.1), h)
         box("stick", (0.1, 0.1, 2.7), (0, 0, 0.1), "#C8935A", r); box("head", (0.9, 0.3, 0.45), (0, 0, -1.12), "#E0B43A", r, 0.05)

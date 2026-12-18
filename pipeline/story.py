@@ -29,7 +29,7 @@ MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
          "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-         "potato", "apple", "cookie", "bread", "sushi", "file"]
+         "potato", "apple", "cookie", "bread", "sushi", "file", "chalk"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger", "giant"]
 USED_NAMES = []
 # Story skeletons, rotated per story: one fixed template for every video reads as "templated storylines" (YouTube

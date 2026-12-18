@@ -1748,7 +1748,7 @@ RD_W, RD_D, RD_Z, RD_Y1 = 30.0, 20.0, 9.0, 22.0         # slab width, depth, ris
 RD_GY = RD_Y1 + 9 * RD_D                               # back edge of slab 10 = foot of the gate wall (y)
 RD_TOP = 9 * RD_Z                                      # top of slab 10 (z)
 RD_PIT = (0.0, RD_GY + 120.0, 19.0)                     # square zero: centre x, y and radius of the pit behind the hill
-RD_CHX = 50.0                                          # the chalk squares run along x = RD_CHX, from the hill towards the lens
+RD_CHX = 72.0                                          # the chalk squares run along x = RD_CHX, from the hill towards the lens
 
 
 def _rd_y(k):                                           # (front, back) y of slab k (1 = the plaza)
@@ -1851,9 +1851,9 @@ def set_road(sc, B, time="day", seed=0, opts=None):
     for sx in (-1, 1):                                  # the hill the steps are cut into: grass shoulders both sides
         ya, yb, zb = RD_Y1 - 6.0, RD_GY + 4.0, RD_TOP - 5.0      # the shoulder stays a few units under the edge of every slab
         L = math.hypot(yb - ya, zb); a = math.atan2(zb, yb - ya); sl = lambda y: (y - ya) / (yb - ya) * zb
-        B.box((44, L, 8), (sx * (RD_W / 2 + 22), (ya + yb) / 2 + math.sin(a) * 4.0, zb / 2 - math.cos(a) * 4.0), grass, 0, rot=(a, 0, 0), solid=False)
-        for q in range(7):
-            ty = 30 + q * 26; K.tree(B, (sx * rnd.uniform(24, 40), ty, sl(ty) - 0.4), s=1.4, rnd=rnd)
+        B.box((130, L, 8), (sx * (RD_W / 2 + 65), (ya + yb) / 2 + math.sin(a) * 4.0, zb / 2 - math.cos(a) * 4.0), grass, 0, rot=(a, 0, 0), solid=False)
+        for q in range(12):
+            ty = 30 + (q % 7) * 26; K.tree(B, (sx * rnd.uniform(24, 110), ty, sl(ty) - 0.4), s=1.4, rnd=rnd)
     # ---- the gate wall after square ten
     gz0, gz1, gw, gh = RD_TOP, RD_TOP + 18.0, 10.0, 13.0
     dk = tex_mat("bricks", "#5C5A63", "#4E4C55", scale=0.6, axis="y", c3="#45434B")

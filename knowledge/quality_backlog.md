@@ -8,6 +8,9 @@
 Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez, entorno, planos más abiertos que muestren más cosas, personajes que atraviesan objetos.
 
 - [x] (18-dic) Picos del audio final > 0 dBFS → `peak_guard` (limitador solo de audio sobre el MP4 final): +1,88 → -1,15 dBFS.
+- [x] (18-dic) La "!"/"?" tapaba el titular en planos `low` → `mark_spot` (encima o al lado de la cabeza, por debajo del 78 %). Y todas las pruebas en pantalla de `build_shot` proyectaban con 1920x1080 → resolución 9:16 desde el principio.
+- [ ] (18-dic, ci-test 50204668236) El flash-forward del gancho eligió un `jump` en plano `low` (s029): en el fotograma 0 la cabeza queda DETRÁS de "20 MINUTES OF SUN". Que `assemble` puntúe en contra los planos cuya cabeza del héroe entre en la banda del titular (80-91 %) en los 30 fotogramas del gancho (dato: proyectar la cabeza en director y guardarlo como `signs.json`/info).
+- [ ] (18-dic) Insignias (BADGE_Y=505 px, ~74 % de la altura) frente a la "!" al lado de la cabeza: si coinciden en un plano, pasar el rectángulo de la marca a `signs.json` para que la insignia se aparte.
 - [ ] (hemeroteca 18-dic, Sosial + Mean CEO) Vídeo de fin de año "A Random Day In…" (12 reglas, una por mes) para el 28-31 dic: confirmado por 2 fuentes como formato del mes.
 
 ## Hecho en la sesión intensiva del motor v2 (2026-12-13)
@@ -130,7 +133,7 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - [x] (14-dic 11:00, hecho: farolas y semáforo al bordillo y=13,75, árboles fuera de |x|<10, `strolls` y=16,2 con |x|<7,5; pendiente piscina y supermercado) Paseantes en la calle (el set más usado): la acera del fondo no deja 4,1 m libres (farolas y=14,2, árboles y=16,4, toldos de tienda a 2,75 m en y=17,55; el personaje mide 3,8 m con brazos). Opción: rehacer esa acera (farolas al bordillo y=13,2, árboles entre casas) y abrir `strolls` y=15,5 con |x|<7. También piscina y supermercado (pasillo del fondo).
 - [ ] (hemeroteca 14-dic) Vídeo de fin de año "every month has a rule" ANTES del 20-dic (trend "A random day in…", ventana navideña 1-20 dic).
 - [ ] (hemeroteca 14-dic) Transición "wait, let me wipe the lens" (mano/paño tapa la cámara = corte), trend de diciembre (que.es).
-- [ ] (hemeroteca 14-dic) Reels decide en ~1,4 s y >50 % sin sonido: comprobar que el gancho se entiende en mudo (subtítulo desde 0,0 s).
+- [x] (hemeroteca 14-dic) Reels decide en ~1,4 s y >50 % sin sonido: comprobar que el gancho se entiende en mudo (subtítulo desde 0,0 s). → Comprobado 18-dic en el ci-test 50186177560: palabra "IN" en el fotograma 0, voz desde 0,0 s (RMS -19 dB en los primeros 0,1 s), titular a los 0,3 s.
 
 ## Nota 2026-12-14 07:50 (ejecución programada, turno ocupado → solo hemeroteca)
 - [ ] (hemeroteca) `render_settings`: probar `denoising_prefilter='ACCURATE'` en interior con caras y medir coste; no activar semilla animada sin comparar 4 fotogramas (render_techniques.md, "Denoise en animación").
@@ -189,11 +192,11 @@ Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez
 - Vídeo largo (`longform/`): regenerar con voz Gemini cuando haya cuota (una llamada por escena, espaciadas), publicar solo con el enlace real de la guía en la descripción.
 - Decidir con Bernat: Shorts de ~2 min (formato de los canales grandes) y emoji al final del título.
 ## Nota 2026-12-14 22:40 (ejecución programada; lock de la sesión Fable activo → solo hemeroteca)
-- [ ] Voz y subtítulo en ≤0,5 s: medir el silencio inicial del audio final y que la 1ª palabra salga en el fotograma 0 (hooks.md, Virvid).
+- [x] (18-dic: voz y subtítulo en el fotograma 0, ver arriba) Voz y subtítulo en ≤0,5 s: medir el silencio inicial del audio final y que la 1ª palabra salga en el fotograma 0 (hooks.md, Virvid).
 - [ ] Apertura "micro-avance": 0,3-0,5 s del plano más loco del final antes del plano de la regla (sin desvelar el remate); titular gancho ≥2 s. A/B mirando reels_skip_rate (hooks.md, Opus/Bytecap).
 - [ ] Premisa VISIBLE en el plano 1: "nobody ever reacts" (premisa de ausencia) tuvo 40,8 % de salto frente a ~30 % del resto → regla en el prompt de story.py.
 - [ ] Estructura sorteable "plans" (Plan one/two/three con escalada + plano de grupo "todo el pueblo mira") (script_patterns.md, Fableclip).
-- [ ] Cámara en mano muy leve (Noise en un Empty padre) en close-ups/reacciones + golpe corto en sustos; coste de render 0 (render_techniques.md).
+- [x] (ya estaba: camera.py, ruido 0,014 en todos los planos + `shake`) Cámara en mano muy leve (Noise en un Empty padre) en close-ups/reacciones + golpe corto en sustos; coste de render 0 (render_techniques.md).
 
 ## Nota 2026-12-15 00:40 (ejecución programada)
 - [x] **Puerta de cron en produce.yml** (`.github/scripts/cron_gate.py`, job `gate`): el cron de las 13:17 UTC del 14-dic se disparó a las 22:47 UTC (9,5 h tarde) y sacó una tanda duplicada de 5 vídeos de noche. Ahora una ejecución "schedule" se salta si llega >3 h tarde o si ya hay otra tanda (dispatch o schedule) desde 90 min antes de su hora. Por eso la tarea programada puede seguir lanzando produce por workflow_dispatch a las 05:37/13:37 UTC si no hay tanda: el cron tardío ya no duplica.

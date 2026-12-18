@@ -1,0 +1,6 @@
+[assemble] flash-forward from s016 (motion 20.0, 0 foley beats, head under headline 0%, score 22.4)
+[assemble] flash-forward hook: 30 frames
+[audio] beat sync: bed starts at 0.859 s (score 4.09 -> 7.18, 9/25 key cuts on an onset)
+[assemble] foley: 9 hits (jump, land, step)
+[assemble] audio peak -0.34 dBFS -> -1.18819 dBFS (guard: limiter -1.5 dBFS, gain +0.0 dB)
+[assemble] -> out/ci/cubeville_test.mp4

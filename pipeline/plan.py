@@ -16,7 +16,7 @@ TRAVEL = ("walk", "run", "sneak", "swim")
 DIVE_SETS = ("city", "street", "park", "tower")
 # 17-dic (backlog 16-dic, clock/seesaw): a story built on its own world set opens IN that world, never on the generic city.
 # The dive lands in the set's plaza; any other first spot (far, the gears, a roof...) gets the punch-in instead.
-WORLD_DIVE = {"seesaw": ("low",), "bridge": ("gate", "other"), "hill": ("foot", "chair", "hay"),
+WORLD_DIVE = {"seesaw": ("low",), "road": ("one",), "bridge": ("gate", "other"), "hill": ("foot", "chair", "hay"),
               "clock": ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")}      # outdoor town sets where landing in the main square still shows the place of the rule
 
 
@@ -276,7 +276,7 @@ def _loop_outro(story, shots, opening):
     if not (echo or same): return
     if echo and not same:
         if first.get("spot") == "far" or last.get("spot") == "far": return      # empty establishing shots never take the punchline
-        for k in ("set", "spot", "time", "fog", "lit", "sun", "tilt"):
+        for k in ("set", "spot", "time", "fog", "lit", "sun", "tilt", "setopt"):
             if k in first: last[k] = first[k]
             else: last.pop(k, None)
         last["set_seed"] = first.get("set_seed", last.get("set_seed"))

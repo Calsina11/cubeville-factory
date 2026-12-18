@@ -1,6 +1,6 @@
 """Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
 import os, re, sys, glob, subprocess, json, random
-from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, sfx_foley, sfx_swell, _dur
+from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, sfx_foley, sfx_swell, sfx_slide, sfx_coin, _dur
 from layout import split as _split
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -369,7 +369,7 @@ def world_sounds(shots, fps):
     return out
 
 
-FOLEY_GAIN = {"step": 0.16, "stomp": 0.34, "land": 0.3, "thud": 0.62, "jump": 0.3, "crunch": 0.42, "gulp": 0.4, "slap": 0.55, "tap": 0.3, "swish": 0.35}
+FOLEY_GAIN = {"step": 0.16, "stomp": 0.34, "land": 0.3, "thud": 0.62, "jump": 0.3, "crunch": 0.42, "gulp": 0.4, "slap": 0.55, "tap": 0.3, "swish": 0.35, "coin": 0.34}
 
 
 def action_sounds(shots, renders_dir, workdir, avoid=()):
@@ -389,9 +389,35 @@ def action_sounds(shots, renders_dir, workdir, avoid=()):
             if kind == "step":
                 n_step += 1
                 if n_step > 6: continue
-            if kind not in files: files[kind] = sfx_foley(kind, os.path.join(workdir, f"foley_{kind}.wav"))
+            if kind not in files: files[kind] = (sfx_coin(os.path.join(workdir, "foley_coin.wav")) if kind == "coin" else sfx_foley(kind, os.path.join(workdir, f"foley_{kind}.wav")))
             out.append((T, files[kind], FOLEY_GAIN[kind], None))
     if out: print(f"[assemble] foley: {len(out)} hits ({', '.join(sorted(set(k for k in files)))})")
+    return out
+
+
+
+WORD_SFX = {"slide": ("slide", 0.55), "slid": ("slide", 0.55), "sliding": ("slide", 0.55), "slides": ("slide", 0.55),
+            "coin": ("coin", 0.3), "coins": ("coin", 0.3)}
+
+
+def word_sounds(timeline, workdir, seed=0):
+    """18-dic: some lines ARE a sound ("We heard it land. Then slide.") and some words name a small object the eye misses
+    (a coin): the narrated word gets its sound on the exact word (slide: a long stone scrape; coin: clinks, at most 3 per
+    video and never two within 4 s). CV_WORD_SFX=0 turns it off."""
+    if os.environ.get("CV_WORD_SFX", "1") == "0": return []
+    out = []; last = {}; n = {}; files = {}
+    for seg in timeline:
+        if seg.get("silence"): continue
+        for w in seg.get("words") or []:
+            k = re.sub(r"[^a-z]", "", str(w.get("w", "")).lower())
+            if k not in WORD_SFX: continue
+            kind, g = WORD_SFX[k]; t = float(w.get("start", seg["start"]))
+            if kind == "coin" and (n.get(kind, 0) >= 3 or t - last.get(kind, -99) < 4.0): continue
+            if kind == "slide" and t - last.get(kind, -99) < 2.5: continue
+            if kind not in files:
+                files[kind] = (sfx_slide if kind == "slide" else sfx_coin)(os.path.join(workdir, f"word_{kind}.wav"), seed=seed)
+            out.append((t, files[kind], g)); last[kind] = t; n[kind] = n.get(kind, 0) + 1
+    if out: print(f"[assemble] word sounds: {[(round(t, 2), os.path.basename(p)) for t, p, g in out]}", flush=True)
     return out
 
 
@@ -491,6 +517,7 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     for seg in timeline:
         if seg.get("silence"):
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))
+    events += word_sounds(timeline, workdir, seed)
     events = [(t, p, g, None) for t, p, g in events]
     events += world_sounds(shots, fps_i)
     events += action_sounds(shots, renders_dir, workdir, avoid=[e[0] for e in events])

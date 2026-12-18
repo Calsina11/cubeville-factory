@@ -712,6 +712,33 @@ def sfx_foley(kind, out_wav, seed=0):
     _write(out_wav, np.stack([sig, sig], 1)); return out_wav
 
 
+def sfx_slide(out_wav, dur=2.2, seed=0):
+    """18-dic (double_road.json: "We heard it land. Then slide. For a very long time."): something heavy scraping down a long
+    stone chute: a gritty low rumble whose pitch and brightness fall as it goes away, with small random knocks, fading out."""
+    rnd = np.random.default_rng(seed + 11); L = int(dur * SR); t = np.arange(L) / SR; x = t / t[-1]
+    n = rnd.standard_normal(L)
+    lp = np.zeros(L); a = 0.0; k = 0.02 + 0.10 * (1 - x)          # one-pole low-pass, darker as it goes away
+    for i in range(L): a += k[i] * (n[i] - a); lp[i] = a
+    f = 95 - 45 * x; ph = 2 * np.pi * np.cumsum(f) / SR
+    rumble = np.sin(ph) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t))
+    knocks = np.zeros(L)
+    for q in range(int(dur * 5)):
+        st = int(rnd.uniform(0, 0.8) * L); m = min(L - st, int(0.05 * SR)); tt = np.arange(m) / SR
+        knocks[st:st + m] += np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 80) * rnd.uniform(0.2, 0.5) * (1 - st / L)
+    env = np.minimum(1.0, t / 0.03) * (1 - x) ** 1.6
+    sig = np.tanh(1.4 * (lp * 3.0 + rumble * 0.35 + knocks)) * env * 0.7
+    _write(out_wav, np.stack([sig * (1 - 0.3 * x), sig * (0.7 + 0.3 * x)], 1)); return out_wav
+
+
+def sfx_coin(out_wav, seed=0):
+    """18-dic (hemeroteca Shams: a sound makes a small event read as an event): two or three bright metal clinks."""
+    rnd = np.random.default_rng(seed + 5); L = int(0.45 * SR); t = np.arange(L) / SR; sig = np.zeros(L)
+    for k in range(3):
+        st = k * 0.07 + rnd.uniform(0, 0.02); tt = np.clip(t - st, 0, None); on = t >= st
+        sig += sum(np.sin(2 * np.pi * f * tt) * a for f, a in ((2093 * (1 + 0.03 * k), 0.4), (3520, 0.25), (5274, 0.12))) * np.exp(-tt * 28) * on * (0.6 - 0.15 * k)
+    _write(out_wav, np.stack([sig, sig], 1) * 0.6); return out_wav
+
+
 def _write(path, stereo):
     data = (np.clip(stereo, -1, 1) * 32767).astype(np.int16)
     with wave.open(path, "wb") as w:

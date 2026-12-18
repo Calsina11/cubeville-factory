@@ -663,7 +663,7 @@ def setup_scene():
 PROP_KINDS = ("phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
               "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
               "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-              "potato", "apple", "cookie", "bread", "sushi", "file")
+              "potato", "apple", "cookie", "bread", "sushi", "file", "chalk")
 HEAD_PROPS = ("crown", "sunglasses", "headphones")
 
 
@@ -772,6 +772,11 @@ def prop(kind, rig, side="R"):
         r = empty("torch", (0, -0.35, 0.05), h); r.rotation_euler.x = math.pi / 2
         cyl("body", 0.14, 0.7, (0, 0, 0.2), "#2E2E3A", r); cyl("head", 0.14, 0.25, (0, 0, 0.65), "#B8BCC6", r, r2=0.24)
         cyl("glow", 0.2, 0.03, (0, 0, 0.79), mat("#FFF5C8", emit=6.0), r)
+    elif kind == "chalk":      # double_road.json (Dot): a fat stick of pavement chalk, tip worn flat, a dusting of white on the hand
+        r = empty("chalk", (0, -0.28, 0.12), h); r.rotation_euler.x = -0.35
+        wm = mat("#F7F7F2", rough=0.95)
+        cyl("stick", 0.15, 0.85, (0, 0, 0.3), wm, r); cyl("tip", 0.15, 0.12, (0, 0, 0.78), wm, r, r2=0.11)
+        for k in range(5): sphere("dust", 0.06, (0.18 * math.cos(k * 1.3), -0.12, -0.05 + 0.08 * math.sin(k * 1.3)), wm, r)
     elif kind == "broom":
         r = empty("broom", (0, -0.3, 0.1), h)
         box("stick", (0.1, 0.1, 2.7), (0, 0, 0.1), "#C8935A", r); box("head", (0.9, 0.3, 0.45), (0, 0, -1.12), "#E0B43A", r, 0.05)

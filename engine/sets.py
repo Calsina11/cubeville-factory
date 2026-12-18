@@ -1743,16 +1743,221 @@ def set_hospital(sc, B, time="indoor", seed=0, opts=None):
                 lanes=[(0, 6.4, 0, -1.0)], bounds=bounds, indoor=True, wide=(0, 6, 3.0), ambient=[])
 
 
+# ---------------------------------------------------------------- the Double Road (guion double_road.json, guionista 18-dic 11:44)
+RD_W, RD_D, RD_Z, RD_Y1 = 30.0, 20.0, 9.0, 22.0         # slab width, depth, rise per slab, front of the slab-2 wall
+RD_GY = RD_Y1 + 9 * RD_D                               # back edge of slab 10 = foot of the gate wall (y)
+RD_TOP = 9 * RD_Z                                      # top of slab 10 (z)
+RD_PIT = (0.0, RD_GY + 120.0, 19.0)                     # square zero: centre x, y and radius of the pit behind the hill
+RD_CHX = 72.0                                          # the chalk squares run along x = RD_CHX, from the hill towards the lens
+
+
+def _rd_y(k):                                           # (front, back) y of slab k (1 = the plaza)
+    return (-40.0, RD_Y1) if k == 1 else (RD_Y1 + (k - 2) * RD_D, RD_Y1 + (k - 1) * RD_D)
+
+
+def _rd_chalk_y(n):                                     # centre of chalk square n (2, 3, ...): the row leaves the foot of the hill towards -Y
+    return 14.0 - (n - 2) * 6.6
+
+
+def _rd_ladder(B, loc, L=10.0, rot=(0, 0, 0), col="#B98A55"):
+    """A wooden ladder (two rails, rungs) built along local +z, centred on loc."""
+    with B.at(loc, rot=rot):
+        for sx in (-1, 1): B.box((0.22, 0.22, L), (sx * 0.75, 0, 0), col, 0.02, solid=False)
+        for q in range(int(L / 1.1)): B.box((1.5, 0.16, 0.16), (0, 0, -L / 2 + 0.6 + q * 1.1), shade(col, 0.85), 0, solid=False)
+
+
+def _rd_lantern(B, loc, lit, night):
+    x, y, z = loc
+    B.box((0.22, 0.22, 3.6), (x, y, z + 1.8), "#2B2B30", 0, tag="post")
+    B.box((0.8, 0.8, 1.0), (x, y, z + 4.0), mat("#FFE28A", emit=7 if lit else 0.6), 0.06, solid=False)
+    if lit: K.point((x, y - 1.0, z + 4.0), "#FFC874", 900 if night else 250, 0.5)
+
+
+def set_road(sc, B, time="day", seed=0, opts=None):
+    """The Double Road (double_road.json): ten giant stone slabs up one hill, each 9 units higher than the last with its number and
+    its pay painted on the front wall (1, 2, 4 ... 512); no ladders on the hooks (Mr. Toll keeps them all chained by his booth on
+    the plaza). The rule is carved on the arch of square one. After square ten, a wall and a big gate ('SQUARES 11-20'); behind it,
+    a stone slide down the back of the hill into the pit of square zero. To the right of the plaza, the chalk squares.
+    opts['spot']: 'one' (plaza, the arch and the '2' wall behind) | 'far' (the whole hill, NOBODY on screen) | 'three' | 'ten' |
+    'ladder' (foot of the 1->2 wall by the booth) | 'gate' | 'gatetop' (astride the wall) | 'behind' (slide + pit, nobody) | 'pit' |
+    'chalk' (on the last chalk square). opts['extra']: gate 'shut'/'open', chalk N, ladders 'stack'/'down', cart, cart_full, empty."""
+    rnd = random.Random(seed); o = opts or {}; x_ = o.get("extra") or {}
+    night = time == "night"; dark = time in ("night", "sunset")
+    spot = str(o.get("spot") or "one").lower()
+    gate_open = str(x_.get("gate") or "shut").lower() == "open"
+    try: chalk_n = max(2, min(40, int(x_.get("chalk") or 2)))
+    except (TypeError, ValueError): chalk_n = 2
+    K.outdoor_light(sc, time)
+    B.box((1600, 1600, 0.4), (0, 0, -0.33), tex_mat("noise", "#83C46E", "#74B562", scale=7), 0, solid=False)
+    stone = tex_mat("noise", "#DCD5C6", "#CEC6B5", scale=2.0); face = tex_mat("bricks", "#CFC7B6", "#C2B9A7", scale=0.5, axis="y", c3="#B8AF9C")
+    grass = tex_mat("noise", "#7DBE68", "#6CAE5A", scale=4)
+    # ---- the plaza (square one): paving, the arch with the rule, huts, the hopscotch Dot draws everywhere
+    B.box((RD_W + 30, 62, 0.12), (0, -9, -0.01), tex_mat("noise", "#D9CDB2", "#CDBF9F", scale=3), 0, solid=False)
+    ay = 10.0
+    for sx in (-1, 1): B.box((1.6, 1.6, 10.2), (sx * 6.6, ay, 5.1), stone, 0.06, tag="arch")
+    B.box((15.2, 1.8, 3.2), (0, ay, 11.8), stone, 0.08, solid=False)
+    _sign_text(B, "EVERY NEW SQUARE", (0, ay - 0.95, 12.55), 1.05, "#5B4B3A", face=-1, emit=0.05)
+    _sign_text(B, "PAYS DOUBLE", (0, ay - 0.95, 11.15), 1.05, "#5B4B3A", face=-1, emit=0.05)
+    B.box((3.2, 0.3, 2.0), (-9.6, 3.0, 3.6), "#F4EFE2", 0.04, solid=False); B.box((0.25, 0.25, 3.6), (-9.6, 3.2, 1.8), WOOD_D, 0, tag="post")
+    _sign_text(B, "SQUARE 1", (-9.6, 2.8, 4.05), 0.55, "#3A2A1E", face=-1, emit=0.05); _sign_text(B, "PAYS 1", (-9.6, 2.8, 3.25), 0.55, "#B3202A", face=-1, emit=0.05)
+    hut = ("#8B6B4A", "#7A5E41", "#957556")
+    for i, (hx, hy) in enumerate(((-21.0, -14.0), (-21.0, 2.0), (21.0, -14.0), (25.0, 2.0))):
+        K.house(B, (hx, hy, 0), w=5, d=4.5, h=3.6, wall=hut[i % 3], roof="#5B4A3A", rz=(math.pi / 2 if hx < 0 else -math.pi / 2), night=night, rnd=random.Random(i * 7 + 3), s=1.6)
+    for k in range(7):                                  # hopscotch: chalk boxes on the paving, left of the hero mark
+        for (dx, dy) in (((0, 0),) if k % 3 != 2 else ((-1.15, 0), (1.15, 0))):
+            cx, cy = -11.5 + dx, -12.0 + k * 2.3
+            for (bx, by, bw, bd) in ((cx, cy - 1.05, 2.2, 0.14), (cx, cy + 1.05, 2.2, 0.14), (cx - 1.05, cy, 0.14, 2.2), (cx + 1.05, cy, 0.14, 2.2)):
+                B.box((bw, bd, 0.03), (bx, by, 0.06), "#F7F7F2", 0, solid=False)
+    if x_.get("cart"):                                  # the pay cart under the arch, its chest open
+        cx, cy = -3.6, ay + 3.0
+        B.box((3.8, 2.6, 1.4), (cx, cy, 1.5), WOOD, 0.05, tag="cart")
+        for wx in (-1.4, 1.4):
+            for wy in (-1.35, 1.35): B.cyl(0.75, 0.3, (cx + wx, cy + wy, 0.75), WOOD_D, n=14, rot=(0, math.pi / 2, 0), solid=False)
+        B.box((2.4, 1.6, 0.9), (cx, cy, 2.65), "#6E4A2E", 0.04, solid=False)
+        gold = mat("#FFC93B", rough=0.25, metal=0.9)
+        for q in range(26 if x_.get("cart_full") else 9):
+            B.cyl(0.22, 0.07, (cx + rnd.uniform(-1.0, 1.0), cy + rnd.uniform(-0.6, 0.6), 3.12 + (q // 9) * 0.14), gold, n=10, rot=(rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), 0), solid=False)
+    # Mr. Toll's booth (right of the plaza) with every ladder chained in a pile, and the price
+    bx, by = 17.0, 15.0
+    B.box((6.0, 5.0, 6.0), (bx, by, 3.0), "#1F1F2B", 0.05, tag="booth")
+    B.box((7.0, 6.0, 0.5), (bx, by, 6.25), "#3A3A4A", 0.05, solid=False)
+    B.box((3.0, 0.2, 1.6), (bx, by - 2.55, 3.4), mat("#FFE28A", emit=2.0 if dark else 0.4), 0.02, solid=False)
+    B.box((8.2, 0.3, 2.0), (bx, by - 2.7, 8.2), "#F4EFE2", 0.04, solid=False)
+    for sx in (-1, 1): B.box((0.25, 0.25, 2.0), (bx + sx * 3.6, by - 2.6, 6.9), WOOD_D, 0, solid=False)
+    _sign_text(B, "1 LADDER = 1,000 DAYS", (bx, by - 2.9, 8.2), 0.62, "#1F1F2B", face=-1, emit=0.05)
+    if str(x_.get("ladders") or "stack") != "down":
+        for q in range(8):                              # the pile lies along the foot of the wall, left of the booth
+            _rd_ladder(B, (bx - 7.2 + (q % 2) * 0.5, RD_Y1 - 2.6 - (q % 3) * 0.2, 0.35 + q * 0.3), L=10.0, rot=(0, math.pi / 2, rnd.uniform(-0.06, 0.06)))
+        B.block(bx - 12.4, bx - 1.8, RD_Y1 - 4.0, RD_Y1 - 1.2, 0, 2.8, tag="ladders")
+        for cx_ in (bx - 10.0, bx - 4.6): B.box((0.18, 2.4, 2.9), (cx_, RD_Y1 - 2.7, 1.45), mat("#55565E", rough=0.4, metal=0.8), 0.02, solid=False)      # the chain
+    # ---- the ten slabs: a stepped mass, numbers and pay on every front wall, empty ladder hooks, houses that get richer
+    for k in range(2, 11):
+        y0, y1 = _rd_y(k); top = (k - 1) * RD_Z
+        B.box((RD_W, y1 - y0, top), (0, (y0 + y1) / 2, top / 2), stone, 0.08, solid=False)
+        B.box((RD_W + 0.2, 0.2, RD_Z), (0, y0 - 0.02, top - RD_Z / 2), face, 0.0, solid=False)
+        B.block(-RD_W / 2, RD_W / 2, y0, y1, 0, top, tag="slab")
+        B.box((RD_W + 0.4, 0.7, 0.5), (0, y0 + 0.2, top + 0.25), "#BDB4A2", 0.05, solid=False)          # a lip on the edge
+        ds = str(k); dh = 5.4; dw = dh * 0.78
+        for i, ch in enumerate(ds): K.digit7(B, int(ch), (-(len(ds) - 1) * dw / 2 + i * dw, y0 - 0.16, top - RD_Z + 5.7), h=dh, color="#2E3A5C", t=0.75)
+        _sign_text(B, f"PAYS {2 ** (k - 1)}", (0, y0 - 0.2, top - RD_Z + 1.5), 1.25, "#B3202A", face=-1, emit=0.05)
+        for hx in (8.0, 9.6):                           # two empty hooks where a ladder would hang
+            B.box((0.35, 0.8, 0.35), (hx, y0 - 0.4, top - 0.9), "#4A4C55", 0.02, solid=False); B.box((0.35, 0.35, 0.7), (hx, y0 - 0.75, top - 0.6), "#4A4C55", 0.02, solid=False)
+        if k <= 3: wall, roof = hut[k % 3], "#5B4A3A"
+        elif k <= 7: wall, roof = ("#C0634A", "#B5573F", "#CC7055")[k % 3], "#7A3B2E"
+        else: wall, roof = "#F7F4EC", "#E3B341"
+        for sx in (-1, 1):
+            K.house(B, (sx * 10.2, y0 + RD_D * 0.62, top), w=5, d=4.5, h=3.8, wall=wall, roof=roof, rz=0.0, night=night, rnd=random.Random(k * 11 + sx), s=1.55)
+            if k >= 8: _rd_lantern(B, (sx * 5.6, y0 + 3.0, top), dark, night)
+    for sx in (-1, 1):                                  # the hill the steps are cut into: grass shoulders both sides
+        ya, yb, zb = RD_Y1 - 6.0, RD_GY + 4.0, RD_TOP - 5.0      # the shoulder stays a few units under the edge of every slab
+        L = math.hypot(yb - ya, zb); a = math.atan2(zb, yb - ya); sl = lambda y: (y - ya) / (yb - ya) * zb
+        B.box((130, L, 8), (sx * (RD_W / 2 + 65), (ya + yb) / 2 + math.sin(a) * 4.0, zb / 2 - math.cos(a) * 4.0), grass, 0, rot=(a, 0, 0), solid=False)
+        for q in range(12):
+            ty = 30 + (q % 7) * 26; K.tree(B, (sx * rnd.uniform(24, 110), ty, sl(ty) - 0.4), s=1.4, rnd=rnd)
+    # ---- the gate wall after square ten
+    gz0, gz1, gw, gh = RD_TOP, RD_TOP + 18.0, 10.0, 13.0
+    dk = tex_mat("bricks", "#5C5A63", "#4E4C55", scale=0.6, axis="y", c3="#45434B")
+    for sx in (-1, 1):
+        B.box((RD_W / 2 - gw / 2, 4.0, gz1 - gz0), (sx * (RD_W / 4 + gw / 4), RD_GY + 2.0, (gz0 + gz1) / 2), dk, 0.05, tag="gatewall")
+        B.box((5.0, 5.0, gz1 - gz0 + 4), (sx * (RD_W / 2 + 2.5), RD_GY + 2.0, (gz0 + gz1 + 4) / 2), dk, 0.08, tag="gatewall")
+    B.box((gw, 4.0, gz1 - gz0 - gh), (0, RD_GY + 2.0, gz0 + gh + (gz1 - gz0 - gh) / 2), dk, 0.05, tag="gatewall")
+    _sign_text(B, "SQUARES 11-20", (0, RD_GY - 0.1, gz0 + gh + 2.5), 1.6, "#FFD54A", face=-1, emit=0.5)
+    door = tex_mat("planks", "#6E4A2E", "#5E3F27", scale=1.0, axis="z")
+    if gate_open:
+        for sx in (-1, 1): B.box((0.8, gw / 2, gh), (sx * (gw / 2 - 0.4), RD_GY + 4.0 + gw / 4, gz0 + gh / 2), door, 0.04, solid=False)
+        B.box((gw - 0.2, 0.1, gh - 0.1), (0, RD_GY + 4.3, gz0 + gh / 2), mat("#FFFFFF", emit=6.0), 0, solid=False)      # only white light behind
+    else:
+        for sx in (-1, 1):
+            B.box((gw / 2 - 0.05, 0.8, gh), (sx * gw / 4, RD_GY + 0.4, gz0 + gh / 2), door, 0.04, tag="gate")
+            for zz in (2.5, gh - 2.5): B.box((gw / 2 - 0.6, 0.15, 0.5), (sx * gw / 4, RD_GY - 0.05, gz0 + zz), "#2B2B30", 0, solid=False)
+        B.box((0.5, 0.2, 0.5), (0.5, RD_GY - 0.15, gz0 + gh / 2), "#C9A646", 0, solid=False); B.box((0.5, 0.2, 0.5), (-0.5, RD_GY - 0.15, gz0 + gh / 2), "#C9A646", 0, solid=False)
+    for sx in (-1, 1): _rd_lantern(B, (sx * 7.4, RD_GY - 1.2, gz0), dark, night)
+    # ---- behind: the back of the hill, the polished slide and the pit of square zero
+    px, py, pr = RD_PIT; pz = 8.0
+    by0, bz0, by1, bz1 = RD_GY + 4.0, RD_TOP, py - pr - 2.0, pz
+    L = math.hypot(by1 - by0, bz0 - bz1); a = -math.atan2(bz0 - bz1, by1 - by0)
+    B.box((RD_W + 40, L, 6), (0, (by0 + by1) / 2, (bz0 + bz1) / 2 - 3.2), grass, 0, rot=(a, 0, 0), solid=False)
+    B.box((RD_W + 40, by0 - RD_GY + 6, 4), (0, RD_GY + 2, RD_TOP - 2.0), stone, 0, solid=False)
+    B.box((6.0, L + 4, 0.6), (0, (by0 + by1) / 2 + 1, (bz0 + bz1) / 2 + 0.35), mat("#E4E6EE", rough=0.08, metal=0.3), 0.1, rot=(a, 0, 0), solid=False)
+    for sx in (-1, 1): B.box((0.6, L + 4, 1.4), (sx * 3.2, (by0 + by1) / 2 + 1, (bz0 + bz1) / 2 + 0.9), "#B8B9C2", 0.1, rot=(a, 0, 0), solid=False)
+    B.cyl(pr, 0.2, (px, py, 0.02), tex_mat("noise", "#4E3E2E", "#3F3124", scale=1.5), n=40, solid=False)
+    for q in range(28):                                 # the pit wall: a ring of earth blocks
+        t = q / 28 * 2 * math.pi
+        with B.at((px + (pr + 1.2) * math.sin(t), py + (pr + 1.2) * math.cos(t), 0), rz=-t):
+            B.box((4.6, 2.6, pz), (0, 0, pz / 2), tex_mat("noise", "#6B563F", "#5A4733", scale=1.2), 0.1, tag="pitwall")
+    K.digit7(B, 0, (px, py + pr - 0.2, 4.2), h=5.2, color="#F4F1E8", t=0.7)      # the far wall of the pit: square ZERO
+    gold = mat("#FFC93B", rough=0.25, metal=0.9); empty = bool(x_.get("empty"))
+    for q in range(10):                                  # half-dug coin heaps, picks and buckets
+        cx, cy = px + rnd.uniform(-13, 13), py + rnd.uniform(-6, 13)
+        if math.hypot(cx - px, cy - py) > pr - 3 or abs(cx - px) < 4.5 and cy < py + 4: continue
+        B.sphere(1.1, (cx, cy, 0.0), mat("#5A4733", rough=0.9), scale=(1.4, 1.2, 0.6), n=10, solid=False)
+        for g in range(6): B.cyl(0.2, 0.06, (cx + rnd.uniform(-0.9, 0.9), cy + rnd.uniform(-0.7, 0.7), 0.5 + rnd.uniform(0, 0.25)), gold, n=8, rot=(rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6), 0), solid=False)
+        if q % 2 == 0:
+            r_ = rnd.uniform(0, math.pi)
+            with B.at((cx + 1.6, cy, 0.15), rz=r_):
+                B.box((0.16, 2.6, 0.16), (0, 0, 0), WOOD_D, 0, solid=False); B.box((1.4, 0.2, 0.22), (0, 1.25, 0), "#6A6C74", 0.02, solid=False)
+    if str(x_.get("ladders") or "") == "down":
+        for q in range(7):                               # Mr. Toll's ladders against the near and side walls of the pit
+            t = (q - 3) * 0.42
+            lx, ly = px + (pr - 0.9) * math.sin(t + math.pi), py + (pr - 0.9) * math.cos(t + math.pi)
+            with B.at((lx, ly, pz / 2 + 0.6), rz=-(t + math.pi)):
+                _rd_ladder(B, (0, 0, 0), L=11.0, rot=(-0.3, 0, 0))
+    for q in range(5):                                   # lanterns round the pit
+        t = (q - 2) * 0.55
+        _rd_lantern(B, (px + (pr - 2.2) * math.sin(t), py + (pr - 2.2) * math.cos(t), 0.0), True, night)
+    B.box((6.0, 3.0, 6.5), (px + pr * math.sin(0.9), py + pr * math.cos(0.9), 3.25), "#17130F", 0.05, solid=False)      # the cart tunnel
+    # ---- the chalk squares (from the foot of the hill towards the lens, right of the plaza)
+    B.box((12, 280, 0.12), (RD_CHX, -110, -0.01), tex_mat("noise", "#E2D6BA", "#D6C9A9", scale=4), 0, solid=False)
+    for n in range(2, chalk_n + 1):
+        cy = _rd_chalk_y(n)
+        for (bx_, by_, bw, bd) in ((RD_CHX, cy - 2.4, 4.9, 0.2), (RD_CHX, cy + 2.4, 4.9, 0.2), (RD_CHX - 2.4, cy, 0.2, 4.9), (RD_CHX + 2.4, cy, 0.2, 4.9)):
+            B.box((bw, bd, 0.03), (bx_, by_, 0.07), "#FAFAF5", 0, solid=False)
+        ds = str(n); dh = 2.2; dw = dh * 0.7
+        for i, ch in enumerate(ds):
+            with B.at((RD_CHX - (len(ds) - 1) * dw / 2 + i * dw, cy, 0.08), rot=(-math.pi / 2, 0, 0)): K.digit7(B, int(ch), (0, 0, 0), h=dh, color="#FAFAF5", t=0.22)
+    _sky_dressing(B, rnd, time, hills=False, n_clouds=0); K.mountains(B, rnd, y=420, n=8, color="#8FA3C4")
+    K.clouds(B, rnd, time, n=9, y0=300, y1=440, z0=120, z1=175, spread=170)      # high and far: never in front of the hill
+    amb = _amb(time)
+    if spot == "far":       # the whole staircase, from high in front of the plaza: '2' at the bottom, the gate at the top
+        return dict(hero=(0.0, -48.0, 46.0), zone=[], lanes=[], wide=(0.0, 140.0, 22.0), ambient=amb, hide_hero=True, climb=True, force_kind="wide")
+    if spot == "behind":    # from just over the wall: the slide going down and the pit at its foot
+        return dict(hero=(0.0, RD_GY + 32.0, RD_TOP - 10.0), zone=[], lanes=[], wide=(0.0, py, 0.0), ambient=amb, hide_hero=True, climb=True, force_kind="wide")
+    if spot == "gatetop":
+        return dict(hero=(0.0, RD_GY + 2.0, gz1 + 0.1), zone=[], lanes=[], wide=(0.0, py, 0.0), ambient=amb, climb=True)
+    if spot in ("gate", "ten"):
+        hy = RD_GY - (5.5 if spot == "gate" else 13.0); hz = RD_TOP + 0.1
+        return dict(hero=(0.0, hy, hz), zone=[(-12.5, -2.8, hy - 1.0, hy + 3.0, hz), (2.8, 12.5, hy - 1.0, hy + 3.0, hz)],
+                    lanes=[(0.0, RD_GY - 1.5, 0.0, hy)] if spot == "gate" else [(-9.0, hy, 0.0, hy)], wide=(0.0, RD_GY + 10.0, RD_TOP + 9.0), ambient=amb, climb=True,
+                    strolls=[(hy + 2.5, -11.0, 11.0, hz)])
+    if spot == "three":
+        y0, y1 = _rd_y(3); hz = 2 * RD_Z + 0.1; hy = y0 + 5.0
+        return dict(hero=(0.0, hy, hz), zone=[(-12.5, -2.8, hy, hy + 4.0, hz), (2.8, 12.5, hy, hy + 4.0, hz)], lanes=[(-9.0, hy, 0.0, hy)],
+                    wide=(0.0, y1 + 30.0, hz + 10.0), ambient=amb, climb=True)
+    if spot == "ladder":
+        hx, hy = 12.5, 8.0      # in front of the booth: the price board, the chained pile and the empty hooks behind (clear of the arch)
+        return dict(hero=(hx, hy, 0.1), zone=[], lanes=[(hx + 8.0, hy, hx, hy)], wide=(hx - 3.0, RD_Y1 + 2.0, 7.0), ambient=amb)
+    if spot == "pit":
+        hy = py - 4.0
+        return dict(hero=(px, hy, 0.25), zone=[(px - 13.0, px - 2.8, hy, hy + 10.0, 0.25), (px + 2.8, px + 13.0, hy, hy + 10.0, 0.25)],
+                    lanes=[(px - 8.0, hy, px, hy)], wide=(px, py + pr, 4.0), ambient=amb)
+    if spot == "chalk":
+        hy = _rd_chalk_y(chalk_n)
+        return dict(hero=(RD_CHX, hy, 0.1), zone=[(RD_CHX - 16.0, RD_CHX - 4.0, hy - 1.0, hy + 12.0, 0.1), (RD_CHX + 4.0, RD_CHX + 16.0, hy - 1.0, hy + 12.0, 0.1)],
+                    lanes=[(RD_CHX, hy + 6.6, RD_CHX, hy)], wide=(RD_CHX - 20.0, 60.0, 20.0), ambient=amb)
+    return dict(hero=(0.0, 0.0, 0.1), zone=[(-13.0, -3.0, -1.0, 6.5, 0.1), (3.0, 13.0, -1.0, 6.5, 0.1)], lanes=[(0.0, 8.0, 0.0, 0.0)],
+                wide=(0.0, 60.0, 22.0), ambient=amb, strolls=[(5.0, -12.0, 12.0, 0.1)])
+
+
 SETS = {
     "hospital": set_hospital,
-    "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge, "clock": set_clock, "seesaw": set_seesaw,
+    "tower": set_tower, "floor": set_floor, "hill": set_hill, "bridge": set_bridge, "clock": set_clock, "seesaw": set_seesaw, "road": set_road,
     "street": set_street, "bleachers": set_bleachers, "classroom": set_classroom, "bedroom": set_bedroom,
     "park": set_park, "gym": set_gym, "stage": set_stage, "shop": set_shop,
     "kitchen": set_kitchen, "supermarket": set_supermarket, "beach": set_beach, "snow": set_snow, "bus": set_bus,
     "pool": set_pool, "office": set_office, "city": set_city, "cafe": set_cafe,
 }
 INDOOR = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
-OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock", "seesaw")
+OUTDOOR = ("street", "bleachers", "park", "stage", "beach", "snow", "pool", "city", "tower", "hill", "bridge", "clock", "seesaw", "road")
 
 
 # ---------------------------------------------------------------- mirrored layouts

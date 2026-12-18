@@ -1,6 +1,12 @@
 {
  "queue": [
   {
+   "theme": "ten giant stone squares up one hill: square 1 pays 1 coin a day and every square pays double; Mr. Toll owns every ladder; nobody who walks through the gate after square 10 comes back",
+   "structure": "mystery",
+   "script": "double_road.json",
+   "source": "guionista"
+  },
+  {
    "theme": "the sun is a lamp on a giant clock hand; your birth month is your street; February gets 20 minutes",
    "structure": "mystery",
    "script": "sun_hand.json",
@@ -13,12 +19,6 @@
    "script": "seesaw_town.json",
    "source": "guionista",
    "added": "2026-12-17"
-  },
-  {
-   "theme": "ten giant stone squares up one hill: square 1 pays 1 coin a day and every square pays double; Mr. Toll owns every ladder; nobody who walks through the gate after square 10 comes back",
-   "structure": "mystery",
-   "script": "double_road.json",
-   "source": "guionista"
   },
   {
    "theme": "nobody in this town ever pays full price",

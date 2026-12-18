@@ -206,7 +206,7 @@ def chalk_hands(rig):
 THROW_YAW = 1.25
 
 
-def fly_throw(rig, kind, src, track, t_off, frames, fps, ground, info):
+def fly_throw(rig, kind, src, track, t_off, frames, fps, ground, info, indoor=False):
     """`throw`: at the release frame the prop leaves the hand and flies on a real ballistic arc (fast, high, spinning) in the
     direction the thrower faces; if it comes down inside the shot it lands, hops once and rests. The hand copy disappears on
     that frame. A later camera angle of the same line (t_off past the release) starts with the hand already empty."""
@@ -222,6 +222,7 @@ def fly_throw(rig, kind, src, track, t_off, frames, fps, ground, info):
     yaw = track[min(frames, fs)][3]; fx, fy = math.sin(yaw), -math.cos(yaw)
     x0, y0, z0 = M.translation; r0 = dst.rotation_euler.copy()
     vh, vz, g, floor = 9.0, 14.0, 28.0, ground + 0.3     # a high lob: the arc stays in a medium frame for ~0.3 s
+    if indoor: vh, vz = 10.0, 7.5                         # under a ceiling: a flat throw that lands in the room
     land = None; land_t = None
     tm = mat("#FFFFFF", emit=0.9)          # speed trail: 4 shrinking puffs on the path a few hundredths of a second behind
     trail = [sphere(f"throw_trail{k}", 0.13 - 0.022 * k, (0, 0, 0), tm) for k in range(4)]
@@ -805,7 +806,7 @@ def build_shot(spec):
     elif pr in PROP_KINDS:
         hand_prop = prop_n(pr, hero, hs["prop_n"]) if int(hs.get("prop_n") or 1) > 1 and pr not in HEAD_PROPS and pr not in AC.PROP_PAD else prop(pr, hero)
         if act == "throw" and hand_prop is not None and os.environ.get("CV_THROW_FLY", "1") != "0":
-            fly_throw(hero, pr, hand_prop, track, float(spec.get("act_t", 0.0)), frames, fps, hz, info)
+            fly_throw(hero, pr, hand_prop, track, float(spec.get("act_t", 0.0)), frames, fps, hz, info, indoor=set_name in INDOOR)
     give_from = prop(gprop, hero, side="L" if inter_c["hmirror"] else "R") if (inter_c and gprop) else None
     chalky = (spec.get("setopt") or {}).get("hands") == "chalk" and os.environ.get("CV_CHALK_HANDS", "1") != "0"
     if chalky: chalk_hands(hero)

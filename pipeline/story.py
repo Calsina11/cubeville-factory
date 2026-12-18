@@ -20,7 +20,7 @@ SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
 TIMES = ["day", "sunset", "night", "indoor"]
 ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm",
            "shock", "sit", "study", "sleep", "fall", "spin", "wave", "stare", "laugh", "phone",
-           "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim", "dig"]
+           "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim", "dig", "throw"]
 EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "neutral", "smug", "cry", "scared", "wink"]
 CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top", "profile", "high", "dutch"]
 HATS = ("hair", "cap", "beanie", "party", "none", "tophat", "veil", "chef")
@@ -29,7 +29,7 @@ MOVES = ["push", "pull", "left", "right", "orbit", "shake", "static", "crane"]
 PROPS = ["phone", "book", "trophy", "pizza", "coffee", "money", "gift", "ball", "burger", "crown", "sunglasses", "headphones",
          "balloon", "icecream", "microphone", "sign", "bag", "controller", "flower", "umbrella", "flashlight", "broom",
          "rock", "cat", "dog", "cake", "letter", "box", "candycane", "basket", "fish", "sardine", "bigfish", "shark", "rod",
-         "potato", "apple", "cookie", "bread", "sushi", "file", "chalk", "shovel"]
+         "potato", "apple", "cookie", "bread", "sushi", "file", "chalk", "shovel", "pebble", "snowball"]
 FX = ["confetti", "money_rain", "snow", "zzz", "hearts", "sweat", "rain", "exclaim", "question", "sparkles", "music", "anger", "giant"]
 USED_NAMES = []
 # Story skeletons, rotated per story: one fixed template for every video reads as "templated storylines" (YouTube
@@ -679,6 +679,16 @@ def sanitize(st):
             if h0["action"] in ("idle", "talk", "stare") and not h0.get("action2") and not shots[-1].get("interact") and not h0.get("prop"):
                 h0["action"] = "shrug"
                 if h0.get("expr") in ("happy", "neutral", "calm"): h0["expr"] = "smug"
+        # 18-dic: a line that says somebody THREW something gets the throw (the object really flies: director.fly_throw) on its
+        # first shot if the hero was just standing there; "pebble/stone" and "snowball" pick the projectile.
+        if shots and os.environ.get("CV_THROW_SANITIZE", "1") != "0" and re.search(r"\b(?:threw|throws?|throwing|toss(?:ed|es|ing)?|hurl(?:ed|s)?|lobbed|chucked|flung)\b", text, re.I) \
+                and not re.search(r"\b(?:threw|throws?|throwing|toss(?:ed|es|ing)?|hurl(?:ed|s)?|flung|chucked)\s+(?:me|him|her|us|them|you|up|out|away|a party|a fit|in the towel)\b", text, re.I):
+            h0 = shots[0]["hero"]
+            if h0["action"] in ("idle", "talk", "stare", "point", "cheer", "wave", "huss", "shrug") and not h0.get("action2") and not shots[0].get("interact"):
+                h0["action"] = "throw"
+                if shots[0].get("camera") == "closeup": shots[0]["camera"] = "medium"     # the arc must fit in the frame for a beat
+                if re.search(r"\bsnow ?balls?\b", text, re.I): h0["prop"] = "snowball"
+                elif re.search(r"\b(?:pebbles?|stones?)\b", text, re.I) or h0.get("prop") == "rock" and not re.search(r"\bpet rock\b", text, re.I): h0["prop"] = "pebble"
         lines.append(line)
     if len(lines) < 8: raise ValueError("story too short")
     st["lines"] = lines

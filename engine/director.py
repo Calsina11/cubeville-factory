@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
 import textures as T
-from build import setup_scene, character, prop, prop_n, box, cyl, mat, Batch, key_faces, HAIR_STYLES, PROP_KINDS, HEAD_PROPS
+from build import setup_scene, character, prop, prop_n, box, cyl, sphere, mat, Batch, key_faces, HAIR_STYLES, PROP_KINDS, HEAD_PROPS
 from sets import SETS, INDOOR, wants_mirror, mirror_set, _gear
 import actions as AC
 import camera as CAM
@@ -201,6 +201,52 @@ def chalk_hands(rig):
         box(f"{g.name}_chalk", (0.68, 0.74, 0.5), (0, 0.15, 0.07), None, g, 0.17, m)
         for k in range(3):
             box(f"{g.name}_speck{k}", (0.09, 0.09, 0.09), (0.36 * (1 if k % 2 else -1), 0.15 - 0.2 * k, 0.32 + 0.06 * k), None, g, 0.03, m)
+
+
+THROW_YAW = 1.25
+
+
+def fly_throw(rig, kind, src, track, t_off, frames, fps, ground, info):
+    """`throw`: at the release frame the prop leaves the hand and flies on a real ballistic arc (fast, high, spinning) in the
+    direction the thrower faces; if it comes down inside the shot it lands, hops once and rests. The hand copy disappears on
+    that frame. A later camera angle of the same line (t_off past the release) starts with the hand already empty."""
+    fs = 1 + int(round((AC.THROW_T - t_off) * fps))
+    if fs <= 1: _key_hidden(src, 1, 10 ** 6, frames); info["throw"] = "thrown before this angle"; return
+    if fs > frames: info["throw"] = "release after the cut"; return
+    sc = bpy.context.scene; sc.frame_set(fs); bpy.context.view_layer.update()
+    M = src.matrix_world.copy()
+    dst = prop(kind, rig)
+    for c in list(dst.constraints): dst.constraints.remove(c)
+    dst.parent = None; dst.matrix_world = M; bpy.context.view_layer.update()
+    _key_hidden(src, fs, 0, frames); _key_hidden(dst, 10 ** 6, fs, frames)
+    yaw = track[min(frames, fs)][3]; fx, fy = math.sin(yaw), -math.cos(yaw)
+    x0, y0, z0 = M.translation; r0 = dst.rotation_euler.copy()
+    vh, vz, g, floor = 9.0, 14.0, 28.0, ground + 0.3     # a high lob: the arc stays in a medium frame for ~0.3 s
+    land = None; land_t = None
+    tm = mat("#FFFFFF", emit=0.9)          # speed trail: 4 shrinking puffs on the path a few hundredths of a second behind
+    trail = [sphere(f"throw_trail{k}", 0.13 - 0.022 * k, (0, 0, 0), tm) for k in range(4)]
+    for o in trail: _key_hidden(o, 10 ** 6, fs + 1, frames)
+    path = {}
+    for f in range(fs, frames + 1):
+        tau = (f - fs) / fps
+        if land is None:
+            x, y, z = x0 + fx * vh * tau, y0 + fy * vh * tau, z0 + vz * tau - 0.5 * g * tau * tau
+            if z <= floor and tau > 0.1: land = (x, y); land_t = tau; z = floor
+        if land is not None:          # one small hop forward, then it rests
+            u = tau - land_t; hop = max(0.0, 2.2 * u - 0.5 * g * u * u) if u < 0.15 else 0.0
+            k = min(u, 0.15) / 0.15
+            x, y, z = land[0] + fx * 0.8 * k, land[1] + fy * 0.8 * k, floor + hop
+        dst.location = (x, y, z); path[f] = (x, y, z, land is None)
+        for k, o in enumerate(trail):
+            q = path.get(f - k - 1)
+            if q is None or not q[3]: o.scale = (0.0001,) * 3; o.location = (x, y, z)
+            else: o.scale = (1.0, 1.0, 1.0); o.location = q[:3]
+            o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f)
+        spin = 14.0 * (tau if land is None else land_t)
+        dst.rotation_euler = (r0.x + spin, r0.y + 0.4 * spin, r0.z)
+        dst.keyframe_insert("location", frame=f); dst.keyframe_insert("rotation_euler", frame=f)
+    sc.frame_set(1)
+    info["throw"] = dict(release=fs, kind=kind, landed=None if land is None else round(land_t, 2))
 
 
 def hand_over(src, dst, t_swap, frames, fps):
@@ -499,6 +545,7 @@ def build_shot(spec):
     if act in ("fall", "pushup", "sleep", "swim") and hs.get("prop") in AC.PROP_PAD: hs.pop("prop")     # nobody falls or swims holding an umbrella
     hprop = hs.get("prop") if hs.get("prop") in PROP_KINDS else None
     if act == "dig": hprop = "shovel"
+    if act == "throw": hprop = hprop if hprop in AC.THROWABLE else "pebble"; hs["prop"] = hprop; hs["prop_n"] = 1
     def hero_foot(tight):
         f = AC.footprint(act, tight=tight, seated=False, prop=hprop)
         if act2: f = tuple(max(a, b) for a, b in zip(f, AC.footprint(act2, tight=tight, prop=hprop)))
@@ -506,6 +553,11 @@ def build_shot(spec):
     ots_turn = (spec.get("camera") == "ots" and int(cs.get("count", 0) or 0) > 0 and not A.get("audience_front") and not seated
                 and not travel and act not in ("sleep", "swim", "fall", "pushup"))
     if ots_turn: hero_yaw = math.pi      # over-the-shoulder: the hero turns to face the crowd behind him, the camera looks past his back
+    if act == "throw" and not seated and not ots_turn and os.environ.get("CV_THROW_FLY", "1") != "0":     # throws three-quarter to the lens (face
+        side = 1 if rnd.random() < 0.5 else -1                                                              # the lens): the arc crosses the frame
+        for sgn in (side, -side):
+            if W.free(H[0], H[1], hz, sgn * THROW_YAW, AC.footprint("throw")): side = sgn; break
+        hero_yaw = side * THROW_YAW
     if act in AC.TRAVEL + ("sit", "study", "sleep", "swim", "pushup", "fall"): act2 = None
     # ---------------- two-character interaction ("interact": highfive | shake with the first "with" character): the pair turn to
     # each other (3/4 to camera, upstage hands) and the companion is placed so that both hands meet at full reach
@@ -750,7 +802,10 @@ def build_shot(spec):
     pr = hs.get("prop") if not inter_c else None
     if act == "dig" and os.environ.get("CV_DIG_SHOVEL", "1") != "0": pr = "shovel"     # both hands are on the shaft: nothing else fits
     if act == "lift" and not pr: barbell(hero)
-    elif pr in PROP_KINDS: (prop_n(pr, hero, hs["prop_n"]) if int(hs.get("prop_n") or 1) > 1 and pr not in HEAD_PROPS and pr not in AC.PROP_PAD else prop(pr, hero))
+    elif pr in PROP_KINDS:
+        hand_prop = prop_n(pr, hero, hs["prop_n"]) if int(hs.get("prop_n") or 1) > 1 and pr not in HEAD_PROPS and pr not in AC.PROP_PAD else prop(pr, hero)
+        if act == "throw" and hand_prop is not None and os.environ.get("CV_THROW_FLY", "1") != "0":
+            fly_throw(hero, pr, hand_prop, track, float(spec.get("act_t", 0.0)), frames, fps, hz, info)
     give_from = prop(gprop, hero, side="L" if inter_c["hmirror"] else "R") if (inter_c and gprop) else None
     chalky = (spec.get("setopt") or {}).get("hands") == "chalk" and os.environ.get("CV_CHALK_HANDS", "1") != "0"
     if chalky: chalk_hands(hero)

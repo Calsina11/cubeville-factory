@@ -199,6 +199,23 @@ def a_dig(c, t):
                 neck=(0.18 * drive - 0.12 * up, 0, 0), sq=1 - 0.05 * hit, look=0.35, loose=0.0)
 
 
+THROW_T = 0.40      # release instant of `throw` (s): the arm is ~45 deg above the shoulder on its way forward
+
+
+def a_throw(c, t):
+    """Overhand throw ("she threw a pebble over the gate", snowball fights): wind-up with the arm cocked behind the head and
+    the free arm aiming (0-0.32), a whip forward with a step and a hip turn (0.32-0.48, release at THROW_T), follow-through
+    across the body, then he stays watching the thing fly (head up). The projectile itself is flown by the director."""
+    wind = smooth(t / 0.32); fire = smooth((t - 0.32) / 0.16); settle = smooth((t - 0.75) / 0.6)
+    arm = 0.2 + 3.3 * wind - 2.8 * fire - 0.35 * settle
+    rel = bell(t, 0.47, 0.07)
+    return dict(hz=-0.08 * wind * (1 - fire) - 0.1 * rel, lean=-0.12 * wind * (1 - fire) + 0.34 * fire - 0.22 * settle,
+                twist=0.42 * wind - 0.62 * fire + 0.42 * settle, roll=0.06 * wind * (1 - fire),
+                aR=(arm, 0.1 + 0.3 * wind * (1 - fire), 0), aL=(1.35 * wind * (1 - fire) + 0.35 * fire * (1 - settle), 0.18, 0),
+                lL=(0.3 * wind * (1 - fire), 0.0), lR=(-0.22 * fire * (1 - settle), 0.0), fwd=0.22 * fire,
+                neck=(-0.05 * wind - 0.28 * fire * (1 - 0.4 * settle), 0, 0), sq=1 - 0.05 * rel, look=1 - 0.35 * fire * (1 - settle), loose=0.0)
+
+
 def a_jump(c, t):
     T = 0.95 / c.speed; p = ((t + c.phase * 0.2) % T) / T
     if p < 0.22:    # crouch (anticipation)
@@ -514,11 +531,11 @@ POSES = {
     "sit": a_sit, "study": a_study, "sleep": a_sleep, "fall": a_fall, "spin": a_spin, "wave": a_wave, "stare": a_stare,
     "laugh": a_laugh, "phone": a_phone,
     "nod": a_nod, "no": a_no, "think": a_think, "cry": a_cry, "scared": a_scared, "bow": a_bow, "eat": a_eat, "drink": a_drink,
-    "stomp": a_stomp, "pushup": a_pushup, "sneak": a_sneak, "swim": a_swim, "dig": a_dig,
+    "stomp": a_stomp, "pushup": a_pushup, "sneak": a_sneak, "swim": a_swim, "dig": a_dig, "throw": a_throw,
 }
 ACTIONS = POSES   # name kept for callers that only need the vocabulary
 TRAVEL = ("walk", "run", "sneak", "swim")
-ONE_SHOT = ("highfive", "shake", "give", "take", "sidehug", "hugged", "point", "shrug", "facepalm", "shock", "fall", "spin", "bow", "think", "scared", "wave")
+ONE_SHOT = ("highfive", "shake", "give", "take", "sidehug", "hugged", "point", "shrug", "facepalm", "shock", "fall", "spin", "bow", "think", "scared", "wave", "throw")
 SEATED_OK = ("sit", "study", "phone", "eat", "drink", "nod", "no", "think", "clap", "laugh", "stare", "talk", "wave", "cheer", "shock", "idle", "cry", "point")
 
 # Footprint half-sizes in the character's own frame (half width, front reach, back reach) incl. limb swing, hats and lean.
@@ -530,6 +547,7 @@ except Exception:
     _FP = {"wide": {}, "tight": {}}
 _FALLBACK = (3.0, 2.3, 2.0)
 PROP_PAD = {"umbrella": 1.3, "sign": 0.5, "balloon": 0.4, "broom": 0.4, "bag": 0.3, "basket": 0.35, "cat": 0.35, "dog": 0.35, "box": 0.35, "bigfish": 1.5, "shark": 2.7, "rod": 0.4, "shovel": 0.6}
+THROWABLE = ("pebble", "snowball", "ball", "rock", "apple", "potato", "letter", "cookie", "candycane", "money", "gift", "fish", "sardine")
 
 
 def sfx_beats(action, dur, t0=0.0, t_off=0.0, kw=None, lo=0.0, hi=None, shift=0.0, vmax=8):
@@ -560,6 +578,7 @@ def sfx_beats(action, dur, t0=0.0, t_off=0.0, kw=None, lo=0.0, hi=None, shift=0.
     elif action == "eat": cyc_hits(1.1, 0.32, "crunch")
     elif action == "drink": cyc_hits(1.8, 0.35, "gulp")
     elif action == "dig": cyc_hits(1.15, 0.3, "thud")
+    elif action == "throw": at(THROW_T, "swish")
     elif action == "spin": at(0.14 * max(0.8, min(dur, 1.6)), "swish")
     elif action == "highfive": at(CONTACT_T, "slap")
     elif action in ("shake", "give"): at(CONTACT_T, "tap")

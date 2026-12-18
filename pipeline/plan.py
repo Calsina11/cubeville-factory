@@ -61,7 +61,7 @@ def plan_shots(story, timeline, seed=0):
         cuts = [seg["start"] + dur * k / n for k in range(n + 1)]
         if exc is not None and n >= 2:      # move the internal cut nearest to "except" onto it (2 frames early, like line cuts)
             j_ = min(range(1, n), key=lambda q: abs(cuts[q] - exc))
-            lo_ = cuts[j_ - 1] + 0.4; hi_ = cuts[j_ + 1] - 0.38
+            lo_ = cuts[j_ - 1] + 0.36; hi_ = cuts[j_ + 1] - 0.38
             if lo_ <= exc <= hi_: cuts[j_] = exc
         for k, s in enumerate(specs):
             d = cuts[k + 1] - cuts[k]
@@ -197,13 +197,13 @@ def plan_shots(story, timeline, seed=0):
 
 def _except_cut(seg, specs):
     """Time (s, timeline) to cut on the word "except" of this line, LEAD_FRAMES early, or None. Only when "except" is not the
-    line's first word (else the line already cuts there) and the town gets >= 0.4 s, the hero >= 0.38 s (ci 50222799386: "Everybody..." lasted 0.5 s)."""
+    line's first word (else the line already cuts there) and the town gets >= 0.36 s, the hero >= 0.38 s (ci 50222799386: "Everybody..." lasted 0.5 s)."""
     import re as _re
     ws = seg.get("words") or []
     for i, w in enumerate(ws):
         if _re.sub(r"[^a-z]", "", str(w.get("w", "")).lower()) == "except" and i >= 1:
-            t = w["start"] - LEAD_FRAMES / FPS
-            if t - seg["start"] >= 0.4 and seg["end"] - t >= 0.38: return round(t, 3)      # "except me" is short: a 12-frame punch
+            t = max(w["start"] - LEAD_FRAMES / FPS, seg["start"] + 0.36)      # ci 50238737792: "Everybody..." = 0.46 s, cut at 0.39 s
+            if w["start"] - seg["start"] >= 0.36 and seg["end"] - t >= 0.38: return round(t, 3)      # "except me" is short: a 12-frame punch
             return None
     return None
 

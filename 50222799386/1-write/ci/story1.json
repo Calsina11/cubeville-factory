@@ -1,0 +1,585 @@
+{
+ "id": "2026-12-18-1",
+ "rule": "everybody gets a trophy just for showing up",
+ "youtube_title": "In this town, everyone gets a trophy... except me \ud83c\udfc6",
+ "description": "In this town, everybody gets a trophy just for showing up. Everybody except me.\n\n#shorts #inthistown #roblox #animation #story",
+ "tags": [
+  "in this town",
+  "animation",
+  "story",
+  "funny",
+  "shorts",
+  "roblox",
+  "roblox animation",
+  "roblox story",
+  "roblox shorts",
+  "animated story",
+  "storytime",
+  "cartoon"
+ ],
+ "festive": false,
+ "lines": [
+  {
+   "text": "In this town, everybody gets a trophy just for showing up.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "TROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "random",
+      "prop": "trophy"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Everybody... except me.",
+   "delivery": "dramatic pause, a bit bitter",
+   "emph": [
+    "ME"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "park",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Tim tied his shoes. Trophy.",
+   "delivery": "fast and sarcastic",
+   "emph": [
+    "TROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "random",
+      "prop": "trophy"
+     },
+     "camera": "crowd",
+     "move": "left",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sarah woke up before noon. Trophy.",
+   "delivery": "fast and sarcastic",
+   "emph": [
+    "TROPHY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "indoor",
+     "hero": {
+      "action": "jump",
+      "expr": "laugh",
+      "prop": "trophy",
+      "look": {
+       "shirt": "#F4A7C0",
+       "pants": "#3A3A48",
+       "hat_style": "hair",
+       "hair": "#B5541E",
+       "pattern": [
+        "dots",
+        "#F4A7C0",
+        "#FFFFFF"
+       ],
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Even the mailman got one for walking.",
+   "delivery": "amused, mocking",
+   "emph": [
+    "MAILMAN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "walk",
+      "expr": "grin",
+      "prop": "trophy",
+      "look": {
+       "shirt": "#3A6FE8",
+       "pants": "#2E2E3A",
+       "hat_style": "cap",
+       "hat": "#3A6FE8",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Me? I've been showing up for twelve years.",
+   "delivery": "frustrated, building up",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "talk",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Zero trophies.",
+   "delivery": "flat, defeated",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "facepalm",
+      "expr": "sad"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "sit",
+      "expr": "calm",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I made a plan. If showing up isn't enough, I'll show up harder.",
+   "delivery": "determined, getting fired up",
+   "emph": [
+    "HARDER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "study",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "bedroom",
+     "time": "night",
+     "hero": {
+      "action": "talk",
+      "expr": "grin"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Huss. Huss. Huss.",
+   "delivery": "breathing hard, intense",
+   "emph": [
+    "HUSS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "huss",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "lift",
+      "expr": "angry",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I showed up to the gym at four A M.",
+   "delivery": "proud and intense",
+   "emph": [
+    "4AM"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "gym",
+     "time": "indoor",
+     "hero": {
+      "action": "lift",
+      "expr": "angry"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I showed up to school before the teacher.",
+   "delivery": "speeding up, excited",
+   "emph": [
+    "BEFORE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "classroom",
+     "time": "indoor",
+     "hero": {
+      "action": "run",
+      "expr": "squeeze"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I showed up to my own birthday party twice.",
+   "delivery": "smug",
+   "emph": [
+    "TWICE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "bleachers",
+     "time": "sunset",
+     "hero": {
+      "action": "dance",
+      "expr": "laugh",
+      "look": {
+       "hat_style": "party",
+       "pattern": null,
+       "logo": false
+      }
+     },
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "party"
+     },
+     "camera": "medium",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then came the big day. The Showing Up Awards.",
+   "delivery": "dramatic announcer build-up",
+   "emph": [
+    "AWARDS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "walk",
+      "expr": "neutral"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And the winner is...",
+   "delivery": "whispering, suspense",
+   "emph": [
+    "WINNER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "shock"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Me. One trophy.",
+   "delivery": "quiet, emotional, then proud",
+   "emph": [
+    "ONE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "laugh",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "cheer",
+      "expr": "laugh",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Finally, I showed up.",
+   "delivery": "satisfied, calm",
+   "emph": [
+    "FINALLY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "stage",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "calm",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 14,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "ots",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But the next morning, everybody else got two.",
+   "delivery": "shocked, deadpan punchline",
+   "emph": [
+    "TWO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "street",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "trophy"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "jump",
+      "expr": "laugh",
+      "hats": "random",
+      "prop": "trophy"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "confetti"
+     ]
+    }
+   ]
+  }
+ ],
+ "structure": "underdog",
+ "cast": {},
+ "never_title": "",
+ "you_title": "",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#animation",
+  "#story",
+  "#storytime",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "headline": "EVERYBODY GETS A TROPHY JUST FOR",
+ "first_comment": "Would you survive in this town? \ud83d\udc47",
+ "share_line": null,
+ "mood": null,
+ "ending_type": "win",
+ "theme": "everybody gets a trophy just for showing up (ci except-cut test)",
+ "model": "claude-script",
+ "tease": true,
+ "title_style": "town",
+ "headline_mode": "full"
+}

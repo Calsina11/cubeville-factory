@@ -31,7 +31,7 @@ runs:
         set -o pipefail
         pip install -q numpy requests cairocffi pillow 2>&1 | tee -a /tmp/setup.log
         if [ "${{ inputs.blender }}" = "true" ]; then pip install -q bpy==5.3.1 2>&1 | tee -a /tmp/setup.log; fi
-        if [ "${{ inputs.tts }}" = "true" ]; then pip install -q "kokoro>=0.9" soundfile faster-whisper 2>&1 | tee -a /tmp/setup.log; fi
+        if [ "${{ inputs.tts }}" = "true" ]; then pip install -q "torch<2.16" "kokoro>=0.9" soundfile faster-whisper 2>&1 | tee -a /tmp/setup.log; fi
         python --version >> /tmp/setup.log
     - name: Cache Kokoro model
       if: inputs.tts == 'true'

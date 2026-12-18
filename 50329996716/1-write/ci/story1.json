@@ -1,0 +1,2805 @@
+{
+ "exact": true,
+ "force_layout": "full",
+ "structure": "mystery",
+ "needs_set": "road",
+ "rule": "ten giant stone squares up one hill; square 1 pays 1 coin a day and every square pays double the last (square 10 = 512); a ladder to the next square costs 1,000 days of pay and Mr. Toll owns every ladder; behind the gate after square 10 are 'squares 11 to 20' (square 20 = 524,288 a day)",
+ "names": [
+  "Dot",
+  "Pop",
+  "Mr. Toll"
+ ],
+ "headline": "EVERY SQUARE PAYS DOUBLE",
+ "youtube_title": "In This Town, Every Step Up Doubles Your Pay\u2026 \ud83e\ude9c #roblox",
+ "description": "Ten stone squares up one hill. Square one pays one coin a day. Every square pays double. Mr. Toll owns them all. And nobody who walks through the gate after square ten ever comes back.\n\n#shorts #inthistown #roblox #robloxstory #plottwist",
+ "hashtags": [
+  "#shorts",
+  "#inthistown",
+  "#roblox",
+  "#robloxstory",
+  "#plottwist",
+  "#mystery",
+  "#storytime",
+  "#animation",
+  "#funny",
+  "#cartoon",
+  "#viral",
+  "#fyp"
+ ],
+ "first_comment": "Square 31 pays 1,073,741,824 a day. What does square 40 pay? Do the math \ud83d\udc47",
+ "share_line": "Send this to the friend who would buy the ladder \ud83e\ude9c",
+ "tags": [
+  "roblox",
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "in this town",
+  "animated story",
+  "shorts",
+  "roblox animation",
+  "roblox shorts",
+  "animation",
+  "storytime",
+  "funny",
+  "cartoon"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#B97A4E",
+  "shirt": "#1F7A3A",
+  "pants": "#E9DFC3",
+  "hat": "#1F7A3A",
+  "hat_style": "hair",
+  "hair": "#151515",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "look": {
+    "skin": "#B97A4E",
+    "shirt": "#1F7A3A",
+    "pants": "#E9DFC3",
+    "hat": "#1F7A3A",
+    "hat_style": "hair",
+    "hair": "#151515",
+    "hair_style": "flat",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "4"
+  },
+  "dot": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F3D2B3",
+    "shirt": "#8A4FD3",
+    "pants": "#F2C230",
+    "hair": "#C2552D",
+    "hat_style": "hair",
+    "hair_style": "long",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "1"
+  },
+  "pop": {
+   "kind": "elder",
+   "look": {
+    "skin": "#B97A4E",
+    "shirt": "#F4F1E8",
+    "pants": "#6B5B45",
+    "hat": "#D63A2F",
+    "hat_style": "cap",
+    "hair": "#D9D9D9",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "512"
+  },
+  "toll": {
+   "kind": "person",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "tophat",
+    "hair": "#2B2B36",
+    "pattern": null,
+    "logo": false
+   },
+   "body": "slim"
+  },
+  "goer": {
+   "kind": "elder",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#3A6FE8",
+    "pants": "#3A3A48",
+    "hair": "#D9D9D9",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "tag": "512"
+  },
+  "digger": {
+   "kind": "person",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "pattern": null,
+    "logo": false
+   },
+   "cond": "dirty",
+   "tag": "0"
+  }
+ },
+ "lines": [
+  {
+   "text": "In this town, every step up doubles your pay.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "DOUBLES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "spot": "one",
+     "setopt": {},
+     "with": [
+      {
+       "action": "idle",
+       "expr": "happy",
+       "prop": "chalk",
+       "tag": "1",
+       "look": {
+        "skin": "#F3D2B3",
+        "shirt": "#8A4FD3",
+        "pants": "#F2C230",
+        "hair": "#C2552D",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "neutral",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "far",
+     "setopt": {}
+    }
+   ]
+  },
+  {
+   "text": "We call it the Double Road. Ten giant stone squares, up one hill.",
+   "delivery": "proud tour guide",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far",
+     "setopt": {}
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "one",
+     "setopt": {}
+    }
+   ]
+  },
+  {
+   "text": "Every morning, the pay cart comes. Square one gets one coin.",
+   "delivery": "listing, quick",
+   "emph": [
+    "ONECOIN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "smug",
+      "body": "slim",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#1F1F2B",
+       "pants": "#1F1F2B",
+       "hat": "#1F1F2B",
+       "hat_style": "tophat",
+       "hair": "#2B2B36",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": [],
+     "spot": "one",
+     "setopt": {
+      "cart": true
+     }
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "happy",
+      "prop": "money",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "setopt": {
+      "cart": true
+     }
+    }
+   ],
+   "badge": {
+    "label": "SQUARE 1",
+    "value": "1"
+   }
+  },
+  {
+   "text": "Square two, two. Then four. Square ten gets five hundred and twelve.",
+   "delivery": "listing, speeding up",
+   "emph": [
+    "FIVEHUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "neutral",
+      "prop": "money",
+      "prop_n": 4,
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "4",
+       "4",
+       "4",
+       "4",
+       "4",
+       "4",
+       "4",
+       "4"
+      ]
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [],
+     "spot": "three",
+     "setopt": {}
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "laugh",
+      "expr": "smug",
+      "prop": "money",
+      "prop_n": 6,
+      "tag": "512",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#F4F1E8",
+       "pants": "#6B5B45",
+       "hat": "#D63A2F",
+       "hat_style": "cap",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ],
+     "spot": "ten",
+     "setopt": {}
+    }
+   ]
+  },
+  {
+   "text": "To climb, you need a ladder. Mr. Toll owns them all.",
+   "delivery": "lower, a catch",
+   "emph": [
+    "LADDER"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "ladder",
+     "setopt": {},
+     "with": [
+      {
+       "action": "idle",
+       "expr": "smug",
+       "body": "slim",
+       "look": {
+        "skin": "#EADCD2",
+        "shirt": "#1F1F2B",
+        "pants": "#1F1F2B",
+        "hat": "#1F1F2B",
+        "hat_style": "tophat",
+        "hair": "#2B2B36",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "smug",
+      "body": "slim",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#1F1F2B",
+       "pants": "#1F1F2B",
+       "hat": "#1F1F2B",
+       "hat_style": "tophat",
+       "hair": "#2B2B36",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "ladder",
+     "setopt": {
+      "ladders": "stack"
+     }
+    }
+   ]
+  },
+  {
+   "text": "One ladder costs a thousand days of your pay.",
+   "delivery": "flat",
+   "emph": [
+    "THOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "shock",
+      "expr": "shock",
+      "prop": "money",
+      "prop_n": 4,
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "ladder",
+     "setopt": {},
+     "with": [
+      {
+       "action": "point",
+       "expr": "smug",
+       "body": "slim",
+       "look": {
+        "skin": "#EADCD2",
+        "shirt": "#1F1F2B",
+        "pants": "#1F1F2B",
+        "hat": "#1F1F2B",
+        "hat_style": "tophat",
+        "hair": "#2B2B36",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ],
+     "interact": "give"
+    }
+   ]
+  },
+  {
+   "text": "\"You'll make it back double,\" he says. Every time.",
+   "delivery": "oily salesman voice, then dry",
+   "emph": [
+    "DOUBLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "talk",
+      "expr": "wink",
+      "prop": "money",
+      "prop_n": 6,
+      "body": "slim",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#1F1F2B",
+       "pants": "#1F1F2B",
+       "hat": "#1F1F2B",
+       "hat_style": "tophat",
+       "hair": "#2B2B36",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "ladder",
+     "setopt": {},
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "tag": "4",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "After ten, a gate. Behind it, squares eleven to twenty.",
+   "delivery": "hushed, impressed",
+   "emph": [
+    "GATE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 4,
+      "action": "point",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "ten",
+     "setopt": {}
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "happy",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Square twenty pays half a million a day.",
+   "delivery": "dreamy",
+   "emph": [
+    "HALFAMILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "happy",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Nobody who goes through comes back. Why would they?",
+   "delivery": "shrug in the voice",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "prop": "bag",
+      "tag": "512",
+      "look": {
+       "skin": "#F1C9A5",
+       "shirt": "#3A6FE8",
+       "pants": "#3A3A48",
+       "hair": "#D9D9D9",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "open"
+     }
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "shrug",
+      "expr": "neutral",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     }
+    }
+   ]
+  },
+  {
+   "text": "My Pop is on square ten. Forty years of ladders.",
+   "delivery": "fond",
+   "emph": [
+    "FORTYYEARS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "tag": "512",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#F4F1E8",
+       "pants": "#6B5B45",
+       "hat": "#D63A2F",
+       "hat_style": "cap",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "ten",
+     "setopt": {},
+     "with": [
+      {
+       "action": "wave",
+       "expr": "happy",
+       "tag": "4",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Tomorrow, he walks through the gate.",
+   "delivery": "quiet, a clock starts",
+   "emph": [
+    "TOMORROW"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "sunset",
+     "hero": {
+      "action": "stare",
+      "expr": "happy",
+      "tag": "512",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#F4F1E8",
+       "pants": "#6B5B45",
+       "hat": "#D63A2F",
+       "hat_style": "cap",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     }
+    }
+   ]
+  },
+  {
+   "text": "My friend Dot never left square one.",
+   "delivery": "warm",
+   "emph": [
+    "DOT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "grin",
+      "prop": "chalk",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "setopt": {}
+    }
+   ]
+  },
+  {
+   "text": "She spends her coin on chalk. Hopscotch on everything.",
+   "delivery": "amused",
+   "emph": [
+    "CHALK"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "happy",
+      "prop": "chalk",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "setopt": {
+      "chalk": 5
+     }
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "laugh",
+      "prop": "chalk",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": [],
+     "spot": "one",
+     "setopt": {
+      "chalk": 5
+     },
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "happy",
+       "tag": "4",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "That night, she threw a pebble over the gate.",
+   "delivery": "telling a secret",
+   "emph": [
+    "PEBBLE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "throw",
+      "expr": "grin",
+      "prop": "pebble",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     },
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "tag": "4",
+       "narrator": true
+      }
+     ]
+    },
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     }
+    }
+   ]
+  },
+  {
+   "text": "We heard it land. Then slide. For a very long time.",
+   "delivery": "slow, listening",
+   "emph": [
+    "SLIDE"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "shock",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "question"
+     ],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     },
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "tag": "1",
+       "look": {
+        "skin": "#F3D2B3",
+        "shirt": "#8A4FD3",
+        "pants": "#F2C230",
+        "hair": "#C2552D",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "\"Squares don't slide,\" said Dot.",
+   "delivery": "dry, quoting",
+   "emph": [
+    "DONTSLIDE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "no",
+      "expr": "smug",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     },
+     "with": [
+      {
+       "action": "stare",
+       "expr": "scared",
+       "tag": "4",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So we climbed the gate. I fell off twice.",
+   "delivery": "quick, embarrassed",
+   "emph": [
+    "TWICE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "cheer",
+      "expr": "squeeze",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     }
+    },
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "fall",
+      "expr": "shock",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Then Dot chalked our hands.",
+   "delivery": "small smile",
+   "emph": [
+    "CHALKED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "idle",
+      "expr": "grin",
+      "prop": "chalk",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "shut",
+      "hands": "chalk"
+     },
+     "with": [
+      {
+       "action": "stare",
+       "expr": "happy",
+       "tag": "4",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "There is no square eleven.",
+   "delivery": "flat, cold",
+   "emph": [
+    "NO"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop",
+     "setopt": {},
+     "with": [
+      {
+       "action": "stare",
+       "expr": "scared",
+       "tag": "1",
+       "look": {
+        "skin": "#F3D2B3",
+        "shirt": "#8A4FD3",
+        "pants": "#F2C230",
+        "hair": "#C2552D",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "There's a slide. Down the back of the hill. Into a pit.",
+   "delivery": "low, following it down",
+   "emph": [
+    "SLIDE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "behind",
+     "setopt": {}
+    }
+   ]
+  },
+  {
+   "text": "Square zero. Hundreds of people, digging coins. Our coins.",
+   "delivery": "whisper, horrified",
+   "emph": [
+    "ZERO"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "dig",
+      "expr": "sad",
+      "prop": "money",
+      "prop_n": 2,
+      "cond": "dirty",
+      "tag": "0",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#8C857A",
+       "pants": "#5E574E",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "dig",
+      "expr": "sad",
+      "hats": "random",
+      "tags": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "pit",
+     "setopt": {}
+    },
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "shock",
+      "expr": "scared",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gatetop",
+     "setopt": {},
+     "with": [
+      {
+       "action": "stare",
+       "expr": "scared",
+       "tag": "1",
+       "look": {
+        "skin": "#F3D2B3",
+        "shirt": "#8A4FD3",
+        "pants": "#F2C230",
+        "hair": "#C2552D",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I ran to Pop. He laughed. \"I paid for nine ladders, kid.\"",
+   "delivery": "urgent, then Pop's big easy laugh",
+   "emph": [
+    "NINELADDERS"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "night",
+     "hero": {
+      "action": "laugh",
+      "expr": "laugh",
+      "tag": "512",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#F4F1E8",
+       "pants": "#6B5B45",
+       "hat": "#D63A2F",
+       "hat_style": "cap",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "ten",
+     "setopt": {},
+     "with": [
+      {
+       "action": "point",
+       "expr": "scared",
+       "tag": "4",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Morning. The town cheered. Pop walked to the gate.",
+   "delivery": "tense, building",
+   "emph": [
+    "THEGATE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "wave",
+      "expr": "happy",
+      "prop": "bag",
+      "tag": "512",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#F4F1E8",
+       "pants": "#6B5B45",
+       "hat": "#D63A2F",
+       "hat_style": "cap",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "spot": "gate",
+     "setopt": {
+      "gate": "open"
+     }
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "tag": "4",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "open"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Dot read the arch out loud. \"Every new square pays double.\"",
+   "delivery": "clear, like a judge",
+   "emph": [
+    "NEWSQUARE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "neutral",
+      "prop": "chalk",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 5,
+      "action": "stare",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "one",
+     "setopt": {}
+    }
+   ]
+  },
+  {
+   "text": "\"It doesn't say stone.\"",
+   "delivery": "tiny, deadly",
+   "emph": [
+    "STONE"
+   ],
+   "silence": true,
+   "pause_after": 0.9,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "chalk",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "setopt": {}
+    }
+   ]
+  },
+  {
+   "text": "She chalked a square next to square one. And hopped on it.",
+   "delivery": "fast, delighted",
+   "emph": [
+    "HOPPED"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "point",
+      "expr": "grin",
+      "prop": "chalk",
+      "tag": "1",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "chalk",
+     "setopt": {
+      "chalk": 2
+     }
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "laugh",
+      "prop": "chalk",
+      "tag": "1",
+      "tag2": "2",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": [],
+     "spot": "chalk",
+     "setopt": {
+      "chalk": 2
+     },
+     "with": [
+      {
+       "action": "shock",
+       "expr": "shock",
+       "body": "slim",
+       "look": {
+        "skin": "#EADCD2",
+        "shirt": "#1F1F2B",
+        "pants": "#1F1F2B",
+        "hat": "#1F1F2B",
+        "hat_style": "tophat",
+        "hair": "#2B2B36",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "person"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "She hopped to square eleven. One thousand and twenty-four. Double Pop.",
+   "delivery": "counting, rising",
+   "emph": [
+    "DOUBLEPOP"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "laugh",
+      "prop": "chalk",
+      "tag": "512",
+      "tag2": "1,024",
+      "look": {
+       "skin": "#F3D2B3",
+       "shirt": "#8A4FD3",
+       "pants": "#F2C230",
+       "hair": "#C2552D",
+       "hat_style": "hair",
+       "hair_style": "long",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 8,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [],
+     "spot": "chalk",
+     "setopt": {
+      "chalk": 11
+     }
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "facepalm",
+      "expr": "angry",
+      "body": "slim",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#1F1F2B",
+       "pants": "#1F1F2B",
+       "hat": "#1F1F2B",
+       "hat_style": "tophat",
+       "hair": "#2B2B36",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "chalk",
+     "setopt": {}
+    }
+   ]
+  },
+  {
+   "text": "Pop looked at the gate. Then the chalk. Then he came down.",
+   "delivery": "slow, three beats, relieved",
+   "emph": [
+    "CAMEDOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "think",
+      "expr": "neutral",
+      "prop": "bag",
+      "tag": "512",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#F4F1E8",
+       "pants": "#6B5B45",
+       "hat": "#D63A2F",
+       "hat_style": "cap",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "open"
+     }
+    },
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "jump",
+      "expr": "laugh",
+      "tag": "512",
+      "tag2": "1,024",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#F4F1E8",
+       "pants": "#6B5B45",
+       "hat": "#D63A2F",
+       "hat_style": "cap",
+       "hair": "#D9D9D9",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "elder"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "chalk",
+     "setopt": {
+      "chalk": 11
+     },
+     "with": [
+      {
+       "action": "cheer",
+       "expr": "laugh",
+       "tag": "4",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "By sunset, the whole town was hopping.",
+   "delivery": "joyful",
+   "emph": [
+    "WHOLETOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "sunset",
+     "hero": {
+      "action": "jump",
+      "expr": "laugh",
+      "tag": "1,048,576",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "jump",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576"
+      ]
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "chalk",
+     "setopt": {
+      "chalk": 21
+     },
+     "with": [
+      {
+       "action": "jump",
+       "expr": "laugh",
+       "prop": "chalk",
+       "tag": "1,048,576",
+       "look": {
+        "skin": "#F3D2B3",
+        "shirt": "#8A4FD3",
+        "pants": "#F2C230",
+        "hair": "#C2552D",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Mr. Toll owed each of us a million coins a day.",
+   "delivery": "smug, savouring",
+   "emph": [
+    "MILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "sunset",
+     "hero": {
+      "action": "scared",
+      "expr": "scared",
+      "body": "slim",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#1F1F2B",
+       "pants": "#1F1F2B",
+       "hat": "#1F1F2B",
+       "hat_style": "tophat",
+       "hair": "#2B2B36",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 10,
+      "action": "point",
+      "expr": "smug",
+      "hats": "random",
+      "tags": [
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576",
+       "1,048,576"
+      ]
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "chalk",
+     "setopt": {
+      "chalk": 21
+     }
+    }
+   ],
+   "badge": {
+    "label": "EACH PER DAY",
+    "value": "1,048,576"
+   }
+  },
+  {
+   "text": "He ran. Through his own gate. We heard him slide.",
+   "delivery": "fast, then amused",
+   "emph": [
+    "HISOWNGATE"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "sunset",
+     "hero": {
+      "action": "run",
+      "expr": "scared",
+      "body": "slim",
+      "look": {
+       "skin": "#EADCD2",
+       "shirt": "#1F1F2B",
+       "pants": "#1F1F2B",
+       "hat": "#1F1F2B",
+       "hat_style": "tophat",
+       "hair": "#2B2B36",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "open"
+     }
+    },
+    {
+     "set": "road",
+     "time": "sunset",
+     "hero": {
+      "action": "laugh",
+      "expr": "laugh",
+      "tag": "1,048,576",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "spot": "gate",
+     "setopt": {
+      "gate": "open"
+     },
+     "with": [
+      {
+       "action": "laugh",
+       "expr": "laugh",
+       "prop": "chalk",
+       "tag": "1,048,576",
+       "look": {
+        "skin": "#F3D2B3",
+        "shirt": "#8A4FD3",
+        "pants": "#F2C230",
+        "hair": "#C2552D",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We lowered his ladders into the pit. Everybody climbed out.",
+   "delivery": "warm, earned",
+   "emph": [
+    "EVERYBODY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "sunset",
+     "hero": {
+      "action": "cheer",
+      "expr": "happy",
+      "cond": "dirty",
+      "tag": "0",
+      "look": {
+       "skin": "#C68642",
+       "shirt": "#8C857A",
+       "pants": "#5E574E",
+       "hair": "#2B1B12",
+       "hat_style": "hair",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "person"
+     },
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "pit",
+     "setopt": {
+      "ladders": "down"
+     },
+     "with": [
+      {
+       "action": "wave",
+       "expr": "happy",
+       "tag": "1,048,576",
+       "narrator": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We're on square thirty-one now. A billion coins a day. Each.",
+   "delivery": "proud, a little too proud",
+   "emph": [
+    "ABILLION"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "idle",
+      "expr": "smug",
+      "prop": "money",
+      "prop_n": 6,
+      "tag": "1,073,741,824",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "money_rain"
+     ],
+     "spot": "chalk",
+     "setopt": {
+      "chalk": 31
+     },
+     "with": [
+      {
+       "action": "idle",
+       "expr": "grin",
+       "prop": "chalk",
+       "tag": "1,073,741,824",
+       "look": {
+        "skin": "#F3D2B3",
+        "shirt": "#8A4FD3",
+        "pants": "#F2C230",
+        "hair": "#C2552D",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      },
+      {
+       "action": "laugh",
+       "expr": "happy",
+       "tag": "1,073,741,824",
+       "look": {
+        "skin": "#B97A4E",
+        "shirt": "#F4F1E8",
+        "pants": "#6B5B45",
+        "hat": "#D63A2F",
+        "hat_style": "cap",
+        "hair": "#D9D9D9",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "elder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Square zero is empty.",
+   "delivery": "quieter",
+   "emph": [
+    "EMPTY"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "sunset",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "1,073,741,824",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "pit",
+     "setopt": {
+      "empty": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "But the cart still comes every morning.",
+   "delivery": "slow, noticing",
+   "emph": [
+    "STILLCOMES"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "neutral",
+      "tag": "1,073,741,824",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "setopt": {
+      "cart": true,
+      "cart_full": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "And nobody asks who fills it.",
+   "delivery": "whisper, dread",
+   "emph": [
+    "WHOFILLSIT"
+   ],
+   "silence": false,
+   "pause_after": 0.0,
+   "shots": [
+    {
+     "set": "road",
+     "time": "day",
+     "hero": {
+      "action": "stare",
+      "expr": "scared",
+      "tag": "1,073,741,824",
+      "look": {
+       "skin": "#B97A4E",
+       "shirt": "#1F7A3A",
+       "pants": "#E9DFC3",
+       "hat": "#1F7A3A",
+       "hat_style": "hair",
+       "hair": "#151515",
+       "hair_style": "flat",
+       "pattern": null,
+       "logo": false
+      },
+      "kind": "kid"
+     },
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ],
+     "spot": "one",
+     "setopt": {
+      "cart": true
+     },
+     "with": [
+      {
+       "action": "stare",
+       "expr": "neutral",
+       "prop": "chalk",
+       "tag": "1,073,741,824",
+       "look": {
+        "skin": "#F3D2B3",
+        "shirt": "#8A4FD3",
+        "pants": "#F2C230",
+        "hair": "#C2552D",
+        "hat_style": "hair",
+        "hair_style": "long",
+        "pattern": null,
+        "logo": false
+       },
+       "kind": "kid"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "never_title": "",
+ "you_title": "",
+ "ending_type": "win",
+ "id": "2026-12-18-1",
+ "theme": "ten giant stone squares up one hill: square 1 pays 1 coin a day and every square pays double; Mr. Toll owns every ladder; nobody who walks through the gate after square 10 comes back",
+ "model": "claude-script",
+ "tease": true,
+ "title_style": "town",
+ "headline_mode": "full"
+}

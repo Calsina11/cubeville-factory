@@ -49,6 +49,7 @@ def plan_shots(story, timeline, seed=0):
             a_ = copy.deepcopy(specs[0]); crowd_n = int((a_.get("crowd") or {}).get("count", 0) or 0)
             a_["camera"] = "crowd" if crowd_n >= 3 else "wide"; a_["move"] = rnd.choice(("left", "right", "pull"))
             h_ = a_.get("hero") or {}; h_.pop("action2", None); h_.pop("expr2", None)
+            if h_ and h_.get("action") not in TRAVEL + ("sit", "study", "sleep", "swim"): h_["action"] = "idle"      # the gesture lands on "except me"
             if not specs[0].get("with") or specs[0].get("camera") in ("wide", "crowd", "far", "top"): specs[0]["camera"] = "closeup"
             specs[0]["move"] = "push"; specs[0]["_exc"] = True
             if specs[0].get("with"): specs[0]["with_in"] = False      # the companions already popped in on the town shot
@@ -58,7 +59,7 @@ def plan_shots(story, timeline, seed=0):
         cuts = [seg["start"] + dur * k / n for k in range(n + 1)]
         if exc is not None and n >= 2:      # move the internal cut nearest to "except" onto it (2 frames early, like line cuts)
             j_ = min(range(1, n), key=lambda q: abs(cuts[q] - exc))
-            lo_ = cuts[j_ - 1] + 0.5; hi_ = cuts[j_ + 1] - 0.5
+            lo_ = cuts[j_ - 1] + 0.4; hi_ = cuts[j_ + 1] - 0.38
             if lo_ <= exc <= hi_: cuts[j_] = exc
         for k, s in enumerate(specs):
             d = cuts[k + 1] - cuts[k]
@@ -194,13 +195,13 @@ def plan_shots(story, timeline, seed=0):
 
 def _except_cut(seg, specs):
     """Time (s, timeline) to cut on the word "except" of this line, LEAD_FRAMES early, or None. Only when "except" is not the
-    line's first word (else the line already cuts there) and both sides get >= 0.55 s of picture."""
+    line's first word (else the line already cuts there) and the town gets >= 0.4 s, the hero >= 0.38 s (ci 50222799386: "Everybody..." lasted 0.5 s)."""
     import re as _re
     ws = seg.get("words") or []
     for i, w in enumerate(ws):
         if _re.sub(r"[^a-z]", "", str(w.get("w", "")).lower()) == "except" and i >= 1:
             t = w["start"] - LEAD_FRAMES / FPS
-            if t - seg["start"] >= 0.55 and seg["end"] - t >= 0.55: return round(t, 3)
+            if t - seg["start"] >= 0.4 and seg["end"] - t >= 0.38: return round(t, 3)      # "except me" is short: a 12-frame punch
             return None
     return None
 

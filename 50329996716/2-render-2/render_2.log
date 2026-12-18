@@ -1,0 +1,16 @@
+[render] shard 2/6: 10 shots, 407 frames on Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz x4
+[render] s003 road/low 41f in 234s
+[render] s005 road/medium 42f in 256s
+[render] s013 road/wide 38f in 197s
+[render] s018 road/low 37f in 235s
+[render] s027 road/low 28f in 194s
+[render] s031 road/wide 64f in 396s
+[render] s037 road/closeup 26f in 157s
+[render] s043 road/wide 49f in 223s
+[render] s046 road/medium 35f in 162s
+[render] s047 road/wide 47f in 223s
+[render] shard 2/6: 5.60 s/frame
+
+real	37m57.767s
+user	148m21.793s
+sys	0m35.321s

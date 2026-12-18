@@ -193,12 +193,12 @@ def plan_shots(story, timeline, seed=0):
 
 
 def _except_cut(seg, specs):
-    """Time (s, timeline) to cut on the word "except" of this line, LEAD_FRAMES early, or None. Only when "except" is not
-    among the first 2 words (else the line already cuts there) and both sides get >= 0.55 s of picture."""
+    """Time (s, timeline) to cut on the word "except" of this line, LEAD_FRAMES early, or None. Only when "except" is not the
+    line's first word (else the line already cuts there) and both sides get >= 0.55 s of picture."""
     import re as _re
     ws = seg.get("words") or []
     for i, w in enumerate(ws):
-        if _re.sub(r"[^a-z]", "", str(w.get("w", "")).lower()) == "except" and i >= 2:
+        if _re.sub(r"[^a-z]", "", str(w.get("w", "")).lower()) == "except" and i >= 1:
             t = w["start"] - LEAD_FRAMES / FPS
             if t - seg["start"] >= 0.55 and seg["end"] - t >= 0.55: return round(t, 3)
             return None

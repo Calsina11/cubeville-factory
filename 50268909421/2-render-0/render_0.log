@@ -1,0 +1,9 @@
+[render] shard 0/6: 3 shots, 146 frames on Intel(R) Xeon(R) 6975P-C x4
+[render] s008 classroom/closeup 28f in 82s
+[render] s010 bedroom/closeup 41f in 123s
+[render] s019 street/medium 77f in 280s
+[render] shard 0/6: 3.33 s/frame
+
+real	8m5.731s
+user	31m36.094s
+sys	0m9.020s

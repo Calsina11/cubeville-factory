@@ -49,6 +49,11 @@ def plan_shots(story, timeline, seed=0):
             print(f"[plan] except-cut line {seg['i']}: {exc} (seg {seg['start']}-{seg['end']}, words {[(w.get('w'), w.get('start')) for w in seg.get('words', [])][:6]}, {len(specs)} shots)", flush=True)
         if exc is not None and len(specs) == 1 and seg["i"] > 0:      # never on line 1: the opening hook owns shot 1
             a_ = copy.deepcopy(specs[0]); crowd_n = int((a_.get("crowd") or {}).get("count", 0) or 0)
+            # 18-dic 10h (backlog): "Everybody…" with 4 townsfolk showed ONE neighbour in the crowd shot. The town half of the
+            # cut must read as EVERYBODY: >= EXC_CROWD extras doing the line's crowd action (or a happy idle), crowd framing.
+            if _os.environ.get("CV_EXCEPT_CROWD", "1") != "0":
+                c_ = a_.setdefault("crowd", {}); c_["count"] = max(crowd_n, EXC_CROWD)
+                c_.setdefault("action", "idle"); c_.setdefault("expr", "happy"); crowd_n = c_["count"]
             a_["camera"] = "crowd" if crowd_n >= 3 else "wide"; a_["move"] = rnd.choice(("left", "right", "pull"))
             h_ = a_.get("hero") or {}; h_.pop("action2", None); h_.pop("expr2", None)
             if h_ and h_.get("action") not in TRAVEL + ("sit", "study", "sleep", "swim"): h_["action"] = "idle"      # the gesture lands on "except me"
@@ -220,6 +225,9 @@ def _vertigo(story, shots):
                 + shots[j]["dur"] * 0.5 + j / len(shots))
     j = max(cands, key=score); shots[j]["move"] = "vertigo"; shots[j]["vertigo"] = True
     print(f"[plan] vertigo on shot {j} (line {shots[j]['_line']}, {shots[j].get('camera')}, {shots[j]['dur']} s)", flush=True)
+
+
+EXC_CROWD = 8      # extras on the town side of the 'except' cut
 
 
 def _except_cut(seg, specs):

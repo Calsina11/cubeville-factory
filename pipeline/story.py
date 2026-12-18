@@ -717,7 +717,7 @@ def sanitize(st):
     st["first_comment"] = str(st.get("first_comment") or "Would you survive in this town? 👇")[:300]
     st["share_line"] = str(st.get("share_line") or "")[:150] or None
     st["festive"] = bool(st.get("festive"))
-    if st.get("opening") != "keep": st.pop("opening", None)      # hand-written scripts may keep their own first shot (it is already the climax)
+    if st.get("opening") not in ("keep", "hold"): st.pop("opening", None)      # hand-written scripts may keep their own first shot (it is already the climax)
     st["mood"] = st.get("mood") if st.get("mood") in ("whimsy", "upbeat", "silly", "tense", "epic", "chill") else None
     return st
 

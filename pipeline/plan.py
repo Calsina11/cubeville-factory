@@ -118,7 +118,7 @@ def plan_shots(story, timeline, seed=0):
         if shots[0].get("set") == "tower": opening = "dive"; shots[0].pop("with", None)      # the one-building town is always introduced from the sky
         w0 = WORLD_DIVE.get(shots[0].get("set"))
         if w0 is not None and opening == "dive" and shots[0].get("spot", w0[0]) not in w0: opening = "punch"
-        if story.get("opening") == "keep": opening = "keep"      # the script's own first shot IS the hook (climax in frame 0)
+        if story.get("opening") in ("keep", "hold"): opening = "keep"      # the script's own first shot IS the hook (climax in frame 0)
     split = False
     world = shots and shots[0].get("set") in WORLD_DIVE
     if shots and opening == "dive" and shots[0].get("set") not in DIVE_SETS and not world:
@@ -155,6 +155,8 @@ def plan_shots(story, timeline, seed=0):
         s0["hook"] = True
     elif shots and opening == "keep":
         shots[0]["hook"] = True
+        if story.get("opening") == "hold":      # 18-dic (Bernat): frame 0 already IS the instant before the climax -> it must read with
+            shots[0]["hook_k"] = 0.1            # no sound and no motion: a small punch-in instead of starting 55 % further away, no pop
     elif shots:
         intro = rnd.choice([("closeup", "push"), ("closeup", "orbit"), ("low", "push"), ("low", "orbit"),
                             ("medium", "left"), ("medium", "right"), ("top", "pull"), ("closeup", "shake")])

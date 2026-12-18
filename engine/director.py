@@ -700,7 +700,7 @@ def build_shot(spec):
     if seated and kind == "low": kind = "dutch"      # a seated hero has a desk/table (laptop, cups) in front: from the floor the lens only sees its underside
     if kind == "high" and spec.get("set") in INDOOR: kind = "full"      # no room above the heads under a ceiling      # the line is about these characters: keep them on screen
     if A.get("force_kind"): kind = A["force_kind"]      # set_bridge "far": the establishing shot is always the wide one
-    cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, group=group, hook=bool(spec.get("hook")), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
+    cp = CAM.plan(kind, move, A, W, pred, crowd_pts, frames, rnd, fps, group=group, hook=bool(spec.get("hook")), hook_k=float(spec.get("hook_k") or 0.55), travel=travel, narrow=bool(A.get("narrow")), floor=hz, swim=(act == "swim"),
                   whip_in=int(spec.get("whip_in", 0) or 0), whip_out=int(spec.get("whip_out", 0) or 0), outro=spec.get("outro"),
                   head_down=act in ("study", "phone", "cry", "facepalm", "huss", "bow", "dig"))
     cam_pos = CAM.positions(cp)
@@ -743,7 +743,7 @@ def build_shot(spec):
         hero_look_w = 0.9
     speech = spec.get("speech") if (not custom_look and act in TALKY) else None
     track = AC.animate(hero, act, 1, frames, fps, seed=seed, vary=0.0, t0=t0, action2=act2, look=hero_look, look_w=hero_look_w, speech=speech,
-                       base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")), tight=hero_tight, mirror=bool(inter_c and inter_c["hmirror"]),
+                       base=H, base_yaw=hero_yaw, pop=bool(spec.get("hook")) and not spec.get("hook_k"), tight=hero_tight, mirror=bool(inter_c and inter_c["hmirror"]),
                        t_off=float(spec.get("act_t", 0.0)) if act in AC.ONE_SHOT else 0.0, **kw)
     if not A.get("hide_hero"):      # foley on the verb: the edit drops a hit on the exact frame of the landing / bite / slap / step
         sw_ = dur * 0.5 if act2 else dur

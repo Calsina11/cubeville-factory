@@ -138,7 +138,7 @@
       "expr": "happy",
       "hats": "none"
      },
-     "camera": "low",
+     "camera": "medium",
      "move": "pull",
      "fx": [
       "sweat"
@@ -299,7 +299,7 @@
      "time": "day",
      "hero": {
       "who": null,
-      "action": "bow",
+      "action": "cheer",
       "expr": "smug",
       "expr2": null,
       "action2": null,
@@ -315,7 +315,7 @@
       "expr": "happy",
       "hats": "none"
      },
-     "camera": "low",
+     "camera": "medium",
      "move": "push",
      "fx": [
       "sparkles"
@@ -1028,8 +1028,8 @@
       "expr": "happy",
       "hats": "none"
      },
-     "camera": "medium",
-     "move": "right",
+     "camera": "low",
+     "move": "push",
      "fx": [],
      "spot": "rocks"
     }
@@ -1170,7 +1170,7 @@
      "hero": {
       "who": "narrator",
       "action": "stomp",
-      "expr": "squeeze",
+      "expr": "angry",
       "expr2": null,
       "action2": null,
       "prop": null,
@@ -1395,7 +1395,7 @@
      "level": null,
      "time": "day",
      "hero": {
-      "who": null,
+      "who": "narrator",
       "action": "stare",
       "expr": "shock",
       "expr2": null,
@@ -1412,8 +1412,8 @@
       "expr": "happy",
       "hats": "none"
      },
-     "camera": "crowd",
-     "move": "push",
+     "camera": "high",
+     "move": "pull",
      "fx": [],
      "spot": "foot"
     }
@@ -1439,7 +1439,7 @@
      "hero": {
       "who": null,
       "action": "stomp",
-      "expr": "squeeze",
+      "expr": "angry",
       "expr2": null,
       "action2": null,
       "prop": null,
@@ -1454,7 +1454,7 @@
       "expr": "happy",
       "hats": "none"
      },
-     "camera": "wide",
+     "camera": "high",
      "move": "shake",
      "fx": [],
      "spot": "rocks"

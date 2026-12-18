@@ -204,3 +204,8 @@ Nombres vetados (ya usados por otros canales): ver `reference_world_story.md`.
 - **Patrón de**: ficha 14 (la estructura récord como sitio donde el héroe hace algo con el cuerpo) + ficha 13 (el resquicio: la regla dice "lo que TOCA la red") + ficha 10 (experiencia que todo niño ha vivido: lo que se te cae en una atracción).
 
 **Orden recomendado de esta pasada**: 17 (guion ya escrito y comprobado con decorado de sustitución; el set son 10 losas, un muro con puerta, un foso y suelo liso para las casillas de tiza) → 19 (reutiliza la idea de vía/raíl) → 18 (necesita cristal curvo y "voltear" el mundo: el más caro).
+
+### Idea 20 (18-dic, tarea 16:37) · "In this town, every snowball you throw comes back twice as big"
+- **Por qué**: Navidad + `levels` con escalada física y objeto contable (bola 1 → 2 → 4 … → la del tamaño de una casa); el motor ya tiene `throw` con proyectil volando y el set `snow`. Referencia: snowball war de nickandjessicaa (viral_examples 18-dic 16h: la bola gigante que cae es el remate).
+- **Giro posible**: el héroe descubre que si NO tira ninguna, le llueven todas las que tiró el pueblo; final: tira una diminuta a propósito.
+- **Falta**: proyectil escalado por nivel (`prop_scale`) antes de escribir el guion.

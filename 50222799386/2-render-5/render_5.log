@@ -1,0 +1,10 @@
+[render] shard 5/6: 4 shots, 160 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s000 park/closeup 39f in 266s
+[render] s003 street/crowd 46f in 379s
+[render] s007 classroom/closeup 28f in 171s
+[render] s012 classroom/full 47f in 254s
+[render] shard 5/6: 6.68 s/frame
+
+real	17m48.747s
+user	68m59.501s
+sys	0m16.400s

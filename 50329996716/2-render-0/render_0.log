@@ -1,0 +1,16 @@
+[render] shard 0/6: 10 shots, 408 frames on AMD EPYC 7763 64-Core Processor x4
+[render] s001 road/wide 28f in 151s
+[render] s007 road/low 44f in 299s
+[render] s015 road/medium 35f in 250s
+[render] s017 road/medium 72f in 487s
+[render] s022 road/medium 27f in 224s
+[render] s029 road/closeup 39f in 323s
+[render] s039 road/closeup 42f in 318s
+[render] s041 road/high 35f in 230s
+[render] s054 road/profile 38f in 218s
+[render] s056 road/medium 48f in 316s
+[render] shard 0/6: 6.90 s/frame
+
+real	46m55.244s
+user	181m50.254s
+sys	0m40.013s

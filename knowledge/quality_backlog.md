@@ -7,6 +7,9 @@
 
 Feedback de Bernat (2026-12-13, primer vídeo): "buen comienzo"; mejorar fluidez, entorno, planos más abiertos que muestren más cosas, personajes que atraviesan objetos.
 
+- [x] (18-dic) Picos del audio final > 0 dBFS → `peak_guard` (limitador solo de audio sobre el MP4 final): +1,88 → -1,15 dBFS.
+- [ ] (hemeroteca 18-dic, Sosial + Mean CEO) Vídeo de fin de año "A Random Day In…" (12 reglas, una por mes) para el 28-31 dic: confirmado por 2 fuentes como formato del mes.
+
 ## Hecho en la sesión intensiva del motor v2 (2026-12-13)
 - [x] Colisiones: huellas medidas por acción (`engine/footprints.json`), colocación con SAT, rutas de caminar/correr libres, cámara fuera de muebles y paredes. Auditoría geométrica `engine/stress_test.py`: 0 intersecciones en 400+ planos aleatorios.
 - [x] Planos con más contexto y cámara con solver (línea de visión limpia, dentro de la sala), travelling de seguimiento, grúa, plano de reacción del público, over-the-shoulder real.

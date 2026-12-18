@@ -179,6 +179,7 @@ def plan_shots(story, timeline, seed=0):
         if a.get("speech"): a["speech"] = [[s0, min(s1, a["dur"])] for s0, s1 in a["speech"] if s0 < a["dur"]]
         if b.get("speech"): b["speech"] = [[round(s0 + lead, 3), round(s1 + lead, 3)] for s0, s1 in b["speech"]]
         b["lead"] = lead
+    _vertigo(story, shots)
     for s in shots: s.pop("_line", None); s.pop("_sil", None)
     # the narrator wears a different outfit in every story
     import sys, os
@@ -193,6 +194,29 @@ def plan_shots(story, timeline, seed=0):
         s["frames"] = max(2, f - prev); prev = f
         s["id"] = f"s{i:03d}"; s["fps"] = FPS
     return shots
+
+
+def _vertigo(story, shots):
+    """18-dic (hemeroteca render_techniques: dolly zoom, Digital Production 13-nov-2026). ONE shot per video gets the
+    'vertigo' move (camera.py: dolly in + lens out, the face holds its size while the town stretches behind it): the
+    reveal. Candidates sit in the second half, before the final shot (that one owns the loop outro), are a face framing
+    (closeup / medium / low) of a hero standing still for >= 0.7 s. Preference: a short reaction line (<= 4 words, the
+    writer's REACTION BEAT), then the climax (second-to-last line), then the latest. CV_VERTIGO=0 off."""
+    if _os.environ.get("CV_VERTIGO", "1") == "0" or len(shots) < 6: return
+    lines = story.get("lines", []); last_l = max(s["_line"] for s in shots)
+    def ok(j):
+        s = shots[j]; h = s.get("hero") or {}
+        return (s.get("camera") in ("closeup", "medium", "low") and s["dur"] >= 0.7 and not s["_sil"] and not s.get("hook")
+                and not s.get("outro") and not s.get("zoom_in") and not s.get("zoom_out") and "giant" not in (s.get("fx") or [])
+                and h.get("action") not in TRAVEL + ("swim", "sleep", "pushup", "jump", "dance", "fall", "spin"))
+    cands = [j for j in range(max(1, int(len(shots) * 0.45)), len(shots) - 1) if ok(j)]
+    if not cands: print("[plan] vertigo: no candidate", flush=True); return
+    def score(j):
+        li = shots[j]["_line"]; txt = str((lines[li] if li < len(lines) else {}).get("text", ""))
+        first = j == 0 or shots[j - 1]["_line"] != li
+        return (len(txt.split()) <= 4 and li > 0) * 3 + (li == last_l - 1) * 2 + first * 1 + j / len(shots)
+    j = max(cands, key=score); shots[j]["move"] = "vertigo"; shots[j]["vertigo"] = True
+    print(f"[plan] vertigo on shot {j} (line {shots[j]['_line']}, {shots[j].get('camera')}, {shots[j]['dur']} s)", flush=True)
 
 
 def _except_cut(seg, specs):

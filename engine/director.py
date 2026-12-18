@@ -192,6 +192,17 @@ def _key_hidden(root, hidden_from, hidden_until, frames):
             o.keyframe_insert("hide_render", frame=f); o.keyframe_insert("hide_viewport", frame=f)
 
 
+def chalk_hands(rig):
+    """'Then Dot chalked our hands' (double_road): both mittens powdered white (a shell just over the skin block) with a few
+    loose specks, so the climbers' hands read as chalked in a closeup."""
+    m = mat("#F4F4EE", rough=1.0)
+    for side in ("L", "R"):
+        g = rig["hand" + side]
+        box(f"{g.name}_chalk", (0.68, 0.74, 0.5), (0, 0.15, 0.07), None, g, 0.17, m)
+        for k in range(3):
+            box(f"{g.name}_speck{k}", (0.09, 0.09, 0.09), (0.36 * (1 if k % 2 else -1), 0.15 - 0.2 * k, 0.32 + 0.06 * k), None, g, 0.03, m)
+
+
 def hand_over(src, dst, t_swap, frames, fps):
     """Hand-over of a prop between two characters: `src` (giver's copy) is visible until the swap frame, `dst` (receiver's
     copy) from then on. At the swap the receiver's copy starts exactly where the giver's was and glides into his grip over
@@ -741,6 +752,8 @@ def build_shot(spec):
     if act == "lift" and not pr: barbell(hero)
     elif pr in PROP_KINDS: (prop_n(pr, hero, hs["prop_n"]) if int(hs.get("prop_n") or 1) > 1 and pr not in HEAD_PROPS and pr not in AC.PROP_PAD else prop(pr, hero))
     give_from = prop(gprop, hero, side="L" if inter_c["hmirror"] else "R") if (inter_c and gprop) else None
+    chalky = (spec.get("setopt") or {}).get("hands") == "chalk" and os.environ.get("CV_CHALK_HANDS", "1") != "0"
+    if chalky: chalk_hands(hero)
 
     chars = {"hero": hero["root"]}; allow_map = {"hero": allow}
     # ---------------- companions animation (they pop in one after another, look at the hero and at the camera)
@@ -782,6 +795,7 @@ def build_shot(spec):
         if give_from is not None and j == 0:
             hand_over(give_from, prop(gprop, r, side="L" if c.get("mirror") else "R"), AC.CONTACT_T + 0.06 - float(spec.get("act_t", 0.0)), frames, fps)
         chars[f"with{j}"] = r["root"]; allow_map[f"with{j}"] = set()
+        if chalky: chalk_hands(r)
 
     # ---------------- crowd animation
     for i, c in enumerate(crowd):

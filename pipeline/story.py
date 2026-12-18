@@ -620,6 +620,7 @@ def sanitize(st):
                 if s.get("ladders") in ("stack", "down"): so["ladders"] = s["ladders"]
                 for k_ in ("cart", "cart_full", "empty"):
                     if s.get(k_): so[k_] = True
+                if str(s.get("hands") or "").lower() == "chalk": so["hands"] = "chalk"
                 shot["setopt"] = {k_: v_ for k_, v_ in so.items() if v_ is not None}
                 if shot["spot"] in ("far", "behind"): shot["crowd"] = dict(crowd, count=0)
             if set_ == "tower" and s.get("climb"):      # somebody hangs on the facade beside the window of that floor

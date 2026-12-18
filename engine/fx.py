@@ -72,13 +72,18 @@ def _text(body, size, color, emit=0.6):
     return o
 
 
-def floaters(kind, frames, rig, rnd, fps=24, tagged=False):
+MARK_SPOTS = ((0.0, 0.0, 2.35), (1.45, 0.0, 1.45), (-1.45, 0.0, 1.45), (1.3, 0.0, 0.85), (-1.3, 0.0, 0.85))     # over the head, then beside it
+MARK_H = 0.66    # glyph height of "!"/"?" per unit of text size (Lilita One bound box: 0.62; +margin)
+
+
+def floaters(kind, frames, rig, rnd, fps=24, tagged=False, spot=None):
     """Cartoon symbols around the hero's head. They ride on the neck so they follow the character.
-    tagged: a number plate floats right over the head, so the symbols move out to the sides and stay below it."""
+    tagged: a number plate floats right over the head, so the symbols move out to the sides and stay below it.
+    spot: neck-space position for "!"/"?" chosen by the director (director.mark_spot keeps it out of the headline band)."""
     n = rig["neck"]
     if kind in ("exclaim", "question"):
         o = _text("!" if kind == "exclaim" else "?", 1.5 if not tagged else 1.2, "#FFD43B" if kind == "exclaim" else "#FFFFFF", 1.2); o.parent = n
-        o.location = (0.0, 0.0, 2.35) if not tagged else (1.55, 0.0, 1.35)
+        o.location = spot if spot else (0.0, 0.0, 2.35) if not tagged else (1.55, 0.0, 1.35)
         _key(o, 1, scale=0.01); _key(o, 4, scale=1.35); _key(o, 7, scale=1.0)
         _key(o, min(frames, 30), scale=1.0);
         if frames > 34: _key(o, min(frames, 34), scale=0.01)

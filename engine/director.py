@@ -132,6 +132,34 @@ def declutter_tags(lead, crowd, cam, close, frames):
     return kept, len(crowd) - len(kept), shifts
 
 
+HEADLINE_LOW = 0.78     # captions.py: the 2-line hook headline spans 170-390 px of 1920 from the top = 0.80-0.91 of the height (y up)
+
+
+def mark_spot(rig, cam, frames, tagged=False):
+    """Neck-space spot for the "!"/"?" mark (fx.floaters) that keeps it on screen and BELOW the hook headline, which stays
+    the whole video. 18-dic (ci sun_hand, flash-forward of a low shot): the "!" over the head sat right behind
+    "20 MINUTES OF SUN" in the first frame of the video. Tries over the head, then beside it at head and shoulder height;
+    the glyph's box (text size x MARK_H tall, +-0.3 size wide) is projected at the frames it is on screen (7..30)."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; size = 1.2 if tagged else 1.5; h = FX.MARK_H * size * 1.05; w = 0.32 * size
+    fr = sorted({min(frames, 7), min(frames, 18), min(frames, 30)})
+    spots = FX.MARK_SPOTS[1:] if tagged else FX.MARK_SPOTS
+    best = None
+    for k, s in enumerate(spots):
+        bad = 0.0
+        for f in fr:
+            sc.frame_set(f); M = rig["neck"].matrix_world
+            pts = [world_to_camera_view(sc, cam, M @ Vector((s[0] + dx, s[1], s[2] + dz))) for dx in (-w, w) for dz in (0.0, h)]
+            if min(p_.z for p_ in pts) <= 0.05: bad += 10; continue
+            xs = [p_.x for p_ in pts]; ys = [p_.y for p_ in pts]
+            bad += max(0.0, max(ys) - HEADLINE_LOW) + max(0.0, 0.04 - min(xs)) + max(0.0, max(xs) - 0.96) + max(0.0, 0.08 - min(ys))
+            if os.environ.get("CV_DBG_MARK"): print("[mark]", k, f, [round(v, 2) for v in (min(xs), max(xs), min(ys), max(ys))])
+        if bad < 1e-4: best = (bad, k, s); break
+        if best is None or bad + 0.002 * k < best[0]: best = (bad + 0.002 * k, k, s)
+    sc.frame_set(1)
+    return tuple(best[2]), best[1], round(best[0], 3)
+
+
 def _key_hidden(root, hidden_from, hidden_until, frames):
     """Key render/viewport visibility of every mesh under a prop root: hidden on frames < hidden_until and >= hidden_from."""
     for o in [root] + list(root.children_recursive):
@@ -290,6 +318,17 @@ def _split_layout():
     except Exception: return False
 
 
+def set_resolution(sc, preview=False):
+    """Output size. Called right after setup_scene too (18-dic): until render_settings ran, the scene was Blender's default
+    1920x1080, so every screen-space test made while building the shot (declutter_tags, _sign_rects, mark_spot) projected
+    through a LANDSCAPE frustum (AUTO fit gives the 36 mm to the width) instead of the 9:16 one that is rendered."""
+    env = os.environ.get
+    w, h = (360, 640) if preview else (720, 1280)
+    if _split_layout(): w, h = (360, 320) if preview else (720, 640)     # split screen: story on the top half only (9:8)
+    if env("CV_RES"): w = int(env("CV_RES")); h = w * 16 // 9
+    sc.render.resolution_x, sc.render.resolution_y = w, h
+
+
 def render_settings(sc, preview=False):
     env = os.environ.get
     sc.render.engine = 'CYCLES'
@@ -312,10 +351,7 @@ def render_settings(sc, preview=False):
     # tree only adds overhead: off = 8-17 % less time per frame, PSNR 34-41 dB vs on, same temporal flicker. CV_LIGHTTREE=1 restores it.
     sc.cycles.use_light_tree = env("CV_LIGHTTREE", "0") == "1"
     sc.render.use_motion_blur = env("CV_MBLUR", "1") == "1"; sc.render.motion_blur_shutter = 0.32
-    w, h = (360, 640) if preview else (720, 1280)
-    if _split_layout(): w, h = (360, 320) if preview else (720, 640)     # split screen: story on the top half only (9:8)
-    if env("CV_RES"): w = int(env("CV_RES")); h = w * 16 // 9
-    sc.render.resolution_x, sc.render.resolution_y = w, h
+    set_resolution(sc, preview)
     sc.render.film_transparent = False
     sc.view_settings.view_transform = env("CV_VIEW", 'Standard'); sc.view_settings.look = env("CV_LOOK", 'None'); sc.view_settings.exposure = float(env("CV_EXPOSURE", 0))
     sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 94
@@ -365,6 +401,7 @@ def build_shot(spec):
     sc_fps = fps
     t0 = float(spec.get("start", 0.0))
     sc = setup_scene(); sc.render.fps = sc_fps
+    if os.environ.get("CV_EARLY_RES", "1") != "0": set_resolution(sc)      # screen-space checks below need the real 9:16 frame
     try: bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
     except Exception: pass
     sc.frame_start, sc.frame_end = 1, frames
@@ -782,6 +819,12 @@ def build_shot(spec):
     ceil = A["bounds"][4] + 0.6 if A.get("bounds") else None
     for fx in fxs:
         if fx in FX.FALLING: FX.fall(fx, frames, (H[0], H[1], hz), rnd, fps, t0=t0, ceiling=ceil, area=(9, 7) if not A.get("narrow") else (3.5, 8))
+        elif fx in ("exclaim", "question"):
+            tg_ = any(t_[0] is hero for t_ in tag_req); sp_ = None
+            if os.environ.get("CV_MARK_SPOT", "1") != "0":
+                try: sp_, k_, bad_ = mark_spot(hero, cam, frames, tg_); info["mark"] = (k_, bad_)
+                except Exception as e: print("[director] mark_spot skipped:", e)
+            FX.floaters(fx, frames, hero, rnd, fps, tagged=tg_, spot=sp_)
         elif fx in FX.FLOATING: FX.floaters(fx, frames, hero, rnd, fps, tagged=any(t_[0] is hero for t_ in tag_req))
     if "giant" in fxs and spec.get("set") not in INDOOR:      # the town lives in a terrarium: a giant looks in through the glass behind the skyline
         gl = dict(skin="#F6C27E", shirt="#E8553A", pants="#2F4A7A", hat="#2B1B12", hat_style="hair", hair="#5A3A1E")

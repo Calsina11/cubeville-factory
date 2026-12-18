@@ -1,0 +1,9 @@
+[render] shard 1/6: 3 shots, 136 frames on INTEL(R) XEON(R) PLATINUM 8573C x4
+[render] s012 gym/low 44f in 199s
+[render] s015 stage/wide 63f in 338s
+[render] s018 stage/ots 29f in 148s
+[render] shard 1/6: 5.04 s/frame
+
+real	11m25.512s
+user	44m29.719s
+sys	0m12.037s

@@ -42,10 +42,29 @@ def plan_shots(story, timeline, seed=0):
             # so the slide reads as one continuous move through the cut instead of a bounce
             if base["move"] in ("left", "right") and specs[-1].get("move") in ("left", "right"): base["move"] = specs[-1]["move"]
             specs.append(base)
+        # 18-dic (Ramdam 15-dic / NewEngen: "show the relaxed norm, then CUT on 'except me'"): a line with "except" after its
+        # first words gets its picture cut exactly on that word -- the town first (crowd / wide), the hero from "except" on
+        exc = _except_cut(seg, specs) if not seg.get("silence") and _os.environ.get("CV_EXCEPT_CUT", "1") != "0" else None
+        if "except" in str(line.get("text", "")).lower():
+            print(f"[plan] except-cut line {seg['i']}: {exc} (seg {seg['start']}-{seg['end']}, words {[(w.get('w'), w.get('start')) for w in seg.get('words', [])][:6]}, {len(specs)} shots)", flush=True)
+        if exc is not None and len(specs) == 1 and seg["i"] > 0:      # never on line 1: the opening hook owns shot 1
+            a_ = copy.deepcopy(specs[0]); crowd_n = int((a_.get("crowd") or {}).get("count", 0) or 0)
+            a_["camera"] = "crowd" if crowd_n >= 3 else "wide"; a_["move"] = rnd.choice(("left", "right", "pull"))
+            h_ = a_.get("hero") or {}; h_.pop("action2", None); h_.pop("expr2", None)
+            if h_ and h_.get("action") not in TRAVEL + ("sit", "study", "sleep", "swim"): h_["action"] = "idle"      # the gesture lands on "except me"
+            if not specs[0].get("with") or specs[0].get("camera") in ("wide", "crowd", "far", "top"): specs[0]["camera"] = "closeup"
+            specs[0]["move"] = "push"; specs[0]["_exc"] = True
+            if specs[0].get("with"): specs[0]["with_in"] = False      # the companions already popped in on the town shot
+            specs.insert(0, a_)
         # order: keep the writer's shots first, extra angles interleaved
         n = len(specs); t = seg["start"]
+        cuts = [seg["start"] + dur * k / n for k in range(n + 1)]
+        if exc is not None and n >= 2:      # move the internal cut nearest to "except" onto it (2 frames early, like line cuts)
+            j_ = min(range(1, n), key=lambda q: abs(cuts[q] - exc))
+            lo_ = cuts[j_ - 1] + 0.36; hi_ = cuts[j_ + 1] - 0.38
+            if lo_ <= exc <= hi_: cuts[j_] = exc
         for k, s in enumerate(specs):
-            d = dur / n
+            d = cuts[k + 1] - cuts[k]
             s.setdefault("time", "day"); s.setdefault("move", "push")
             s["festive"] = s.get("festive", story.get("festive", False))
             s["seed"] = rnd.randint(0, 10_000)
@@ -55,7 +74,7 @@ def plan_shots(story, timeline, seed=0):
             if not seg.get("silence"):
                 s["speech"] = [[round(max(w["start"], t) - t, 3), round(min(w.get("end", w["start"] + 0.25), t + d) - t, 3)]
                                for w in seg.get("words", []) if w["start"] < t + d and w.get("end", w["start"] + 0.25) > t]
-            if k > 0:   # extra angle of the same line: do not replay one-shot gestures or the second action
+            if k > 0 and not s.pop("_exc", False):   # extra angle of the same line: do not replay one-shot gestures or the second action
                 h = s.get("hero") or {}
                 if h.get("action2"): h["action"] = h.pop("action2")
                 if h.get("expr2"): h["expr"] = h.pop("expr2")
@@ -174,6 +193,19 @@ def plan_shots(story, timeline, seed=0):
         s["frames"] = max(2, f - prev); prev = f
         s["id"] = f"s{i:03d}"; s["fps"] = FPS
     return shots
+
+
+def _except_cut(seg, specs):
+    """Time (s, timeline) to cut on the word "except" of this line, LEAD_FRAMES early, or None. Only when "except" is not the
+    line's first word (else the line already cuts there) and the town gets >= 0.36 s, the hero >= 0.38 s (ci 50222799386: "Everybody..." lasted 0.5 s)."""
+    import re as _re
+    ws = seg.get("words") or []
+    for i, w in enumerate(ws):
+        if _re.sub(r"[^a-z]", "", str(w.get("w", "")).lower()) == "except" and i >= 1:
+            t = max(w["start"] - LEAD_FRAMES / FPS, seg["start"] + 0.36)      # ci 50238737792: "Everybody..." = 0.46 s, cut at 0.39 s
+            if w["start"] - seg["start"] >= 0.36 and seg["end"] - t >= 0.38: return round(t, 3)      # "except me" is short: a 12-frame punch
+            return None
+    return None
 
 
 def _words(t):

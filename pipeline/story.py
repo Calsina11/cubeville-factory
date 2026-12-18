@@ -290,6 +290,9 @@ ENDING_FITS = {"underdog": ("win", "backfire", "glorious_fail", "culprit", "upst
                "world": ("win",)}
 
 
+NOVELTY_MAX = 0.6      # rule_clash score that asks for one more draft
+
+
 def plan_endings(structures, recent):
     """Outcome per story of a batch: fits its structure, never the same as the previous story (published or in this batch)
     and no repeats inside the batch while another fitting outcome is left."""
@@ -721,6 +724,39 @@ def sequel_brief(prev):
             + "New escalation and a NEW twist; do not retell part 1.")
 
 
+RULE_STOP = set("the a an and or of in on at to is are be it its this that town every everybody everyone everything nobody one's "
+                "their they them you your my me i with for from by as when has have gets get got there who what all each "
+                "one whole while never ever except single day time can cannot must not".split())
+
+
+def _rule_words(t):
+    out = set()
+    for w in re.findall(r"[a-z]+", str(t or "").lower()):
+        if len(w) < 3 or w in RULE_STOP: continue
+        for suf in ("ing", "es", "s"):
+            if w.endswith(suf) and len(w) - len(suf) >= 3: w = w[:-len(suf)]; break
+        out.add(w)
+    return out
+
+
+def rule_clash(rule, used, structure=None, last=60):
+    """18-dic 10h (hemeroteca OutlierKit/Fliki: a channel of animated stories was removed for 'episodes that only change names';
+    YouTube's own example of non-monetizable: 'narrated stories with only superficial differences'). Overlap coefficient of
+    the rule's content words against each of the last `last` rules; returns (score, closest rule). 'levels' shares its
+    template on purpose ("has a X level"), so for it only the words beyond the template count."""
+    a = _rule_words(rule)
+    if structure == "levels": a -= {"level"}
+    best = (0.0, "")
+    if len(a) < 2: return best
+    for r in list(used)[-last:]:
+        b = _rule_words(r)
+        if structure == "levels": b -= {"level"}
+        if len(b) < 2: continue
+        sc = len(a & b) / min(len(a), len(b))
+        if sc > best[0]: best = (round(sc, 2), r)
+    return best
+
+
 def loop_echo(st):
     """Share of words the LAST spoken line has in common with the first one (same measure as plan._words / _loop_outro)."""
     def w(t):
@@ -764,7 +800,7 @@ def main():
     print("[story] endings:", endings)
     made = 0; made_k = set()
     for i, (theme, brief, structure) in enumerate(themes):
-        short = None; extra = ""; loop_extra = ""; loop_retry = None; end_extra = ending_order(endings[i])
+        short = None; extra = ""; loop_extra = ""; loop_retry = None; novel_retry = None; end_extra = ending_order(endings[i])
         for attempt in range(4):
             try:
                 try:
@@ -790,6 +826,17 @@ def main():
                     extra = (f"LENGTH CHECK: a previous draft of this story had {nw} words (~{nw * 0.235:.0f} seconds) and was rejected: the video must last 61-85 seconds. "
                              f"Write 32-40 lines and 275-325 words: every beat of the structure gets its lines; add concrete examples and one more obstacle, never filler.")
                     continue
+                if i not in scripts and not novel_retry and attempt < 3 and os.environ.get("CV_NOVELTY", "1") != "0":
+                    sc_, near_ = rule_clash(st.get("rule", ""), hist["rules"], st.get("structure") or structure)
+                    if sc_ >= NOVELTY_MAX:
+                        novel_retry = (st, model, sc_)
+                        print(f"[story] novelty: rule {st.get('rule', '')!r} overlaps {sc_:.0%} with {near_!r}, asking for a new premise", flush=True)
+                        extra = (extra + f" NOVELTY CHECK: a previous draft used the rule \"{str(st.get('rule', ''))[:120]}\", too close to an "
+                                 f"earlier video (\"{near_[:120]}\"). Invent a DIFFERENT rule: another everyday thing, another place, another "
+                                 f"kind of consequence. Same structure and theme.").strip()
+                        continue
+                if novel_retry and rule_clash(st.get("rule", ""), hist["rules"], st.get("structure") or structure)[0] > novel_retry[2]:
+                    st, model = novel_retry[0], novel_retry[1]      # the second draft is even closer: keep the first
                 # 17-dic: a 'loop' story only loops if its LAST spoken line echoes the first (plan._loop_outro needs >= 40 % shared
                 # words to bring the last shot back to the opening frame). ci-test 49934805514: Gemini put the echo in the
                 # second-to-last line and closed on another punchline -> no loop. One more draft with an explicit order; if that

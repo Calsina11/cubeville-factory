@@ -146,18 +146,40 @@ def mark_spot(rig, cam, frames, tagged=False):
     spots = FX.MARK_SPOTS[1:] if tagged else FX.MARK_SPOTS
     best = None
     for k, s in enumerate(spots):
-        bad = 0.0
+        bad = 0.0; box_ = [1.0, 1.0, 0.0, 0.0]
         for f in fr:
             sc.frame_set(f); M = rig["neck"].matrix_world
             pts = [world_to_camera_view(sc, cam, M @ Vector((s[0] + dx, s[1], s[2] + dz))) for dx in (-w, w) for dz in (0.0, h)]
             if min(p_.z for p_ in pts) <= 0.05: bad += 10; continue
             xs = [p_.x for p_ in pts]; ys = [p_.y for p_ in pts]
+            box_ = [min(box_[0], min(xs)), min(box_[1], min(ys)), max(box_[2], max(xs)), max(box_[3], max(ys))]
             bad += max(0.0, max(ys) - HEADLINE_LOW) + max(0.0, 0.04 - min(xs)) + max(0.0, max(xs) - 0.96) + max(0.0, 0.08 - min(ys))
             if os.environ.get("CV_DBG_MARK"): print("[mark]", k, f, [round(v, 2) for v in (min(xs), max(xs), min(ys), max(ys))])
-        if bad < 1e-4: best = (bad, k, s); break
-        if best is None or bad + 0.002 * k < best[0]: best = (bad + 0.002 * k, k, s)
+        if bad < 1e-4: best = (bad, k, s, box_); break
+        if best is None or bad + 0.002 * k < best[0]: best = (bad + 0.002 * k, k, s, box_)
     sc.frame_set(1)
+    MARK_RECT[0] = [round(v, 3) for v in best[3]] if best[3][2] > best[3][0] else None
     return tuple(best[2]), best[1], round(best[0], 3)
+
+
+MARK_RECT = [None]      # screen box of the last placed "!"/"?" (x0, y0, x1, y1; 0..1, y up): goes into signs.json so the badge steps aside
+
+
+def head_track(rig, cam, frames, step=2):
+    """Screen box of the hero's head (+ hair/hat) every `step` frames: [[frame, x0, y0, x1, y1], ...] (0..1, y up), or
+    [frame] when the head is behind the camera. assemble.tease_source uses it to keep the flash-forward (frame 0 of the
+    video, under the hook headline) from hiding the hero's face behind the headline (18-dic, ci sun_hand: a `jump` in a
+    `low` shot put the head right behind "20 MINUTES OF SUN")."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; out = []
+    corners = [Vector((x, y, z)) for x in (-0.73, 0.73) for y in (-0.67, 0.67) for z in (0.02, 1.6)]
+    for f in list(range(1, frames + 1, step)) + ([frames] if (frames - 1) % step else []):
+        sc.frame_set(f); M = rig["neck"].matrix_world
+        pts = [world_to_camera_view(sc, cam, M @ c_) for c_ in corners]
+        if min(p_.z for p_ in pts) <= 0.05: out.append([f]); continue
+        out.append([f] + [round(v, 3) for v in (min(p_.x for p_ in pts), min(p_.y for p_ in pts), max(p_.x for p_ in pts), max(p_.y for p_ in pts))])
+    sc.frame_set(1)
+    return out
 
 
 def _key_hidden(root, hidden_from, hidden_until, frames):
@@ -848,7 +870,7 @@ def build_shot(spec):
     if A.get("traffic"): FX.traffic(A["traffic"], frames, fps, t0)
     if A.get("spin"): FX.spinners(A["spin"], frames, fps, t0, maker=(_gear if A.get("spin_maker") == "gear" else None))      # set_clock "gears": the twelve gears turn
     sc["cv_info"] = json.dumps(info)
-    return sc, dict(chars=chars, obs=B.obs, allow=allow_map, info=info, cam=cam, world=W, track=track)
+    return sc, dict(chars=chars, obs=B.obs, allow=allow_map, info=info, cam=cam, world=W, track=track, hero=hero)
 
 
 def run_audit(sc, ctx, frames):
@@ -905,10 +927,18 @@ def main():
     try:      # readable set signs on screen (frames 1 and middle; x right, y up, 0..1): the badge in captions.py steps aside
         os.makedirs(out, exist_ok=True)
         fm = max(1, int(spec["frames"]) // 2); sr = _sign_rects(ctx["cam"], [1, fm], sc)
-        json.dump([list(map(lambda v: round(v, 3), r_)) for f_ in (1, fm) for r_ in sr[f_]], open(os.path.join(out, "signs.json"), "w"))
+        rects_ = [list(map(lambda v: round(v, 3), r_)) for f_ in (1, fm) for r_ in sr[f_]]
+        if MARK_RECT[0] and ctx["info"].get("mark"):
+            rects_.append(MARK_RECT[0])        # the "!"/"?" beside the head: the badge steps aside from it too (18-dic backlog)
+        json.dump(rects_, open(os.path.join(out, "signs.json"), "w"))
         sc.frame_set(1)
     except Exception as e:
         print("[director] signs.json skipped:", e)
+    try:      # hero head on screen per frame: the flash-forward hook avoids windows where it sits behind the headline
+        if ctx.get("hero") and os.environ.get("CV_HEAD_TRACK", "1") != "0":
+            json.dump(head_track(ctx["hero"], ctx["cam"], int(spec["frames"])), open(os.path.join(out, "head.json"), "w"))
+    except Exception as e:
+        print("[director] head.json skipped:", e)
     if "--strip" in sys.argv:       # N evenly spaced stills (to eyeball the motion)
         n = int(sys.argv[sys.argv.index("--strip") + 1]); F = int(spec["frames"])
         for k in range(n):

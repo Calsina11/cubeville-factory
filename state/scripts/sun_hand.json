@@ -8,8 +8,8 @@
   "Juno",
   "Grandpa Leap"
  ],
- "headline": "20 MINUTES OF SUN",
- "youtube_title": "In This Town, Your Birth Month Decides Your Sun… ☀️ #roblox",
+ "headline": "SOMEBODY IS STEALING OUR SUN",
+ "youtube_title": "In This Town, Your Birth Month Decides Your Sun… ☀️",
  "description": "The sun is a lamp on a giant clock hand. Twelve streets, one per month, two hours of light each. February gets twenty minutes. December gets three hours forty. One kid from February jumped on the hand to find out why.",
  "hashtags": [
   "#roblox",
@@ -87,6 +87,81 @@
   }
  },
  "lines": [
+  {
+   "text": "I'm walking on a giant clock hand, high above my town. And I'm about to find out who steals our sun.",
+   "delivery": "breathless, straining, scared",
+   "emph": [
+    "CLOCK HAND",
+    "STEALS OUR SUN"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "hand",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "clock",
+     "spot": "hand",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
   {
    "text": "In this town, the sun is a lamp on a giant clock hand.",
    "delivery": "deadpan, like it is normal",
@@ -2061,5 +2136,9 @@
     }
    ]
   }
- ]
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short"
 }

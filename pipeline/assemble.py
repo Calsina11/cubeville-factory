@@ -1,6 +1,6 @@
 """Join rendered shots, captions, narration, music and sfx into the final 1080x1920 MP4."""
 import os, re, sys, glob, subprocess, json, random
-from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, sfx_foley, sfx_swell, _dur
+from audio import music, sfx_whoosh, sfx_boom, sfx_ding, sfx_punch, sfx_foley, sfx_swell, sfx_slide, sfx_coin, _dur
 from layout import split as _split
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -395,6 +395,32 @@ def action_sounds(shots, renders_dir, workdir, avoid=()):
     return out
 
 
+
+WORD_SFX = {"slide": ("slide", 0.55), "slid": ("slide", 0.55), "sliding": ("slide", 0.55), "slides": ("slide", 0.55),
+            "coin": ("coin", 0.3), "coins": ("coin", 0.3)}
+
+
+def word_sounds(timeline, workdir, seed=0):
+    """18-dic: some lines ARE a sound ("We heard it land. Then slide.") and some words name a small object the eye misses
+    (a coin): the narrated word gets its sound on the exact word (slide: a long stone scrape; coin: clinks, at most 3 per
+    video and never two within 4 s). CV_WORD_SFX=0 turns it off."""
+    if os.environ.get("CV_WORD_SFX", "1") == "0": return []
+    out = []; last = {}; n = {}; files = {}
+    for seg in timeline:
+        if seg.get("silence"): continue
+        for w in seg.get("words") or []:
+            k = re.sub(r"[^a-z]", "", str(w.get("w", "")).lower())
+            if k not in WORD_SFX: continue
+            kind, g = WORD_SFX[k]; t = float(w.get("start", seg["start"]))
+            if kind == "coin" and (n.get(kind, 0) >= 3 or t - last.get(kind, -99) < 4.0): continue
+            if kind == "slide" and t - last.get(kind, -99) < 2.5: continue
+            if kind not in files:
+                files[kind] = (sfx_slide if kind == "slide" else sfx_coin)(os.path.join(workdir, f"word_{kind}.wav"), seed=seed)
+            out.append((t, files[kind], g)); last[kind] = t; n[kind] = n.get(kind, 0) + 1
+    if out: print(f"[assemble] word sounds: {[(round(t, 2), os.path.basename(p)) for t, p, g in out]}", flush=True)
+    return out
+
+
 def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, workdir, seed=0):
     rnd = random.Random(seed)
     seq = os.path.join(workdir, "seq"); os.makedirs(seq, exist_ok=True)
@@ -491,6 +517,7 @@ def assemble(story, shots, timeline, narration, renders_dir, ass_path, out_mp4, 
     for seg in timeline:
         if seg.get("silence"):
             events.append((seg["start"], bo, 0.9)); events.append((seg["speech_end"] + 0.05, di, 0.5))
+    events += word_sounds(timeline, workdir, seed)
     events = [(t, p, g, None) for t, p, g in events]
     events += world_sounds(shots, fps_i)
     events += action_sounds(shots, renders_dir, workdir, avoid=[e[0] for e in events])

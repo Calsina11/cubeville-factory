@@ -4,7 +4,7 @@ import json, sys, os, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen import S, Ln, save
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..") + "/"
-CTA = ("ON MY PROFILE", "PART 2")
+CTA = ("PART 2", "???")      # owner 19-dic 09:30: nothing says "part 1" inside the video or its title; the end asks "Part 2?"
 
 def build(base_name, out, hook, upto, inserts, tail, drop=(), **kw):
     """hook: Ln or None (keep the base hook); upto: last base line kept; inserts: {base index: [Ln, ...]} placed AFTER that line."""
@@ -37,12 +37,12 @@ build("seesaw_cake.json", "seesaw_cake_p1.json",
           [W("high", "low", "pull", "narrator", "shock", "shock", tag="30")], ["THE HIGH END"]),
        Ln("I counted them. Twice. Because I did not believe the number.", "stunned",
           [W("high", "closeup", "shake", "narrator", "stare", "shock", tag="30", fx=["exclaim"])], ["TWICE"], ("HOW MANY", "???"), 0.25)]},
- [Ln("Part two is on my profile.", "flat, a wink", [W("high", "closeup", "push", "narrator", "point", "grin", tag="30")], ["PART TWO"], CTA)],
+ [Ln("Part two?", "curious, teasing", [W("high", "closeup", "push", "narrator", "point", "grin", tag="30")], ["PART TWO"], CTA)],
  drop=(1,), headline="NOBODY HAS SEEN THE TOP",
- youtube_title="In This Town, Everybody Lives on a Giant Seesaw… (Part 1) ⚖️",
- description="400 people live on the low end of a giant seesaw, in the mud. Nobody has ever seen the high end. One kid weighs exactly 30 kilos. Part 1.",
- hashtags=["#seesaw", "#plottwist", "#mystery", "#part1", "#storytime"],
- first_comment="Part 2 is on my profile 👇 How many people do YOU think live up there?")
+ youtube_title="In This Town, Everybody Lives on a Giant Seesaw… ⚖️",
+ description="400 people live on the low end of a giant seesaw, in the mud. Nobody has ever seen the high end. One kid weighs exactly 30 kilos.",
+ hashtags=["#seesaw", "#plottwist", "#mystery", "#storytime"],
+ first_comment="Part 2? 👇 How many people do YOU think live up there?")
 
 # ───────────── 2. DOUBLE ROAD ─────────────
 RD = lambda spot, cam, move, who, act, expr, **k: S("road", cam, move, who, act, expr, spot=spot, **{"time": "day", **k})
@@ -63,12 +63,12 @@ build("double_road.json", "double_road_p1.json", None, 19, {
           [RD("gatetop", "closeup", "static", "dot", "no", "scared", time="night")], ["DON'T"], None, 0.25),
        Ln("I looked down.", "slow, dread",
           [RD("gatetop", "wide", "pull", "narrator", "scared", "scared", time="night"), RD("gatetop", "closeup", "shake", "narrator", "stare", "shock", time="night", fx=["exclaim"])], ["LOOKED DOWN"], ("BEHIND THE GATE", "???"), 0.25)]},
- [Ln("Part two is on my profile.", "flat, a wink", [RD("gatetop", "closeup", "push", "narrator", "point", "scared", time="night")], ["PART TWO"], CTA)],
+ [Ln("Part two?", "curious, teasing", [RD("gatetop", "closeup", "push", "narrator", "point", "scared", time="night")], ["PART TWO"], CTA)],
  headline="NOBODY COMES BACK",
- youtube_title="In This Town, Every Step Up Doubles Your Pay… (Part 1) 🪜",
- description="Ten stone squares up one hill. Every square pays double. And nobody who walks through the gate after square ten ever comes back. One night, two kids climbed it. Part 1.",
- hashtags=["#plottwist", "#mystery", "#part1", "#storytime", "#roblox"],
- first_comment="Part 2 is on my profile 👇 What is behind the gate?")
+ youtube_title="In This Town, Every Step Up Doubles Your Pay… 🪜",
+ description="Ten stone squares up one hill. Every square pays double. And nobody who walks through the gate after square ten ever comes back. One night, two kids climbed it.",
+ hashtags=["#plottwist", "#mystery", "#storytime", "#roblox"],
+ first_comment="Part 2? 👇 What is behind the gate?")
 
 # ───────────── 3. SUN ON THE CLOCK HAND ─────────────
 def C(spot, cam, move, who, act, expr, sun="feb", lit=False, **k):
@@ -80,12 +80,12 @@ build("sun_hand.json", "sun_hand_p1.json", None, 27, {
           [C("gears", "low", "push", "narrator", "sneak", "scared", state="pale", fx=["sweat"])], ["STOPPED"]),
        Ln("He turned around. And I knew that face.", "tiny, dread",
           [C("gears", "closeup", "shake", "narrator", "shock", "shock", state="pale", fx=["exclaim"])], ["THAT FACE"], ("WHO", "???"), 0.25)]},
- [Ln("Part two is on my profile.", "flat, a wink", [C("gears", "closeup", "push", "narrator", "point", "scared", state="pale")], ["PART TWO"], CTA)],
+ [Ln("Part two?", "curious, teasing", [C("gears", "closeup", "push", "narrator", "point", "scared", state="pale")], ["PART TWO"], CTA)],
  headline="SOMEBODY IS STEALING OUR SUN",
- youtube_title="In This Town, Your Birth Month Decides Your Sun… (Part 1) ☀️",
- description="The sun is a lamp on a giant clock hand. Twelve streets, one per month, two hours of light each. February gets twenty minutes. One kid from February jumped on the hand to find out why. Part 1.",
- hashtags=["#plottwist", "#mystery", "#part1", "#storytime", "#roblox"],
- first_comment="Part 2 is on my profile 👇 What month were YOU born? That's your street.")
+ youtube_title="In This Town, Your Birth Month Decides Your Sun… ☀️",
+ description="The sun is a lamp on a giant clock hand. Twelve streets, one per month, two hours of light each. February gets twenty minutes. One kid from February jumped on the hand to find out why.",
+ hashtags=["#plottwist", "#mystery", "#storytime", "#roblox"],
+ first_comment="Part 2? 👇 What month were YOU born? That's your street.")
 
 # ───────────── 4. FOG BRIDGE ─────────────
 def Bz(spot, cam, move, who, act, expr, **k):
@@ -109,12 +109,12 @@ build("fog_bridge.json", "fog_bridge_p1.json", None, 20, {
           [Bz("other", "closeup", "pull", "narrator", "shock", "shock")], ["OPENED"]),
        Ln("And I saw who was holding it.", "whisper, dread",
           [Bz("plank", "closeup", "shake", "narrator", "stare", "shock")], ["WHO"], ("WHO", "???"), 0.25)]},
- [Ln("Part two is on my profile.", "flat, a wink", [Bz("plank", "closeup", "push", "narrator", "point", "scared")], ["PART TWO"], CTA)],
+ [Ln("Part two?", "curious, teasing", [Bz("plank", "closeup", "push", "narrator", "point", "scared")], ["PART TWO"], CTA)],
  headline="NOBODY CROSSES TWICE",
- youtube_title="In This Town, Nobody Crosses The Bridge Twice… (Part 1) 🌫️",
- description="One hundred planks. One coin per plank. Everybody who saves it crosses into the fog, and nobody ever comes back. Odo and Tam saved for 140 days to find out why. Part 1.",
- hashtags=["#plottwist", "#mystery", "#part1", "#storytime", "#roblox"],
- first_comment="Part 2 is on my profile 👇 What is on the other side?")
+ youtube_title="In This Town, Nobody Crosses The Bridge Twice… 🌫️",
+ description="One hundred planks. One coin per plank. Everybody who saves it crosses into the fog, and nobody ever comes back. Odo and Tam saved for 140 days to find out why.",
+ hashtags=["#plottwist", "#mystery", "#storytime", "#roblox"],
+ first_comment="Part 2? 👇 What is on the other side?")
 
 # ───────────── 5. TOWER 3 ─────────────
 F = lambda lvl, cam, move, who, act, expr, **k: S("floor", cam, move, who, act, expr, level=lvl, **{"time": "indoor", **k})
@@ -134,12 +134,12 @@ build("tower_hat.json", "tower_hat_p1.json", None, 20, {
           [F(1, "closeup", "push", "bo", "stare", "calm", prop="broom", time="night")], ["NOT ANGRY"]),
        Ln("Then the broom came down.", "tiny, deadly",
           [F(1, "low", "shake", "bo", "stomp", "squeeze", prop="broom", time="night"), F(1, "closeup", "shake", "narrator", "shock", "scared", time="night", fx=["exclaim"])], ["CAME DOWN"], ("ON WHAT", "???"), 0.25)]},
- [Ln("Part two is on my profile.", "flat, a wink", [F(1, "closeup", "push", "narrator", "point", "scared", time="night")], ["PART TWO"], CTA)],
+ [Ln("Part two?", "curious, teasing", [F(1, "closeup", "push", "narrator", "point", "scared", time="night")], ["PART TWO"], CTA)],
  headline="1 MINUTE TO STOP HIM",
- youtube_title="In This Town, Whoever Wears the Hat Is the Boss… (Part 1) 🎩",
- description="Floor 1 earns $2,000 an hour. Floor 8 earns $1. Whoever wears the gold hat is the boss. Tonight a kid from floor 8 is climbing the rope with a broom. Part 1.",
- hashtags=["#tower", "#plottwist", "#mystery", "#part1", "#richvspoor", "#storytime"],
- first_comment="Part 2 is on my profile 👇 What did Bo hit?")
+ youtube_title="In This Town, Whoever Wears the Hat Is the Boss… 🎩",
+ description="Floor 1 earns $2,000 an hour. Floor 8 earns $1. Whoever wears the gold hat is the boss. Tonight a kid from floor 8 is climbing the rope with a broom.",
+ hashtags=["#tower", "#plottwist", "#mystery", "#richvspoor", "#storytime"],
+ first_comment="Part 2? 👇 What did Bo hit?")
 
 # ───────────── 6. MOUNTAIN 2 ─────────────
 H = lambda spot, cam, move, who, act, expr, **k: S("hill", cam, move, who, act, expr, spot=spot, **{"time": "day", **k})
@@ -158,9 +158,9 @@ build("hill_brother.json", "hill_brother_p1.json", None, 20, {
           [H("slope", "closeup", "push", "mompost", "stare", "angry")], ["THE ROCKS"]),
        Ln("And I had three seconds.", "tiny, deadly",
           [H("rocks", "closeup", "shake", "narrator", "stare", "scared", fx=["exclaim"])], ["THREE SECONDS"], ("SECONDS", "3"), 0.25)]},
- [Ln("Part two is on my profile.", "flat, a wink", [H("rocks", "closeup", "push", "narrator", "point", "scared")], ["PART TWO"], CTA)],
+ [Ln("Part two?", "curious, teasing", [H("rocks", "closeup", "push", "narrator", "point", "scared")], ["PART TWO"], CTA)],
  headline="MOM IS WAITING HALFWAY DOWN",
- youtube_title="In This Town, My Brother Jumps Off the Mountain Today… (Part 1) ⛰️",
- description="At eighteen you jump. Hay: a normal life. The red chair: nobility. The rocks: you turn into a stone post. A post only gets out when its own blood hits the rocks. Today my little brother jumps. Part 1.",
- hashtags=["#plottwist", "#mystery", "#part1", "#storytime", "#animation"],
- first_comment="Part 2 is on my profile 👇 What would YOU do in three seconds?")
+ youtube_title="In This Town, My Brother Jumps Off the Mountain Today… ⛰️",
+ description="At eighteen you jump. Hay: a normal life. The red chair: nobility. The rocks: you turn into a stone post. A post only gets out when its own blood hits the rocks. Today my little brother jumps.",
+ hashtags=["#plottwist", "#mystery", "#storytime", "#animation"],
+ first_comment="Part 2? 👇 What would YOU do in three seconds?")

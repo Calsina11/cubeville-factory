@@ -51,7 +51,8 @@ def main():
     print("[publish] video", job["video"], os.path.getsize(video), "bytes", flush=True)
     if job.get("kind") == "short":
         item = {"title": job["title"], "description": job["description"], "hashtags": job.get("hashtags", []), "tags": job.get("tags", []),
-                "first_comment": job.get("first_comment"), "share_line": job.get("share_line"), "run_id": job["request_id"], "idx": 1}
+                "first_comment": job.get("first_comment"), "share_line": job.get("share_line"), "run_id": job["request_id"], "idx": 1,
+                "thumbnail": job.get("thumbnail")}      # path of a cover image inside this branch (e.g. publish/cover.jpg)
         when = datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=20)
         if job.get("when"):      # owner chose the hour: "YYYY-MM-DDTHH:MM" in the posting time zone (config post_timezone)
             when = datetime.datetime.fromisoformat(job["when"]).replace(tzinfo=approve.TZ)

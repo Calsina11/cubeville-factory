@@ -1,0 +1,4 @@
+[cancel] delete 6131b8100bc14945abb009e689ad030a 200 {"success":true,"message":"Job 6131b8100bc14945abb009e689ad030a cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video 50465646063/final-1/cubeville_1.mp4 36632032 bytes
+{"success": true, "job_id": "f5c51f8e1f594f379fae49ff7b71c092", "scheduled_date": "2026-12-19T11:00:00-05:00", "request_id": "cubeville-double-road-p1-v1-1-youtube"}

@@ -1,0 +1,1539 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "needs_set": "clock",
+ "rule": "the sun is a lamp on a giant clock hand over twelve month-streets; the narrator jammed it over February for thirty days, then the gears were made fair; when the hand reached December the lamp went out, and nobody knows who lights it",
+ "names": [
+  "Juno",
+  "Grandpa Leap"
+ ],
+ "headline": "11 STREETS ARE COMING FOR ME",
+ "youtube_title": "In This Town, Your Birth Month Decides Your Sun… (Part 2) ☀️",
+ "description": "I jammed the sun over my own street. Thirty days later, eleven streets came for it in the dark. Part 2.",
+ "hashtags": [
+  "#plottwist",
+  "#mystery",
+  "#part2",
+  "#storytime",
+  "#animation",
+  "#roblox"
+ ],
+ "first_comment": "Who lights the sun? Part 3? 👇",
+ "share_line": "Send this to someone born in December ☀️",
+ "tags": [
+  "plot twist",
+  "mystery",
+  "part 2",
+  "in this town",
+  "animated story",
+  "roblox story"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#EADCD2",
+  "shirt": "#7A6FB0",
+  "pants": "#2F3440",
+  "hat": "#D9D2C5",
+  "hat_style": "beanie",
+  "hair": "#3B2A20",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#7A6FB0",
+    "pants": "#2F3440",
+    "hat": "#D9D2C5",
+    "hat_style": "beanie",
+    "hair": "#3B2A20"
+   }
+  },
+  "juno": {
+   "kind": "person",
+   "look": {
+    "skin": "#B9743F",
+    "shirt": "#FFC93B",
+    "pants": "#3E7C4A",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "hair_style": "ponytail"
+   }
+  },
+  "leap": {
+   "kind": "elder",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#6E6A78",
+    "pants": "#3A3A44",
+    "hair": "#E6E6E6",
+    "hat_style": "hair"
+   }
+  },
+  "dec": {
+   "kind": "person",
+   "state": "rich",
+   "look": {
+    "skin": "#F0B98A",
+    "shirt": "#B3202A",
+    "pants": "#F2E6C4",
+    "hat": "#B3202A",
+    "hat_style": "tophat",
+    "hair": "#5A3A1E"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "The sun has been stuck over my street for thirty days. Tonight, eleven streets are walking here in the dark. And I'm the one who jammed it.",
+   "delivery": "hushed, scared",
+   "emph": [
+    "THIRTY DAYS",
+    "ELEVEN STREETS"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": {
+    "label": "PART",
+    "value": "2"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "roof",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    },
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "point",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "In this town, the sun is a lamp on a giant clock hand.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "LAMP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far",
+     "sun": "jan",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Twelve streets. One for every month. No sun, no work. No work, no coins.",
+   "delivery": "listing, flat",
+   "emph": [
+    "NO SUN",
+    "NO COINS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "orbit",
+     "fx": [],
+     "spot": "far",
+     "sun": "aug",
+     "lit": false,
+     "wheat": false
+    },
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "point",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "jul",
+     "sun": "jul",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "February got twenty minutes. Because December paid my grandpa to file our gear.",
+   "delivery": "bitter, quick",
+   "emph": [
+    "TWENTY MINUTES",
+    "DECEMBER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "FEBRUARY",
+    "value": "20 MIN"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "leap",
+      "action": "huss",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "file",
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    },
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dec",
+      "action": "laugh",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 5,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ],
+     "spot": "dec",
+     "sun": "dec",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "So I pushed a loaf of bread into the gears. The hand stopped. Right over us.",
+   "delivery": "proud",
+   "emph": [
+    "A LOAF",
+    "STOPPED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stomp",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    },
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": null,
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "confetti"
+     ],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Day nine, we had wheat.",
+   "delivery": "pleased",
+   "emph": [
+    "WHEAT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "DAY",
+    "value": "9"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": true
+    }
+   ]
+  },
+  {
+   "text": "Day twenty, the wheat was toast.",
+   "delivery": "dry",
+   "emph": [
+    "TOAST"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "DAY",
+    "value": "20"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Day thirty, nobody on my street has slept. It is always noon.",
+   "delivery": "tired, flat",
+   "emph": [
+    "ALWAYS NOON"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "DAY",
+    "value": "30"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "leap",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    },
+    {
+     "set": "clock",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "facepalm",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "And my friend Juno, in July? Thirty days of night. Her sunflowers are gone.",
+   "delivery": "quiet, guilty",
+   "emph": [
+    "JUNO",
+    "GONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "JULY",
+    "value": "0 MIN"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "cry",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "flower",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "jul",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "I did not fix the clock. I just became December.",
+   "delivery": "low, ashamed",
+   "emph": [
+    "I BECAME DECEMBER"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "roof",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "So I ran to the tower. To pull the loaf out.",
+   "delivery": "brisk",
+   "emph": [
+    "PULL IT OUT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "run",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "hand",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "First try. Thirty days in the gears. That bread is a rock.",
+   "delivery": "dry, grunting",
+   "emph": [
+    "A ROCK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "lift",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Second try. I kicked it. I am never doing that again.",
+   "delivery": "pained",
+   "emph": [
+    "KICKED IT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stomp",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    },
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cry",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Then Grandpa walked in. With his file.",
+   "delivery": "hushed",
+   "emph": [
+    "HIS FILE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "leap",
+      "action": "walk",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "file",
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "He said, forty years I filed for December. Tonight I file for everybody.",
+   "delivery": "old, steady",
+   "emph": [
+    "FOR EVERYBODY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "YEARS",
+    "value": "40"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "leap",
+      "action": "talk",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "file",
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "One tooth off every big gear. Nine minutes from each street.",
+   "delivery": "clear, counting",
+   "emph": [
+    "ONE TOOTH",
+    "NINE MINUTES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "EACH STREET",
+    "value": "-9 MIN"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "leap",
+      "action": "huss",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "file",
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    },
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "And all of them glued onto ours.",
+   "delivery": "pleased",
+   "emph": [
+    "OURS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Two hours for February. Two hours for everybody else. Almost.",
+   "delivery": "light, proud",
+   "emph": [
+    "TWO HOURS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "FEBRUARY",
+    "value": "2 H"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "spot": "feb",
+     "sun": "feb",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "The loaf cracked. The hand moved.",
+   "delivery": "relieved",
+   "emph": [
+    "MOVED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": [],
+     "spot": "far",
+     "sun": "mar",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "March. April. July. Juno waved at me.",
+   "delivery": "warm, quick",
+   "emph": [
+    "JULY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "wave",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "jul",
+     "sun": "jul",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Eleven streets went home. Nobody shouted.",
+   "delivery": "calm",
+   "emph": [
+    "HOME"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "orbit",
+     "fx": [],
+     "spot": "far",
+     "sun": "sep",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Then the hand reached December.",
+   "delivery": "slower, a beat",
+   "emph": [
+    "DECEMBER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dec",
+      "action": "stare",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "dec",
+     "sun": "dec",
+     "lit": true,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "And the lamp went out.",
+   "delivery": "tiny, deadly",
+   "emph": [
+    "WENT OUT"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dec",
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "dec",
+     "sun": "jun",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Not stopped. Out. Twelve streets. No sun.",
+   "delivery": "fast, scared",
+   "emph": [
+    "OUT",
+    "NO SUN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SUN",
+    "value": "0 MIN"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "far",
+     "sun": "jun",
+     "lit": false,
+     "wheat": false
+    },
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": null,
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "scared",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [],
+     "spot": "feb",
+     "sun": "aug",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "I asked Grandpa, who lights it?",
+   "delivery": "whisper",
+   "emph": [
+    "WHO LIGHTS IT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "leap",
+       "action": "stare",
+       "expr": "scared",
+       "prop": "file",
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "He said, in forty years, nobody ever asked.",
+   "delivery": "old, afraid",
+   "emph": [
+    "NOBODY EVER ASKED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "leap",
+      "action": "shrug",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "file",
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Then, up on the hand, in the dark, something knocked. Three times.",
+   "delivery": "low, dread",
+   "emph": [
+    "KNOCKED",
+    "THREE TIMES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "KNOCKS",
+    "value": "3"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "roof",
+     "sun": "aug",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  }
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short",
+ "part": 2
+}

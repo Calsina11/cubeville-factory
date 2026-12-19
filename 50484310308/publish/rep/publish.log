@@ -1,0 +1,4 @@
+[cancel] delete 68a2d29544fe44a5b34cc944efcc9500 200 {"success":true,"message":"Job 68a2d29544fe44a5b34cc944efcc9500 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video 50465698290/final-1/cubeville_1.mp4 31370111 bytes
+{"success": true, "job_id": "9a60235bd76a49dfba34347b337d8717", "scheduled_date": "2026-12-20T11:00:00-05:00", "request_id": "cubeville-tower-hat-p1-v1-1-youtube"}

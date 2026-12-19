@@ -585,6 +585,9 @@ def sanitize(st):
                      "hats": _pick(c.get("hats"), ["party", "random", "none"], "random")}
             if crowd["action"] in ("sleep", "walk", "run", "fall", "spin", "sneak", "swim", "pushup", "study"): crowd["action"] = "cheer" if crowd["action"] == "spin" else "idle"
             if c.get("prop") in PROPS: crowd["prop"] = c["prop"]
+            try:      # 19-dic: a town of children (crowd of kid-sized neighbours): "size" 0.4-1.0 scales every extra of this shot
+                if c.get("size") is not None and 0.4 <= float(c["size"]) < 1.0: crowd["size"] = round(float(c["size"]), 2)
+            except (TypeError, ValueError): pass
             ctg = c.get("tags") if c.get("tags") is not None else st.get("crowd_tags")      # a town where EVERYBODY wears a number
             if isinstance(ctg, list): ctg = [t for t in (_tag(x) for x in ctg[:16]) if t]
             if ctg == "random" or ctg is True: crowd["tags"] = "random"

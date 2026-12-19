@@ -824,6 +824,7 @@ def build_shot(spec):
         if set_name == "floor" and spec.get("level"):      # the neighbours of a floor look as rich or as poor as their floor
             lk, wx_ = wealth_look(spec["level"], rnd, lk); ex = [e for e in ex if e != "backpack"] + wx_
         c_sz = 1.0 if c["seat"] else rnd.uniform(0.88, 1.03)
+        if cs.get("size"): c_sz *= max(0.4, min(1.0, float(cs["size"])))      # a crowd of children
         r = make_char(f"npc{i}", lk, c["pos"], expr, seed=rnd.randint(0, 9999), size=c_sz, extras=ex)
         ctags = cs.get("tags")
         near_cam = min(math.hypot(q[0] - c["pos"][0], q[1] - c["pos"][1]) for q in cam_pos[::4] + [cam_pos[-1]])

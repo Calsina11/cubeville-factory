@@ -1,0 +1,1376 @@
+{
+ "exact": true,
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "structure": "mystery",
+ "rule": "the whole town is one building; you are born rich on floor one and every birthday you move down one floor; there is no floor nine and nobody has ever turned eight",
+ "names": [
+  "Mo",
+  "Pim",
+  "Ada"
+ ],
+ "headline": "NOBODY HERE TURNS 8",
+ "headline_mode": "short",
+ "youtube_title": "In This Town, Every Birthday You Lose a Floor… 🎂",
+ "description": "You are born on floor 1 with $2,000 an hour. Every birthday you move down one floor. There are eight floors, no grown-ups, and nobody has ever turned eight. Tonight one kid does.",
+ "hashtags": [
+  "#tower",
+  "#birthday",
+  "#plottwist",
+  "#mystery",
+  "#storytime",
+  "#roblox"
+ ],
+ "first_comment": "Part 2? 👇 Who is behind the wall?",
+ "share_line": "Send this to the friend whose birthday is next 🎂",
+ "tags": [
+  "in this town",
+  "plot twist",
+  "tower",
+  "mystery",
+  "birthday",
+  "animated story"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#B87A4B",
+  "shirt": "#C8323C",
+  "pants": "#4A6FA5",
+  "hat": "#2E2E3A",
+  "hat_style": "hair",
+  "hair": "#B5541E",
+  "pattern": [
+   "stripes",
+   "#C8323C",
+   "#FFD43B"
+  ],
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "floor": 8,
+   "tag": "7",
+   "look": {}
+  },
+  "pip": {
+   "kind": "baby",
+   "floor": 1,
+   "tag": "0",
+   "look": {
+    "skin": "#F6C27E",
+    "shirt": "#FFFFFF",
+    "pants": "#F2E6C4",
+    "hat_style": "hair",
+    "hair": "#E8C36A"
+   }
+  },
+  "one": {
+   "kind": "kid",
+   "floor": 2,
+   "tag": "1",
+   "look": {
+    "skin": "#F6C27E",
+    "shirt": "#B79AE8",
+    "pants": "#4A4A58",
+    "hat_style": "tophat",
+    "hat": "#FFC93B",
+    "hair": "#5A3A1E"
+   }
+  },
+  "two": {
+   "kind": "kid",
+   "floor": 3,
+   "tag": "2",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#3A6FE8",
+    "pants": "#4A4A58",
+    "hat_style": "hair",
+    "hat": "#FFC93B",
+    "hair": "#2B1B12"
+   }
+  },
+  "lu": {
+   "kind": "kid",
+   "floor": 4,
+   "tag": "3",
+   "look": {
+    "skin": "#B87A4B",
+    "shirt": "#F4A7C0",
+    "pants": "#4A4A58",
+    "hat_style": "hair",
+    "hat": "#FFC93B",
+    "hair": "#B5541E"
+   }
+  },
+  "six": {
+   "kind": "kid",
+   "floor": 7,
+   "tag": "6",
+   "look": {
+    "skin": "#E8B48A",
+    "shirt": "#8C857A",
+    "pants": "#4A4A58",
+    "hat_style": "hair",
+    "hat": "#FFC93B",
+    "hair": "#2B1B12"
+   }
+  },
+  "mo": {
+   "kind": "kid",
+   "floor": 8,
+   "tag": "7",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#7A7468",
+    "pants": "#4A4A58",
+    "hat_style": "hair",
+    "hat": "#FFC93B",
+    "hair": "#3A2A1A"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "In ten seconds I turn eight. Nobody in this town has ever turned eight. And something behind my wall just said my name.",
+   "delivery": "whisper, breathless, scared",
+   "emph": [
+    "TEN SECONDS",
+    "EVER",
+    "MY NAME"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": {
+    "label": "TO MIDNIGHT",
+    "value": "0:10"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In this town, everybody lives in ONE building. Eight floors.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ONE",
+    "EIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "You are born on floor one. Two thousand dollars an hour. For napping.",
+   "delivery": "impressed, dry",
+   "emph": [
+    "TWO THOUSAND",
+    "NAPPING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PER HOUR",
+    "value": "2,000"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "pip",
+      "action": "idle",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 5,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "bow",
+      "expr": "happy",
+      "hats": "none",
+      "size": 0.66,
+      "tags": [
+       "0",
+       "0",
+       "0"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "money_rain",
+      "zzz"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But every birthday, you move down one floor.",
+   "delivery": "flat, like a law",
+   "emph": [
+    "EVERY BIRTHDAY",
+    "DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 2,
+     "time": "indoor",
+     "hero": {
+      "who": "one",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none",
+      "size": 0.66,
+      "tags": [
+       "1",
+       "1"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "floor",
+     "level": 3,
+     "time": "indoor",
+     "hero": {
+      "who": "two",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none",
+      "size": 0.66,
+      "tags": [
+       "2",
+       "2"
+      ]
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "At three you get fifty. At five, ten. At six, five dollars and a mattress.",
+   "delivery": "fast, listing, slowing down",
+   "emph": [
+    "FIFTY",
+    "MATTRESS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PER HOUR",
+    "value": "5"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 4,
+     "time": "indoor",
+     "hero": {
+      "who": "lu",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none",
+      "size": 0.66,
+      "tags": [
+       "3",
+       "3"
+      ]
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    },
+    {
+     "set": "floor",
+     "level": 7,
+     "time": "indoor",
+     "hero": {
+      "who": "six",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 2,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "none",
+      "size": 0.66,
+      "tags": [
+       "6",
+       "6"
+      ]
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I'm seven. Floor eight. One dollar. I turn the crank of the food lift.",
+   "delivery": "tired, flat",
+   "emph": [
+    "SEVEN",
+    "ONE DOLLAR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PER HOUR",
+    "value": "1"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "huss",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "There are no grown-ups here. Nobody asks why.",
+   "delivery": "low, a strange detail",
+   "emph": [
+    "NO GROWN-UPS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "shrug",
+      "expr": "sad",
+      "hats": "none",
+      "size": 0.66,
+      "tags": [
+       "7",
+       "7",
+       "7"
+      ]
+     },
+     "camera": "dutch",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And there is no floor nine.",
+   "delivery": "quiet, uneasy",
+   "emph": [
+    "NO FLOOR NINE"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Last year my friend Mo turned eight. In the morning, his mattress was empty.",
+   "delivery": "sad, remembering",
+   "emph": [
+    "MO",
+    "EMPTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "mo",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Just his cake. One bite gone.",
+   "delivery": "hushed",
+   "emph": [
+    "ONE BITE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The year before, Pim. Before that, Ada. Just the cake.",
+   "delivery": "flat, counting",
+   "emph": [
+    "JUST THE CAKE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "KIDS GONE",
+    "value": "41"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Tonight is my turn. So I tried everything.",
+   "delivery": "decided, quick",
+   "emph": [
+    "MY TURN"
+   ],
+   "silence": false,
+   "pause_after": 0.1,
+   "badge": {
+    "label": "TO MIDNIGHT",
+    "value": "6 H"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I climbed the rope. Floor seven pushed me off. They said, your floor is DOWN.",
+   "delivery": "fast, breathless",
+   "emph": [
+    "PUSHED",
+    "DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TO MIDNIGHT",
+    "value": "4 H"
+   },
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 7
+    },
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [],
+     "climb": 7
+    }
+   ]
+  },
+  {
+   "text": "I hid in the food lift. It only goes down to eight. And eight is me.",
+   "delivery": "dry, defeated",
+   "emph": [
+    "EIGHT IS ME"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TO MIDNIGHT",
+    "value": "2 H"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "facepalm",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I wrote to my little sister. She is three. She sent down a drawing.",
+   "delivery": "soft, curious",
+   "emph": [
+    "A DRAWING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 4,
+     "time": "indoor",
+     "hero": {
+      "who": "lu",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "A very tall person. Holding her hand.",
+   "delivery": "slow, cold",
+   "emph": [
+    "VERY TALL"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nobody here is tall.",
+   "delivery": "whisper",
+   "emph": [
+    "TALL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every night, something taps on my wall. Tonight it stopped.",
+   "delivery": "whispering a secret",
+   "emph": [
+    "TAPS",
+    "STOPPED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TO MIDNIGHT",
+    "value": "1 MIN"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "sneak",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I lit my candle. I didn't wish for sushi. I wished for nine.",
+   "delivery": "small, brave",
+   "emph": [
+    "NINE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TO MIDNIGHT",
+    "value": "0:10"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Three. Two. One.",
+   "delivery": "counting, tiny",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": {
+    "label": "TO MIDNIGHT",
+    "value": "0:01"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The seven over my head turned into an eight.",
+   "delivery": "slow, stunned",
+   "emph": [
+    "EIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag2": "8"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And the wall opened.",
+   "delivery": "flat, dread",
+   "emph": [
+    "OPENED"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A hand came out. A very big hand.",
+   "delivery": "whisper",
+   "emph": [
+    "VERY BIG"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And a voice I had never heard said, happy birthday, son.",
+   "delivery": "slow, cold, then warm",
+   "emph": [
+    "SON"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "badge": {
+    "label": "WHO",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Part two?",
+   "delivery": "curious, teasing",
+   "emph": [
+    "PART TWO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PART 2",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "part": 1
+}

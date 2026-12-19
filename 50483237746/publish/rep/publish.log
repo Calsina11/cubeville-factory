@@ -1,0 +1,4 @@
+[cancel] delete 9dbf6069bf604920897c8a9b4f8a2756 200 {"success":true,"message":"Job 9dbf6069bf604920897c8a9b4f8a2756 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video 50465627061/final-1/cubeville_1.mp4 36475162 bytes
+{"success": true, "job_id": "daa8b0faf645480592273d7aa8aa564d", "scheduled_date": "2026-12-19T12:00:00-05:00", "request_id": "cubeville-seesaw-cake-p1-v2-1-youtube"}

@@ -1,0 +1,4 @@
+[cancel] delete cbb7db58299d4c8c8fce2ac6cd667717 200 {"success":true,"message":"Job cbb7db58299d4c8c8fce2ac6cd667717 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video 50465681854/final-1/cubeville_1.mp4 38948851 bytes
+{"success": true, "job_id": "6b4498632c374279b5a72bcb0e926e2b", "scheduled_date": "2026-12-20T09:00:00-05:00", "request_id": "cubeville-fog-bridge-p1-v1-1-youtube"}

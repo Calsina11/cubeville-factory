@@ -1,0 +1,2 @@
+[publish] video 49764096843/long/rep/longform.mp4 71281846 bytes
+[publish] 200 {"success": true, "message": "Upload queued successfully in the durable worker.", "request_id": "cubeville-long-ep02", "total_platforms": 1, "job_id": "8cde56e22add4e29bf9fcd0232df12db"}

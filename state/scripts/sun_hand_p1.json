@@ -1,0 +1,1765 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "needs_set": "clock",
+ "rule": "the sun is a lamp on a giant clock hand over twelve month-streets; you live on your birth month; every street gets 2 hours of sun and 1 coin per minute, February gets 20 minutes, December 3 h 40",
+ "names": [
+  "Juno",
+  "Grandpa Leap"
+ ],
+ "headline": "SOMEBODY IS STEALING OUR SUN",
+ "youtube_title": "In This Town, Your Birth Month Decides Your Sun… (Part 1) ☀️",
+ "description": "The sun is a lamp on a giant clock hand. Twelve streets, one per month, two hours of light each. February gets twenty minutes. One kid from February jumped on the hand to find out why. Part 1.",
+ "hashtags": [
+  "#plottwist",
+  "#mystery",
+  "#part1",
+  "#storytime",
+  "#roblox"
+ ],
+ "first_comment": "Part 2 is on my profile 👇 What month were YOU born? That's your street.",
+ "share_line": "Send this to someone born in February ☀️",
+ "tags": [
+  "roblox",
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "in this town",
+  "animated story"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#EADCD2",
+  "shirt": "#7A6FB0",
+  "pants": "#2F3440",
+  "hat": "#D9D2C5",
+  "hat_style": "beanie",
+  "hair": "#3B2A20",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#7A6FB0",
+    "pants": "#2F3440",
+    "hat": "#D9D2C5",
+    "hat_style": "beanie",
+    "hair": "#3B2A20"
+   }
+  },
+  "juno": {
+   "kind": "person",
+   "look": {
+    "skin": "#B9743F",
+    "shirt": "#FFC93B",
+    "pants": "#3E7C4A",
+    "hair": "#2B1B12",
+    "hat_style": "hair",
+    "hair_style": "ponytail"
+   }
+  },
+  "leap": {
+   "kind": "elder",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#6E6A78",
+    "pants": "#3A3A44",
+    "hair": "#E6E6E6",
+    "hat_style": "hair"
+   }
+  },
+  "dec": {
+   "kind": "person",
+   "state": "rich",
+   "look": {
+    "skin": "#F0B98A",
+    "shirt": "#B3202A",
+    "pants": "#F2E6C4",
+    "hat": "#B3202A",
+    "hat_style": "tophat",
+    "hair": "#5A3A1E"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "I'm walking on a giant clock hand, high above my town. And I'm about to find out who steals our sun.",
+   "delivery": "breathless, straining, scared",
+   "emph": [
+    "CLOCK HAND",
+    "STEALS OUR SUN"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "hand",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "clock",
+     "spot": "hand",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "In this town, the sun is a lamp on a giant clock hand.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "LAMP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": false,
+     "sun": "jan",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "clock",
+     "spot": "far",
+     "lit": false,
+     "sun": "jan",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Twelve streets. One for every month.",
+   "delivery": "counting, flat",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "far",
+     "lit": false,
+     "sun": "aug",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "You live on the street of the month you were born.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "BORN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "jul",
+     "lit": true,
+     "sun": "jul",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The hand goes around once a day.",
+   "delivery": "explaining",
+   "emph": [
+    "ONCE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "far",
+     "lit": false,
+     "sun": "sep",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every street gets two hours of sun.",
+   "delivery": "fair, simple",
+   "emph": [
+    "TWO HOURS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SUN",
+    "value": "2 H"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "jul",
+     "lit": true,
+     "sun": "jul",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "No sun, no work. One coin for every minute of light.",
+   "delivery": "quick, listing",
+   "emph": [
+    "ONE COIN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "COINS A DAY",
+    "value": "120"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "jul",
+     "lit": false,
+     "sun": "aug",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": null,
+      "action": "idle",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "calm",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "left",
+     "fx": []
+    },
+    {
+     "set": "clock",
+     "spot": "jul",
+     "lit": true,
+     "sun": "jul",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "point",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My friend Juno is July. Two hours. Sunflowers taller than her house.",
+   "delivery": "fond, a bit jealous",
+   "emph": [
+    "JUNO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "jul",
+     "lit": true,
+     "sun": "jul",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "laugh",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "flower",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null,
+       "state": "pale"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "December gets three hours forty. Nobody asks why.",
+   "delivery": "dry, suspicious",
+   "emph": [
+    "THREE HOURS FORTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "DECEMBER",
+    "value": "3 H 40"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "dec",
+     "lit": true,
+     "sun": "dec",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dec",
+      "action": "laugh",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 5,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I was born in February.",
+   "delivery": "flat",
+   "emph": [
+    "FEBRUARY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "We get twenty minutes.",
+   "delivery": "flatter",
+   "emph": [
+    "TWENTY MINUTES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "FEBRUARY",
+    "value": "20 MIN"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "cheer",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"Short month, short sun.\" It's carved on the tower.",
+   "delivery": "quoting, bored",
+   "emph": [
+    "SHORT SUN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "far",
+     "lit": false,
+     "sun": "mar",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Twenty coins a day. We grow mushrooms. We are very pale.",
+   "delivery": "deadpan",
+   "emph": [
+    "MUSHROOMS",
+    "PALE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "COINS A DAY",
+    "value": "20"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [
+      {
+       "who": "leap",
+       "action": "stare",
+       "expr": "calm",
+       "prop": null,
+       "state": "pale"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Only Grandpa Leap has a job. He works nights in the tower.",
+   "delivery": "proud, a little puzzled",
+   "emph": [
+    "GRANDPA LEAP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "leap",
+      "action": "wave",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "wave",
+       "expr": "happy",
+       "prop": null,
+       "state": "pale"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every morning he brings home one warm loaf. He never says who pays him.",
+   "delivery": "low, a strange detail",
+   "emph": [
+    "ONE WARM LOAF"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "leap",
+      "action": "idle",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "eat",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "bread",
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [
+      {
+       "who": "leap",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null,
+       "state": "pale"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "One day I watched the hand cross December. It slowed down.",
+   "delivery": "noticing",
+   "emph": [
+    "SLOWED DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "roof",
+     "lit": false,
+     "sun": "dec",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Over us, it ran.",
+   "delivery": "short, bitter",
+   "emph": [
+    "RAN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "roof",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "A clock doesn't hurry by itself.",
+   "delivery": "thinking out loud",
+   "emph": [
+    "BY ITSELF"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "roof",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I made a plan. Jump on the hand. Walk to the tower.",
+   "delivery": "decided, quick",
+   "emph": [
+    "JUMP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "roof",
+     "lit": false,
+     "sun": "jan",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [
+      {
+       "who": "juno",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "It passes over my roof once a day.",
+   "delivery": "tense",
+   "emph": [
+    "ONCE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "roof",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "First try, I jumped too early. Mushrooms broke my fall.",
+   "delivery": "quick, embarrassed",
+   "emph": [
+    "TOO EARLY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "roof",
+     "lit": false,
+     "sun": "jan",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "jump",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    },
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Second try, I grabbed it. My hands slipped.",
+   "delivery": "breathless",
+   "emph": [
+    "SLIPPED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "hand",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "clock",
+     "spot": "feb",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Third try, Juno counted for me. \"Three. Two. Now.\"",
+   "delivery": "quoting, sharp",
+   "emph": [
+    "NOW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "roof",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "juno",
+      "action": "point",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "squeeze",
+       "prop": null,
+       "state": "pale"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I held on.",
+   "delivery": "one breath",
+   "emph": [
+    "HELD ON"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "hand",
+     "lit": true,
+     "sun": "feb",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I walked the hand like a bridge. Twelve streets under my feet.",
+   "delivery": "slow, amazed",
+   "emph": [
+    "LIKE A BRIDGE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "hand",
+     "lit": true,
+     "sun": "mar",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    },
+    {
+     "set": "clock",
+     "spot": "hand",
+     "lit": true,
+     "sun": "mar",
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "top",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Inside the tower there were twelve gears.",
+   "delivery": "whispering",
+   "emph": [
+    "TWELVE GEARS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "gears",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "sneak",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Eleven big ones. One tiny one. Ours.",
+   "delivery": "counting, cold",
+   "emph": [
+    "OURS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "gears",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And somebody was filing its teeth.",
+   "delivery": "low dread",
+   "emph": [
+    "FILING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "spot": "gears",
+     "lit": false,
+     "sun": null,
+     "wheat": false,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "leap",
+      "action": "huss",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "file",
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none"
+     },
+     "camera": "ots",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Small. Slow. Like they had done it ten thousand times.",
+   "delivery": "whisper",
+   "emph": [
+    "TEN THOUSAND TIMES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "I walked closer. The floor creaked. The filing stopped.",
+   "delivery": "tense, slow",
+   "emph": [
+    "STOPPED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "sneak",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "He turned around. And I knew that face.",
+   "delivery": "tiny, dread",
+   "emph": [
+    "THAT FACE"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": {
+    "label": "WHO",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  },
+  {
+   "text": "Part two is on my profile.",
+   "delivery": "flat, a wink",
+   "emph": [
+    "PART TWO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "ON MY PROFILE",
+    "value": "PART 2"
+   },
+   "shots": [
+    {
+     "set": "clock",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "pale"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gears",
+     "sun": "feb",
+     "lit": false,
+     "wheat": false
+    }
+   ]
+  }
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short",
+ "part": 1
+}

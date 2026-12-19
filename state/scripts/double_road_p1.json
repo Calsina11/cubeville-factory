@@ -1,0 +1,1824 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "needs_set": "road",
+ "rule": "ten giant stone squares up one hill; square 1 pays 1 coin a day and every square pays double the last (square 10 = 512); a ladder to the next square costs 1,000 days of pay and Mr. Toll owns every ladder; behind the gate after square 10 are 'squares 11 to 20' (square 20 = 524,288 a day)",
+ "names": [
+  "Dot",
+  "Pop",
+  "Mr. Toll"
+ ],
+ "headline": "NOBODY COMES BACK",
+ "youtube_title": "In This Town, Every Step Up Doubles Your Pay… (Part 1) 🪜",
+ "description": "Ten stone squares up one hill. Every square pays double. And nobody who walks through the gate after square ten ever comes back. One night, two kids climbed it. Part 1.",
+ "hashtags": [
+  "#plottwist",
+  "#mystery",
+  "#part1",
+  "#storytime",
+  "#roblox"
+ ],
+ "first_comment": "Part 2 is on my profile 👇 What is behind the gate?",
+ "share_line": "Send this to the friend who would buy the ladder 🪜",
+ "tags": [
+  "roblox",
+  "roblox story",
+  "plot twist",
+  "mystery",
+  "in this town",
+  "animated story"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#B97A4E",
+  "shirt": "#1F7A3A",
+  "pants": "#E9DFC3",
+  "hat": "#1F7A3A",
+  "hat_style": "hair",
+  "hair": "#151515",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "tag": "4",
+   "look": {
+    "skin": "#B97A4E",
+    "shirt": "#1F7A3A",
+    "pants": "#E9DFC3",
+    "hat": "#1F7A3A",
+    "hat_style": "hair",
+    "hair": "#151515",
+    "hair_style": "flat"
+   }
+  },
+  "dot": {
+   "kind": "kid",
+   "tag": "1",
+   "look": {
+    "skin": "#F3D2B3",
+    "shirt": "#8A4FD3",
+    "pants": "#F2C230",
+    "hair": "#C2552D",
+    "hat_style": "hair",
+    "hair_style": "long"
+   }
+  },
+  "pop": {
+   "kind": "elder",
+   "tag": "512",
+   "look": {
+    "skin": "#B97A4E",
+    "shirt": "#F4F1E8",
+    "pants": "#6B5B45",
+    "hat": "#D63A2F",
+    "hat_style": "cap",
+    "hair": "#D9D9D9"
+   }
+  },
+  "toll": {
+   "kind": "person",
+   "body": "thin",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "tophat",
+    "hair": "#2B2B36"
+   }
+  },
+  "goer": {
+   "kind": "elder",
+   "tag": "512",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#3A6FE8",
+    "pants": "#3A3A48",
+    "hair": "#D9D9D9",
+    "hat_style": "hair"
+   }
+  },
+  "digger": {
+   "kind": "person",
+   "tag": "0",
+   "state": "dirty",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hair": "#2B1B12",
+    "hat_style": "hair"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "Nobody who walks through this gate comes back. Tonight I'm on top of it. About to look down.",
+   "delivery": "breathless whisper, scared, urgent",
+   "emph": [
+    "NOBODY",
+    "LOOK DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gatetop",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    },
+    {
+     "set": "road",
+     "spot": "gatetop",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "In this town, every step up doubles your pay.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "DOUBLES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "one",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dot",
+       "action": "idle",
+       "expr": "happy",
+       "prop": "chalk"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    },
+    {
+     "set": "road",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Ten giant stone squares, up one hill.",
+   "delivery": "proud tour guide",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SQUARES",
+    "value": "10"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "spot": "far",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "road",
+     "spot": "one",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every morning, the pay cart comes. Square one gets one coin.",
+   "delivery": "listing, quick",
+   "emph": [
+    "ONE COIN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SQUARE 1",
+    "value": "1"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "spot": "one",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "toll",
+      "action": "point",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": [],
+     "cart": true
+    },
+    {
+     "set": "road",
+     "spot": "one",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "idle",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "cart": true
+    }
+   ]
+  },
+  {
+   "text": "Square two, two. Then four. Square ten gets five hundred and twelve.",
+   "delivery": "listing, speeding up",
+   "emph": [
+    "FIVE HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SQUARE 10",
+    "value": "512"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "spot": "three",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 4,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "4",
+       "4",
+       "4",
+       "4",
+       "4",
+       "4",
+       "4",
+       "4"
+      ]
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": []
+    },
+    {
+     "set": "road",
+     "spot": "ten",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "pop",
+      "action": "laugh",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "To climb, you need a ladder. Mr. Toll owns them all.",
+   "delivery": "lower, a catch",
+   "emph": [
+    "LADDER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "ladder",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "toll",
+       "action": "idle",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    },
+    {
+     "set": "road",
+     "spot": "ladder",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "toll",
+      "action": "stare",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "ladders": "stack"
+    }
+   ]
+  },
+  {
+   "text": "One ladder costs a thousand days of your pay.",
+   "delivery": "flat",
+   "emph": [
+    "THOUSAND"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "1 LADDER",
+    "value": "1,000 DAYS"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "spot": "ladder",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 4,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "toll",
+       "action": "point",
+       "expr": "smug",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "sign": "1 LADDER = 1,000 DAYS"
+    }
+   ]
+  },
+  {
+   "text": "Nobody asks what is on square eleven. You don't ask. You save.",
+   "delivery": "flat, like a law",
+   "emph": [
+    "YOU SAVE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 4,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "three"
+    }
+   ]
+  },
+  {
+   "text": "\"You'll make it back double,\" he says.",
+   "delivery": "oily salesman voice, then dry",
+   "emph": [
+    "DOUBLE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "ladder",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "toll",
+      "action": "talk",
+      "expr": "wink",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 6,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "After ten, a gate. Behind it, squares eleven to twenty.",
+   "delivery": "hushed, impressed",
+   "emph": [
+    "GATE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "ten",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "point",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    },
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "Square twenty pays half a million a day.",
+   "delivery": "dreamy",
+   "emph": [
+    "HALF A MILLION"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SQUARE 20",
+    "value": "524,288"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "Nobody who goes through comes back. Why would they?",
+   "delivery": "shrug in the voice",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "goer",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "bag",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [],
+     "gate": "open"
+    },
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [],
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "They send no letters. No coins. Not even a wave over the wall.",
+   "delivery": "lower, uneasy",
+   "emph": [
+    "NO LETTERS",
+    "NO COINS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "CAME BACK",
+    "value": "0"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "question"
+     ],
+     "spot": "gate",
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "My Pop is on square ten. Forty years of ladders.",
+   "delivery": "fond",
+   "emph": [
+    "FORTY YEARS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "ten",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "pop",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "wave",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random",
+      "tags": [
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512",
+       "512"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Tomorrow, he walks through the gate.",
+   "delivery": "quiet, a clock starts",
+   "emph": [
+    "TOMORROW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "pop",
+      "action": "stare",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "He already packed. One bag. He says he will send for me.",
+   "delivery": "quiet",
+   "emph": [
+    "ONE BAG"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "pop",
+      "action": "idle",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "bag",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "ten"
+    }
+   ]
+  },
+  {
+   "text": "My friend Dot never left square one.",
+   "delivery": "warm",
+   "emph": [
+    "DOT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "one",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "wave",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random",
+      "tags": [
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "She spends her coin on chalk. Hopscotch on everything.",
+   "delivery": "amused",
+   "emph": [
+    "CHALK"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "one",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "point",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "chalk": 5,
+     "hopscotch": "walls"
+    },
+    {
+     "set": "road",
+     "spot": "one",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "jump",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "laugh",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": [],
+     "chalk": 5
+    }
+   ]
+  },
+  {
+   "text": "That night, she threw a pebble over the gate.",
+   "delivery": "telling a secret",
+   "emph": [
+    "PEBBLE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dot",
+      "action": "idle",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "gate": "shut"
+    },
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dot",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "gate": "shut",
+     "throw": "rock"
+    }
+   ]
+  },
+  {
+   "text": "We heard it land. Then slide. For a long time.",
+   "delivery": "slow, listening",
+   "emph": [
+    "SLIDE"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dot",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [
+      "question"
+     ],
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "\"Squares don't slide,\" said Dot.",
+   "delivery": "dry, quoting",
+   "emph": [
+    "DON'T SLIDE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dot",
+      "action": "no",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "scared",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "I said, maybe square eleven is very smooth. She did not laugh.",
+   "delivery": "nervous joke",
+   "emph": [
+    "VERY SMOOTH"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dot",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "So we climbed the gate. I fell off twice.",
+   "delivery": "quick, embarrassed",
+   "emph": [
+    "TWICE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "FALLS",
+    "value": "2"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "gate": "shut",
+     "lift": 3
+    },
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "Then Dot chalked our hands.",
+   "delivery": "small smile",
+   "emph": [
+    "CHALKED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gate",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dot",
+      "action": "idle",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "gate": "shut",
+     "hands": "chalk"
+    }
+   ]
+  },
+  {
+   "text": "The wall was cold. Dot went first. She looked. And she stopped breathing.",
+   "delivery": "hushed",
+   "emph": [
+    "STOPPED BREATHING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dot",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "I said, what is it? Is it square eleven?",
+   "delivery": "whisper",
+   "emph": [
+    "SQUARE ELEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "gate",
+     "gate": "shut",
+     "lift": 3
+    }
+   ]
+  },
+  {
+   "text": "She said, don't look down.",
+   "delivery": "tiny, deadly",
+   "emph": [
+    "DON'T"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dot",
+      "action": "no",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "I looked down.",
+   "delivery": "slow, dread",
+   "emph": [
+    "LOOKED DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": {
+    "label": "BEHIND THE GATE",
+    "value": "???"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "gatetop"
+    },
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "Part two is on my profile.",
+   "delivery": "flat, a wink",
+   "emph": [
+    "PART TWO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "ON MY PROFILE",
+    "value": "PART 2"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  }
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short",
+ "part": 1
+}

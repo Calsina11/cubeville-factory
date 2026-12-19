@@ -1,0 +1,5 @@
+[audio] beat sync: bed starts at 0.778 s (score 11.88 -> 13.23, 15/55 key cuts on an onset)
+[assemble] word sounds: [(19.47, 'word_coin.wav')]
+[assemble] foley: 18 hits (crunch, step)
+[assemble] audio peak 0.25 dBFS -> -1.243378 dBFS (guard: limiter -1.5 dBFS, gain +0.0 dB)
+[assemble] -> out/cubeville_1.mp4

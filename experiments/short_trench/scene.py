@@ -349,7 +349,7 @@ def apply_end(ctx, t, bt):
 def place_cam(ctx, t, bt, bo_pos, gren, tb):
     c = ctx["cam"]; sh = shake_vec(tb, 0.5, 0.3) if tb is not None else None
     if bt == "COLD":
-        u = t / T.COLD[1]; set_cam(c, (0.6 + 0.2 * u, 0.4 + 1.2 * u, 9.2), (2.9, 14.0, 3.5), lens=54 + 5 * u, fstop=6.3)
+        u = t / T.COLD[1]; set_cam(c, (0.9 + 0.2 * u, 1.0 + 1.2 * u, 7.4), (2.7, 14.0, 4.1), lens=50 + 5 * u, fstop=6.3)
     elif bt == "WAR":
         if t < T.T_HELMET - 0.25: u = ramp(t, T.WAR[0], T.T_HELMET); set_cam(c, (-6.5 + 1.2 * u, -19.5 + 0.8 * u, 7.6), (1.0, 5.0, 1.6), lens=23, fstop=8)
         else: u = ramp(t, T.T_HELMET - 0.25, T.WAR[1]); set_cam(c, (-3.2, -5.2 + 0.3 * u, 4.4), (-5.2, -12.3, 4.3), lens=38, fstop=4)

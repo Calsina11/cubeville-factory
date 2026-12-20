@@ -195,7 +195,7 @@ class Boom:
                 puffs.append((self.c + Vector((r * math.cos(pf["a"]), r * math.sin(pf["a"]), pf["z"] * 0.6 + 0.5 * u)), 0.4 + 0.9 * u ** 0.6, 0.10 * min(1, u / 0.08) * (1 - u) ** 1.1, "d"))
             a = tau - pf["d0"] * 6      # black smoke that keeps rising
             if a > 0:
-                al = 0.22 * min(1.0, a / 0.15) * math.exp(-max(0.0, a - 1.2) / 2.5)
+                al = 0.07 * min(1.0, a / 0.15) * math.exp(-max(0.0, a - 1.2) / 2.5)
                 puffs.append((self.c + Vector((math.cos(pf["a"]) * pf["sp"] * 1.6 * self.size, math.sin(pf["a"]) * pf["sp"] * 1.6 * self.size, 0.8 + pf["rise"] * (a ** 0.7) * 1.8)), pf["s"] * self.size * (0.4 + 0.5 * min(1.5, a)), al, "k"))
         if tau < 0.35:
             g = random.Random(12)

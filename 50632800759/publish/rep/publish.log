@@ -1,0 +1,4 @@
+[cancel] delete cabbd438a69a486d8ff397066412f772 200 {"success":true,"message":"Job cabbd438a69a486d8ff397066412f772 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video 50627046871/final-1/cubeville_1.mp4 36675684 bytes
+{"success": true, "job_id": "963e5e0617ef415ea1c875698da39568", "scheduled_date": "2026-12-20T13:00:00-05:00", "request_id": "cubeville-hill-brother-p1-v2-1-youtube"}

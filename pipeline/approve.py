@@ -141,10 +141,14 @@ def upload(item, video, when, only=None):
     for t in item.get("tags", [])[:10]:
         data.append(("tags[]", t))
     with open(video, "rb") as f:
+        files = {"video": ("video.mp4", f, "video/mp4")}
+        # 19-dic (owner): a cover with the peak moment. Upload-Post takes 'thumbnail' on the upload itself (docs: api/youtube-thumbnail).
+        th = item.get("thumbnail")
+        if th and os.path.exists(th): files["thumbnail"] = ("cover.jpg", open(th, "rb").read(), "image/jpeg")
         r = requests.post("https://api.upload-post.com/api/upload",
                           headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}",
                                    "Idempotency-Key": f"cubeville-{item['run_id']}-{item['idx']}{'-' + '-'.join(plats) if only else ''}{'-r' + str(item['resend']) if item.get('resend') else ''}"},
-                          data=data, files={"video": ("video.mp4", f, "video/mp4")}, timeout=600)
+                          data=data, files=files, timeout=600)
     try: j = r.json()
     except Exception: j = {"raw": r.text[:500]}
     if r.status_code >= 300 or j.get("success") is False:

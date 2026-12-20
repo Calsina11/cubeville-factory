@@ -197,6 +197,125 @@
    ]
   },
   {
+   "text": "Last night, Bo was not in his bed.",
+   "delivery": "whispering, dread",
+   "emph": [
+    "BO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "His broom was gone too.",
+   "delivery": "quiet",
+   "emph": [
+    "BROOM"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "cheer",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": [],
+     "climb": 3
+    }
+   ]
+  },
+  {
+   "text": "And on his pillow, one grain of rice. From day one.",
+   "delivery": "hushed",
+   "emph": [
+    "ONE GRAIN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
    "text": "In this town, everybody lives in ONE building. Your floor decides your pay.",
    "delivery": "deadpan, matter-of-fact",
    "emph": [
@@ -940,125 +1059,6 @@
      "camera": "closeup",
      "move": "push",
      "fx": []
-    }
-   ]
-  },
-  {
-   "text": "And last night, Bo was not in his bed.",
-   "delivery": "whispering, dread",
-   "emph": [
-    "BO"
-   ],
-   "silence": false,
-   "pause_after": 0,
-   "badge": null,
-   "shots": [
-    {
-     "set": "floor",
-     "level": 8,
-     "time": "night",
-     "hero": {
-      "who": "narrator",
-      "action": "shock",
-      "expr": "scared",
-      "expr2": null,
-      "action2": null,
-      "prop": null,
-      "prop_count": 1,
-      "state": null
-     },
-     "with": [],
-     "interact": null,
-     "crowd": {
-      "count": 0,
-      "action": "idle",
-      "expr": "happy",
-      "hats": "none"
-     },
-     "camera": "dutch",
-     "move": "shake",
-     "fx": [
-      "exclaim"
-     ]
-    }
-   ]
-  },
-  {
-   "text": "His broom was gone too.",
-   "delivery": "quiet",
-   "emph": [
-    "BROOM"
-   ],
-   "silence": false,
-   "pause_after": 0,
-   "badge": null,
-   "shots": [
-    {
-     "set": "tower",
-     "level": null,
-     "time": "night",
-     "hero": {
-      "who": "bo",
-      "action": "cheer",
-      "expr": "angry",
-      "expr2": null,
-      "action2": null,
-      "prop": "broom",
-      "prop_count": 1,
-      "state": null
-     },
-     "with": [],
-     "interact": null,
-     "crowd": {
-      "count": 0,
-      "action": "idle",
-      "expr": "happy",
-      "hats": "none"
-     },
-     "camera": "high",
-     "move": "crane",
-     "fx": [],
-     "climb": 3
-    }
-   ]
-  },
-  {
-   "text": "And on his pillow, one grain of rice. From day one.",
-   "delivery": "hushed",
-   "emph": [
-    "ONE GRAIN"
-   ],
-   "silence": false,
-   "pause_after": 0,
-   "badge": null,
-   "shots": [
-    {
-     "set": "floor",
-     "level": 8,
-     "time": "night",
-     "hero": {
-      "who": "narrator",
-      "action": "think",
-      "expr": "scared",
-      "expr2": null,
-      "action2": null,
-      "prop": null,
-      "prop_count": 1,
-      "state": null
-     },
-     "with": [],
-     "interact": null,
-     "crowd": {
-      "count": 0,
-      "action": "idle",
-      "expr": "happy",
-      "hats": "none"
-     },
-     "camera": "closeup",
-     "move": "push",
-     "fx": [
-      "question"
-     ]
     }
    ]
   },

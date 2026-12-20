@@ -164,3 +164,22 @@ build("hill_brother.json", "hill_brother_p1.json", None, 20, {
  description="At eighteen you jump. Hay: a normal life. The red chair: nobility. The rocks: you turn into a stone post. A post only gets out when its own blood hits the rocks. Today my little brother jumps.",
  hashtags=["#plottwist", "#mystery", "#storytime", "#animation"],
  first_comment="Part 2? 👇 What would YOU do in three seconds?")
+
+# ───────────── 20-dic (owner: yesterday's cuts held ~40 % vs 63 % of the tower): the mystery before second 10, the rule after it ─────────────
+def reorder(name, keys):
+    """keys: line starts, in the new order, for the lines that move right after the hook; the rest keep their order."""
+    p = R + name; d = json.load(open(p)); L = d["lines"]
+    front = []
+    for k in keys:
+        hit = [l for l in L[1:] if l["text"].startswith(k)]; assert len(hit) == 1, (name, k, len(hit)); front.append(hit[0])
+    d["lines"] = [L[0]] + front + [l for l in L[1:] if l not in front]
+    save(p, d)
+reorder("fog_bridge_p1.json", ["Everybody who saves it, goes.", "No letters. No coins.", "My friend Tam's dad crossed", "He promised a coin", "Tam still waits", "He blinks it three times"])
+reorder("tower_hat_p1.json", ["And last night, Bo was not", "His broom was gone", "And on his pillow"])
+reorder("hill_brother_p1.json", ["In this town, on your eighteenth", "The rest is rocks.", "My mom has been a post", "Two years ago, I jumped.", "Because a post only gets out"])
+def retext(name, old, new):
+    p = R + name; d = json.load(open(p)); hit = [l for l in d["lines"] if l["text"] == old]; assert len(hit) == 1, (name, old)
+    hit[0]["text"] = new; save(p, d)
+retext("fog_bridge_p1.json", "Everybody who saves it, goes. Nobody ever comes back.", "Everybody who saves one hundred coins, crosses. Nobody ever comes back.")
+retext("tower_hat_p1.json", "And last night, Bo was not in his bed.", "Last night, Bo was not in his bed.")
+retext("hill_brother_p1.json", "The rest is rocks. Eighty percent. And you turn into a stone post.", "Eighty percent hit the rocks. And turn into a stone post.")

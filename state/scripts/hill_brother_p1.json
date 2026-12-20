@@ -213,118 +213,7 @@
    ]
   },
   {
-   "text": "Where you land decides your whole life.",
-   "delivery": "flat",
-   "emph": [
-    "WHOLE LIFE"
-   ],
-   "silence": false,
-   "pause_after": 0,
-   "badge": null,
-   "shots": [
-    {
-     "set": "hill",
-     "level": null,
-     "time": "day",
-     "hero": {
-      "who": "narrator",
-      "action": "point",
-      "expr": "neutral",
-      "expr2": null,
-      "action2": null,
-      "prop": null,
-      "prop_count": 1,
-      "state": null
-     },
-     "with": [],
-     "interact": null,
-     "crowd": {
-      "count": 8,
-      "action": "idle",
-      "expr": "happy",
-      "hats": "none"
-     },
-     "camera": "medium",
-     "move": "push",
-     "fx": [],
-     "spot": "foot"
-    }
-   ]
-  },
-  {
-   "text": "Hay, fifteen percent. A normal life. The red chair, five percent. You're a noble.",
-   "delivery": "listing, quick",
-   "emph": [
-    "FIFTEEN",
-    "FIVE"
-   ],
-   "silence": false,
-   "pause_after": 0,
-   "badge": {
-    "label": "RED CHAIR",
-    "value": "5%"
-   },
-   "shots": [
-    {
-     "set": "hill",
-     "level": null,
-     "time": "day",
-     "hero": {
-      "who": null,
-      "action": "cheer",
-      "expr": "happy",
-      "expr2": null,
-      "action2": null,
-      "prop": null,
-      "prop_count": 1,
-      "state": null
-     },
-     "with": [],
-     "interact": null,
-     "crowd": {
-      "count": 4,
-      "action": "idle",
-      "expr": "happy",
-      "hats": "none"
-     },
-     "camera": "medium",
-     "move": "push",
-     "fx": [],
-     "spot": "hay"
-    },
-    {
-     "set": "hill",
-     "level": null,
-     "time": "day",
-     "hero": {
-      "who": null,
-      "action": "cheer",
-      "expr": "smug",
-      "expr2": null,
-      "action2": null,
-      "prop": null,
-      "prop_count": 1,
-      "state": null
-     },
-     "with": [],
-     "interact": null,
-     "crowd": {
-      "count": 6,
-      "action": "idle",
-      "expr": "happy",
-      "hats": "none"
-     },
-     "camera": "medium",
-     "move": "push",
-     "fx": [
-      "sparkles"
-     ],
-     "spot": "chair"
-    }
-   ]
-  },
-  {
-   "text": "The rest is rocks. Eighty percent. And you turn into a stone post.",
+   "text": "Eighty percent hit the rocks. And turn into a stone post.",
    "delivery": "lower, grim",
    "emph": [
     "EIGHTY",
@@ -388,46 +277,6 @@
      },
      "camera": "medium",
      "move": "push",
-     "fx": [],
-     "spot": "slope"
-    }
-   ]
-  },
-  {
-   "text": "The posts are how you bounce. Left. Right. Like a coin in a machine.",
-   "delivery": "bouncy, quick",
-   "emph": [
-    "LEFT",
-    "RIGHT"
-   ],
-   "silence": false,
-   "pause_after": 0,
-   "badge": null,
-   "shots": [
-    {
-     "set": "hill",
-     "level": null,
-     "time": "day",
-     "hero": {
-      "who": null,
-      "action": "fall",
-      "expr": "shock",
-      "expr2": null,
-      "action2": null,
-      "prop": null,
-      "prop_count": 1,
-      "state": null
-     },
-     "with": [],
-     "interact": null,
-     "crowd": {
-      "count": 0,
-      "action": "idle",
-      "expr": "happy",
-      "hats": "none"
-     },
-     "camera": "high",
-     "move": "shake",
      "fx": [],
      "spot": "slope"
     }
@@ -586,6 +435,157 @@
      },
      "camera": "closeup",
      "move": "push",
+     "fx": [],
+     "spot": "slope"
+    }
+   ]
+  },
+  {
+   "text": "Where you land decides your whole life.",
+   "delivery": "flat",
+   "emph": [
+    "WHOLE LIFE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "foot"
+    }
+   ]
+  },
+  {
+   "text": "Hay, fifteen percent. A normal life. The red chair, five percent. You're a noble.",
+   "delivery": "listing, quick",
+   "emph": [
+    "FIFTEEN",
+    "FIVE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "RED CHAIR",
+    "value": "5%"
+   },
+   "shots": [
+    {
+     "set": "hill",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "hay"
+    },
+    {
+     "set": "hill",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "cheer",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ],
+     "spot": "chair"
+    }
+   ]
+  },
+  {
+   "text": "The posts are how you bounce. Left. Right. Like a coin in a machine.",
+   "delivery": "bouncy, quick",
+   "emph": [
+    "LEFT",
+    "RIGHT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "hill",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "fall",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "shake",
      "fx": [],
      "spot": "slope"
     }

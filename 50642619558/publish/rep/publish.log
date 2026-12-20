@@ -1,0 +1,6 @@
+[cancel] delete 963e5e0617ef415ea1c875698da39568 200 {"success":true,"message":"Job 963e5e0617ef415ea1c875698da39568 cancelled and assets deleted.","credits_refunded":0}
+
+[cancel] delete 7c542e8cbeee435089974a3e7e1315c2 200 {"success":true,"message":"Job 7c542e8cbeee435089974a3e7e1315c2 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video short_trench.mp4 20329850 bytes
+{"success": true, "job_id": "1cae372735184cdd81408db2ed43e1b2", "scheduled_date": "2026-12-20T13:00:00-05:00", "request_id": "cubeville-short-trench-v1-1-youtube"}

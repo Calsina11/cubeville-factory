@@ -3,7 +3,7 @@ name: asmr-render
 # Runs on push to the experiment branch when the commit message contains [render]; frames come back as artifacts.
 on:
   push:
-    branches: [claude/project-thread-lmq5nx, claude/project-thread-qyi8fr, claude/project-thread-7pkjuu, claude/project-thread-r08ydx]
+    branches: [claude/project-thread-lmq5nx, claude/project-thread-qyi8fr, claude/project-thread-7pkjuu, claude/project-thread-r08ydx, claude/project-thread-ez4f2b]
   workflow_dispatch:
 permissions:
   contents: read

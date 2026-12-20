@@ -49,7 +49,9 @@ def frame(T, src, f):
     img = spray(Image.blend(img, P.bloom(img), 0.6), pf)
     a = max([fl[2] * max(0.0, 1 - abs(t - fl[0]) / fl[1]) for fl in getattr(T, "FLASHES", [])] + [0.0])
     if a > 0: img = Image.blend(img, Image.new("RGB", img.size, (255, 255, 255)), min(0.95, a))
-    img = img.convert("RGBA"); ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); captions(ov, T, t)
+    img = img.convert("RGBA"); ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    if hasattr(T, "overlay"): T.overlay(ov, t)      # the short's own HUD (e.g. a noise bar), under the captions
+    captions(ov, T, t)
     return Image.alpha_composite(img, ov).convert("RGB")
 
 

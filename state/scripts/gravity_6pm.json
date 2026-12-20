@@ -1,0 +1,1810 @@
+{
+ "exact": true,
+ "opening": "keep",
+ "tease": false,
+ "layout": "full",
+ "structure": "mystery",
+ "rule": "gravity turns off at 6 PM and everybody wears a rope",
+ "names": [
+  "Mr. Okafor",
+  "Miss Dalia"
+ ],
+ "headline": "I FORGOT MY ROPE",
+ "headline_mode": "short",
+ "youtube_title": "In This Town, Gravity Turns Off at 6 PM 🎈",
+ "never_title": "Never forget your rope in this town 🎈",
+ "description": "At 6 PM I fell into the sky. Nobody has ever come back from up there.",
+ "hashtags": [
+  "#gravity",
+  "#zerogravity",
+  "#floating",
+  "#plottwist",
+  "#grandpa",
+  "#whatif"
+ ],
+ "first_comment": "What would you tie down first: your dog, your car… or your grandpa? 👇",
+ "share_line": "Send this to the friend who would forget the rope 🎈",
+ "tags": [
+  "gravity",
+  "zero gravity",
+  "what if",
+  "plot twist",
+  "in this town"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#F6C27E",
+    "shirt": "#FFD43B",
+    "pants": "#2F4A7A",
+    "hat": "#E8553A",
+    "hat_style": "beanie",
+    "hair": "#2B1B12",
+    "pattern": [
+     "stripes",
+     "#FFD43B",
+     "#E8553A"
+    ]
+   }
+  },
+  "okafor": {
+   "kind": "person",
+   "look": {
+    "skin": "#8D5A3B",
+    "shirt": "#3BB273",
+    "pants": "#3A3A48",
+    "hat": "#3BB273",
+    "hat_style": "cap",
+    "hair": "#1E1E22"
+   }
+  },
+  "dalia": {
+   "kind": "person",
+   "look": {
+    "skin": "#E9B07A",
+    "shirt": "#F4A7C0",
+    "pants": "#8E5AC8",
+    "hat_style": "hair",
+    "hair": "#B5541E"
+   }
+  },
+  "wen": {
+   "kind": "elder",
+   "look": {
+    "skin": "#FAD4A6",
+    "shirt": "#8E5AC8",
+    "pants": "#5A3A1E",
+    "hat_style": "hair",
+    "hair": "#D9D9D9",
+    "pattern": [
+     "knit",
+     "#8E5AC8",
+     "#F4A7C0"
+    ]
+   }
+  },
+  "bo": {
+   "kind": "kid",
+   "look": {
+    "skin": "#C98B5A",
+    "shirt": "#E8553A",
+    "pants": "#2E2E3A",
+    "hat_style": "hair",
+    "hair": "#1E1E22"
+   }
+  },
+  "grandpa": {
+   "kind": "elder",
+   "look": {
+    "skin": "#F6C27E",
+    "shirt": "#C8935A",
+    "pants": "#5A3A1E",
+    "hat": "#6B6B6B",
+    "hat_style": "cap",
+    "hair": "#D9D9D9",
+    "pattern": [
+     "checker",
+     "#C8935A",
+     "#8A5A33"
+    ]
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "At six PM, I fell into the sky.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "FELL",
+    "SKY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "flail",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 24,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "rise": [
+        6.5,
+        12
+       ]
+      },
+      "crowd": {
+       "mode": "tied",
+       "h": [
+        2.4,
+        5.0
+       ]
+      },
+      "junk": [
+       "car",
+       "bench",
+       "dog",
+       "ball",
+       "mailbox",
+       "car",
+       "trash",
+       "bike",
+       "crate",
+       "hydrant"
+      ],
+      "junk_tied": true,
+      "junk_at": [
+       [
+        -6.5,
+        7.5,
+        7.5
+       ],
+       [
+        6.8,
+        3.0,
+        1.6
+       ],
+       [
+        5.6,
+        6.0,
+        6.8
+       ],
+       [
+        -4.4,
+        4.5,
+        8.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Nobody has ever come back from up there.",
+   "delivery": "low, a warning",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "flail",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "rise": [
+        22,
+        32
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "text": "You see, in this town, gravity turns off at six.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "GRAVITY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 24,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "tied",
+       "h": 3.0
+      },
+      "crowd": {
+       "mode": "tied",
+       "h": [
+        2.4,
+        6.5
+       ]
+      },
+      "junk": [
+       "car",
+       "bench",
+       "dog",
+       "ball",
+       "mailbox",
+       "car",
+       "trash",
+       "bike",
+       "crate",
+       "hydrant"
+      ],
+      "junk_tied": true,
+      "junk_at": [
+       [
+        -6.5,
+        7.5,
+        7.5
+       ],
+       [
+        6.8,
+        3.0,
+        1.6
+       ],
+       [
+        5.6,
+        6.0,
+        6.8
+       ],
+       [
+        -4.4,
+        4.5,
+        8.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Every day. Six o'clock. Whoosh.",
+   "delivery": "counting, then a sound effect",
+   "emph": [
+    "WHOOSH"
+   ],
+   "silence": false,
+   "pause_after": 0.5,
+   "badge": {
+    "label": "TIME",
+    "value": "6.00 PM"
+   },
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": "float",
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 20,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "static",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "tied",
+       "h": 3.0
+      },
+      "crowd": {
+       "mode": "tied",
+       "h": [
+        2.4,
+        6.5
+       ]
+      },
+      "junk": [
+       "car",
+       "bench",
+       "dog",
+       "ball",
+       "mailbox",
+       "car",
+       "trash",
+       "bike",
+       "crate",
+       "hydrant"
+      ],
+      "junk_tied": true,
+      "junk_at": [
+       [
+        -6.5,
+        7.5,
+        7.5
+       ],
+       [
+        6.8,
+        3.0,
+        1.6
+       ],
+       [
+        5.6,
+        6.0,
+        6.8
+       ],
+       [
+        -4.4,
+        4.5,
+        8.5
+       ]
+      ],
+      "liftoff": "WHOOSH"
+     }
+    }
+   ]
+  },
+  {
+   "text": "So everybody wears a rope.",
+   "delivery": "plain fact",
+   "emph": [
+    "ROPE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "tied",
+       "h": 3.0
+      },
+      "crowd": {
+       "mode": "tied",
+       "h": [
+        2.4,
+        6.5
+       ]
+      },
+      "junk": [
+       "car",
+       "bench",
+       "dog",
+       "ball",
+       "mailbox",
+       "car",
+       "trash",
+       "bike",
+       "crate",
+       "hydrant"
+      ],
+      "junk_tied": true,
+      "junk_at": [
+       [
+        -6.5,
+        7.5,
+        7.5
+       ],
+       [
+        6.8,
+        3.0,
+        1.6
+       ],
+       [
+        5.6,
+        6.0,
+        6.8
+       ],
+       [
+        -4.4,
+        4.5,
+        8.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Mr. Okafor ties down his car.",
+   "delivery": "listing",
+   "emph": [
+    "CAR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "street",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "okafor",
+      "action": "float",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "orbit",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "tied",
+       "h": 2.6
+      },
+      "junk": [
+       "car"
+      ],
+      "junk_tied": true,
+      "junk_at": [
+       [
+        3.7,
+        2.6,
+        4.6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Miss Dalia walks her dog like a balloon.",
+   "delivery": "listing, amused",
+   "emph": [
+    "BALLOON"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "park",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "dalia",
+      "action": "float",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "tied",
+       "h": 2.2
+      },
+      "junk": [
+       "dog"
+      ],
+      "leash": true,
+      "junk_at": [
+       [
+        2.0,
+        0.4,
+        7.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Grandma drinks her tea upside down. Alone.",
+   "delivery": "listing, then flat",
+   "emph": [
+    "UPSIDE",
+    "ALONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "street",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "wen",
+      "action": "drink",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "coffee",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "tied",
+       "h": 3.4,
+       "flip": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "text": "Because Grandpa forgot his rope. Once.",
+   "delivery": "quiet, a little sad",
+   "emph": [
+    "GRANDPA",
+    "ONCE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "MISSING SINCE",
+    "value": "1987"
+   },
+   "shots": [
+    {
+     "set": "street",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "wen",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "tied",
+       "h": 3.0
+      },
+      "junk": [
+       "loop"
+      ],
+      "junk_tied": true,
+      "junk_at": [
+       [
+        3.0,
+        0.3,
+        4.9
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Today, guess who forgot his rope.",
+   "delivery": "guilty",
+   "emph": [
+    "FORGOT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "ground",
+       "rope": false
+      },
+      "crowd": "ground"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Five fifty-nine. I was tying my shoe.",
+   "delivery": "calm before the storm",
+   "emph": [
+    "SHOE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TIME",
+    "value": "5.59 PM"
+   },
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "bow",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "stare",
+      "expr": "scared",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "ground",
+       "rope": false
+      },
+      "crowd": "ground"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Six o'clock. Whoosh.",
+   "delivery": "flat, then the sound effect",
+   "emph": [
+    "WHOOSH"
+   ],
+   "silence": false,
+   "pause_after": 0.5,
+   "badge": {
+    "label": "TIME",
+    "value": "6.00 PM"
+   },
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": "scared",
+      "action2": "flail",
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 16,
+      "action": "shock",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "stagger": false
+      },
+      "crowd": {
+       "mode": "tied",
+       "h": [
+        2.4,
+        4.0
+       ]
+      },
+      "liftoff": "WHOOSH",
+      "junk": [
+       "car",
+       "bench",
+       "dog",
+       "ball",
+       "mailbox",
+       "car",
+       "trash",
+       "bike",
+       "crate",
+       "hydrant"
+      ],
+      "junk_tied": true,
+      "junk_at": [
+       [
+        -6.5,
+        7.5,
+        7.5
+       ],
+       [
+        6.8,
+        3.0,
+        1.6
+       ],
+       [
+        5.6,
+        6.0,
+        6.8
+       ],
+       [
+        -4.4,
+        4.5,
+        8.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "The whole town watched me go.",
+   "delivery": "helpless",
+   "emph": [
+    "WHOLE",
+    "TOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "flail",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 24,
+      "action": "stare",
+      "expr": "shock",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "rise": [
+        9,
+        17
+       ]
+      },
+      "crowd": {
+       "mode": "tied",
+       "h": [
+        2.4,
+        5.0
+       ]
+      },
+      "junk": [
+       "car",
+       "bench",
+       "dog",
+       "ball",
+       "mailbox",
+       "car",
+       "trash",
+       "bike",
+       "crate",
+       "hydrant"
+      ],
+      "junk_tied": true,
+      "junk_at": [
+       [
+        -6.5,
+        7.5,
+        7.5
+       ],
+       [
+        6.8,
+        3.0,
+        1.6
+       ],
+       [
+        5.6,
+        6.0,
+        6.8
+       ],
+       [
+        -4.4,
+        4.5,
+        8.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "I passed the birds.",
+   "delivery": "counting",
+   "emph": [
+    "BIRDS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "city",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "float",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "rise": [
+        70,
+        78
+       ]
+      },
+      "junk": [
+       "bird"
+      ],
+      "junk_n": 5,
+      "junk_at": [
+       [
+        -2.4,
+        1.0,
+        73.5
+       ],
+       [
+        2.5,
+        1.8,
+        75.0
+       ],
+       [
+        -3.6,
+        3,
+        76.5
+       ],
+       [
+        3.6,
+        3.5,
+        72.5
+       ],
+       [
+        0.8,
+        4.5,
+        77.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "I passed the clouds.",
+   "delivery": "counting, giving up",
+   "emph": [
+    "CLOUDS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "float",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "rise": [
+        -9,
+        2
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "text": "And up there, I saw it.",
+   "delivery": "whisper",
+   "emph": [
+    "SAW"
+   ],
+   "silence": true,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "text": "Everything this town ever lost.",
+   "delivery": "amazed",
+   "emph": [
+    "EVERYTHING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "float",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.2
+      },
+      "with": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "junk": [
+       "bike",
+       "sofa",
+       "ball",
+       "car",
+       "piano",
+       "mailbox",
+       "ball",
+       "sock",
+       "bench",
+       "ball",
+       "chair",
+       "umbrella",
+       "ball",
+       "gift",
+       "sock",
+       "trash",
+       "ball",
+       "crate"
+      ],
+      "junk_n": 34,
+      "junk_far": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "A bike. A couch. Mr. Okafor's first car.",
+   "delivery": "listing",
+   "emph": [
+    "BIKE",
+    "CAR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "left",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.2
+      },
+      "with": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "junk": [
+       "bike",
+       "sofa",
+       "ball",
+       "car",
+       "piano",
+       "mailbox",
+       "ball",
+       "sock",
+       "bench",
+       "ball",
+       "chair",
+       "umbrella",
+       "ball",
+       "gift",
+       "sock",
+       "trash",
+       "ball",
+       "crate"
+      ],
+      "junk_n": 34,
+      "junk_far": true,
+      "junk_at": [
+       [
+        -3.4,
+        1.2,
+        4.2
+       ],
+       [
+        3.6,
+        2.0,
+        2.6
+       ]
+      ]
+     }
+    },
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "float",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "right",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.2
+      },
+      "with": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "junk": [
+       "oldcar",
+       "bike",
+       "sofa",
+       "ball",
+       "car",
+       "piano",
+       "mailbox",
+       "ball",
+       "sock",
+       "bench",
+       "ball",
+       "chair",
+       "umbrella",
+       "ball",
+       "gift",
+       "sock",
+       "trash",
+       "ball",
+       "crate"
+      ],
+      "junk_n": 34,
+      "junk_far": true,
+      "junk_at": [
+       [
+        3.9,
+        2.4,
+        3.6
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "text": "Every soccer ball we ever kicked.",
+   "delivery": "amazed",
+   "emph": [
+    "EVERY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "float",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.2
+      },
+      "junk": [
+       "ball"
+      ],
+      "junk_n": 46,
+      "junk_far": true,
+      "junk_seed": 9
+     }
+    }
+   ]
+  },
+  {
+   "text": "And one old man, drinking tea.",
+   "delivery": "slow, suspicious",
+   "emph": [
+    "TEA"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "grandpa",
+      "action": "drink",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "coffee",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "with": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "junk": [
+       "bike",
+       "sofa",
+       "ball",
+       "car",
+       "piano",
+       "mailbox",
+       "ball",
+       "sock",
+       "bench",
+       "ball",
+       "chair",
+       "umbrella",
+       "ball",
+       "gift",
+       "sock",
+       "trash",
+       "ball",
+       "crate"
+      ],
+      "junk_n": 34,
+      "junk_far": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Grandpa.",
+   "delivery": "shocked",
+   "emph": [
+    "GRANDPA"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "badge": {
+    "label": "UP HERE FOR",
+    "value": "39 YEARS"
+   },
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "grandpa",
+      "action": "wave",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "coffee",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "with": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "junk": [
+       "bike",
+       "sofa",
+       "ball",
+       "car",
+       "piano",
+       "mailbox",
+       "ball",
+       "sock",
+       "bench",
+       "ball",
+       "chair",
+       "umbrella",
+       "ball",
+       "gift",
+       "sock",
+       "trash",
+       "ball",
+       "crate"
+      ],
+      "junk_n": 34,
+      "junk_far": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "He looked at me. He asked one thing.",
+   "delivery": "slow, building up",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "grandpa",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "with": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "junk": [
+       "bike",
+       "sofa",
+       "ball",
+       "car",
+       "piano",
+       "mailbox",
+       "ball",
+       "sock",
+       "bench",
+       "ball",
+       "chair",
+       "umbrella",
+       "ball",
+       "gift",
+       "sock",
+       "trash",
+       "ball",
+       "crate"
+      ],
+      "junk_n": 34,
+      "junk_far": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "Did you bring a rope?",
+   "delivery": "old man voice, hopeful",
+   "emph": [
+    "ROPE"
+   ],
+   "silence": false,
+   "pause_after": 0.4,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "grandpa",
+      "action": "talk",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "idle",
+       "expr": "shock",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "with": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "junk": [
+       "bike",
+       "sofa",
+       "ball",
+       "car",
+       "piano",
+       "mailbox",
+       "ball",
+       "sock",
+       "bench",
+       "ball",
+       "chair",
+       "umbrella",
+       "ball",
+       "gift",
+       "sock",
+       "trash",
+       "ball",
+       "crate"
+      ],
+      "junk_n": 34,
+      "junk_far": true
+     }
+    }
+   ]
+  },
+  {
+   "text": "I did not. So he poured me a tea.",
+   "delivery": "deadpan",
+   "emph": [
+    "TEA"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "sky",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "drink",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "coffee",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "grandpa",
+       "action": "drink",
+       "expr": "happy",
+       "prop": "coffee"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "float",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "pull",
+     "fx": [],
+     "float": {
+      "hero": {
+       "mode": "loose",
+       "h": 1.2
+      },
+      "with": {
+       "mode": "loose",
+       "h": 1.5
+      },
+      "junk": [
+       "bike",
+       "sofa",
+       "ball",
+       "car",
+       "piano",
+       "mailbox",
+       "ball",
+       "sock",
+       "bench",
+       "ball",
+       "chair",
+       "umbrella",
+       "ball",
+       "gift",
+       "sock",
+       "trash",
+       "ball",
+       "crate"
+      ],
+      "junk_n": 34,
+      "junk_far": true
+     }
+    }
+   ]
+  }
+ ]
+}

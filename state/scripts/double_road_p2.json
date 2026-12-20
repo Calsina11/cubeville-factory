@@ -1,0 +1,1376 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "needs_set": "road",
+ "rule": "ten stone squares up one hill, every square pays double; the town now hops on chalk squares up to square 31 and a cart brings a billion coins each every morning; the coins are pebbles with chalk circles drawn by Mr. Toll, and it is starting to rain",
+ "names": [
+  "Dot",
+  "Mr. Toll"
+ ],
+ "headline": "NOBODY PUSHES THIS CART",
+ "youtube_title": "In This Town, Every Step Up Doubles Your Pay… (Part 2) 🪜",
+ "description": "We all earn a billion coins a day now. A cart brings them every morning. Nobody pushes it. Tonight I hid inside. Part 2.",
+ "hashtags": [
+  "#plottwist",
+  "#mystery",
+  "#part2",
+  "#storytime",
+  "#animation",
+  "#roblox"
+ ],
+ "first_comment": "What happens when it rains? Part 3? 👇",
+ "share_line": "Send this to the friend who would wash a coin 🪙",
+ "tags": [
+  "plot twist",
+  "mystery",
+  "part 2",
+  "money",
+  "in this town",
+  "animated story",
+  "roblox story"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#B97A4E",
+  "shirt": "#1F7A3A",
+  "pants": "#E9DFC3",
+  "hat": "#1F7A3A",
+  "hat_style": "hair",
+  "hair": "#151515",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "tag": "4",
+   "look": {
+    "skin": "#B97A4E",
+    "shirt": "#1F7A3A",
+    "pants": "#E9DFC3",
+    "hat": "#1F7A3A",
+    "hat_style": "hair",
+    "hair": "#151515",
+    "hair_style": "flat"
+   }
+  },
+  "dot": {
+   "kind": "kid",
+   "tag": "1",
+   "look": {
+    "skin": "#F3D2B3",
+    "shirt": "#8A4FD3",
+    "pants": "#F2C230",
+    "hair": "#C2552D",
+    "hat_style": "hair",
+    "hair_style": "long"
+   }
+  },
+  "pop": {
+   "kind": "elder",
+   "tag": "512",
+   "look": {
+    "skin": "#B97A4E",
+    "shirt": "#F4F1E8",
+    "pants": "#6B5B45",
+    "hat": "#D63A2F",
+    "hat_style": "cap",
+    "hair": "#D9D9D9"
+   }
+  },
+  "toll": {
+   "kind": "person",
+   "body": "thin",
+   "look": {
+    "skin": "#EADCD2",
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "tophat",
+    "hair": "#2B2B36"
+   }
+  },
+  "goer": {
+   "kind": "elder",
+   "tag": "512",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#3A6FE8",
+    "pants": "#3A3A48",
+    "hair": "#D9D9D9",
+    "hat_style": "hair"
+   }
+  },
+  "digger": {
+   "kind": "person",
+   "tag": "0",
+   "state": "dirty",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hair": "#2B1B12",
+    "hat_style": "hair"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "Every morning, a cart brings a billion coins. For each of us. Nobody pushes it. Tonight I'm hiding inside. And it just started to move.",
+   "delivery": "hushed, scared",
+   "emph": [
+    "NOBODY PUSHES IT",
+    "MOVE"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": {
+    "label": "PART",
+    "value": "2"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "sneak",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "full",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "cart": true,
+     "cart_full": true
+    },
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "spot": "one",
+     "cart": true,
+     "cart_full": true
+    }
+   ]
+  },
+  {
+   "text": "In this town, every step up doubles your pay.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "DOUBLES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "far"
+    }
+   ]
+  },
+  {
+   "text": "Mr. Toll sold the ladders. And behind his gate, there was no square eleven. Just a pit.",
+   "delivery": "quick, flat",
+   "emph": [
+    "NO SQUARE ELEVEN",
+    "PIT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "toll",
+      "action": "stare",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "ladder",
+     "ladders": "stack"
+    },
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": [],
+     "spot": "behind"
+    }
+   ]
+  },
+  {
+   "text": "So my friend Dot drew new squares. With chalk. We hopped to square thirty-one.",
+   "delivery": "light, proud",
+   "emph": [
+    "CHALK",
+    "THIRTY-ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "SQUARE",
+    "value": "31"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "jump",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "jump",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [],
+     "spot": "chalk",
+     "chalk": 11
+    }
+   ]
+  },
+  {
+   "text": "A billion coins a day. Each. Mr. Toll ran away.",
+   "delivery": "pleased",
+   "emph": [
+    "A BILLION"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "EACH, PER DAY",
+    "value": "1,073,741,824"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "idle",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 6,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "money_rain"
+     ],
+     "spot": "chalk",
+     "chalk": 31
+    }
+   ]
+  },
+  {
+   "text": "The pit is empty now. Nobody digs.",
+   "delivery": "slower",
+   "emph": [
+    "NOBODY DIGS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "DIGGERS",
+    "value": "0"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "pit",
+     "empty": true
+    }
+   ]
+  },
+  {
+   "text": "But the cart still comes. Full. Every single morning.",
+   "delivery": "low, uneasy",
+   "emph": [
+    "FULL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "question"
+     ],
+     "spot": "one",
+     "cart": true,
+     "cart_full": true
+    }
+   ]
+  },
+  {
+   "text": "Dot counts things. Four hundred billion coins a day.",
+   "delivery": "fast",
+   "emph": [
+    "FOUR HUNDRED BILLION"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "COINS A DAY",
+    "value": "400 BILLION"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "cart": true
+    }
+   ]
+  },
+  {
+   "text": "She said, there is not that much metal in the whole hill.",
+   "delivery": "small, sure",
+   "emph": [
+    "NOT THAT MUCH METAL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "no",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "scared",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "one"
+    }
+   ]
+  },
+  {
+   "text": "First idea. We waited by the gate all night. We both fell asleep.",
+   "delivery": "dry",
+   "emph": [
+    "ASLEEP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "sleep",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dot",
+       "action": "sleep",
+       "expr": "calm",
+       "prop": "chalk",
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "static",
+     "fx": [
+      "zzz"
+     ],
+     "spot": "gate",
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "Second idea. Dot chalked the wheels. In the morning, the chalk line went up the hill. Not down.",
+   "delivery": "puzzled",
+   "emph": [
+    "UP THE HILL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "cart": true,
+     "cart_full": true
+    },
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "question"
+     ],
+     "spot": "ten"
+    }
+   ]
+  },
+  {
+   "text": "It does not come from the pit.",
+   "delivery": "tiny, deadly",
+   "emph": [
+    "NOT FROM THE PIT"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "spot": "gate",
+     "gate": "shut"
+    }
+   ]
+  },
+  {
+   "text": "Third idea. Me. In the cart.",
+   "delivery": "brisk, brave",
+   "emph": [
+    "IN THE CART"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "sneak",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "one",
+     "cart": true,
+     "cart_full": true
+    }
+   ]
+  },
+  {
+   "text": "Midnight. It rolls. Square two. Square five. Square ten.",
+   "delivery": "fast, tense",
+   "emph": [
+    "TWO",
+    "FIVE",
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [],
+     "spot": "three"
+    },
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "ten"
+    }
+   ]
+  },
+  {
+   "text": "The gate opens by itself.",
+   "delivery": "whisper",
+   "emph": [
+    "BY ITSELF"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "gate": "open"
+    }
+   ]
+  },
+  {
+   "text": "But the cart does not go down the slide. It stops on top of the wall.",
+   "delivery": "slow, confused",
+   "emph": [
+    "TOP OF THE WALL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "And somebody is already there. With a bucket of chalk.",
+   "delivery": "hushed",
+   "emph": [
+    "CHALK"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "toll",
+      "action": "idle",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "Mr. Toll.",
+   "delivery": "flat, shocked",
+   "emph": [
+    "MR. TOLL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "He is not filling the cart with coins. He is drawing them.",
+   "delivery": "slow, realizing",
+   "emph": [
+    "DRAWING THEM"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "toll",
+      "action": "point",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "A billion little circles. On pebbles.",
+   "delivery": "dry, stunned",
+   "emph": [
+    "PEBBLES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "REAL COINS",
+    "value": "0"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "He said, you taught me, kid. It doesn't say stone. It doesn't say gold either.",
+   "delivery": "smug, quiet",
+   "emph": [
+    "DOESN'T SAY GOLD"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "toll",
+      "action": "talk",
+      "expr": "wink",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "I said, so we are all poor.",
+   "delivery": "small",
+   "emph": [
+    "POOR"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null,
+      "tag": "0"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "He said, no. You are all rich. As long as nobody washes one.",
+   "delivery": "slow, a threat",
+   "emph": [
+    "NOBODY WASHES ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "toll",
+      "action": "stare",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "Then he looked up. And he stopped smiling.",
+   "delivery": "hushed",
+   "emph": [
+    "STOPPED SMILING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "toll",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "I felt it too. One drop. On my hand.",
+   "delivery": "whisper, dread",
+   "emph": [
+    "ONE DROP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "1,073,741,824"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "rain"
+     ],
+     "spot": "gatetop"
+    }
+   ]
+  },
+  {
+   "text": "In this town, it has not rained for forty years.",
+   "delivery": "low, final",
+   "emph": [
+    "FORTY YEARS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "YEARS",
+    "value": "40"
+   },
+   "shots": [
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [
+      "rain"
+     ],
+     "spot": "far"
+    },
+    {
+     "set": "road",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dot",
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "chalk",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "scared",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "shake",
+     "fx": [
+      "rain"
+     ],
+     "spot": "one"
+    }
+   ]
+  }
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short",
+ "part": 2
+}

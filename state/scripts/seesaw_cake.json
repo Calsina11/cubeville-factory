@@ -1,0 +1,2248 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "rule": "the whole town lives on one giant seesaw: 400 people on the low end in the mud, paid 1 coin per kilo gained and fined 10 per kilo lost; the high end is in the sun above the clouds; a bell at step 60 rings for anyone over 30 kilos",
+ "names": [
+  "Dot",
+  "Big Moe"
+ ],
+ "headline": "400 PEOPLE. 1 CAKE.",
+ "youtube_title": "In This Town, Everybody Lives on a Giant Seesaw… ⚖️",
+ "description": "400 people live on the low end of a giant seesaw, in the mud. 12 live on the high end, in the sun. One kid stole a cake.",
+ "hashtags": [
+  "#seesaw",
+  "#plottwist",
+  "#mystery",
+  "#richvspoor",
+  "#storytime"
+ ],
+ "first_comment": "Mud End or High End: which side would YOU be born on? 👇",
+ "share_line": "Send this to the friend who would follow the cake 🍰",
+ "tags": [
+  "rich vs poor",
+  "plot twist",
+  "seesaw",
+  "mystery",
+  "in this town",
+  "animated story"
+ ],
+ "festive": false,
+ "mood": "whimsy",
+ "narrator_look": {
+  "skin": "#F3D2B3",
+  "shirt": "#2FA58A",
+  "pants": "#6B4A32",
+  "hat": "#2FA58A",
+  "hat_style": "hair",
+  "hair": "#D8A43A",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "kid",
+   "tag": "31",
+   "look": {
+    "skin": "#F3D2B3",
+    "shirt": "#2FA58A",
+    "pants": "#6B4A32",
+    "hat_style": "hair",
+    "hair": "#D8A43A",
+    "hair_style": "curly"
+   }
+  },
+  "dot": {
+   "kind": "kid",
+   "look": {
+    "skin": "#8D5A3B",
+    "shirt": "#E85C8A",
+    "pants": "#3D3F5C",
+    "hair": "#1E1410",
+    "hat_style": "hair",
+    "hair_style": "ponytail"
+   }
+  },
+  "moe": {
+   "kind": "person",
+   "tag": "300",
+   "body": "fat",
+   "look": {
+    "skin": "#E8B48A",
+    "shirt": "#D7263D",
+    "pants": "#2B2B36",
+    "hair": "#5A3A1E",
+    "hat_style": "hair",
+    "hair_style": "flat"
+   }
+  },
+  "boss": {
+   "kind": "elder",
+   "tag": "27",
+   "body": "thin",
+   "look": {
+    "skin": "#F6E3D0",
+    "shirt": "#FFFFFF",
+    "pants": "#F2E6C4",
+    "hat": "#FFC93B",
+    "hat_style": "tophat",
+    "hair": "#D9D9D9"
+   }
+  },
+  "slim": {
+   "kind": "person",
+   "tag": "29",
+   "body": "thin",
+   "look": {
+    "skin": "#F6E3D0",
+    "shirt": "#F7F2E2",
+    "pants": "#E9D9A8",
+    "hair": "#C9A24A",
+    "hat_style": "hair",
+    "hair_style": "bun"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "Four hundred people are running up a giant seesaw. For ONE cake. I put it there.",
+   "delivery": "breathless, running, thrilled",
+   "emph": [
+    "FOUR HUNDRED",
+    "ONE CAKE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "FOR 1 CAKE",
+    "value": "400"
+   },
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "far",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [],
+     "stampede": 170
+    },
+    {
+     "set": "seesaw",
+     "spot": "mid",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "run",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "This is my plan. And twelve people up in the clouds are about to hate it.",
+   "delivery": "smug, quick",
+   "emph": [
+    "PLAN",
+    "HATE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "slim",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "salad",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "In this town, everybody lives on a giant seesaw.",
+   "delivery": "deadpan, like it is normal",
+   "emph": [
+    "SEESAW"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "far",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "One end is up in the sun. One end is down in the mud.",
+   "delivery": "flat, pointing",
+   "emph": [
+    "SUN",
+    "MUD"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "far",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I was born on the mud end. With four hundred others.",
+   "delivery": "matter-of-fact",
+   "emph": [
+    "FOUR HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "MUD END",
+    "value": "400"
+   },
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "crowd",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Nobody down here has ever seen the High End. They say they are just better.",
+   "delivery": "low, curious",
+   "emph": [
+    "HIGH END",
+    "BETTER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [
+      "question"
+     ]
+    },
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "nod",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "104"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "nod",
+      "expr": "calm",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "You see, down here, we get paid to eat.",
+   "delivery": "amused",
+   "emph": [
+    "PAID TO EAT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "eat",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "burger",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "eat",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Every Sunday is weigh-in. One coin for every kilo you gained.",
+   "delivery": "quick, listing",
+   "emph": [
+    "ONE COIN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PER KILO",
+    "value": "1 COIN"
+   },
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 4,
+      "state": null,
+      "tag": "+4"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Lose a kilo? You pay ten.",
+   "delivery": "colder",
+   "emph": [
+    "TEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "FINE",
+    "value": "10"
+   },
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "cry",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "-1"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "no",
+      "expr": "angry",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Our hero is Big Moe. Three hundred kilos.",
+   "delivery": "proud, announcing",
+   "emph": [
+    "BIG MOE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "cheer",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every Sunday, a basket comes down from the clouds. A trophy for Moe. And one cake.",
+   "delivery": "a strange detail, slower",
+   "emph": [
+    "BASKET",
+    "CAKE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "trophy",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "eat",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And me? Thirty-one kilos. The lightest kid in town.",
+   "delivery": "flat, embarrassed",
+   "emph": [
+    "THIRTY-ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "laugh",
+      "expr": "laugh",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "My friend Dot counts things. She counted the seesaw.",
+   "delivery": "fond",
+   "emph": [
+    "DOT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "eat",
+       "expr": "sad",
+       "prop": "burger"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Two hundred steps. The middle is step one hundred.",
+   "delivery": "counting",
+   "emph": [
+    "ONE HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "STEPS",
+    "value": "200"
+   },
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "far",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "left",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "plank",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Because of the bell. Step sixty. A plate in the floor.",
+   "delivery": "explaining, uneasy",
+   "emph": [
+    "BELL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "plank",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dot",
+       "action": "stare",
+       "expr": "neutral",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Over thirty kilos, it rings.",
+   "delivery": "warning",
+   "emph": [
+    "THIRTY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "LIMIT",
+    "value": "30"
+   },
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "plank",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "95"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "First try. Ding. Big Moe marched me home.",
+   "delivery": "quick, embarrassed",
+   "emph": [
+    "DING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "plank",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    },
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "point",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Second try, I held my breath. Ding.",
+   "delivery": "breathless, annoyed",
+   "emph": [
+    "DING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "plank",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So I skipped dinner. Three nights. Dot ate mine.",
+   "delivery": "guilty, quick",
+   "emph": [
+    "THREE NIGHTS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "dot",
+      "action": "eat",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "burger",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "sad",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Thirty kilos. No ding.",
+   "delivery": "whisper, amazed",
+   "emph": [
+    "NO DING"
+   ],
+   "silence": true,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "plank",
+     "tilt": true,
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I walked up. Through the clouds. Into the sun.",
+   "delivery": "quiet, decided",
+   "emph": [
+    "UP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "mid",
+     "tilt": true,
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "walk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "crane",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The High End. I counted them. Twelve.",
+   "delivery": "slow, stunned",
+   "emph": [
+    "TWELVE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "HIGH END",
+    "value": "12"
+   },
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none",
+      "tags": [
+       "29",
+       "28",
+       "27",
+       "29",
+       "26",
+       "28"
+      ]
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Twelve skinny people. Eating salad. Terrified of one gram.",
+   "delivery": "amused disbelief",
+   "emph": [
+    "SALAD",
+    "ONE GRAM"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "slim",
+      "action": "eat",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "salad",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "eat",
+      "expr": "scared",
+      "hats": "none",
+      "tags": [
+       "29",
+       "28",
+       "27",
+       "29",
+       "26",
+       "28"
+      ]
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "slim",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "salad",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And one man, lowering a basket. A trophy. A cake. A note.",
+   "delivery": "low, the big detail",
+   "emph": [
+    "A NOTE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "boss",
+      "action": "point",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "basket",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "boss",
+      "action": "stare",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "sneak",
+       "expr": "shock",
+       "prop": null,
+       "tag": "30"
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "\"Keep them at the tip, Moe.\"",
+   "delivery": "reading it, cold",
+   "emph": [
+    "THE TIP"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "They are not up because they are better.",
+   "delivery": "slow, cold reveal",
+   "emph": [
+    "BETTER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "slim",
+      "action": "shrug",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "idle",
+      "expr": "scared",
+      "hats": "none",
+      "tags": [
+       "29",
+       "28",
+       "27",
+       "29",
+       "26",
+       "28"
+      ]
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "We are down because there are four hundred of us.",
+   "delivery": "the big idea",
+   "emph": [
+    "FOUR HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "400 vs",
+    "value": "12"
+   },
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "stare",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But they would follow a cake.",
+   "delivery": "a plan, grinning",
+   "emph": [
+    "CAKE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I took it. I ran. Dot yelled the number. Ninety-seven.",
+   "delivery": "fast, punchy",
+   "emph": [
+    "NINETY-SEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "run",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "plank",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "book",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Cake on step ninety-seven. Then Dot jumped on the bell.",
+   "delivery": "urgent",
+   "emph": [
+    "THE BELL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "mid",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "plank",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "dot",
+      "action": "jump",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four hundred people came up. For cake.",
+   "delivery": "deadpan, delighted",
+   "emph": [
+    "FOR CAKE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "low",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "run",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 12,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none",
+      "tags": [
+       "95",
+       "110",
+       "120",
+       "88",
+       "140",
+       "101",
+       "133",
+       "97"
+      ]
+     },
+     "camera": "crowd",
+     "move": "shake",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "far",
+     "tilt": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [],
+     "stampede": 170
+    }
+   ]
+  },
+  {
+   "text": "The seesaw groaned. The High End came down. Screaming.",
+   "delivery": "big, slow",
+   "emph": [
+    "CAME DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "far",
+     "tilt": false,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [],
+     "stampede": 170
+    },
+    {
+     "set": "seesaw",
+     "spot": "high",
+     "tilt": false,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "slim",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "salad",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "scared",
+      "expr": "scared",
+      "hats": "none",
+      "tags": [
+       "29",
+       "28",
+       "27",
+       "29",
+       "26",
+       "28"
+      ]
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Flat. Now everybody gets the sun. And cake.",
+   "delivery": "warm, proud",
+   "emph": [
+    "FLAT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "mid",
+     "tilt": false,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null,
+      "tag": "30"
+     },
+     "with": [
+      {
+       "who": "dot",
+       "action": "cheer",
+       "expr": "happy",
+       "prop": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "confetti"
+     ]
+    },
+    {
+     "set": "seesaw",
+     "spot": "mid",
+     "tilt": false,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "slim",
+      "action": "eat",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Big Moe ate the first one whole. He regrets nothing.",
+   "delivery": "dry",
+   "emph": [
+    "NOTHING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "mid",
+     "tilt": false,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "eat",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "cake",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "clap",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "The seesaw never moves now. Unless Big Moe sneezes.",
+   "delivery": "calm, final",
+   "emph": [
+    "SNEEZES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "seesaw",
+     "spot": "far",
+     "tilt": false,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "seesaw",
+     "spot": "mid",
+     "tilt": false,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "moe",
+      "action": "shock",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 6,
+      "action": "scared",
+      "expr": "scared",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  }
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short"
+}

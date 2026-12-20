@@ -9,7 +9,7 @@
   "Odo",
   "Mr. Fen"
  ],
- "headline": "100 PLANKS",
+ "headline": "NOBODY CROSSES TWICE",
  "youtube_title": "In This Town, Nobody Crosses The Bridge Twice… 🌫️",
  "description": "One hundred planks. One coin per plank. One coin is a whole day of carrying stones. Everybody who saves it crosses into the fog, and nobody ever comes back. Odo and Tam saved for 140 days to find out why.",
  "hashtags": [
@@ -98,7 +98,76 @@
  },
  "lines": [
   {
-   "text": "In this town, there is a bridge nobody has ever crossed twice.",
+   "text": "Nobody has ever crossed this bridge twice. I'm halfway. And the fog is about to open.",
+   "delivery": "hushed, scared, holding breath",
+   "emph": [
+    "NOBODY",
+    "HALFWAY"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "spot": "plank",
+     "fog": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "sneak",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": []
+    },
+    {
+     "set": "bridge",
+     "spot": "plank",
+     "fog": true,
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "In this town, there is a bridge into the fog.",
    "delivery": "deadpan, like it is normal",
    "emph": [
     "TWICE"
@@ -1999,5 +2068,9 @@
     }
    ]
   }
- ]
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short"
 }

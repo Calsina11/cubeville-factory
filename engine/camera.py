@@ -98,7 +98,7 @@ def _ease_in3(x):
     x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x) * x
 
 
-def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, travel=False, narrow=False, head_down=False, floor=0.0, swim=False, whip_in=0, whip_out=0,
+def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24, hook=False, hook_k=0.55, travel=False, narrow=False, head_down=False, floor=0.0, swim=False, whip_in=0, whip_out=0,
          group=None, outro=None):
     """group = (dx, dy, width): the hero has companions; frame the whole group (centre offset from the hero, width to fit).
     outro = "rise" (last shot of a dive-opened story: the camera flies back up into the sky it came from) | "back" (the hook's
@@ -253,7 +253,7 @@ def plan(kind, move, anchors, world, hero_track, crowd_pts, frames, rnd, fps=24,
                 roll += 0.12 * k * side_pref
             if hook:      # punch-in: start far and low, land with a small overshoot in ~0.4 s, then keep creeping in
                 k = 1 - _back(min(1.0, t / 0.42), 1.9)
-                l -= vdir * dist * 0.55 * k; l.z -= 0.9 * k; roll = 0.09 * k * side_pref
+                l -= vdir * dist * hook_k * k; l.z -= 0.9 * (hook_k / 0.55) * k; roll = 0.09 * (hook_k / 0.55) * k * side_pref
                 l += vdir * dist * 0.03 * e
             if outro == "rise" and anchors.get("dive"):      # mirror of the dive: ease out of the framing, then up and away
                 T = max(0.6, min(1.2, (frames / fps) * 0.5)); D = (frames - 1) / fps

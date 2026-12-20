@@ -1,0 +1,64 @@
+name: asmr-pack
+# Assembles the "ball vs ice" video from the frames of an asmr-render run (id in experiments/render_run.txt):
+# sound + steam + HUD, then stores the mp4 on branch asmr-assets. Runs when the commit message contains [pack].
+on:
+  push:
+    branches: [claude/project-thread-lmq5nx, claude/project-thread-qyi8fr, claude/project-thread-7pkjuu, claude/project-thread-r08ydx]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pack:
+    if: contains(github.event.head_commit.message, '[pack]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pip install -q scipy soundfile
+      - id: run
+        run: |
+          echo "id=$(sed -n 1p experiments/render_run.txt)" >> $GITHUB_OUTPUT
+          echo "id2=$(sed -n 2p experiments/render_run.txt)" >> $GITHUB_OUTPUT
+          echo "id3=$(sed -n 3p experiments/render_run.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "asmr-*"
+          path: frames
+          merge-multiple: true
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: steps.run.outputs.id2 != ''
+        with:
+          pattern: "asmr-*"
+          path: frames
+          merge-multiple: true
+          run-id: ${{ steps.run.outputs.id2 }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: steps.run.outputs.id3 != ''
+        with:
+          pattern: "asmr-*"
+          path: frames3
+          merge-multiple: true
+          run-id: ${{ steps.run.outputs.id3 }}
+          github-token: ${{ github.token }}
+      - name: Newer frames replace older ones
+        run: if [ -d frames3 ]; then cp -f frames3/* frames/; ls frames3 | wc -l; fi
+      - name: Assemble
+        run: |
+          export EXP=$(cat experiments/asmr_current.txt)
+          ls frames/*.jpg | wc -l
+          python experiments/$EXP/sound.py asmr.wav
+          python experiments/$EXP/post.py frames asmr.wav $EXP.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 $EXP.mp4
+      - name: Store on asmr-assets
+        run: |
+          EXP=$(cat experiments/asmr_current.txt)
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b asmr-assets "$URL" pack || { mkdir pack && cd pack && git init -q -b asmr-assets && cd ..; }
+          cp $EXP.mp4 pack/ && cd pack
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "$EXP (run ${{ steps.run.outputs.id }})"
+          git push "$URL" asmr-assets

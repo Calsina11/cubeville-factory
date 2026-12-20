@@ -1,0 +1,1777 @@
+{
+ "exact": true,
+ "opening": "keep",
+ "tease": false,
+ "layout": "full",
+ "structure": "mystery",
+ "rule": "the whole town is one building and your floor decides your pay; nobody has ever lasted ten days on the top floor",
+ "names": [
+  "Mr. Gold",
+  "Nan",
+  "Bo"
+ ],
+ "headline": "NOBODY LASTS 10 DAYS",
+ "headline_mode": "short",
+ "youtube_title": "In This Town, Nobody Lasts 10 Days on Floor 1… 🏢",
+ "description": "Floor 1 earns $2,000 an hour. Nobody has ever lasted ten days up there. This is day ten, and something is climbing.",
+ "hashtags": [
+  "#tower",
+  "#plottwist",
+  "#mystery",
+  "#richvspoor",
+  "#creepy",
+  "#storytime"
+ ],
+ "first_comment": "Would Bo bonk Nan? YES or NO 👇",
+ "share_line": "Send this to the friend who would take the hat 🎩",
+ "tags": [
+  "rich vs poor",
+  "plot twist",
+  "tower",
+  "mystery",
+  "in this town"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#B87A4B",
+  "shirt": "#C8323C",
+  "pants": "#4A6FA5",
+  "hat": "#2E2E3A",
+  "hat_style": "hair",
+  "hair": "#B5541E",
+  "pattern": [
+   "stripes",
+   "#C8323C",
+   "#FFD43B"
+  ],
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "floor": 8,
+   "look": {}
+  },
+  "gold": {
+   "kind": "person",
+   "floor": 1,
+   "look": {
+    "skin": "#F6C27E",
+    "shirt": "#FFFFFF",
+    "pants": "#F2E6C4",
+    "hat": "#FFC93B",
+    "hat_style": "tophat",
+    "hair": "#D9D9D9"
+   }
+  },
+  "guard": {
+   "kind": "person",
+   "floor": 2,
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "cap",
+    "hair": "#2B1B12"
+   }
+  },
+  "guard2": {
+   "kind": "person",
+   "floor": 2,
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#1F1F2B",
+    "pants": "#1F1F2B",
+    "hat": "#1F1F2B",
+    "hat_style": "cap",
+    "hair": "#5A3A1E"
+   }
+  },
+  "nan": {
+   "kind": "elder",
+   "floor": 8,
+   "look": {
+    "skin": "#E8B48A",
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hat_style": "hair",
+    "hair": "#D9D9D9"
+   }
+  },
+  "bo": {
+   "kind": "kid",
+   "floor": 8,
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#8C857A",
+    "pants": "#5E574E",
+    "hat_style": "hair",
+    "hair": "#2B1B12"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "I earn two thousand dollars an hour. And tonight, I am climbing OUT of my own window.",
+   "delivery": "breathless, scared, urgent",
+   "emph": [
+    "TWO THOUSAND",
+    "OUT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PER HOUR",
+    "value": "2,000"
+   },
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 1
+    },
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "shake",
+     "fx": [],
+     "climb": 1
+    }
+   ]
+  },
+  {
+   "text": "Because nobody has ever lasted ten days up here. And this is day ten.",
+   "delivery": "low, dread",
+   "emph": [
+    "TEN DAYS",
+    "DAY TEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "DAY",
+    "value": "10"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In this town, everybody lives in ONE building. Your floor decides your pay.",
+   "delivery": "deadpan, quick",
+   "emph": [
+    "ONE",
+    "PAY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Floor one gets two thousand. Floor eight gets one.",
+   "delivery": "fast, counting",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PER HOUR",
+    "value": "1"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "laugh",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 3,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 4,
+      "action": "bow",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ]
+    },
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": null,
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "sad",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Ten days ago, I WAS floor eight. Then I found a rope.",
+   "delivery": "confessing",
+   "emph": [
+    "WAS",
+    "ROPE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 5
+    }
+   ]
+  },
+  {
+   "text": "I climbed it, bonked the boss, and took his hat.",
+   "delivery": "quick, proud",
+   "emph": [
+    "BONK",
+    "HAT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stomp",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "gold",
+       "action": "idle",
+       "expr": "calm",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": []
+    },
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "spin",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nobody noticed. They only ever look at the hat.",
+   "delivery": "deadpan, delighted",
+   "emph": [
+    "NOBODY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "wave",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "bow",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "But inside the hat, there were ten names. All crossed out.",
+   "delivery": "slower, uneasy",
+   "emph": [
+    "TEN NAMES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "MR. GOLDS",
+    "value": "10"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "letter",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And every night, something taps on my wall.",
+   "delivery": "whispering",
+   "emph": [
+    "TAPS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Day one, it came from floor seven.",
+   "delivery": "low, counting",
+   "emph": [
+    "SEVEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TAP FROM FLOOR",
+    "value": "7"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 7,
+     "time": "night",
+     "hero": {
+      "who": null,
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Day four, floor five. Day seven, floor three.",
+   "delivery": "faster, worried",
+   "emph": [
+    "FIVE",
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TAP FROM FLOOR",
+    "value": "3"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 5,
+     "time": "night",
+     "hero": {
+      "who": null,
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    },
+    {
+     "set": "floor",
+     "level": 3,
+     "time": "night",
+     "hero": {
+      "who": null,
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Somebody was climbing. A little higher every night.",
+   "delivery": "slow, dread",
+   "emph": [
+    "CLIMBING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "top",
+     "move": "pull",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I pulled up the rope. All of it.",
+   "delivery": "determined",
+   "emph": [
+    "ALL"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "huss",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Next morning, there was a new one. Same knot.",
+   "delivery": "flat, stunned",
+   "emph": [
+    "NEW ONE"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "question"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I paid the guards five hundred each to watch the window.",
+   "delivery": "businesslike",
+   "emph": [
+    "FIVE HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 2,
+      "state": "rich"
+     },
+     "with": [
+      {
+       "who": "guard",
+       "action": "nod",
+       "expr": "neutral",
+       "prop": null,
+       "state": null
+      },
+      {
+       "who": "guard2",
+       "action": "nod",
+       "expr": "neutral",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "They watched my hat.",
+   "delivery": "deadpan",
+   "emph": [
+    "HAT"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "guard",
+      "action": "stare",
+      "expr": "happy",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "guard2",
+       "action": "stare",
+       "expr": "happy",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Day nine, I did not sleep. The tap came from floor two.",
+   "delivery": "whispering, tense",
+   "emph": [
+    "FLOOR TWO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "TAP FROM FLOOR",
+    "value": "2"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ]
+    },
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Tonight, a hand came over my window.",
+   "delivery": "slow, cold",
+   "emph": [
+    "HAND"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It was little Bo. From floor eight. With a broom.",
+   "delivery": "surprised, soft",
+   "emph": [
+    "BO",
+    "BROOM"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "scared",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 1
+    },
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "stare",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He did not know it was me. He only saw the hat.",
+   "delivery": "low",
+   "emph": [
+    "THE HAT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [
+      {
+       "who": "bo",
+       "action": "stomp",
+       "expr": "angry",
+       "prop": "broom",
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "full",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I took it off.",
+   "delivery": "quiet",
+   "emph": [
+    "OFF"
+   ],
+   "silence": true,
+   "pause_after": 0.4,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He dropped the broom. I asked him, Bo, who hangs the rope?",
+   "delivery": "gentle, urgent",
+   "emph": [
+    "WHO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "cry",
+      "expr": "cry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "talk",
+       "expr": "sad",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "He said, Nan. Nan hangs it every time.",
+   "delivery": "flat, stunned",
+   "emph": [
+    "NAN"
+   ],
+   "silence": false,
+   "pause_after": 0.4,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "talk",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    },
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "nan",
+      "action": "stare",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Sixty years. A new rope for every new boss.",
+   "delivery": "slow, the big idea",
+   "emph": [
+    "SIXTY YEARS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "YEARS",
+    "value": "60"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "nan",
+      "action": "huss",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "profile",
+     "move": "right",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Because every new boss sends one plate down to floor eight. Just one.",
+   "delivery": "bitter, understanding",
+   "emph": [
+    "ONE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "nan",
+      "action": "eat",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "sushi",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "bo",
+       "action": "eat",
+       "expr": "happy",
+       "prop": "sushi",
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "Then he forgets. So she sends up the next one.",
+   "delivery": "cold",
+   "emph": [
+    "FORGETS",
+    "NEXT"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "eat",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "sushi",
+      "prop_count": 3,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ]
+    },
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "nan",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "So I climbed out of my own window. Down to floor eight.",
+   "delivery": "breathless, decided",
+   "emph": [
+    "DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": [
+      "sweat"
+     ],
+     "climb": 1
+    },
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "crane",
+     "fx": [],
+     "climb": 5
+    }
+   ]
+  },
+  {
+   "text": "Nan was already tying a new rope.",
+   "delivery": "flat",
+   "emph": [
+    "NEW ROPE"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "nan",
+      "action": "huss",
+      "expr": "calm",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "narrator",
+       "action": "stare",
+       "expr": "shock",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "I gave her the hat. I said, your turn.",
+   "delivery": "dry, calm",
+   "emph": [
+    "YOUR TURN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "nan",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "low",
+     "move": "orbit",
+     "fx": [
+      "sparkles"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nan earns two thousand an hour now. She sends down sushi every day.",
+   "delivery": "pleased, savoring",
+   "emph": [
+    "EVERY DAY"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PER HOUR",
+    "value": "2,000"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 1,
+     "time": "indoor",
+     "hero": {
+      "who": "nan",
+      "action": "wave",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": "rich"
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "bow",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "pull",
+     "fx": [
+      "money_rain"
+     ]
+    },
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "indoor",
+     "hero": {
+      "who": "narrator",
+      "action": "eat",
+      "expr": "grin",
+      "expr2": null,
+      "action2": null,
+      "prop": "sushi",
+      "prop_count": 3,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "bo",
+       "action": "eat",
+       "expr": "happy",
+       "prop": "sushi",
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "That was nine days ago.",
+   "delivery": "slower, darker",
+   "emph": [
+    "NINE"
+   ],
+   "silence": false,
+   "pause_after": 0.3,
+   "badge": {
+    "label": "DAY",
+    "value": "9"
+   },
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": []
+    }
+   ]
+  },
+  {
+   "text": "And last night, Bo was not in his bed.",
+   "delivery": "whispering, dread",
+   "emph": [
+    "BO"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "floor",
+     "level": 8,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "dutch",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ]
+    },
+    {
+     "set": "tower",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "bo",
+      "action": "cheer",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "broom",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "random"
+     },
+     "camera": "high",
+     "move": "crane",
+     "fx": [],
+     "climb": 3
+    }
+   ]
+  }
+ ]
+}

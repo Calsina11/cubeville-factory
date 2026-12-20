@@ -24,7 +24,8 @@ jobs:
       - name: Music + queue item from main
         run: |
           git fetch -q --depth 1 origin main
-          git checkout FETCH_HEAD -- assets/music state/queue/${{ inputs.run_id }}-${{ inputs.story }}.json
+          git checkout FETCH_HEAD -- assets/music
+          git checkout FETCH_HEAD -- state/queue/${{ inputs.run_id }}-${{ inputs.story }}.json || echo "no queue item (review_only run)"
           ls -la assets/music
       - uses: ./.github/actions/setup
       - uses: actions/download-artifact@v4
@@ -72,6 +73,10 @@ jobs:
                                   headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}, timeout=60)
               print("[swap] cancel old", old, d.status_code, d.text[:200], flush=True)
           PY
+      - name: Full-quality copy (ci-results/<this run>/final-N/)
+        if: always()
+        continue-on-error: true
+        run: .github/scripts/report.sh final-${{ inputs.story }} out/cubeville_${{ inputs.story }}.mp4 /tmp/job.log
       - name: Copy for review (ci-results/<run_id>/review-N/)
         if: always()
         continue-on-error: true

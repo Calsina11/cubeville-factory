@@ -1,0 +1,1408 @@
+{
+ "exact": true,
+ "structure": "mystery",
+ "needs_set": "bridge",
+ "rule": "a 100-plank bridge over a canyon between two identical towns; everybody carries stones for one coin a day; the stones go down a hole in the keeper's booth into the canyon, where somebody is building stairs up to the bridge",
+ "names": [
+  "Tam",
+  "Odo",
+  "Mr. Fen"
+ ],
+ "headline": "THE FOG IS COMING BACK",
+ "youtube_title": "In This Town, Nobody Crosses The Bridge Twice… (Part 2) 🌫️",
+ "description": "The fog is gone and two towns can finally see each other. But nobody ever asked where all our stones go. Tonight I looked down. Part 2.",
+ "hashtags": [
+  "#plottwist",
+  "#mystery",
+  "#part2",
+  "#storytime",
+  "#animation",
+  "#roblox"
+ ],
+ "first_comment": "Who is coming up the stairs? Part 3? 👇",
+ "share_line": "Send this to the friend who would look down 🌫️",
+ "tags": [
+  "plot twist",
+  "mystery",
+  "part 2",
+  "in this town",
+  "animated story",
+  "roblox story"
+ ],
+ "festive": false,
+ "mood": "tense",
+ "narrator_look": {
+  "skin": "#8D5A3B",
+  "shirt": "#E2B23A",
+  "pants": "#4A3728",
+  "hat": "#B5452F",
+  "hat_style": "cap",
+  "hair": "#1E1410",
+  "pattern": null,
+  "logo": false
+ },
+ "cast": {
+  "narrator": {
+   "kind": "person",
+   "look": {
+    "skin": "#8D5A3B",
+    "shirt": "#E2B23A",
+    "pants": "#4A3728",
+    "hat": "#B5452F",
+    "hat_style": "cap",
+    "hair": "#1E1410"
+   }
+  },
+  "tam": {
+   "kind": "kid",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#4FB6A8",
+    "pants": "#5B4636",
+    "hair": "#C4572A",
+    "hat_style": "hair",
+    "hair_style": "spiky"
+   }
+  },
+  "dad": {
+   "kind": "person",
+   "look": {
+    "skin": "#F1C9A5",
+    "shirt": "#2F6B4F",
+    "pants": "#6B5A45",
+    "hair": "#C4572A",
+    "hat_style": "hair"
+   }
+  },
+  "fen": {
+   "kind": "elder",
+   "look": {
+    "skin": "#E8D5C0",
+    "shirt": "#2A2A35",
+    "pants": "#2A2A35",
+    "hat": "#2A2A35",
+    "hat_style": "tophat",
+    "hair": "#D9D9D9"
+   }
+  },
+  "kid2": {
+   "kind": "kid",
+   "look": {
+    "skin": "#C68642",
+    "shirt": "#9A8F80",
+    "pants": "#5E574E",
+    "hair": "#2B1B12",
+    "hat_style": "hair"
+   }
+  }
+ },
+ "lines": [
+  {
+   "text": "I'm on the roof of the keeper's booth. The fog is coming back. And this time, it is not coming from his chimney.",
+   "delivery": "hushed, scared",
+   "emph": [
+    "THE FOG",
+    "NOT HIS CHIMNEY"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": {
+    "label": "PART",
+    "value": "2"
+   },
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "roof",
+     "fog": true
+    },
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [],
+     "spot": "roof",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "In this town, there is a bridge over a canyon. One hundred planks. One coin per plank.",
+   "delivery": "deadpan, matter-of-fact",
+   "emph": [
+    "ONE HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PLANKS",
+    "value": "100"
+   },
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "talk",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "push",
+     "fx": [],
+     "spot": "far",
+     "fog": true
+    },
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "money",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 3,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Nobody ever came back. Because on the other side, it was the same town.",
+   "delivery": "flat, quick",
+   "emph": [
+    "THE SAME TOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "dutch",
+     "move": "static",
+     "fx": [],
+     "spot": "other",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "The keeper, Mr. Fen, made the fog. And kept every coin.",
+   "delivery": "bitter",
+   "emph": [
+    "MR. FEN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "fen",
+      "action": "laugh",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": "bag",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "push",
+     "fx": [
+      "money_rain"
+     ],
+     "spot": "booth",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "So I put a stone on his chimney. The fog fell. Two towns hugged.",
+   "delivery": "proud, light",
+   "emph": [
+    "ONE STONE",
+    "TWO TOWNS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stomp",
+      "expr": "smug",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "fen",
+       "action": "shock",
+       "expr": "shock",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [],
+     "spot": "roof",
+     "fog": true
+    },
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "cheer",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "push",
+     "fx": [
+      "confetti"
+     ],
+     "spot": "gate",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "My friend Tam got his dad back. Mr. Fen carries stones now.",
+   "delivery": "warm, dry",
+   "emph": [
+    "TAM",
+    "STONES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "tam",
+      "action": "cheer",
+      "expr": "laugh",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "dad",
+       "action": "laugh",
+       "expr": "happy",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "fog": false
+    },
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "fen",
+      "action": "lift",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "gate",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "And that is the part that bothers me. Stones.",
+   "delivery": "slower, thinking",
+   "emph": [
+    "STONES"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [
+      "question"
+     ],
+     "spot": "gate",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "I carried one stone a day. For one coin. For four years.",
+   "delivery": "counting",
+   "emph": [
+    "FOUR YEARS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "STONES",
+    "value": "1,460"
+   },
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "lift",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "right",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "gate",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "Everybody did. Both towns. Eight hundred people.",
+   "delivery": "flat",
+   "emph": [
+    "EIGHT HUNDRED"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "STONES A DAY",
+    "value": "800"
+   },
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": null,
+      "action": "lift",
+      "expr": "squeeze",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 8,
+      "action": "lift",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "other",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "Nobody ever asked who pays for the stones. Or where they go.",
+   "delivery": "low, uneasy",
+   "emph": [
+    "WHO PAYS",
+    "WHERE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "shrug",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 5,
+      "action": "shrug",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "gate",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "First idea. I asked Mr. Fen. He dropped his stone and ran.",
+   "delivery": "dry",
+   "emph": [
+    "RAN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "fen",
+      "action": "run",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "shake",
+     "fx": [
+      "sweat"
+     ],
+     "spot": "gate",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "Second idea. Tam followed the stone cart. It goes to the middle of the bridge.",
+   "delivery": "quick",
+   "emph": [
+    "THE MIDDLE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "tam",
+      "action": "sneak",
+      "expr": "neutral",
+      "expr2": null,
+      "action2": null,
+      "prop": "flashlight",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "right",
+     "fx": [],
+     "spot": "plank",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "Plank fifty. Under the booth. There is a hole in the floor.",
+   "delivery": "hushed",
+   "emph": [
+    "A HOLE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "PLANK",
+    "value": "50"
+   },
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "tam",
+       "action": "point",
+       "expr": "scared",
+       "prop": "flashlight",
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "profile",
+     "move": "orbit",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "The booth does not have two windows. It has three.",
+   "delivery": "tiny, deadly",
+   "emph": [
+    "THREE"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": {
+    "label": "WINDOWS",
+    "value": "3"
+   },
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "Every stone we ever carried went down that hole. Into the canyon.",
+   "delivery": "slow, realizing",
+   "emph": [
+    "DOWN THAT HOLE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "And every night, one bag of coins came up.",
+   "delivery": "whisper",
+   "emph": [
+    "CAME UP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "tam",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "bag",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "Mr. Fen was never the boss. He was the cashier.",
+   "delivery": "flat, stunned",
+   "emph": [
+    "THE CASHIER"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "fen",
+      "action": "shrug",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "So somebody down there is buying stones. Eight hundred a day.",
+   "delivery": "fast, working it out",
+   "emph": [
+    "BUYING STONES"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "tam",
+       "action": "stare",
+       "expr": "scared",
+       "prop": "flashlight",
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "I know stones. You only need that many to build something.",
+   "delivery": "low",
+   "emph": [
+    "BUILD SOMETHING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "think",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": "rock",
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "plank",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "We found Mr. Fen hiding in the booth. I asked him, what are they building?",
+   "delivery": "tense",
+   "emph": [
+    "WHAT ARE THEY BUILDING"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "point",
+      "expr": "angry",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [
+      {
+       "who": "fen",
+       "action": "scared",
+       "expr": "scared",
+       "prop": null,
+       "state": null
+      }
+     ],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "medium",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "He said, why do you think I made the fog?",
+   "delivery": "old, afraid",
+   "emph": [
+    "THE FOG"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "fen",
+      "action": "talk",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "push",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "It was not so you could not see the other side.",
+   "delivery": "slow, cold",
+   "emph": [
+    "NOT THE OTHER SIDE"
+   ],
+   "silence": false,
+   "pause_after": 0.2,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "fen",
+      "action": "stare",
+      "expr": "sad",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "static",
+     "fx": [],
+     "spot": "booth",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "It was so you would never look down.",
+   "delivery": "whisper, dread",
+   "emph": [
+    "LOOK DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.25,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "day",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "high",
+     "move": "pull",
+     "fx": [],
+     "spot": "plank",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "So tonight I climbed onto his roof. And I looked down.",
+   "delivery": "hushed",
+   "emph": [
+    "I LOOKED DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "low",
+     "move": "crane",
+     "fx": [],
+     "spot": "roof",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "Stairs. Made of our stones. Coming up.",
+   "delivery": "tiny, deadly",
+   "emph": [
+    "STAIRS",
+    "COMING UP"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "shock",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": [
+      "exclaim"
+     ],
+     "spot": "roof",
+     "fog": false
+    }
+   ]
+  },
+  {
+   "text": "They are forty steps from the bridge. And fog is pouring out of the canyon.",
+   "delivery": "fast, scared",
+   "emph": [
+    "FORTY STEPS"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": {
+    "label": "STEPS LEFT",
+    "value": "40"
+   },
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": [],
+     "spot": "far",
+     "fog": true
+    },
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "sunset",
+     "hero": {
+      "who": null,
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 10,
+      "action": "scared",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "crowd",
+     "move": "shake",
+     "fx": [],
+     "spot": "gate",
+     "fog": true
+    }
+   ]
+  },
+  {
+   "text": "Mr. Fen locked his door. From the inside.",
+   "delivery": "low, final",
+   "emph": [
+    "FROM THE INSIDE"
+   ],
+   "silence": false,
+   "pause_after": 0,
+   "badge": null,
+   "shots": [
+    {
+     "set": "bridge",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "fen",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "happy",
+      "hats": "none"
+     },
+     "camera": "wide",
+     "move": "orbit",
+     "fx": [],
+     "spot": "booth",
+     "fog": true
+    }
+   ]
+  }
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short",
+ "part": 2
+}

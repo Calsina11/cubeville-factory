@@ -545,7 +545,7 @@ def tower(B, loc, w=12, d=12, h=40, wall="#C9D3E0", rz=0.0, night=False, rnd=Non
         B.box((3.0, 0.3, 4.6), (0, -d / 2, 2.3), shade(wall, 0.6), 0.03, solid=False)
 
 
-def town_hall(B, loc, night=False, color="#F2E6CF", roof="#3F6FB5"):
+def town_hall(B, loc, night=False, color="#F2E6CF", roof="#3F6FB5", six=False):
     """Town hall with columns, steps and a clock tower (the landmark of the main square)."""
     x, y, z = loc
     with B.at(loc):
@@ -560,7 +560,7 @@ def town_hall(B, loc, night=False, color="#F2E6CF", roof="#3F6FB5"):
             for zz in (4.2, 9.4): B.box((2.4, 0.3, 3.0), (sx, -6.05, zz), "#FFFFFF", 0.03, solid=False); B.box((2.0, 0.34, 2.6), (sx, -6.07, zz), glass, 0, solid=False)
         B.box((7, 7, 14), (0, 1, 21), tex_mat("bricks", color, shade(color, 0.94), scale=1.6, axis="y"), 0.14, solid=False)
         B.cyl(2.4, 0.4, (0, -2.6, 23.5), "#FFFFFF", rot=(math.pi / 2, 0, 0), n=20, solid=False); B.cyl(2.7, 0.3, (0, -2.5, 23.5), "#2E2E3A", rot=(math.pi / 2, 0, 0), n=20, solid=False)
-        B.box((0.2, 0.2, 1.8), (0, -2.9, 24.3), "#2E2E3A", 0, solid=False); B.box((1.3, 0.2, 0.2), (0.55, -2.9, 23.5), "#2E2E3A", 0, solid=False)
+        B.box((0.2, 0.2, 1.8), (0, -2.9, 24.3), "#2E2E3A", 0, solid=False); (B.box((0.24, 0.2, 1.3), (0, -2.9, 22.95), "#2E2E3A", 0, solid=False) if six else B.box((1.3, 0.2, 0.2), (0.55, -2.9, 23.5), "#2E2E3A", 0, solid=False))      # six: the clock reads 6:00
         B.cyl(5.6, 6.0, (0, 1, 31), mat(roof, rough=0.6), r2=0.0, n=4, rot=(0, 0, math.pi / 4), solid=False)
         B.box((0.2, 0.2, 4), (0, 1, 36), "#8E95A3", 0, solid=False); B.box((2.4, 0.1, 1.4), (1.3, 1, 37.2), "#E8553A", 0, solid=False)
         B.block(-16, 16, -9, 6, 0, 14, "hall")

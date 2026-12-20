@@ -9,9 +9,9 @@
   "Pop",
   "Mr. Toll"
  ],
- "headline": "EVERY SQUARE PAYS DOUBLE",
- "youtube_title": "In This Town, Every Step Up Doubles Your Pay… 🪜 #roblox",
- "description": "Ten stone squares up one hill. Square one pays one coin a day. Every square pays double. Mr. Toll owns them all. And nobody who walks through the gate after square ten ever comes back.",
+ "headline": "NOBODY COMES BACK",
+ "youtube_title": "In This Town, Every Step Up Doubles Your Pay… 🪜",
+ "description": "Ten stone squares up one hill. Every square pays double. And nobody who walks through the gate after square ten ever comes back. One night, two kids climbed it.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -117,6 +117,73 @@
  },
  "lines": [
   {
+   "text": "Nobody who walks through this gate comes back. Tonight I'm on top of it. About to look down.",
+   "delivery": "breathless whisper, scared, urgent",
+   "emph": [
+    "NOBODY",
+    "LOOK DOWN"
+   ],
+   "silence": false,
+   "pause_after": 0.15,
+   "badge": null,
+   "shots": [
+    {
+     "set": "road",
+     "spot": "gatetop",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "scared",
+      "expr": "scared",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "wide",
+     "move": "pull",
+     "fx": []
+    },
+    {
+     "set": "road",
+     "spot": "gatetop",
+     "level": null,
+     "time": "night",
+     "hero": {
+      "who": "narrator",
+      "action": "stare",
+      "expr": "shock",
+      "expr2": null,
+      "action2": null,
+      "prop": null,
+      "prop_count": 1,
+      "state": null
+     },
+     "with": [],
+     "interact": null,
+     "crowd": {
+      "count": 0,
+      "action": "idle",
+      "expr": "neutral",
+      "hats": "random"
+     },
+     "camera": "closeup",
+     "move": "shake",
+     "fx": []
+    }
+   ]
+  },
+  {
    "text": "In this town, every step up doubles your pay.",
    "delivery": "deadpan, like it is normal",
    "emph": [
@@ -200,7 +267,7 @@
    ]
   },
   {
-   "text": "We call it the Double Road. Ten giant stone squares, up one hill.",
+   "text": "Ten giant stone squares, up one hill.",
    "delivery": "proud tour guide",
    "emph": [
     "TEN"
@@ -585,7 +652,7 @@
    ]
   },
   {
-   "text": "\"You'll make it back double,\" he says. Every time.",
+   "text": "\"You'll make it back double,\" he says.",
    "delivery": "oily salesman voice, then dry",
    "emph": [
     "DOUBLE"
@@ -1128,7 +1195,7 @@
    ]
   },
   {
-   "text": "We heard it land. Then slide. For a very long time.",
+   "text": "We heard it land. Then slide. For a long time.",
    "delivery": "slow, listening",
    "emph": [
     "SLIDE"
@@ -2411,5 +2478,9 @@
     }
    ]
   }
- ]
+ ],
+ "opening": "hold",
+ "tease": false,
+ "layout": "full",
+ "headline_mode": "short"
 }

@@ -12,7 +12,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"]
 
 SETS = ["street", "bleachers", "classroom", "bedroom", "park", "gym", "stage", "shop",
-        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill", "bridge", "clock", "seesaw", "road"]
+        "kitchen", "supermarket", "beach", "snow", "bus", "pool", "office", "city", "cafe", "tower", "floor", "hospital", "hill", "bridge", "clock", "seesaw", "road", "sky"]
 MIN_WORDS, MAX_WORDS = 262, 345      # ~64 s .. ~84 s: measured 0.243 s per word (ci 49657664809: 334 words = 81.2 s) at ~4.1 words/s (tight pauses since 15-dic)
 MIN_LINES = 18      # below this the narration is ~30-40 s: retry once with a length order
 INDOOR_SETS = ("classroom", "bedroom", "gym", "shop", "kitchen", "supermarket", "bus", "office", "cafe", "floor", "hospital")
@@ -20,7 +20,7 @@ SEAT_SETS = ("classroom", "bedroom", "bus", "office", "cafe")
 TIMES = ["day", "sunset", "night", "indoor"]
 ACTIONS = ["idle", "talk", "walk", "run", "jump", "cheer", "dance", "huss", "lift", "point", "clap", "shrug", "facepalm",
            "shock", "sit", "study", "sleep", "fall", "spin", "wave", "stare", "laugh", "phone",
-           "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim", "dig", "throw"]
+           "nod", "no", "think", "cry", "scared", "bow", "eat", "drink", "stomp", "pushup", "sneak", "swim", "dig", "throw", "float", "flail"]
 EXPRS = ["laugh", "happy", "grin", "shock", "sad", "angry", "squeeze", "calm", "neutral", "smug", "cry", "scared", "wink"]
 CAMS = ["closeup", "medium", "full", "wide", "low", "crowd", "ots", "top", "profile", "high", "dutch"]
 HATS = ("hair", "cap", "beanie", "party", "none", "tophat", "veil", "chef")
@@ -585,6 +585,9 @@ def sanitize(st):
                      "hats": _pick(c.get("hats"), ["party", "random", "none"], "random")}
             if crowd["action"] in ("sleep", "walk", "run", "fall", "spin", "sneak", "swim", "pushup", "study"): crowd["action"] = "cheer" if crowd["action"] == "spin" else "idle"
             if c.get("prop") in PROPS: crowd["prop"] = c["prop"]
+            try:      # 19-dic: a town of children (crowd of kid-sized neighbours): "size" 0.4-1.0 scales every extra of this shot
+                if c.get("size") is not None and 0.4 <= float(c["size"]) < 1.0: crowd["size"] = round(float(c["size"]), 2)
+            except (TypeError, ValueError): pass
             ctg = c.get("tags") if c.get("tags") is not None else st.get("crowd_tags")      # a town where EVERYBODY wears a number
             if isinstance(ctg, list): ctg = [t for t in (_tag(x) for x in ctg[:16]) if t]
             if ctg == "random" or ctg is True: crowd["tags"] = "random"
@@ -610,6 +613,7 @@ def sanitize(st):
             if set_ == "seesaw":    # the giant seesaw (seesaw_town.json): where on it, and whether it is still tilted (default) or flat
                 sp = str(s.get("spot") or "low").lower(); shot["spot"] = sp if sp in ("low", "far", "plank", "mid", "high") else "low"
                 shot["tilt"] = s.get("tilt") is not False
+                if s.get("stampede"): shot["stampede"] = max(10, min(400, int(s["stampede"])))      # the town running up the plank (far view)
                 if shot["spot"] in ("far", "plank"): shot["crowd"] = dict(crowd, count=0)
             if set_ == "road":      # the Double Road (double_road.json): where on the hill, and the gate / chalk / ladders / cart state
                 sp = str(s.get("spot") or "one").lower(); shot["spot"] = sp if sp in ("one", "far", "three", "ten", "ladder", "gate", "gatetop", "behind", "pit", "chalk") else "one"
@@ -623,6 +627,10 @@ def sanitize(st):
                 if str(s.get("hands") or "").lower() == "chalk": so["hands"] = "chalk"
                 shot["setopt"] = {k_: v_ for k_, v_ in so.items() if v_ is not None}
                 if shot["spot"] in ("far", "behind"): shot["crowd"] = dict(crowd, count=0)
+            if st.get("exact") and isinstance(s.get("float"), dict):      # gravity is off in this shot (engine/gravity.py; hand-written scripts only)
+                shot["float"] = json.loads(json.dumps(s["float"]))
+                try: shot["crowd"] = dict(shot["crowd"], count=max(0, min(26, int(c.get("count", 0)))))
+                except (TypeError, ValueError): pass
             if set_ == "tower" and s.get("climb"):      # somebody hangs on the facade beside the window of that floor
                 try: shot["climb"] = max(1, min(8, int(s["climb"]))); shot["crowd"] = dict(crowd, count=0)
                 except (TypeError, ValueError): pass
@@ -722,6 +730,7 @@ def sanitize(st):
     st["first_comment"] = str(st.get("first_comment") or "Would you survive in this town? 👇")[:300]
     st["share_line"] = str(st.get("share_line") or "")[:150] or None
     st["festive"] = bool(st.get("festive"))
+    if st.get("opening") not in ("keep", "hold"): st.pop("opening", None)      # hand-written scripts may keep their own first shot (it is already the climax)
     st["mood"] = st.get("mood") if st.get("mood") in ("whimsy", "upbeat", "silly", "tense", "epic", "chill") else None
     return st
 
@@ -949,5 +958,20 @@ def main():
     if made == 0: raise SystemExit("no stories generated")
 
 
+def from_script(path, out):
+    """python pipeline/story.py --script state/scripts/X.json OUT.json : a finished hand-written script -> a story the factory
+    can render (same clean-up as a requested script in main(), without Gemini, the request queue or the history)."""
+    st = sanitize(json.load(open(path)))
+    st["id"] = st.get("id") or os.path.splitext(os.path.basename(path))[0]; st["model"] = "claude-script"
+    st["ending_type"] = st.get("ending_type") if st.get("ending_type") in ENDINGS else "win"
+    st["tease"] = bool(st["tease"]) if "tease" in st else True
+    st["title_style"] = "town"
+    if st.get("headline_mode") not in ("full", "short"): st["headline_mode"] = "full"
+    st.setdefault("layout", "full")
+    json.dump(st, open(out, "w"), indent=1)
+    print(f"[story] {st['id']} (script): {st['youtube_title']}, {sum(len(l['text'].split()) for l in st['lines'])} words")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 3 and sys.argv[1] == "--script": from_script(sys.argv[2], sys.argv[3])
+    else: main()

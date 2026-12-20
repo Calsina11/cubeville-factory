@@ -1,0 +1,72 @@
+"""Assembles the SOFT CAPSULE video: rendered frames + the softness label + sound.
+
+    python experiments/asmr_capsule/post.py FRAMES_DIR SOUND.wav OUT.mp4 [--only 1,200,900 OUTDIR]
+"""
+import os, sys, math, subprocess
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import timeline as T
+
+FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "TitanOne-Regular.ttf")
+W, H = 1080, 1920
+CX, CY = 742, 330            # centre of the label block (the upper right is always empty)
+_cache = {}
+
+
+def label(i):
+    """RGBA image of the label of round i (percentage, SOFT, five pips)."""
+    if i in _cache: return _cache[i]
+    name = T.ROUNDS[i]["name"]; pct, word = name.split(" ")
+    im = Image.new("RGBA", (640, 460), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f1 = ImageFont.truetype(FONT, 190); f2 = ImageFont.truetype(FONT, 104)
+    d.text((320, 130), pct, font=f1, anchor="mm", fill=(255, 255, 255, 255))
+    d.text((320, 290), word, font=f2, anchor="mm", fill=(255, 255, 255, 255))
+    n = len(T.ROUNDS); gap = 62; x0 = 320 - gap * (n - 1) / 2
+    for k in range(n):
+        x = x0 + k * gap; r = 17
+        if k <= i: d.ellipse([x - r, 395 - r, x + r, 395 + r], fill=(255, 205, 96, 255))
+        else: d.ellipse([x - r, 395 - r, x + r, 395 + r], outline=(255, 255, 255, 235), width=5)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); a = im.split()[3].filter(ImageFilter.GaussianBlur(9))
+    sh.putalpha(a.point(lambda v: int(v * 0.55))); sh2 = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh2.paste(sh, (0, 8))
+    _cache[i] = Image.alpha_composite(sh2, im); return _cache[i]
+
+
+def compose(frame, f):
+    i, k = T.round_at(f); lab = label(i)
+    t = k / T.FPS
+    if t < 0.30 and i > 0:                         # pop in with a small overshoot (the first label is there from frame 1)
+        u = t / 0.30; s = 1 + 0.22 * math.sin(u * math.pi) * (1 - u) - 0.5 * (1 - u) ** 3; alpha = min(1.0, u * 3)
+        lab = lab.resize((max(2, int(lab.width * s)), max(2, int(lab.height * s))), Image.BICUBIC)
+        if alpha < 1: lab.putalpha(lab.split()[3].point(lambda v: int(v * alpha)))
+    frame.paste(lab, (CX - lab.width // 2, CY - lab.height // 2), lab)
+    return frame
+
+
+def main():
+    frames, wav, out = sys.argv[1:4]
+    if "--only" in sys.argv:
+        j = sys.argv.index("--only"); os.makedirs(sys.argv[j + 2], exist_ok=True)
+        for f in [int(x) for x in sys.argv[j + 1].split(",")]:
+            im = Image.open(os.path.join(frames, f"f{f:05d}.jpg")).convert("RGB").resize((W, H), Image.LANCZOS)
+            compose(im, f).save(os.path.join(sys.argv[j + 2], f"p{f:05d}.jpg"), quality=92)
+        return
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(T.FPS), "-i", "-", "-i", wav,
+           "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE); last = None; missing = 0
+    for f in range(1, T.FRAMES + 1):
+        path = os.path.join(frames, f"f{f:05d}.jpg")
+        if os.path.exists(path):
+            im = Image.open(path).convert("RGB")
+            if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
+            last = im
+        else:
+            missing += 1; im = last.copy() if last else Image.new("RGB", (W, H))
+        p.stdin.write(compose(im.copy(), f).tobytes())
+    p.stdin.close(); p.wait(); print("frames", T.FRAMES, "missing", missing)
+
+
+if __name__ == "__main__":
+    main()

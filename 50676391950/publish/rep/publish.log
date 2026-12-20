@@ -1,0 +1,4 @@
+[cancel] delete ee3d4155dcdb4dad92d60b4433ea2f04 200 {"success":true,"message":"Job ee3d4155dcdb4dad92d60b4433ea2f04 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video short_giant.mp4 16445335 bytes
+{"success": true, "job_id": "c9bef54ddcc8494895a4243ca20392e6", "scheduled_date": "2026-12-21T05:00:00-05:00", "request_id": "cubeville-short-giant-v2-1-youtube"}

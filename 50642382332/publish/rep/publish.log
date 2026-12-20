@@ -1,0 +1,6 @@
+[cancel] delete 8b9d05e10d63493a88d753232e738b1e 200 {"success":true,"message":"Job 8b9d05e10d63493a88d753232e738b1e cancelled and assets deleted.","credits_refunded":0}
+
+[cancel] delete d5d5239793de45d5834c860c91044013 200 {"success":true,"message":"Job d5d5239793de45d5834c860c91044013 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video short_button.mp4 19231148 bytes
+{"success": true, "job_id": "3516c505a52c47848ce97fb5b85719c6", "scheduled_date": "2026-12-20T11:30:00-05:00", "request_id": "cubeville-short-button-v1-1-youtube"}

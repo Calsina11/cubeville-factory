@@ -10,35 +10,39 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import timeline as T
 
-FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "TitanOne-Regular.ttf")
 W, H = 1080, 1920
 CX, CY = 742, 330            # centre of the label block (the upper right is always empty)
 _cache = {}
 
 
+def _font(name, size, weight):
+    f = ImageFont.truetype(os.path.join(HERE, "fonts", name), size)
+    try: f.set_variation_by_axes([weight])
+    except Exception: pass
+    return f
+
+
 def label(i):
-    """RGBA image of the label of round i (percentage, SOFT, five pips)."""
+    """RGBA image of the label of round i: the percentage in a serif, a hairline, SOFT in spaced capitals."""
     if i in _cache: return _cache[i]
     name = T.ROUNDS[i]["name"]; pct, word = name.split(" ")
     im = Image.new("RGBA", (640, 460), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f1 = ImageFont.truetype(FONT, 190); f2 = ImageFont.truetype(FONT, 104)
-    d.text((320, 130), pct, font=f1, anchor="mm", fill=(255, 255, 255, 255))
-    d.text((320, 290), word, font=f2, anchor="mm", fill=(255, 255, 255, 255))
-    n = len(T.ROUNDS); gap = 62; x0 = 320 - gap * (n - 1) / 2
-    for k in range(n):
-        x = x0 + k * gap; r = 17
-        if k <= i: d.ellipse([x - r, 395 - r, x + r, 395 + r], fill=(255, 205, 96, 255))
-        else: d.ellipse([x - r, 395 - r, x + r, 395 + r], outline=(255, 255, 255, 235), width=5)
-    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); a = im.split()[3].filter(ImageFilter.GaussianBlur(9))
-    sh.putalpha(a.point(lambda v: int(v * 0.55))); sh2 = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh2.paste(sh, (0, 8))
+    f1 = _font("PlayfairDisplay.ttf", 196, 560); f2 = _font("Cinzel.ttf", 62, 500)
+    d.text((320, 150), pct, font=f1, anchor="mm", fill=(255, 255, 255, 255))
+    d.rectangle([320 - 120, 268, 320 + 120, 270], fill=(255, 214, 130, 255))
+    track = 30; ws = [d.textlength(ch, font=f2) for ch in word]; x = 320 - (sum(ws) + track * (len(word) - 1)) / 2
+    for ch, w in zip(word, ws):
+        d.text((x, 325), ch, font=f2, anchor="lm", fill=(255, 255, 255, 255)); x += w + track
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); a = im.split()[3].filter(ImageFilter.GaussianBlur(10))
+    sh.putalpha(a.point(lambda v: int(v * 0.45))); sh2 = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh2.paste(sh, (0, 6))
     _cache[i] = Image.alpha_composite(sh2, im); return _cache[i]
 
 
 def compose(frame, f):
     i, k = T.round_at(f); lab = label(i)
     t = k / T.FPS
-    if t < 0.30 and i > 0:                         # pop in with a small overshoot (the first label is there from frame 1)
-        u = t / 0.30; s = 1 + 0.22 * math.sin(u * math.pi) * (1 - u) - 0.5 * (1 - u) ** 3; alpha = min(1.0, u * 3)
+    if t < 0.30 and i > 0:                         # the first label is there from frame 1
+        u = t / 0.30; s = 1 - 0.12 * (1 - u) ** 3; alpha = min(1.0, u * 2.2)       # gentle fade and settle
         lab = lab.resize((max(2, int(lab.width * s)), max(2, int(lab.height * s))), Image.BICUBIC)
         if alpha < 1: lab.putalpha(lab.split()[3].point(lambda v: int(v * alpha)))
     frame.paste(lab, (CX - lab.width // 2, CY - lab.height // 2), lab)

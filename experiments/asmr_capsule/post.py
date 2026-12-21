@@ -11,7 +11,7 @@ sys.path.insert(0, HERE)
 import timeline as T
 
 W, H = 1080, 1920
-CX, CY = 742, 330            # centre of the label block (the upper right is always empty)
+CX, CY = T.CFG.get("label_x", 742), 330      # centre of the label block: the empty upper corner (right by default)
 _cache = {}
 
 

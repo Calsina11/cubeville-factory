@@ -4,7 +4,7 @@ The harder the capsule, the more it rings; the softer, the more it thuds, squelc
 
     python experiments/asmr_capsule/sound.py OUT.wav
 """
-import os, sys, math
+import os, sys, math, subprocess
 import numpy as np
 import soundfile as sf
 from scipy import signal
@@ -140,6 +140,13 @@ def main(out):
                     f += 1
     rms = float(np.sqrt((buf ** 2).mean()))
     buf = np.tanh(buf * (0.115 / max(rms, 1e-6))) * 0.92          # same loudness as the other ASMR videos, soft-clipped peaks
+    if T.MUSIC:          # music bed (saltarin) under the ASMR, quiet but audible (owner, 17-dic); variants with "music": false stay pure ASMR
+        mp3 = os.path.join(HERE, "..", "music", "asmr_bg.mp3")
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        m = np.frombuffer(raw, np.float32).reshape(-1, 2).T
+        m = np.tile(m, (1, N // m.shape[1] + 1))[:, :N] * 10 ** (-11 / 20)
+        fi, fo = int(0.3 * SR), int(1.5 * SR); m[:, :fi] *= np.linspace(0, 1, fi); m[:, -fo:] *= np.linspace(1, 0, fo)
+        buf = np.clip(buf + m, -0.97, 0.97)
     sf.write(out, buf.T, SR)
     print("wrote", out, round(N / SR, 2), "s")
 

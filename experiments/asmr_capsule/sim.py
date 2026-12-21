@@ -39,9 +39,13 @@ def sdf(p):
     q = np.hypot(np.hypot(d[:, 0], d[:, 1]) - RING_R, d[:, 2])
     ring = q - RING_r
     r = np.hypot(p[:, 0] - PED_X, p[:, 1]); z = p[:, 2]
-    wall = _sd_box2(r, z, (HOLE_R + PED_R) / 2, -PED_H / 2, (PED_R - HOLE_R) / 2, PED_H / 2, FIL)
     cone = (r - HOLE_R - FIL) * math.sin(SLOPE) + z * math.cos(SLOPE)          # half-space under the sloped top
-    wall = np.maximum(wall, np.where(r > HOLE_R + FIL, cone, wall))
+    if SLOPE >= 0:      # the top falls away from the socket
+        wall = _sd_box2(r, z, (HOLE_R + PED_R) / 2, -PED_H / 2, (PED_R - HOLE_R) / 2, PED_H / 2, FIL)
+        wall = np.maximum(wall, np.where(r > HOLE_R + FIL, cone, wall))
+    else:               # funnel: the top rises towards the outer edge
+        ztop = (PED_R - HOLE_R) * math.tan(-SLOPE) + 0.3
+        wall = np.maximum(_sd_box2(r, z, (HOLE_R + PED_R) / 2, (ztop - PED_H) / 2, (PED_R - HOLE_R) / 2, (ztop + PED_H) / 2, 0.04), cone)
     plug = _sd_box2(r, z, 0.0, -(PED_H + HOLE_D) / 2, HOLE_R + 2 * FIL, (PED_H - HOLE_D) / 2, 0.02)
     out = np.minimum(ring, np.minimum(wall, plug))
     for w in WEDGES:
@@ -143,24 +147,31 @@ class Body:
             near = np.argmin(d, 1); w[np.arange(len(w)), near] += 1e-3
             self.W = w / w.sum(1, keepdims=True)
 
-    def match(self, p, beta, smax=2.6):
+    def match(self, p, beta, smax=2.6, Sp=None):
+        """Goal positions of every particle. Sp: per-cluster plastic deformation of the rest shape (None = elastic)."""
         X = p[self.idx]
         cm = (X * self.mask[..., None]).sum(1) / self.cnt[:, None]
         pr = (X - cm[:, None]) * self.mask[..., None]
-        Apq = pr.transpose(0, 2, 1) @ self.q0
+        if Sp is None:
+            q = self.q0; Aqq_inv = self.Aqq_inv
+        else:
+            q = self.q0 @ Sp.transpose(0, 2, 1); Aqq_inv = np.linalg.inv(q.transpose(0, 2, 1) @ q + 1e-9 * np.eye(3))
+        Apq = pr.transpose(0, 2, 1) @ q
         if beta <= 0:
             U, s, Vt = np.linalg.svd(Apq)
             U[:, :, 2] *= np.sign(np.linalg.det(U @ Vt))[:, None]
-            T = U @ Vt
+            T = U @ Vt; self.last = None
         else:
-            U, s, Vt = np.linalg.svd(Apq @ self.Aqq_inv)
+            U, s, Vt = np.linalg.svd(Apq @ Aqq_inv)
             sg = np.sign(np.linalg.det(U @ Vt))
             U[:, :, 2] *= sg[:, None]
             R = U @ Vt
             s = np.clip(s, 1 / smax, smax)                   # strain limit, then keep the volume
             s = s / np.cbrt(s.prod(1))[:, None]
+            self.last = (Vt, s)                              # stretch of the rest shape: V diag(s) V^T
             T = beta * ((U * s[:, None, :]) @ Vt) + (1 - beta) * R
-        goal = cm[:, None] + self.q0 @ T.transpose(0, 2, 1)
+        goal = cm[:, None] + q @ T.transpose(0, 2, 1)
+        if Sp is not None: T = T @ Sp                        # for the skin: original rest shape -> now
         return self.S @ goal.reshape(-1, 3), cm, T
 
     def skin(self, cm, T):
@@ -202,7 +213,13 @@ def simulate(lv, init, seconds, iters=2, want_verts=True, stop_rest=False):
     verts = []; stats = []; events = []
     alpha, beta, e, mu = lv["alpha"], lv["beta"], lv["rest"], lv["mu"]
     kd = lv.get("idamp", 0.0)
+    plastic = lv.get("plastic")                  # (yield, rate, max stretch): the rest shape creeps towards the deformed one = slime that flows
+    Sp = np.tile(np.eye(3), (B.nc, 1, 1)) if plastic else None
+    melt = lv.get("melt"); melt_f = None        # (final alpha, seconds): once it reaches the socket the capsule slowly gives in
     for f in range(nf):
+        if melt and melt_f is None and stats and stats[-1]["inside"] > 0.05: melt_f = f
+        if melt and melt_f is not None:
+            u = min(1.0, (f - melt_f) / (melt[1] * FPS)); alpha = lv["alpha"] * (melt[0] / lv["alpha"]) ** u
         imp = 0.0; slide = 0.0; ncontact = 0; on_ring = 0.0
         for s in range(SUB):
             v[:, 2] -= G * dt
@@ -210,7 +227,7 @@ def simulate(lv, init, seconds, iters=2, want_verts=True, stop_rest=False):
             p = x + v * dt
             hit = np.zeros(N, bool); nrm = np.zeros((N, 3)); dep = np.zeros(N)
             for it in range(iters):
-                g, cm, T = B.match(p, beta)
+                g, cm, T = B.match(p, beta, smax=lv.get('smax', 2.6), Sp=Sp)
                 p += alpha * (g - p)
                 d = sdf(p) - PR
                 c = d < 0
@@ -240,6 +257,15 @@ def simulate(lv, init, seconds, iters=2, want_verts=True, stop_rest=False):
                 dr = x[hit] - RING_C
                 on_ring = max(on_ring, float((np.hypot(np.hypot(dr[:, 0], dr[:, 1]) - RING_R, dr[:, 2]) < RING_r + 3 * PR).mean()))
             v = vnew; x = p
+            if plastic and B.last is not None:
+                Vt, sv = B.last; dev = sv - 1.0
+                flow = np.linalg.norm(dev, axis=1) > plastic[0]
+                if flow.any():
+                    f_ = 1.0 + plastic[1] * dt * dev[flow]
+                    St = (Vt[flow].transpose(0, 2, 1) * f_[:, None, :]) @ Vt[flow]
+                    Sn = St @ Sp[flow]
+                    Uu, ss, Vv = np.linalg.svd(Sn); ss = np.clip(ss, 1 / plastic[2], plastic[2]); ss = ss / np.cbrt(ss.prod(1))[:, None]
+                    Sp[flow] = (Uu * ss[:, None, :]) @ Vv
             if kd > 0:                                      # internal damping: deformation speed dies, rigid motion stays
                 c0 = x.mean(0); rr = x - c0; vc = v.mean(0)
                 Lm = np.cross(rr, v - vc).sum(0)
@@ -247,7 +273,7 @@ def simulate(lv, init, seconds, iters=2, want_verts=True, stop_rest=False):
                 w = np.linalg.solve(I, Lm)
                 vr = vc + np.cross(w, rr)
                 v = vr + (1 - kd) * (v - vr)
-        g, cm, T = B.match(x, beta)
+        g, cm, T = B.match(x, beta, smax=lv.get('smax', 2.6), Sp=Sp)
         if want_verts:
             V = B.skin(cm, T)
             for _ in range(2):                              # keep the skin out of the marble and the ring

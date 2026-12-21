@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sim as S
 import timeline as T
+T.apply_geom(S)
 
 THEMES = {   # marble base pair, vein colour, wall colour (top, bottom), metal colour
     "emerald": dict(m1=(0.004, 0.042, 0.028), m2=(0.012, 0.10, 0.062), vein=(0.80, 0.84, 0.70), wall=((0.58, 0.52, 0.44), (0.24, 0.21, 0.17)), metal=(1.0, 0.70, 0.27)),
@@ -204,7 +205,7 @@ def setup_render(res, samples):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out"); ap.add_argument("--frames"); ap.add_argument("--list"); ap.add_argument("--res", type=int, default=1080)
-    ap.add_argument("--samples", type=int, default=48); ap.add_argument("--theme", default=T.THEME); ap.add_argument("--cache", default=os.path.join(HERE, "cache.npz"))
+    ap.add_argument("--samples", type=int, default=48); ap.add_argument("--theme", default=T.THEME); ap.add_argument("--cache", default=os.path.join(T.VDIR, "cache.npz"))
     a = ap.parse_args()
     frames = [int(x) for x in a.list.split(",")] if a.list else list(range(int(a.frames.split("-")[0]), int(a.frames.split("-")[1]) + 1))
     C = T.load_cache(a.cache)

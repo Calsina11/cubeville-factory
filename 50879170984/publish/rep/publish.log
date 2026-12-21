@@ -1,0 +1,4 @@
+[cancel] delete 2029eba3dc3f47418a140e4d92e8a347 200 {"success":true,"message":"Job 2029eba3dc3f47418a140e4d92e8a347 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video asmr_capsule_v3_azul.mp4 13616508 bytes
+{"success": true, "job_id": "50c8c1829fce4117bca61e82afee9bb2", "scheduled_date": "2026-12-23T06:00:00-05:00", "request_id": "cubeville-asmr-capsule-azul-v3b-1-youtube"}

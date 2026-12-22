@@ -16,7 +16,7 @@ THEMES = {   # ball colours (left, right), track, trim metal, wall (top, bottom)
     "candy": dict(left=(0.012, 0.10, 0.80), right=(0.80, 0.012, 0.02), track=(0.92, 0.90, 0.86), trim=(1.0, 0.70, 0.27),
                   wall=((0.80, 0.74, 0.64), (0.42, 0.37, 0.31)), plinth=(0.20, 0.18, 0.16)),
     "night": dict(left=(0.012, 0.10, 0.80), right=(0.80, 0.012, 0.02), track=(0.012, 0.012, 0.014), trim=(1.0, 0.70, 0.27),
-                  wall=((0.86, 0.72, 0.54), (0.46, 0.33, 0.23)), plinth=(0.03, 0.03, 0.03)),
+                  wall=((0.95, 0.60, 0.10), (0.70, 0.34, 0.04)), plinth=(0.03, 0.03, 0.03)),
 }
 TH = 0.26                  # thickness of the half-pipe
 CAM = dict(target=(0.0, 0.0, 3.05), pitch=11.0, yaw=16.0, dist=20.6, lens=70)

@@ -16,7 +16,7 @@ G = 26.0                       # gravity, scene units / s^2
 
 # ---- geometry shared with scene.py ------------------------------------------------------------------------------
 BR = 0.85                      # ball radius
-HW, RC = 2.3, 1.9              # half-pipe: inner half width and radius of its two quarter circles (floor at z = 0)
+HW, RC = 2.3, 1.42             # half-pipe: inner half width and radius of its two quarter circles (floor at z = 0)
 WT = 2.7                       # the walls end here; above, the balls fall freely
 TW = 1.25                      # half width of the track (y)
 PR = 0.075                     # particle radius
@@ -27,7 +27,7 @@ def sdf(p):
     """Signed distance to the half-pipe (positive outside the solid)."""
     qx = np.abs(p[:, 0]) - (HW - RC); qz = RC - p[:, 2]
     cav = np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - RC
-    return np.maximum.reduce([-cav, p[:, 2] - WT, np.abs(p[:, 1]) - TW])
+    return np.maximum(-cav, np.abs(p[:, 1]) - TW)          # the walls go on (invisibly) above WT: nothing may leave sideways
 
 
 def sdf_grad(p, e=1e-3):
@@ -123,11 +123,11 @@ class Body:
 
 
 LEVELS = [   # alpha = pull towards the matched shape, beta = how much stretch is free, idamp = how fast the wobble dies, slow = slow-motion factor at the impact
-    dict(name="0% SOFT",   soft=0.00, rigid=True, e_ball=0.86, e_track=0.25, mu=0.0, slow=1.0),
+    dict(name="0% SOFT",   soft=0.00, rigid=True, e_ball=0.72, e_track=0.35, mu=0.0, slow=1.0),
     dict(name="25% SOFT",  soft=0.25, clusters=(0.41, 0.63), alpha=0.085, beta=0.50, mu=0.05, damp=0.10, idamp=0.004, slow=0.45, pre=1.0),
     dict(name="50% SOFT",  soft=0.50, clusters=(0.36, 0.52), alpha=0.050, beta=0.70, mu=0.08, damp=0.25, idamp=0.010, slow=0.32, pre=1.0),
     dict(name="75% SOFT",  soft=0.75, clusters=(0.33, 0.45), alpha=0.034, beta=0.88, mu=0.10, damp=0.40, idamp=0.022, slow=0.25, pre=1.0),
-    dict(name="100% SOFT", soft=1.00, clusters=(0.30, 0.40), alpha=0.019, beta=0.97, mu=0.12, damp=0.60, idamp=0.040, slow=0.20, smax=3.4, pre=1.0),
+    dict(name="100% SOFT", soft=1.00, clusters=(0.30, 0.40), alpha=0.019, beta=0.97, mu=0.12, damp=0.60, idamp=0.055, slow=0.20, smax=3.4, pre=1.0),
 ]
 _bodies = {}
 

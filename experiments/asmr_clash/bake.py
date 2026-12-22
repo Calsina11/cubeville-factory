@@ -13,9 +13,9 @@ SIM_SECONDS = 5.2
 LEAD0 = 0.30               # the video opens this long before the first clack: the balls are already rushing in
 TOP = 8.0                  # the camera sees up to here
 # per level: seconds of simulation shown after the first contact, and the slow-motion window after it
-AFTER = [2.72, 2.05, 1.85, 1.55, 2.25]
+AFTER = [3.25, 2.2, 1.9, 1.55, 1.38]
 SLOW_WIN = [0.0, 0.16, 0.20, 0.24, 0.30]
-HOLD = [0, 0, 0, 0, 30]    # extra still frames at the end of the round
+HOLD = [0, 0, 0, 0, 18]    # extra still frames at the end of the round
 
 
 def run(l):

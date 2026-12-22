@@ -1,6 +1,6 @@
-"""Assembles the LAYERS video: rendered frames + the label with the number of layers + sound.
+"""Assembles the CLOTH video: rendered frames + the label with the number of faces + sound.
 
-    python experiments/asmr_layers/post.py FRAMES_DIR SOUND.wav OUT.mp4 [--only 1,200,900 OUTDIR]
+    python experiments/asmr_cloth/post.py FRAMES_DIR SOUND.wav OUT.mp4 [--only 1,200,900 OUTDIR]
 """
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -23,9 +23,9 @@ def _font(name, size, weight):
 
 
 def label(i):
-    """RGBA image of the label of round i: the number in a serif, a hairline, LAYERS in spaced capitals."""
+    """RGBA image of the label of round i: the number in a serif, a hairline, FACES in spaced capitals."""
     if i in _cache: return _cache[i]
-    num = T.ROUNDS[i]["name"]; word = "LAYER" if num == "1" else "LAYERS"
+    num = T.ROUNDS[i]["name"]; word = "FACE" if num == "1" else "FACES"
     im = Image.new("RGBA", (520, 440), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     size = 190
     while size > 60 and d.textlength(num, font=_font("PlayfairDisplay.ttf", size, 560)) > MAXW: size -= 4

@@ -3,7 +3,7 @@ name: asmr-pack
 # sound + steam + HUD, then stores the mp4 on branch asmr-assets. Runs when the commit message contains [pack].
 on:
   push:
-    branches: [claude/project-thread-lmq5nx, claude/project-thread-qyi8fr, claude/project-thread-3wzlpw, claude/project-thread-pyerue]
+    branches: [claude/project-thread-lmq5nx, claude/project-thread-qyi8fr, claude/project-thread-3wzlpw, claude/project-thread-pyerue, claude/project-thread-xc9ym0]
 permissions:
   contents: write
   actions: read

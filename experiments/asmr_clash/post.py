@@ -11,7 +11,7 @@ sys.path.insert(0, HERE)
 import timeline as T
 
 W, H = 1080, 1920
-CX, CY, LSCALE = 540, 235, 0.80          # centre of the label block (top centre, above the half-pipe) and its size
+CX, CY, LSCALE = 540, 215, 0.66          # centre of the label block (top centre, above the half-pipe) and its size
 _cache = {}
 
 

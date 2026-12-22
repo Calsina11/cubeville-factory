@@ -24,5 +24,10 @@ def load_cache():
     z = np.load(os.path.join(HERE, "cache.npz")); return {k: z[k] for k in z.files}
 
 
+def pose_at(f):
+    """(machine time in seconds, camera zoom 0..1) of a video frame: slow motion slows the rollers too."""
+    i, k = round_at(f); s = ROUNDS[i]["stats"]; return s["t"][k], s["zoom"][k]
+
+
 def verts_at(C, f):
     i, k = round_at(f); return C[f"v{i}"][k].astype(np.float32) / QUANT

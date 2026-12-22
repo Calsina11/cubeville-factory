@@ -17,7 +17,7 @@ KILL_Z, KILL_X = -2.6, -4.2
 # ---- geometry shared with scene.py (x, z; everything is extruded along y) ----
 STEPS = [(-3.6, -1.62, 6.55), (-1.62, -0.72, 5.80), (-0.72, 0.12, 5.05)]      # treads: x0, x1, height
 STEP_BOT = 4.45
-ROLL_Z, ROLL_R, ROLL_X, GAP = 2.95, 0.82, 0.62, 0.50
+ROLL_Z, ROLL_R, ROLL_X, GAP = 2.95, 0.82, 0.62, 0.36
 ROLL_W = 2.6                            # rad/s, both turning inwards
 ARC_C, ARC_R, ARC_T, ARC_A = (-0.95, 2.05), 2.55, 0.24, (math.radians(-93), math.radians(-24))
 FIL = 0.09
@@ -45,7 +45,7 @@ def parts(x, z):
 def sdf(p): return parts(p[:, 0], p[:, 2]).min(0)
 
 
-def contact(p, e=1e-3):
+def contact(p, e=1e-3, grip=GRIP):
     """Normal, friction factor, surface velocity and collider index for points in contact."""
     x, z = p[:, 0], p[:, 2]; k = parts(x, z).argmin(0)
     n = np.zeros_like(p); n[:, 0] = sdf(p + [e, 0, 0]) - sdf(p - [e, 0, 0]); n[:, 2] = sdf(p + [0, 0, e]) - sdf(p - [0, 0, e])
@@ -53,14 +53,14 @@ def contact(p, e=1e-3):
     vs = np.zeros_like(p); mf = np.ones(len(p))
     for i, (cx, cz, s) in enumerate(rollers()):
         m = k == i + 1; w = s * ROLL_W                       # left roller clockwise, right one counter-clockwise: the gap side moves down
-        vs[m, 0] = -w * (z[m] - cz); vs[m, 2] = w * (x[m] - cx); mf[m] = GRIP
+        vs[m, 0] = -w * (z[m] - cz); vs[m, 2] = w * (x[m] - cx); mf[m] = grip
     mf[k == 3] = 0.15
     return n, mf, vs, k
 
 
 LEVELS = [
     dict(name="0% SOFT",   soft=0.00, clusters=(None, None), alpha=1.00, beta=0.00, rest=0.45, mu=0.10, damp=0.02),
-    dict(name="25% SOFT",  soft=0.25, clusters=(0.30, 0.46), alpha=0.07, beta=0.50, rest=0.0, mu=0.30, damp=0.2, idamp=0.003),
+    dict(name="25% SOFT",  soft=0.25, clusters=(0.30, 0.46), alpha=0.10, beta=0.50, rest=0.0, grip=0.9, mu=0.30, damp=0.2, idamp=0.003),
     dict(name="50% SOFT",  soft=0.50, clusters=(0.26, 0.38), alpha=0.030, beta=0.70, rest=0.0, mu=0.33, damp=0.3, idamp=0.008),
     dict(name="75% SOFT",  soft=0.75, clusters=(0.24, 0.33), alpha=0.016, beta=0.88, rest=0.0, mu=0.24, damp=0.4, idamp=0.02),
     dict(name="100% SOFT", soft=1.00, clusters=(0.22, 0.29), alpha=0.008, beta=0.95, rest=0.0, mu=0.13, damp=0.4, idamp=0.05, smax=2.2),
@@ -115,7 +115,7 @@ def simulate(lv, init, seconds, iters=2, want_verts=True, stop_rest=False):
                 g, cm, T = B.match(p, beta, smax=smax); p += alpha * (g - p)
                 d = sdf(p) - PR; c = d < 0
                 if c.any():
-                    n, mf, vs, k = contact(p[c]); pen = -d[c]
+                    n, mf, vs, k = contact(p[c], grip=lv.get('grip', GRIP)); pen = -d[c]
                     p[c] += n * pen[:, None]
                     dx = p[c] - x[c] - vs * dt                              # motion relative to the surface it touches
                     dtan = dx - (dx * n).sum(1, keepdims=True) * n; lt = np.linalg.norm(dtan, axis=1, keepdims=True)

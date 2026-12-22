@@ -9,7 +9,8 @@ def run(job):
     l, k, init = job; o = S.simulate(S.LEVELS[l], init, 5.5); st = o["stats"]
     S.sheet(o["verts"], f"/tmp/balls_{l}_{k}.png", step=10, cols=33, size=60)
     thr = next((i for i, q in enumerate(st) if q["below"] > .95), None); land = next((i for i, q in enumerate(st) if max(q["on"][1:3]) > 0), None)
-    return dict(k=k, init=init, frames=len(st), gone=bool(st[-1].get("gone")), land=land, through=thr, end=[round(c, 1) for c in st[-1]["com"]],
+    zr = [q['com'][2] for q in st if q['on'][1] > 0 and q['on'][2] > 0]
+    return dict(both=len(zr), zlow=round(min(zr), 2) if zr else None, k=k, init=init, frames=len(st), gone=bool(st[-1].get("gone")), land=land, through=thr, end=[round(c, 1) for c in st[-1]["com"]],
                 xmax=round(max(q["com"][0] for q in st), 2), wmin=round(min(q["width"] for q in st), 2))
 
 

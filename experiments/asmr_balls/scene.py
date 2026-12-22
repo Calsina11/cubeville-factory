@@ -16,8 +16,8 @@ THEMES = {
     "coral": dict(m1=(0.80, 0.77, 0.73), m2=(0.66, 0.62, 0.58), vein=(0.62, 0.36, 0.12), wall=((0.62, 0.10, 0.06), (0.28, 0.035, 0.03)), metal=(1.0, 0.70, 0.27)),
     "teal":  dict(m1=(0.80, 0.77, 0.73), m2=(0.66, 0.62, 0.58), vein=(0.62, 0.36, 0.12), wall=((0.015, 0.16, 0.19), (0.006, 0.05, 0.07)), metal=(1.0, 0.70, 0.27)),
 }
-# one ball per level: colour, metallic, roughness
-BALLS = [((0.80, 0.82, 0.86), 1.0, 0.05), ((0.62, 0.012, 0.02), 0.0, 0.22), ((0.90, 0.36, 0.0), 0.0, 0.16), ((0.36, 0.01, 0.40), 0.0, 0.12), ((0.03, 0.42, 0.02), 0.0, 0.06)]
+# ball of every level: colour, metallic, roughness
+BALLS = [((0.78, 0.022, 0.012), 0.0, 0.14)] * 5        # always the same red ball: only the softness changes (owner, 22-dic)
 DEPTH = 0.95
 
 
@@ -88,7 +88,7 @@ def ball_mat(i):
     b["Base Color"].default_value = (*c, 1); b["Metallic"].default_value = met; b["Roughness"].default_value = ro
     if not met:
         b["Coat Weight"].default_value = 1.0; b["Coat Roughness"].default_value = 0.03
-        b["Subsurface Weight"].default_value = 0.04 + 0.04 * i; b["Subsurface Radius"].default_value = tuple(0.3 + x for x in c); b["Subsurface Scale"].default_value = 0.12
+        b["Subsurface Weight"].default_value = 0.06; b["Subsurface Radius"].default_value = tuple(0.3 + x for x in c); b["Subsurface Scale"].default_value = 0.12
     return m
 
 
@@ -140,6 +140,14 @@ def roller(x, z, gd, mar, i):
     cyl(0.12, DEPTH, 5, x, z, gd, 48); return e
 
 
+def frame_camera(z):
+    """z = 0: the whole machine; z = 1: moved in on the gap between the rollers."""
+    co = bpy.context.scene.camera; z = z * z * (3 - 2 * z); m = 1 + (T.CFG["zoom"] - 1) * z
+    tgt = Vector((0.0, 0, 3.2)).lerp(Vector((S.ROLL_X - 0.05, -0.2, S.ROLL_Z + 0.45)), z); pitch, yaw, Dc = math.radians(10), math.radians(13 - 11 * z), 19.4 / m
+    co.location = tgt + Vector((Dc * math.cos(pitch) * math.sin(yaw), -Dc * math.cos(pitch) * math.cos(yaw), Dc * math.sin(pitch)))
+    co.rotation_euler = (tgt - co.location).to_track_quat("-Z", "Y").to_euler()
+
+
 def build(theme):
     clear(); th = THEMES[theme]; sc = bpy.context.scene
     gd = gold(th); mar = marble(th, 1.0, 3.0); mar2 = marble(th, 1.25, 11.0)
@@ -176,9 +184,7 @@ def build(theme):
     # camera: a little from the right, so the depth of the machine shows
     cam = bpy.data.cameras.new("cam"); co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
     cam.lens = 70; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36
-    tgt = Vector((0.0, 0, 3.2)); pitch, yaw, Dc = math.radians(10), math.radians(13), 19.4
-    co.location = tgt + Vector((Dc * math.cos(pitch) * math.sin(yaw), -Dc * math.cos(pitch) * math.cos(yaw), Dc * math.sin(pitch)))
-    co.rotation_euler = (tgt - co.location).to_track_quat("-Z", "Y").to_euler()
+    frame_camera(0)
     return ball, spin, mats
 
 
@@ -210,8 +216,9 @@ def main():
     for f in frames:
         t0 = time.time()
         me.vertices.foreach_set("co", T.verts_at(C, f).astype(np.float32).ravel()); me.update()
-        i, _ = T.round_at(f); me.materials[0] = mats[i]
-        for ob, s in spin: ob.rotation_euler.y = -s * S.ROLL_W * (f - 1) / T.FPS
+        i, _ = T.round_at(f); t_m, zoom = T.pose_at(f); me.materials[0] = mats[i]
+        for ob, s in spin: ob.rotation_euler.y = -s * S.ROLL_W * t_m
+        frame_camera(zoom)
         bpy.context.scene.render.filepath = os.path.join(a.out, f"f{f:05d}.jpg")
         bpy.ops.render.render(write_still=True)
         print(f"frame {f} {time.time() - t0:.1f}s", flush=True)

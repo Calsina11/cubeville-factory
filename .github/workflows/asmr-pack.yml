@@ -21,6 +21,7 @@ jobs:
           echo "id=$(sed -n 1p experiments/render_run.txt)" >> $GITHUB_OUTPUT
           echo "id2=$(sed -n 2p experiments/render_run.txt)" >> $GITHUB_OUTPUT
           echo "id3=$(sed -n 3p experiments/render_run.txt)" >> $GITHUB_OUTPUT
+          echo "id4=$(sed -n 4p experiments/render_run.txt)" >> $GITHUB_OUTPUT
       - uses: actions/download-artifact@v4
         with:
           pattern: "asmr-*"
@@ -43,6 +44,14 @@ jobs:
           path: frames3
           merge-multiple: true
           run-id: ${{ steps.run.outputs.id3 }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: steps.run.outputs.id4 != ''
+        with:
+          pattern: "asmr-*"
+          path: frames3
+          merge-multiple: true
+          run-id: ${{ steps.run.outputs.id4 }}
           github-token: ${{ github.token }}
       - name: Newer frames replace older ones
         run: if [ -d frames3 ]; then cp -f frames3/* frames/; ls frames3 | wc -l; fi

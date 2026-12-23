@@ -1,0 +1,4 @@
+[cancel] delete 3cac335c34064f5987a90fc5b0920f3b 200 {"success":true,"message":"Job 3cac335c34064f5987a90fc5b0920f3b cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video asmr_cloth.mp4 13264814 bytes
+{"success": true, "job_id": "1dc026ba973d4689992a90c2c9e515ba", "scheduled_date": "2026-12-23T09:00:00-05:00", "request_id": "cubeville-asmr-cloth-v1b-1-youtube"}

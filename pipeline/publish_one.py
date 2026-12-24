@@ -32,6 +32,13 @@ def main():
                 d = requests.delete("https://api.upload-post.com/api/uploadposts/schedule/" + str(j["job_id"]), headers=hd, timeout=60)
                 print("[cancel] delete", j["job_id"], d.status_code, d.text[:300], flush=True)
         return
+    if job.get("kind") == "stats":       # views / likes / retention of several finished uploads
+        hd = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
+        for rid in job["request_ids"]:
+            r = requests.get("https://api.upload-post.com/api/uploadposts/post-analytics/" + rid, headers=hd, timeout=60)
+            try: y = r.json()["platforms"]["youtube"]; print("[status]", rid, y.get("post_url"), json.dumps(y.get("post_metrics")), flush=True)
+            except Exception: print("[status]", rid, r.status_code, r.text[:400], flush=True)
+        return
     if job.get("kind") == "status":      # what happened to an earlier upload?
         hd = {"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"}
         for url in ("https://api.upload-post.com/api/uploadposts/status?request_id=" + job["request_id"],

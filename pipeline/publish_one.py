@@ -63,7 +63,9 @@ def main():
         when = datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=20)
         if job.get("when"):      # owner chose the hour: "YYYY-MM-DDTHH:MM" in the posting time zone (config post_timezone)
             when = datetime.datetime.fromisoformat(job["when"]).replace(tzinfo=approve.TZ)
-            if when < datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=10): raise SystemExit("[publish] 'when' is in the past: " + job["when"])
+            soon = datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=3)
+            if job.get("late_ok") and when < soon: when = soon.replace(second=0, microsecond=0) + datetime.timedelta(minutes=1)      # the runners were busy: publish right away
+            elif when < datetime.datetime.now(approve.TZ) + datetime.timedelta(minutes=10) and not job.get("late_ok"): raise SystemExit("[publish] 'when' is in the past: " + job["when"])
         print(json.dumps(approve.upload(item, video, when, only=job.get("platforms")))[:800]); return
     data = [("user", approve.profile()), ("platform[]", "youtube"), ("title", job["title"][:100]), ("description", job["description"][:4900]),
             ("privacyStatus", "public"), ("selfDeclaredMadeForKids", "false"), ("categoryId", "27"),

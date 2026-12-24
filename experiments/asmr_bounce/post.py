@@ -39,6 +39,37 @@ def label(i):
     _cache[i] = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS); return _cache[i]
 
 
+GOAL_FRAMES = 92
+GOAL_X, GOAL_Y = T.CFG.get("goal_x", 262), T.CFG.get("goal_y", 1560)       # tip of the arrow: just above the cup in the wide shot
+
+
+def _shadow(im, blur=8, k=0.5):
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.putalpha(im.split()[3].filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * k)))
+    sh2 = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh2.paste(sh, (0, 5)); return Image.alpha_composite(sh2, im)
+
+
+def _spaced(d, text, font, cx, y, track, fill):
+    ws = [d.textlength(ch, font=font) for ch in text]; x = cx - (sum(ws) + track * (len(text) - 1)) / 2
+    for ch, w in zip(text, ws):
+        d.text((x, y), ch, font=font, anchor="lm", fill=fill); x += w + track
+
+
+def question():
+    """The question of the video, small and gold under the label, all the time: what the ball is trying to do."""
+    if "q" not in _cache:
+        im = Image.new("RGBA", (620, 70), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        _spaced(d, T.CFG.get("question", "CAN IT LAND IN THE GOLD?"), _font("Cinzel.ttf", 30, 600), 310, 35, 5, (255, 214, 130, 255)); _cache["q"] = _shadow(im, 6, 0.6)
+    return _cache["q"]
+
+
+def goal():
+    if "g" not in _cache:
+        im = Image.new("RGBA", (300, 190), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        _spaced(d, "GOAL", _font("Cinzel.ttf", 54, 700), 150, 45, 12, (255, 255, 255, 255))
+        d.polygon([(150, 172), (104, 104), (196, 104)], fill=(255, 214, 130, 255)); _cache["g"] = _shadow(im)
+    return _cache["g"]
+
+
 def compose(frame, f):
     i, k = T.round_at(f); lab = label(i)
     t = k / T.FPS
@@ -47,6 +78,11 @@ def compose(frame, f):
         lab = lab.resize((max(2, int(lab.width * s)), max(2, int(lab.height * s))), Image.BICUBIC)
         if alpha < 1: lab.putalpha(lab.split()[3].point(lambda v: int(v * alpha)))
     frame.paste(lab, (CX - lab.width // 2, CY - lab.height // 2), lab)
+    q = question(); frame.paste(q, (CX - q.width // 2, CY + int(205 * T.CFG["label_scale"]) - q.height // 2), q)
+    if i == 0 and f <= GOAL_FRAMES:                # first second and a half: an arrow shows where the ball has to end up
+        u = f / T.FPS; a = min(1.0, u / 0.15, (GOAL_FRAMES / T.FPS - u) / 0.25); g = goal()
+        if a < 1: g = g.copy(); g.putalpha(g.split()[3].point(lambda v: int(v * max(a, 0))))
+        frame.paste(g, (GOAL_X - g.width // 2, GOAL_Y - g.height + int(14 * math.sin(u * 2 * math.pi * 2.2))), g)
     return frame
 
 

@@ -1,0 +1,11 @@
+{
+ "races": 700,
+ "seed": 3,
+ "race": 123,
+ "seconds": 26.0,
+ "slow_from_z": -28.3,
+ "slow": 0.38,
+ "hold": 0.9,
+ "theme": "teal",
+ "names": ["YELLOW", "PURPLE"]
+}

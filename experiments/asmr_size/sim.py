@@ -1,5 +1,4 @@
-"""Soft-body simulation for the GROWING SOFT BALL video (1x ... 8x size): the same 75 % soft ball, bigger every round, drops into a
-marble hopper onto two counter-rotating gold rollers whose gap never changes, squeezes through and shoots down a curved slide.
+"""Soft-body simulation for the GROWING SOFT BALL video (1x ... 5x size): the same 75 % soft ball, bigger every round, hops down the marble staircase of asmr_balls onto two counter-rotating gold rollers whose gap never changes, squeezes through and shoots down a curved slide.
 
 Same solver as asmr_capsule (clustered shape matching, volume preserving, signed-distance colliders), with colliders that are
 extruded along y and can move: every collider has its own friction and surface velocity, so the rollers really pull.
@@ -15,16 +14,23 @@ R = 0.60                                # ball radius
 PR = 0.055
 KILL_Z, KILL_X = -2.6, -4.2
 # ---- geometry shared with scene.py (x, z; everything is extruded along y) ----
-# hopper: two marble walls that lean towards the rollers, (x0, z0) low inner end -> (x1, z1) high outer end, thickness
-HOP = dict(x0=1.42, z0=3.78, x1=3.3, z1=6.05, th=0.30)
-ROLL_Z, ROLL_R, ROLL_X, GAP = 2.95, 0.82, 0.0, 0.36
+STEPS = [(-3.6, -1.62, 6.55), (-1.62, -0.72, 5.80), (-0.72, 0.12, 5.05)]      # treads: x0, x1, height (the staircase of asmr_balls)
+STEP_BOT = 4.45
+ROLL_Z, ROLL_R, ROLL_X, GAP = 2.95, 0.82, 0.62, 0.36
 ROLL_W = 2.6                            # rad/s, both turning inwards
-ARC_C, ARC_R, ARC_T, ARC_A = (-1.57, 2.05), 2.55, 0.24, (math.radians(-93), math.radians(-24))
+ARC_C, ARC_R, ARC_T, ARC_A = (-0.95, 2.05), 2.55, 0.24, (math.radians(-93), math.radians(-24))
+# backstop: a marble wall leaning over the right roller, so that a big ball cannot roll past: (x0, z0) low end -> (x1, z1) high end
+HOP = dict(x0=ROLL_X + 1.42, z0=3.78, x1=ROLL_X + 3.3, z1=6.05, th=0.30)
 FIL = 0.09
 GRIP = 2.5                              # the rollers' friction, times the ball's own
 
 
 def rollers(): return [(ROLL_X - ROLL_R - GAP / 2, ROLL_Z, -1), (ROLL_X + ROLL_R + GAP / 2, ROLL_Z, 1)]       # x, z, turning sense
+
+
+def _box(x, z, x0, x1, z0, z1, f):
+    qx = np.abs(x - (x0 + x1) / 2) - ((x1 - x0) / 2 - f); qz = np.abs(z - (z0 + z1) / 2) - ((z1 - z0) / 2 - f)
+    return np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - f
 
 
 def _obox(x, z, cx, cz, hx, hz, a, f):
@@ -34,15 +40,15 @@ def _obox(x, z, cx, cz, hx, hz, a, f):
 
 
 def hopper():
-    """The two walls as oriented boxes: (cx, cz, half length, half thickness, angle)."""
+    """The backstop wall as an oriented box: (cx, cz, half length, half thickness, angle)."""
     h = HOP; L = math.hypot(h["x1"] - h["x0"], h["z1"] - h["z0"]); a = math.atan2(h["z1"] - h["z0"], h["x1"] - h["x0"])
     cx, cz = (h["x0"] + h["x1"]) / 2 + h["th"] / 2 * math.sin(a), (h["z0"] + h["z1"]) / 2 - h["th"] / 2 * math.cos(a)      # the top face runs through the two points
-    return [(cx, cz, L / 2, h["th"] / 2, a), (-cx, cz, L / 2, h["th"] / 2, math.pi - a)]
+    return [(cx, cz, L / 2, h["th"] / 2, a)]
 
 
 def parts(x, z):
-    """Signed distance to [hopper, roller L, roller R, slide]."""
-    st = np.minimum.reduce([_obox(x, z, *w, FIL) for w in hopper()])
+    """Signed distance to [stairs and backstop, roller L, roller R, slide]."""
+    st = np.minimum.reduce([_box(x, z, a, b + (0.1 if i < len(STEPS) - 1 else 0), STEP_BOT, h, FIL) for i, (a, b, h) in enumerate(STEPS)] + [_obox(x, z, *w, FIL) for w in hopper()])
     ro = [np.hypot(x - cx, z - cz) - ROLL_R for cx, cz, _ in rollers()]
     dx, dz = x - ARC_C[0], z - ARC_C[1]; rm = ARC_R + ARC_T / 2
     a = np.clip(np.arctan2(dz, dx), *ARC_A)
@@ -67,7 +73,7 @@ def contact(p, e=1e-3, grip=GRIP):
 
 
 SOFT = dict(soft=0.75, clusters=(0.24, 0.33), alpha=0.016, beta=0.88, rest=0.0, mu=0.24, damp=0.4, idamp=0.02)      # the 75 % soft ball of asmr_balls
-SIZES = [(1, 0.25), (2, 0.50), (4, 1.00), (6, 1.50), (8, 2.00)]           # label, scale of the ball (radius = R * k): the gap never changes
+SIZES = [(1, 0.40), (2, 0.80), (3, 1.20), (4, 1.60), (5, 2.00)]           # label, scale of the ball (radius = R * k): the gap never changes
 LEVELS = [dict(SOFT, name=f"{n}\u00d7 SIZE", k=k) for n, k in SIZES]
 _bodies = {}
 
@@ -158,7 +164,7 @@ def simulate(lv, init, seconds, iters=2, want_verts=True, stop_rest=False):
     return dict(verts=np.array(verts) if want_verts else None, stats=stats)
 
 
-VIEW = (-3.0, 3.0, -1.4, 8.6)
+VIEW = (-3.2, 3.6, -1.4, 9.4)
 
 
 def sheet(verts, path, step=8, cols=20, size=110):

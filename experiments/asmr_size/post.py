@@ -42,7 +42,7 @@ def label(i):
 def question():
     """The question of the video, small and gold under the label, all the time."""
     if "q" not in _cache:
-        im = Image.new("RGBA", (620, 70), (0, 0, 0, 0)); d = ImageDraw.Draw(im); font = _font("Cinzel.ttf", 30, 600); text = T.CFG.get("question", "CAN IT SQUEEZE THROUGH?")
+        im = Image.new("RGBA", (620, 70), (0, 0, 0, 0)); d = ImageDraw.Draw(im); font = _font("Cinzel.ttf", 30, 600); text = T.CFG["question"]
         ws = [d.textlength(ch, font=font) for ch in text]; x = 310 - (sum(ws) + 5 * (len(text) - 1)) / 2
         for ch, w in zip(text, ws):
             d.text((x, 35), ch, font=font, anchor="lm", fill=(255, 214, 130, 255)); x += w + 5
@@ -59,7 +59,8 @@ def compose(frame, f):
         lab = lab.resize((max(2, int(lab.width * s)), max(2, int(lab.height * s))), Image.BICUBIC)
         if alpha < 1: lab.putalpha(lab.split()[3].point(lambda v: int(v * alpha)))
     frame.paste(lab, (CX - lab.width // 2, CY - lab.height // 2), lab)
-    q = question(); frame.paste(q, (CX - q.width // 2, CY + int(205 * T.CFG["label_scale"]) - q.height // 2), q)
+    if T.CFG.get("question"):                      # off by default: the 23-dic machine had only the label
+        q = question(); frame.paste(q, (CX - q.width // 2, CY + int(205 * T.CFG["label_scale"]) - q.height // 2), q)
     return frame
 
 

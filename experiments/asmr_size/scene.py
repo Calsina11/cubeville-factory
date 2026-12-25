@@ -110,8 +110,20 @@ def cyl(r, y0, y1, x, z, mat, verts=128, bevel=0.0):
     o.modifiers.new("n", "WEIGHTED_NORMAL"); return o
 
 
+def stairs(mar, gd):
+    s = S.STEPS; top = [(s[0][0], s[0][2])]
+    for i, (a, b, h) in enumerate(s):
+        top.append((b, h))
+        if i + 1 < len(s): top.append((b, s[i + 1][2]))
+    poly = [(s[0][0], S.STEP_BOT), (s[-1][1], S.STEP_BOT)] + top[::-1]
+    extrude("stairs", poly, mar, S.FIL)
+    for i, (a, b, h) in enumerate(s):                       # gold inlay on the front of every step
+        x0 = max(a, -3.6) + (0.1 if i else 0); extrude(f"inlay{i}", [(x0, h - 0.27), (b - 0.12, h - 0.27), (b - 0.12, h - 0.21), (x0, h - 0.21)], gd, 0, DEPTH + 0.012)
+    extrude("base", [(s[0][0], S.STEP_BOT - 0.07), (s[-1][1] + 0.03, S.STEP_BOT - 0.07), (s[-1][1] + 0.03, S.STEP_BOT), (s[0][0], S.STEP_BOT)], gd, 0.015, DEPTH + 0.03)
+
+
 def hopper(mar, gd):
-    """The two leaning marble walls that guide any ball, tiny or giant, onto the rollers; a gold line along each."""
+    """The leaning marble backstop over the right roller, with a gold line."""
     for i, (cx, cz, hx, hz, a) in enumerate(S.hopper()):
         ca, sa = math.cos(a), math.sin(a)
         def w(lx, lz): return (cx + lx * ca - lz * sa, cz + lx * sa + lz * ca)
@@ -149,7 +161,7 @@ def frame_camera(z):
 def build(theme):
     clear(); th = THEMES[theme]; sc = bpy.context.scene
     gd = gold(th); mar = marble(th, 1.0, 3.0); mar2 = marble(th, 1.25, 11.0)
-    hopper(mar, gd); slide(mar2, gd)
+    stairs(mar, gd); hopper(mar2, gd); slide(mar2, gd)
     spin = [(roller(x, z, gd, mar2, i), s) for i, (x, z, s) in enumerate(S.rollers())]
     mats = [ball_mat(i) for i in range(5)]
     B = S.body_for(S.LEVELS[0]); ball = mesh_obj("ball", B.V0 + np.array([0, 0, 20.0]), B.F, mats[0])

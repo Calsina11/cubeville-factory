@@ -11,7 +11,7 @@ import sim as S, timeline as T
 
 S.FPS, S.SUB = 240, 4                   # same time step as 60 x 16, four times more samples
 HZ = S.FPS
-TOP, BOTTOM, SIDE = [7.58] * 5, -1.9, 3.3        # what the camera sees; the first ball is already in the air on frame 1
+TOP, BOTTOM, SIDE = [7.2] * 5, -1.9, 3.3        # what the camera sees; the first ball is already in the air on frame 1
 TAIL = 0.08
 
 

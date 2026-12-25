@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]      # 18, so that packing and publishing jobs of other branches find a free runner
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -25,7 +25,7 @@ jobs:
           pip install -q scipy
           export EXP=$(cat experiments/asmr_current.txt)
           N=$(python3 -c "import sys; import os,sys; sys.path.insert(0,'experiments/'+os.environ['EXP']); import timeline; print(timeline.FRAMES)")
-          per=$(( (N + 19) / 20 )); lo=$(( ${{ matrix.shard }} * per + 1 )); hi=$(( lo + per - 1 )); [ $hi -gt $N ] && hi=$N
+          per=$(( (N + 17) / 18 )); lo=$(( ${{ matrix.shard }} * per + 1 )); hi=$(( lo + per - 1 )); [ $hi -gt $N ] && hi=$N
           echo "frames $lo-$hi of $N"
           ARGS=$(cat experiments/$EXP/render_args.txt 2>/dev/null || echo "--res 720 --samples 10")
           SEL="--frames $lo-$hi"
@@ -33,7 +33,7 @@ jobs:
             SEL="--list $(python3 -c "
           import sys
           fr=[f for r in open('experiments/render_only.txt').read().strip().split(',') for f in range(int(r.split('-')[0]), int(r.split('-')[1])+1)]
-          print(','.join(str(x) for x in fr[${{ matrix.shard }}::20]))")"
+          print(','.join(str(x) for x in fr[${{ matrix.shard }}::18]))")"
           fi
           echo "$SEL"
           python experiments/$EXP/scene.py out $SEL $ARGS 2>&1 | grep -E "^frame|Error|error" | tail -200

@@ -16,9 +16,9 @@ _cache = {}
 
 
 def _shade():
-    """Dark band behind the label, fading downwards: the white marble passes behind the white letters."""
-    y = np.clip(1 - (np.arange(H) - 250) / 330, 0, 1); a = 0.52 * y * y * (3 - 2 * y)
-    im = Image.new("RGBA", (W, H), (3, 12, 48, 0)); im.putalpha(Image.fromarray(np.repeat((a * 255).astype(np.uint8)[:, None], W, 1))); return im.crop((0, 0, W, 600))
+    """Dark corner behind the label, fading downwards and to the left: the white marble passes behind the white letters, the ball stays bright."""
+    y = np.clip(1 - (np.arange(600) - 250) / 330, 0, 1); x = np.clip((np.arange(W) - 470) / 240, 0, 1); f = lambda u: u * u * (3 - 2 * u)
+    a = 0.52 * f(y)[:, None] * f(x)[None, :]; im = Image.new("RGBA", (W, 600), (3, 12, 48, 0)); im.putalpha(Image.fromarray((a * 255).astype(np.uint8))); return im
 
 
 SHADE = _shade()

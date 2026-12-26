@@ -1,1 +1,36 @@
-{"kind":"stats","request_ids":["cubeville-asmr-gap-v1-1-youtube","cubeville-asmr-size-v1-1-youtube","cubeville-asmr-hammer-v1-1-youtube","cubeville-asmr-bounce-v1-1-youtube","cubeville-asmr-gates-v1-1-youtube","cubeville-asmr-race-v1-1-youtube"]}
+{
+ "kind": "short",
+ "branch": "asmr-assets",
+ "video": "asmr_wheel_v1.mp4",
+ "platforms": [
+  "youtube"
+ ],
+ "when": "2026-12-27T06:00",
+ "late_ok": true,
+ "title": "0% vs 100% SOFT 🔴 Can It Make It Around?",
+ "description": "The same red ball, five levels of softness, and one giant wheel dragging it into a channel that keeps getting tighter. How far does each one get?\n\nSoft body simulation, marble and gold, satisfying ASMR.",
+ "hashtags": [
+  "#shorts",
+  "#asmr",
+  "#satisfying",
+  "#softbody",
+  "#simulation",
+  "#oddlysatisfying"
+ ],
+ "tags": [
+  "soft body simulation",
+  "asmr",
+  "satisfying",
+  "softbody",
+  "0% vs 100% soft",
+  "oddly satisfying",
+  "3d animation",
+  "blender simulation",
+  "squeeze",
+  "giant wheel"
+ ],
+ "first_comment": "Which level surprised you the most? 👇",
+ "request_id": "asmr-wheel-v1",
+ "no_series_tag": true,
+ "note": "asmr wheel v1, 27-dic 12:00 Spain"
+}

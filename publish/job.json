@@ -1,1 +1,36 @@
-{"kind":"stats","request_ids":["cubeville-asmr-hammer-v1-1-youtube","cubeville-asmr-size-v1-1-youtube","cubeville-asmr-gates-v1-1-youtube","cubeville-asmr-balls-v2-1-youtube","cubeville-asmr-race-v1-1-youtube","cubeville-asmr-bounce-v1-1-youtube","cubeville-asmr-capsule-emerald-v1-1-youtube"]}
+{
+ "kind": "short",
+ "branch": "asmr-assets",
+ "video": "asmr_gap.mp4",
+ "platforms": [
+  "youtube"
+ ],
+ "when": "2026-12-26T06:00",
+ "title": "100% vs 10% GAP 🔴 Can It Still Squeeze Through?",
+ "description": "Same soft ball every time. The rollers move closer on every level. How small can the gap get?",
+ "hashtags": [
+  "#asmr",
+  "#satisfying",
+  "#oddlysatisfying",
+  "#softbody",
+  "#simulation",
+  "#shorts"
+ ],
+ "tags": [
+  "asmr",
+  "satisfying",
+  "oddly satisfying",
+  "soft body simulation",
+  "squeeze",
+  "rollers",
+  "gap",
+  "blender",
+  "marble machine",
+  "shorts"
+ ],
+ "first_comment": "At which gap did you think it would get stuck? 👇",
+ "request_id": "asmr-gap-v1",
+ "no_series_tag": true,
+ "late_ok": true,
+ "note": "ASMR gap 26-dic 12:00 España, primer short del día"
+}

@@ -26,7 +26,7 @@ TNOW = 0.0
 def cage_knots(t):
     """Radius of the cage at z = 0, H/3, 2H/3, H at time t: it breathes. When the neck tightens the mouth opens, and back."""
     c = math.cos(2 * math.pi * t / PERIOD); c2 = math.cos(2 * math.pi * t / PERIOD + 1.1)
-    return [CAGE_BASE, 0.90 + 0.07 * c2, 0.40 - 0.13 * c, 0.80 + 0.09 * c]
+    return [CAGE_BASE, 0.90 + 0.07 * c2, 0.47 - 0.23 * c, 0.80 + 0.09 * c]
 
 
 def cage_twist(u, t):

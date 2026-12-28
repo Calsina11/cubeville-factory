@@ -36,16 +36,15 @@ def bulge(V, B, tn):
 
 def run(l):
     lv = dict(S.LEVELS[l]); lv.update(T.CFG["over"].get(str(l), {}))
+    if "clusters" in lv: lv["clusters"] = tuple(lv["clusters"])
     o = S.simulate(lv, T.CFG["throws"][l], T.CFG["end"][l]); V, st = o["verts"], o["stats"]; n = len(V)
     g = lambda k: np.array([q[k] for q in st], float); tn = g("tn")
-    if S.LEVELS[l]["soft"] > 0: V = bulge(V, T.CFG.get("bulge", 0.3) * min(1.0, S.LEVELS[l]["soft"] * 2), tn)
+    if S.LEVELS[l]["soft"] > 0 and T.CFG.get("bulge", 0) > 0: V = bulge(V, T.CFG.get("bulge", 0.3) * min(1.0, S.LEVELS[l]["soft"] * 2), tn)
     on = np.array([q["on"] for q in st]); com = np.array([q["com"] for q in st]); comz, comx = com[:, 2], com[:, 0]
     cage = (on[:, 2] > 0) & (np.abs(comx) < 1.3)
     nip = np.zeros(n); i1 = int(np.nonzero(cage)[0][0])
-    if l <= 2: nip[i1:i1 + int(0.5 * HZ)] = 1                          # it does not get past the neck: slow only for the moment it lands on the cage
-    else:
-        nip[cage & (comz < 2.35) & (comz > 0.75)] = 1                  # the swallow: slow all the way through the neck
-        nip[(comz < 0.45) & (comz > -1.3) & (on[:, 1] > 0)] = 1        # and through the hole of the pedestal
+    nip[cage & (comz < 2.35) & (comz > 0.75)] = 1                      # the swallow: slow all the way through the neck
+    if l >= 2: nip[(comz < 0.5) & (comz > -1.3) & (on[:, 1] > 0) & (np.arange(n) < int(np.nonzero(comz < 0.5)[0][0]) + 1.2 * HZ)] = 1        # and into the hole of the pedestal
     idx = np.nonzero(nip)[0]
     for p, q2 in zip(idx[:-1], idx[1:]):                               # no speeding up for an instant in between
         if q2 - p < 0.3 * HZ: nip[p:q2] = 1

@@ -1,0 +1,21 @@
+{
+ "theme": "violet",
+ "label_x": 835,
+ "label_y": 215,
+ "label_scale": 0.74,
+ "zoom": 1.75,
+ "start_angle": -30,
+ "stuck_seconds": 1.0,
+ "bell_seconds": 1.5,
+ "hard_seconds": 3.1,
+ "swing": 1.15,
+ "slow": 0.4,
+ "swell": 0.75,
+ "over": {
+  "0": {"rest": 0.55},
+  "1": {"jam_x": -0.75, "alpha": 0.06, "beta": 0.6, "grip": 3},
+  "2": {"jam_x": -0.2, "grip": 6},
+  "3": {"grip": 4, "mu": 0.33},
+  "4": {"grip": 4, "mu": 0.33}
+ }
+}

@@ -108,7 +108,7 @@ def make_surface(n=18):
 
 
 def body_for(lv):
-    k = lv["clusters"]
+    k = tuple(lv["clusters"])
     if k not in _bodies: _bodies[k] = Body(*k, particles=make_particles(), surface=make_surface(), inside=lambda p: np.linalg.norm(p, axis=1) <= R)
     return _bodies[k]
 
@@ -121,14 +121,16 @@ def simulate(lv, init, seconds, iters=2, want_verts=True, stop_rest=False):
     v = np.tile(np.asarray(init["vel"], float), (N, 1)) + np.cross([0, init.get("spin", 0.0), 0], x - com)
     dt = 1.0 / (FPS * SUB); verts = []; stats = []
     alpha, beta, e, mu, kd, smax = lv["alpha"], lv["beta"], lv["rest"], lv["mu"], lv.get("idamp", 0.0), lv.get("smax", 2.8)
+    air = lv.get('air', 0.0)
     for f in range(int(round(seconds * FPS))):
         imp = slide = 0.0; nc = 0; on = np.zeros(3)
         for s in range(SUB):
             TNOW = toff + (f * SUB + s) * dt
             v[:, 2] -= G * dt; v *= (1 - lv["damp"] * dt); p = x + v * dt
             hit = np.zeros(N, bool); nrm = np.zeros((N, 3)); vsr = np.zeros((N, 3))
+            ak = alpha * (1 + air * float(np.clip((x[:, 2].mean() - 3.0) / 1.0, 0, 1))) if air else alpha      # firmer on the stairs and in the air, so it wobbles instead of staying flat as a pancake
             for it in range(iters):
-                g, cm, T = B.match(p, beta, smax=smax); p += alpha * (g - p)
+                g, cm, T = B.match(p, beta, smax=smax); p += ak * (g - p)
                 yw = lv.get('ywall')                           # invisible glass in front and behind: what the gears squeeze out of the middle cannot escape sideways, it has to bulge above and below
                 if yw: p[:, 1] = np.clip(p[:, 1], init['pos'][1] - yw, init['pos'][1] + yw)
                 d = sdf(p) - PR; c = d < 0

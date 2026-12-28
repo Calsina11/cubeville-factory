@@ -1,1 +1,37 @@
-{"kind":"stats","note":"28-dic 9:07","request_ids":["cubeville-asmr-wheel-v1-1-youtube","cubeville-asmr-vacuum-v1-1-youtube"]}
+{
+ "kind": "short",
+ "branch": "asmr-assets",
+ "video": "asmr_gears.mp4",
+ "platforms": [
+  "youtube",
+  "instagram"
+ ],
+ "when": "2026-12-28T07:00",
+ "title": "0% vs 100% SOFT ⚙️ Can It Survive The Gears?",
+ "description": "Two marble gears, one red ball. Every level it gets softer. Which one makes it through?",
+ "hashtags": [
+  "#asmr",
+  "#satisfying",
+  "#oddlysatisfying",
+  "#softbody",
+  "#simulation",
+  "#shorts"
+ ],
+ "tags": [
+  "asmr",
+  "satisfying",
+  "oddly satisfying",
+  "soft body simulation",
+  "squeeze",
+  "gears",
+  "0 vs 100 soft",
+  "blender",
+  "marble machine",
+  "shorts"
+ ],
+ "first_comment": "Which one did you think would get stuck? 👇",
+ "request_id": "asmr-gears-v1",
+ "no_series_tag": true,
+ "late_ok": true,
+ "note": "ASMR gears 28-dic 13:00 España, YouTube + Instagram"
+}

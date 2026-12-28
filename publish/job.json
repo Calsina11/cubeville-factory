@@ -1,1 +1,36 @@
-{"kind":"stats","request_ids":["cubeville-asmr-gears-v1-1-youtube-instagram","cubeville-asmr-lift-v1-1-youtube-instagram","cubeville-asmr-wheel-v1-1-youtube","cubeville-asmr-vacuum-v1-1-youtube","cubeville-asmr-belts-v1-1-youtube","cubeville-asmr-balls-v2-1-youtube","cubeville-asmr-gates-v1-1-youtube","cubeville-asmr-size-v1-1-youtube"]}
+{
+ "kind": "short",
+ "branch": "asmr-assets",
+ "video": "asmr_zigzag_v1.mp4",
+ "platforms": [
+  "youtube"
+ ],
+ "when": "2026-12-29T05:00",
+ "late_ok": true,
+ "title": "0% vs 100% SOFT 🔴 Can It Make It To The Bottom?",
+ "description": "Four giant rollers and three gaps that keep getting tighter. 0%, 25%, 50%, 75%, 100% soft: how far down can the ball go? 🎧 Sound on.",
+ "hashtags": [
+  "#shorts",
+  "#asmr",
+  "#satisfying",
+  "#softbody",
+  "#simulation",
+  "#oddlysatisfying"
+ ],
+ "tags": [
+  "soft body simulation",
+  "asmr",
+  "satisfying",
+  "softbody",
+  "0% vs 100% soft",
+  "oddly satisfying",
+  "3d animation",
+  "blender simulation",
+  "squeeze",
+  "rollers"
+ ],
+ "first_comment": "Which one did you think would get the furthest? 👇",
+ "request_id": "asmr-zigzag-v1",
+ "no_series_tag": true,
+ "note": "asmr zigzag v1, 29-dic 11:00 Spain, YouTube (owner)"
+}

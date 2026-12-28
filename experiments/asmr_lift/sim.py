@@ -22,8 +22,8 @@ PIS_X, PIS_LOW, PIS_UP = (-0.23, 0.73), -0.30, [3.0]      # piston: sides, heigh
 COL_X, COL_D = (-0.38, 0.88), 1.55        # its wider collar, this far below the top: it closes the shaft
 PIS_T0, PIS_P = 1.45, 2.7               # first stroke, period
 BELT_R, BOTS = 0.46, (2.70, 2.70)        # pulleys: radius, height of the lower ones (left, right)
-TOPS = (6.30, 5.40)                     # height of the upper pulleys (left, right): the left one is higher, so that the ball leaves to the right
-GAP_BOT, GAP_TOP, GAP_H = 1.16, 0.30, 3.6    # width of the channel at the lower pulleys and GAP_H above the left one (the ball is 1.2 wide)
+TOPS = (5.92, 5.58)                     # height of the upper pulleys (left, right): the left one is higher, so that the ball leaves to the right
+GAP_BOT, GAP_TOP, GAP_H = 1.18, 0.28, 2.95    # width of the channel at the lower pulleys and GAP_H above the left one (the ball is 1.2 wide)
 BELT_V = 1.9                            # speed of the belts; the inner sides move up
 CUP_C, CUP_R, CUP_T, CUP_A = (2.52, 3.90), 0.82, 0.13, (math.radians(-172), math.radians(-8))
 FEED_Z = 3.55                           # below this height the belts always bite
@@ -83,7 +83,7 @@ def contact(p, e=1e-3, grip=1.0, feed=8.0, feed_z=FEED_Z):
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); vs = np.zeros_like(p); mf = FRIC[k].copy()
     for i, s in ((1, -1), (2, 1)):          # along the surface: up on the inner side (normal pointing to the channel), down on the outer one
         m = k == i; vs[m, 0] = s * n[m, 2] * BELT_V; vs[m, 2] = -s * n[m, 0] * BELT_V; mf[m] *= np.where(z[m] < feed_z, feed, grip)
-    mf[(k == 1) & (z > TOPS[0])] *= 0.02    # past the top of the left belt nothing pulls: the ball leaves to the right
+    mf[(k == 1) & (z > TOPS[0] - 0.12)] *= 0.01   # past the top of the left belt nothing pulls: the ball leaves to the right
     vs[k == 4, 2] = piston(NOW[0])[1]
     return n, mf, vs, k
 

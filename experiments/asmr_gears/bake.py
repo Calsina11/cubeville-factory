@@ -15,9 +15,33 @@ TOP, BOTTOM, SIDE = [7.0, 7.75, 7.75, 7.75, 7.75], -1.9, 3.3        # what the c
 TAIL = 0.08
 
 
+def bulge(V, B):
+    """The squeeze the owner asked for (28-dic): what the gears pinch out of the middle does not hide in the depth of the scene,
+    it swells above and below the gap. Each slice of the skin gets fatter across (x) and thinner in depth (y) by the same factor,
+    so the volume stays; the factor is 1 in the gap and grows away from it, and only while the ball is being pinched."""
+    V = V.copy(); n = len(V); q = np.zeros(n); zc = S.ROLL_Z
+    for f in range(n):
+        m = np.abs(V[f][:, 2] - zc) < 0.15
+        if m.sum() > 8: q[f] = np.clip((1.05 - np.ptp(V[f][m, 0])) / 0.5, 0, 1)
+    q = gaussian_filter1d(q, 0.05 * HZ)
+    for f in np.nonzero(q > 1e-3)[0]:
+        v = V[f]; z = v[:, 2]; s = np.clip((np.abs(z - zc) - 0.28) / 0.5, 0, 1); s = s * s * (3 - 2 * s); k = 1 + B * q[f] * s
+        edges = np.linspace(z.min(), z.max() + 1e-6, 13); idx = np.clip(np.digitize(z, edges) - 1, 0, 11)
+        cnt = np.maximum(np.bincount(idx, minlength=12), 1); mx = np.bincount(idx, v[:, 0], 12) / cnt; ok = np.bincount(idx, minlength=12) > 0
+        xm = np.interp(z, ((edges[:-1] + edges[1:]) / 2)[ok], gaussian_filter1d(mx[ok], 1.0, mode="nearest")); yc = v[:, 1].mean()
+        v[:, 0] = xm + (v[:, 0] - xm) * k; v[:, 1] = yc + (v[:, 1] - yc) / k
+        S.TNOW = (f + 1) / HZ
+        for _ in range(4):
+            dv = S.sdf(v) - 0.004; c = dv < 0
+            if not c.any(): break
+            v[c] += S.contact(v[c])[0] * (-dv[c])[:, None]
+    return V
+
+
 def run(l):
     lv = dict(S.LEVELS[l]); lv.update(T.CFG["over"].get(str(l), {}))
     o = S.simulate(lv, T.CFG["throws"][l], 5.5); V, st = o["verts"], o["stats"]; n = len(V)
+    if S.LEVELS[l]["soft"] >= 0.5: V = bulge(V, T.CFG.get("bulge", 1.3))
     seen = [v[:, 2].min() < TOP[l] and v[:, 2].max() > BOTTOM and np.abs(v[:, 0]).min() < SIDE for v in V]
     a = seen.index(True); b = min(n, n - seen[::-1].index(True) + int(TAIL * HZ))
     g = lambda k: np.array([q[k] for q in st], float)

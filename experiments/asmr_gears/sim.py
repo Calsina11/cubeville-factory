@@ -127,6 +127,8 @@ def simulate(lv, init, seconds, iters=2, want_verts=True, stop_rest=False):
             hit = np.zeros(N, bool); nrm = np.zeros((N, 3)); vsr = np.zeros((N, 3))
             for it in range(iters):
                 g, cm, T = B.match(p, beta, smax=smax); p += alpha * (g - p)
+                yw = lv.get('ywall')                           # invisible glass in front and behind: what the gears squeeze out of the middle cannot escape sideways, it has to bulge above and below
+                if yw: p[:, 1] = np.clip(p[:, 1], init['pos'][1] - yw, init['pos'][1] + yw)
                 d = sdf(p) - PR; c = d < 0
                 if c.any():
                     n, mf, vs, k = contact(p[c], grip=lv.get('grip', GRIP)); pen = -d[c]

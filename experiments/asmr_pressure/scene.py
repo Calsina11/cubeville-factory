@@ -16,7 +16,14 @@ THEMES = {
     "blue": dict(m1=(0.80, 0.77, 0.73), m2=(0.66, 0.62, 0.58), vein=(0.62, 0.36, 0.12), wall=((0.012, 0.075, 0.36), (0.004, 0.022, 0.13)), metal=(1.0, 0.70, 0.27)),
     "teal": dict(m1=(0.80, 0.77, 0.73), m2=(0.66, 0.62, 0.58), vein=(0.62, 0.36, 0.12), wall=((0.015, 0.16, 0.19), (0.006, 0.05, 0.07)), metal=(1.0, 0.70, 0.27)),
 }
-RUBBER = (0.62, 0.010, 0.008)           # the balloons: the same red in every level (owner, 22-dic)
+RUBBER = (0.62, 0.010, 0.008)
+# a different kind of balloon in every level (owner, 28-dic): colour, metallic, roughness, coat, soap-film thickness in nm (0: none)
+SKINS = [
+    dict(color=RUBBER, metal=0.0, rough=0.20, coat=1.0, film=0),                      # red latex
+    dict(color=(0.012, 0.012, 0.016), metal=0.0, rough=0.10, coat=1.0, film=0),       # glossy black
+    dict(color=(0.80, 0.10, 0.42), metal=1.0, rough=0.17, coat=0.0, film=0),          # pink foil
+    dict(color=(1.0, 0.72, 0.30), metal=1.0, rough=0.08, coat=0.0, film=0),            # mirror gold
+]
 DEPTH = 0.95
 WALL_Y = 3.5
 PX, PY = T.PUMP
@@ -265,7 +272,10 @@ def main():
         so.hide_render = not s["popped"]
         if s["popped"]: so.data.vertices.foreach_set("co", np.concatenate([q.at(s["tau"]) for q in scr]).ravel()); so.data.update()
         st = 0.0 if s["popped"] else T.smooth((s["a"] - 0.3) / 0.9)             # stretched rubber is lighter and lets more light through
-        bcol["Base Color"].default_value = (RUBBER[0] + 0.12 * st, RUBBER[1] + 0.015 * st, RUBBER[2] + 0.01 * st, 1); bcol["Subsurface Weight"].default_value = 0.10 * st
+        sk = SKINS[i]; c = sk["color"]; lt = 0.0 if sk["metal"] else st
+        bcol["Base Color"].default_value = (min(1, c[0] + 0.12 * lt), c[1] + 0.02 * lt, c[2] + 0.02 * lt, 1); bcol["Subsurface Weight"].default_value = 0.10 * lt * (c[0] > 0.3)
+        bcol["Metallic"].default_value = sk["metal"]; bcol["Roughness"].default_value = sk["rough"]; bcol["Coat Weight"].default_value = sk["coat"]
+        bcol["Thin Film Thickness"].default_value = sk["film"] * (1 - 0.25 * st); bcol["Thin Film IOR"].default_value = 1.33
         frame_camera(s)
         bpy.context.scene.render.filepath = os.path.join(a.out, f"f{f:05d}.jpg")
         bpy.ops.render.render(write_still=True)

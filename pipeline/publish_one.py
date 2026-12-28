@@ -45,7 +45,7 @@ def main():
                     "https://api.upload-post.com/api/uploadposts/status?job_id=" + str(job.get("job_id", "")),
                     "https://api.upload-post.com/api/uploadposts/post-analytics/" + job["request_id"]):
             try:
-                r = requests.get(url, headers=hd, timeout=60); print("[status]", url.split("/api/")[1][:60], r.status_code, r.text[:900], flush=True)
+                r = requests.get(url, headers=hd, timeout=60); print("[status]", url.split("/api/")[1][:60], r.status_code, r.text[:6000], flush=True)
             except Exception as e: print("[status] error", e)
         return
     for x in job.get("cancel_ids", []):      # replace an earlier scheduled post of the same video (owner's order)

@@ -114,8 +114,10 @@ def ig_caption(item, max_tags=5):
     body = re.sub(r"\s*#\w+", "", item.get("description", "")).strip()
     generic = {"#shorts", "#fyp", "#viral", "#funny", "#cartoon", "#animation", "#storytime"}
     tags = [h for h in item.get("hashtags", []) if h.lower() not in generic and h.lower() != "#inthistown"]
-    tags = (tags[:max_tags - 1] + ["#inthistown"] + (["#animation", "#storytime"] if len(tags) < 2 else []))[:max_tags]
-    share = item.get("share_line") or "Send this to a friend who would survive in this town 👀"
+    if item.get("no_series_tag"): tags, share = tags[:max_tags], item.get("share_line") or "Send this to a friend who needs to see it 👀"      # ASMR shorts: nothing of the "In this town" series
+    else:
+        tags = (tags[:max_tags - 1] + ["#inthistown"] + (["#animation", "#storytime"] if len(tags) < 2 else []))[:max_tags]
+        share = item.get("share_line") or "Send this to a friend who would survive in this town 👀"
     return (item["title"].strip() + "\n\n" + body + "\n\n" + share + "\n\n" + " ".join(tags)).strip()[:2150]
 
 

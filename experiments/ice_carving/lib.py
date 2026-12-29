@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 rng = np.random.default_rng(3)
 SKY_STRENGTH = 0.14
+TREE_DIST = 1.0
 ABSORB = 0.6
 SUN_ROT = 62
 
@@ -201,26 +202,26 @@ def add_environment(sc):
     mul_ = NN_.new('ShaderNodeMath'); mul_.operation = 'MULTIPLY'; LL_.new(sn_.outputs[0], mul_.inputs[0]); LL_.new(nz_.outputs['Fac'], mul_.inputs[1])
     LL_.new(mul_.outputs[0], mxc.inputs[0]); LL_.new(mxc.outputs[0], p_.inputs['Base Color'])
     cd_ = NN_.new('ShaderNodeCameraData'); hz_ = NN_.new('ShaderNodeMapRange')                                   # distance haze
-    hz_.inputs[1].default_value = 15; hz_.inputs[2].default_value = 85; hz_.inputs[3].default_value = 0.10; hz_.inputs[4].default_value = 0.80
+    hz_.inputs[1].default_value = 80; hz_.inputs[2].default_value = 300; hz_.inputs[3].default_value = 0.30; hz_.inputs[4].default_value = 0.85
     LL_.new(cd_.outputs['View Distance'], hz_.inputs[0])
     em_ = NN_.new('ShaderNodeEmission'); em_.inputs['Color'].default_value = (0.50, 0.62, 0.78, 1); em_.inputs['Strength'].default_value = 0.55
     ms_ = NN_.new('ShaderNodeMixShader'); LL_.new(hz_.outputs[0], ms_.inputs[0]); LL_.new(p_.outputs[0], ms_.inputs[1]); LL_.new(em_.outputs[0], ms_.inputs[2])
     LL_.new(ms_.outputs[0], o_.inputs['Surface'])
     bm = bmesh.new()
-    for i in range(520):
-        a = rng.uniform(-3.14, 3.14); d = rng.uniform(22, 75)
-        hgt = rng.uniform(6, 15); x0, y0 = math.sin(a) * d, math.cos(a) * d
+    for i in range(1700):
+        a = rng.uniform(-3.14, 3.14); d = rng.uniform(105, 270) * TREE_DIST
+        hgt = rng.uniform(9, 22); x0, y0 = math.sin(a) * d, math.cos(a) * d
         tiers = 7
         for k in range(tiers):
             f = k / tiers
             r1 = hgt * 0.17 * (1 - f) ** 0.8 * rng.uniform(0.8, 1.15) + 0.15
-            bmesh.ops.create_cone(bm, cap_ends=True, segments=9, radius1=r1, radius2=r1 * 0.12, depth=hgt * 0.26,
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=r1, radius2=r1 * 0.12, depth=hgt * 0.26,
                                   matrix=Matrix.Translation((x0 + rng.normal() * 0.08, y0 + rng.normal() * 0.08, hgt * (0.18 + 0.80 * f))))
         bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.16, radius2=0.1, depth=hgt * 0.3, matrix=Matrix.Translation((x0, y0, hgt * 0.1)))
     me = bpy.data.meshes.new('trees'); bm.to_mesh(me); bm.free(); me.materials.append(dark)
     sc.collection.objects.link(bpy.data.objects.new('trees', me))
     # snow ground
-    bpy.ops.mesh.primitive_grid_add(x_subdivisions=400, y_subdivisions=400, size=160, location=(0, 3, -0.02))
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=400, y_subdivisions=400, size=700, location=(0, 3, -0.02))
     g = bpy.context.object
     snow = bpy.data.materials.new('snow'); tt, NN, LL = nt(snow)
     oo = NN.new('ShaderNodeOutputMaterial'); p = NN.new('ShaderNodeBsdfPrincipled')
@@ -229,8 +230,8 @@ def add_environment(sc):
     n1 = NN.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 300; bp = NN.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5
     LL.new(n1.outputs['Fac'], bp.inputs['Height']); LL.new(bp.outputs[0], p.inputs['Normal']); LL.new(p.outputs[0], oo.inputs['Surface'])
     g.data.materials.append(snow)
-    tex = bpy.data.textures.new('sn', 'CLOUDS'); tex.noise_scale = 1.6
-    d = g.modifiers.new('d', 'DISPLACE'); d.texture = tex; d.strength = 0.16
+    tex = bpy.data.textures.new('sn', 'CLOUDS'); tex.noise_scale = 6.0
+    d = g.modifiers.new('d', 'DISPLACE'); d.texture = tex; d.strength = 0.9
     bpy.ops.object.shade_smooth()
     return snow
 

@@ -1,36 +1,16 @@
 {
  "kind": "short",
  "branch": "asmr-assets",
- "video": "asmr_hoops.mp4",
- "platforms": [
-  "youtube"
- ],
- "when": "2026-12-30T08:00",
+ "video": "asmr_pressure.mp4",
+ "platforms": ["youtube"],
+ "when": "2026-12-30T11:00",
  "late_ok": true,
- "title": "Will It Fit Through The Tiny One? 😳",
- "description": "A marble ball, gold hoops and rubber that gets tighter every time. The big holes are easy. The last one is not. 🎧 Sound on, it loops forever.",
- "hashtags": [
-  "#shorts",
-  "#asmr",
-  "#satisfying",
-  "#simulation",
-  "#oddlysatisfying",
-  "#loop"
- ],
- "tags": [
-  "asmr",
-  "satisfying",
-  "oddly satisfying",
-  "physics simulation",
-  "elastic",
-  "rubber membrane",
-  "marble ball",
-  "perfect loop",
-  "3d animation",
-  "blender simulation"
- ],
- "first_comment": "How many loops did you watch? 👇",
- "request_id": "asmr-hoops-v1",
+ "title": "10 vs 10000 PRESSURE 🎈 Will They Pop?",
+ "description": "Same pump, more pressure every time: 10, 100, 1000, 10000. How far can the balloons go? 🎧 Sound on.",
+ "hashtags": ["#shorts", "#asmr", "#satisfying", "#3danimation", "#simulation", "#oddlysatisfying"],
+ "tags": ["asmr", "satisfying", "oddly satisfying", "3d animation", "blender simulation", "balloon", "pressure", "10 vs 10000", "inflation simulation", "soft body simulation"],
+ "first_comment": "Which level did you think would pop? 👇",
+ "request_id": "asmr-pressure-v1",
  "no_series_tag": true,
- "note": "asmr hoops loop v1, YouTube only, 30-dic 14:00 Spain (owner: tomorrow's videos at 11, 2 and 5)"
+ "note": "asmr pressure v1, YouTube 30-dic 17:00 Spain (owner 29-dic 20:11: 11, 2 and 5)"
 }

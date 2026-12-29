@@ -1,16 +1,36 @@
 {
  "kind": "short",
  "branch": "asmr-assets",
- "video": "asmr_cage.mp4",
- "platforms": ["youtube", "instagram"],
- "when": "2026-12-29T14:20",
+ "video": "asmr_hoops.mp4",
+ "platforms": [
+  "youtube"
+ ],
+ "when": "2026-12-30T08:00",
  "late_ok": true,
- "title": "0% vs 100% SOFT 🔮 Can It Get Through The Cage?",
- "description": "A glass ball, a marble staircase and a golden cage that breathes. 0%, 25%, 50%, 75%, 100% soft: how far does each one get? 🎧 Sound on.",
- "hashtags": ["#shorts", "#asmr", "#satisfying", "#softbody", "#simulation", "#oddlysatisfying"],
- "tags": ["soft body simulation", "asmr", "satisfying", "softbody", "0% vs 100% soft", "oddly satisfying", "3d animation", "blender simulation", "glass ball", "cage"],
- "first_comment": "Which one did you think would make it? 👇",
- "request_id": "asmr-cage-v1",
+ "title": "Will It Fit Through The Tiny One? 😳",
+ "description": "A marble ball, gold hoops and rubber that gets tighter every time. The big holes are easy. The last one is not. 🎧 Sound on, it loops forever.",
+ "hashtags": [
+  "#shorts",
+  "#asmr",
+  "#satisfying",
+  "#simulation",
+  "#oddlysatisfying",
+  "#loop"
+ ],
+ "tags": [
+  "asmr",
+  "satisfying",
+  "oddly satisfying",
+  "physics simulation",
+  "elastic",
+  "rubber membrane",
+  "marble ball",
+  "perfect loop",
+  "3d animation",
+  "blender simulation"
+ ],
+ "first_comment": "How many loops did you watch? 👇",
+ "request_id": "asmr-hoops-v1",
  "no_series_tag": true,
- "note": "asmr cage v1 (glass ball), 29-dic ~20:20 Spain, YouTube + Instagram (owner 29-dic 20:11: 'saca el de la bola transparente hoy')"
+ "note": "asmr hoops loop v1, YouTube only, 30-dic 14:00 Spain (owner: tomorrow's videos at 11, 2 and 5)"
 }

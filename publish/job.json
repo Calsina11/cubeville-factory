@@ -1,36 +1,35 @@
 {
  "kind": "short",
  "branch": "asmr-assets",
- "video": "asmr_pendulum.mp4",
+ "video": "asmr_rings.mp4",
  "platforms": [
   "youtube"
  ],
- "when": "2026-12-29T11:00",
- "late_ok": true,
- "title": "0% vs 100% SOFT 🔔 Can It Ring The Bell?",
- "description": "A pendulum, two rollers and a gap far too tight. 0%, 25%, 50%, 75%, 100% soft: which one gets through and rings the bell? 🎧 Sound on.",
+ "when": "2026-12-29T08:00",
+ "title": "0% vs 100% SOFT 💍 Can It Reach The Cup?",
+ "description": "One red ball, five levels of softness, three gold rings that get tighter and tighter. How far does each one get?",
  "hashtags": [
-  "#shorts",
-  "#asmr",
-  "#satisfying",
-  "#softbody",
-  "#simulation",
-  "#oddlysatisfying"
- ],
- "tags": [
-  "soft body simulation",
   "asmr",
   "satisfying",
   "softbody",
-  "0% vs 100% soft",
+  "oddlysatisfying",
+  "simulation",
+  "shorts"
+ ],
+ "tags": [
+  "asmr",
+  "satisfying",
+  "soft body",
+  "soft body simulation",
+  "0 vs 100 soft",
   "oddly satisfying",
   "3d animation",
-  "blender simulation",
-  "pendulum",
-  "rollers"
+  "blender",
+  "rings"
  ],
- "first_comment": "Which one did you think would ring it? 👇",
- "request_id": "asmr-pendulum-v1",
+ "first_comment": "Which one surprised you the most?",
+ "request_id": "asmr-rings-v1",
  "no_series_tag": true,
- "note": "asmr pendulum v1, 29-dic 17:00 Spain, YouTube (owner)"
+ "late_ok": true,
+ "note": "rings 29-dic 14:00 Spain"
 }

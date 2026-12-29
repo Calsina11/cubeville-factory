@@ -1,0 +1,4 @@
+[cancel] delete a9ace9362abe43178ffc41cec3e84395 200 {"success":true,"message":"Job a9ace9362abe43178ffc41cec3e84395 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video asmr_pendulum.mp4 19756229 bytes
+{"success": true, "job_id": "a7e25e363e224dc0acf485ad6ee677e3", "scheduled_date": "2026-12-29T11:00:00-05:00", "request_id": "cubeville-asmr-pendulum-v1b-1-instagram"}

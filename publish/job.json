@@ -1,35 +1,16 @@
 {
  "kind": "short",
  "branch": "asmr-assets",
- "video": "asmr_rings.mp4",
- "platforms": [
-  "youtube"
- ],
- "when": "2026-12-29T08:00",
- "title": "0% vs 100% SOFT 💍 Can It Reach The Cup?",
- "description": "One red ball, five levels of softness, three gold rings that get tighter and tighter. How far does each one get?",
- "hashtags": [
-  "asmr",
-  "satisfying",
-  "softbody",
-  "oddlysatisfying",
-  "simulation",
-  "shorts"
- ],
- "tags": [
-  "asmr",
-  "satisfying",
-  "soft body",
-  "soft body simulation",
-  "0 vs 100 soft",
-  "oddly satisfying",
-  "3d animation",
-  "blender",
-  "rings"
- ],
- "first_comment": "Which one surprised you the most?",
- "request_id": "asmr-rings-v1",
+ "video": "ice_carving.mp4",
+ "platforms": ["youtube"],
+ "when": "2026-12-30T05:00",
+ "title": "What Is Hiding In This Ice? 🧊",
+ "description": "A chisel, a block of clear ice and a lot of patience. Watch it take shape piece by piece and wait for the reveal. 3D animation.",
+ "hashtags": ["asmr", "satisfying", "icesculpture", "icecarving", "oddlysatisfying", "shorts"],
+ "tags": ["asmr", "satisfying", "ice sculpture", "ice carving", "ice carving asmr", "oddly satisfying", "3d animation", "blender", "sculpture reveal"],
+ "first_comment": "Did you guess it before the reveal?",
+ "request_id": "ice-koi-v2",
  "no_series_tag": true,
  "late_ok": true,
- "note": "rings 29-dic 14:00 Spain"
+ "note": "ice koi v2, 30-dic 11:00 Spain"
 }

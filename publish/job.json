@@ -1,16 +1,1 @@
-{
- "kind": "short",
- "branch": "asmr-assets",
- "video": "asmr_pressure.mp4",
- "platforms": ["youtube"],
- "when": "2026-12-30T11:00",
- "late_ok": true,
- "title": "10 vs 10000 PRESSURE 🎈 Will They Pop?",
- "description": "Same pump, more pressure every time: 10, 100, 1000, 10000. How far can the balloons go? 🎧 Sound on.",
- "hashtags": ["#shorts", "#asmr", "#satisfying", "#3danimation", "#simulation", "#oddlysatisfying"],
- "tags": ["asmr", "satisfying", "oddly satisfying", "3d animation", "blender simulation", "balloon", "pressure", "10 vs 10000", "inflation simulation", "soft body simulation"],
- "first_comment": "Which level did you think would pop? 👇",
- "request_id": "asmr-pressure-v1",
- "no_series_tag": true,
- "note": "asmr pressure v1, YouTube 30-dic 17:00 Spain (owner 29-dic 20:11: 11, 2 and 5)"
-}
+{"kind":"status","request_id":"cubeville-asmr-cage-v1-1-youtube-instagram","note":"cage 29-dic 20:20"}

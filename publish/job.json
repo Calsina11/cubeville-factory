@@ -1,1 +1,16 @@
-{"kind":"status","request_id":"cubeville-asmr-pendulum-v1b-1-instagram","note":"pendulum 29-dic 17:12"}
+{
+ "kind": "short",
+ "branch": "asmr-assets",
+ "video": "asmr_cage.mp4",
+ "platforms": ["youtube", "instagram"],
+ "when": "2026-12-29T14:20",
+ "late_ok": true,
+ "title": "0% vs 100% SOFT 🔮 Can It Get Through The Cage?",
+ "description": "A glass ball, a marble staircase and a golden cage that breathes. 0%, 25%, 50%, 75%, 100% soft: how far does each one get? 🎧 Sound on.",
+ "hashtags": ["#shorts", "#asmr", "#satisfying", "#softbody", "#simulation", "#oddlysatisfying"],
+ "tags": ["soft body simulation", "asmr", "satisfying", "softbody", "0% vs 100% soft", "oddly satisfying", "3d animation", "blender simulation", "glass ball", "cage"],
+ "first_comment": "Which one did you think would make it? 👇",
+ "request_id": "asmr-cage-v1",
+ "no_series_tag": true,
+ "note": "asmr cage v1 (glass ball), 29-dic ~20:20 Spain, YouTube + Instagram (owner 29-dic 20:11: 'saca el de la bola transparente hoy')"
+}

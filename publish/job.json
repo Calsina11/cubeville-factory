@@ -1,16 +1,1 @@
-{
- "kind": "short",
- "branch": "asmr-assets",
- "video": "ice_carving.mp4",
- "platforms": ["youtube"],
- "when": "2026-12-30T05:00",
- "title": "What Is Hiding In This Ice? 🧊",
- "description": "A chisel, a block of clear ice and a lot of patience. Watch it take shape piece by piece and wait for the reveal. 3D animation.",
- "hashtags": ["asmr", "satisfying", "icesculpture", "icecarving", "oddlysatisfying", "shorts"],
- "tags": ["asmr", "satisfying", "ice sculpture", "ice carving", "ice carving asmr", "oddly satisfying", "3d animation", "blender", "sculpture reveal"],
- "first_comment": "Did you guess it before the reveal?",
- "request_id": "ice-koi-v2",
- "no_series_tag": true,
- "late_ok": true,
- "note": "ice koi v2, 30-dic 11:00 Spain"
-}
+{"kind":"stats","request_ids":["cubeville-asmr-gears-v1-1-youtube-instagram","cubeville-asmr-vacuum-v1-1-youtube"],"note":"29-dic 07:50"}

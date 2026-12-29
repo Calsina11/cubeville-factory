@@ -1,35 +1,39 @@
 {
  "kind": "short",
  "branch": "asmr-assets",
- "video": "asmr_rings.mp4",
+ "video": "asmr_pendulum.mp4",
  "platforms": [
   "instagram"
  ],
- "when": "2026-12-29T08:00",
- "title": "0% vs 100% SOFT 💍 Can It Reach The Cup?",
- "description": "One red ball, five levels of softness, three gold rings that get tighter and tighter. How far does each one get?",
+ "when": "2026-12-29T11:00",
+ "late_ok": true,
+ "title": "0% vs 100% SOFT 🔔 Can It Ring The Bell?",
+ "description": "A pendulum, two rollers and a gap far too tight. 0%, 25%, 50%, 75%, 100% soft: which one gets through and rings the bell? 🎧 Sound on.",
  "hashtags": [
+  "#shorts",
+  "#asmr",
+  "#satisfying",
+  "#softbody",
+  "#simulation",
+  "#oddlysatisfying"
+ ],
+ "tags": [
+  "soft body simulation",
   "asmr",
   "satisfying",
   "softbody",
-  "oddlysatisfying",
-  "simulation",
-  "shorts"
- ],
- "tags": [
-  "asmr",
-  "satisfying",
-  "soft body",
-  "soft body simulation",
-  "0 vs 100 soft",
+  "0% vs 100% soft",
   "oddly satisfying",
   "3d animation",
-  "blender",
-  "rings"
+  "blender simulation",
+  "pendulum",
+  "rollers"
  ],
- "first_comment": "Which one surprised you the most?",
- "request_id": "asmr-rings-v1-ig2",
+ "first_comment": "Which one did you think would ring it? 👇",
+ "request_id": "asmr-pendulum-v1b",
  "no_series_tag": true,
- "late_ok": true,
- "note": "rings Instagram 14:00 Spain, caption fixed"
+ "note": "asmr pendulum v1, Instagram only 29-dic 17:00 Spain, rescheduled after caption fix 6cda4da (replaces a9ace936)",
+ "cancel_ids": [
+  "a9ace9362abe43178ffc41cec3e84395"
+ ]
 }

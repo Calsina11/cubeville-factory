@@ -1,0 +1,4 @@
+[cancel] delete 106ac083a94a426da63d5f3e1eef4e66 200 {"success":true,"message":"Job 106ac083a94a426da63d5f3e1eef4e66 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video asmr_pressure.mp4 17255296 bytes
+{"success": true, "job_id": "7fd1be38ea25436c9793f2fd95a0800c", "scheduled_date": "2026-12-31T11:00:00-05:00", "request_id": "cubeville-asmr-pressure-v1b-1-youtube"}

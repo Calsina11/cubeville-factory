@@ -1,1 +1,39 @@
-{"kind":"cancel","job_ids":[],"note":"list scheduled only, 30-dic 09:46"}
+{
+ "kind": "short",
+ "branch": "asmr-assets",
+ "video": "asmr_pressure.mp4",
+ "platforms": [
+  "youtube"
+ ],
+ "when": "2026-12-31T11:00",
+ "late_ok": true,
+ "title": "10 vs 10000 PRESSURE 🎈 Will They Pop?",
+ "description": "Same pump, more pressure every time: 10, 100, 1000, 10000. How far can the balloons go? 🎧 Sound on.",
+ "hashtags": [
+  "#shorts",
+  "#asmr",
+  "#satisfying",
+  "#3danimation",
+  "#simulation",
+  "#oddlysatisfying"
+ ],
+ "tags": [
+  "asmr",
+  "satisfying",
+  "oddly satisfying",
+  "3d animation",
+  "blender simulation",
+  "balloon",
+  "pressure",
+  "10 vs 10000",
+  "inflation simulation",
+  "soft body simulation"
+ ],
+ "first_comment": "Which level did you think would pop? 👇",
+ "request_id": "asmr-pressure-v1b",
+ "no_series_tag": true,
+ "note": "asmr pressure v1, moved to YouTube 31-dic 17:00 Spain (owner 30-dic 09:46: max 3 a day); replaces 106ac083",
+ "cancel_ids": [
+  "106ac083a94a426da63d5f3e1eef4e66"
+ ]
+}

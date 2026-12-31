@@ -17,6 +17,9 @@ AUD = 600                    # samples per second of the tracks for the sound
 
 def main():
     t0 = time.time(); sh = S.Sheets(T.CFG["tubes"])
+    far = np.full(T.NH, -50.0); z0 = np.zeros(T.NH)
+    for _ in range(int(2.0 / S.DT)): sh.step(far, z0)          # let the sleeves hang before the first frame: frame 1 must look like frame FRAMES + 1
+    sh.vx[:] = 0; sh.vr[:] = 0
     
     planes = np.array(T.PLANES); nf = 2 * T.FRAMES; per = int(round(1 / (T.FPS * S.DT))); assert abs(per * S.DT * T.FPS - 1) < 1e-9
     pa = int(round(1 / (AUD * S.DT))); steps = nf * per

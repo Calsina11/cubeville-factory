@@ -22,6 +22,7 @@ KA = 112                     # points around a membrane
 HOOP_R, HOOP_T = S.RH + 0.07, 0.10
 SHELF_R, SHELF_T = 2.25, 0.34   # marble collar round each ring
 POLE_X, POLE_Y, POLE_R = 2.62, 1.25, 0.13
+FAR = 4
 
 
 def clear():
@@ -137,17 +138,18 @@ def rubber(th):
 
 def build(theme):
     clear(); th = THEMES[theme]; sc = bpy.context.scene; P = T.PERIOD
-    gd = gold(th); mar = marble(th, 0.9, 3.0); rub = rubber(th)
+    gd = gold(th); gp = gold(th, "pole", 0.32); mar = marble(th, 0.9, 3.0); rub = rubber(th)
     bth = dict(th); bth["m1"], bth["m2"], bth["vein"] = th["ball"]
     bm = marble(bth, 1.5, 7.0); bb = bm.node_tree.nodes["Principled BSDF"]; bb.inputs["Roughness"].default_value = 0.08; bb.inputs["Coat Weight"].default_value = 1.0; bb.inputs["Coat Roughness"].default_value = 0.02
     # two gold poles run down the whole shaft, behind the sleeves
     for s in (-1, 1):
-        bpy.ops.mesh.primitive_cylinder_add(radius=POLE_R, depth=5 * P, vertices=48, location=(s * POLE_X, POLE_Y, -0.5 * P)); o = bpy.context.object; o.data.materials.append(gd); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cylinder_add(radius=POLE_R, depth=(2 * FAR + 4) * P, vertices=48, location=(s * POLE_X, POLE_Y, -0.5 * P)); o = bpy.context.object; o.data.materials.append(gp)       # satin: a mirror pole would show what hangs many periods away; bpy.ops.object.shade_smooth()
     sheets = {}; F = [(i * KA + j, i * KA + (j + 1) % KA, (i + 1) * KA + (j + 1) % KA, (i + 1) * KA + j) for i in range(S.N) for j in range(KA)]
     rest = S.Sheets(T.CFG["tubes"]); C = T.load_cache(); rx, rr = C["x"][0], C["r"][0]
     bv = 0.045; r0 = HOOP_R + 0.06
     prof = [(r0, 0.02), (r0, SHELF_T - bv), (r0 + bv, SHELF_T), (SHELF_R - bv, SHELF_T), (SHELF_R, SHELF_T - bv), (SHELF_R, 0.02 + bv), (SHELF_R - bv, 0.02)]
-    for n in (-2, -1, 0, 1, 2):
+    far = []
+    for n in (-1, 0, 1):
         for k, p in enumerate(T.PLANES):
             pz = p + n * P; z = -pz
             bpy.ops.mesh.primitive_torus_add(major_radius=HOOP_R, minor_radius=HOOP_T, major_segments=160, minor_segments=24, location=(0, 0, z)); o = bpy.context.object; o.data.materials.append(gd); bpy.ops.object.shade_smooth()
@@ -157,12 +159,17 @@ def build(theme):
                 bpy.ops.mesh.primitive_cylinder_add(radius=POLE_R + 0.09, depth=SHELF_T + 0.3, vertices=48, location=(s * POLE_X, POLE_Y, z + SHELF_T / 2)); o = bpy.context.object; o.data.materials.append(gd); bpy.ops.object.shade_smooth()
                 b_ = o.modifiers.new("b", "BEVEL"); b_.width = 0.03; b_.segments = 3; b_.limit_method = "ANGLE"
                 box("arm", min(s * POLE_X, s * 1.9), max(s * POLE_X, s * 1.9), POLE_Y - 0.09, POLE_Y + 0.09, z + 0.07, z + 0.27, gd, 0.015)
-            if abs(n) > 1: continue
             ob = mesh_obj(f"sheet{n}_{k}", sheet_verts(pz, rx[k], rr[k]), F, rub)
             ob.data.attributes.new("stretch", "FLOAT", "POINT").data.foreach_set("value", sheet_stretch(k, rx[k], rr[k], rest.L[k], rest.rm[k]))
             so = ob.modifiers.new("s", "SOLIDIFY"); so.thickness = 0.06; so.offset = 0
             ss = ob.modifiers.new("ss", "SUBSURF"); ss.levels = 1; ss.render_levels = 1
             sheets[(n, k)] = ob
+        if n == 0: before = set(bpy.data.objects)
+        if n == 1: far = [o for o in bpy.data.objects if o not in before]
+    # the gold mirrors what is far above and below, and that must repeat too: copies of the period that hangs at rest, FAR periods each way
+    for m in list(range(-FAR, -1)) + list(range(2, FAR + 1)):
+        for o in far:
+            c = o.copy(); sc.collection.objects.link(c); c.location.z = o.location.z - (m - 1) * P
     bpy.ops.mesh.primitive_uv_sphere_add(radius=S.R, segments=128, ring_count=64, location=(0, 0, 0)); ball = bpy.context.object; ball.data.materials.append(bm); bpy.ops.object.shade_smooth()
     rig = bpy.data.objects.new("rig", None); sc.collection.objects.link(rig)
     def area(name, loc, size, power, color=(1, 1, 1), sizey=None):

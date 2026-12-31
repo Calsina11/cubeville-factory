@@ -6,10 +6,10 @@
    "title": "In This Town, Your Floor Decides Your Pay… 🏢",
    "published": "2026-12-17T10:00:00",
    "structure": "mystery",
-   "fetched_at": "2026-12-31T15:14:07+00:00",
+   "fetched_at": "2026-12-31T21:28:57+00:00",
    "platforms": {
     "youtube": {
-     "views": 1338,
+     "views": 1339,
      "likes": 18,
      "comments": 1,
      "shares": 0,
@@ -34,11 +34,6 @@
    "duration": 71.2,
    "model": "claude-script",
    "history": [
-    {
-     "t": "2026-12-21T06:00:29+00:00",
-     "youtube": 1332,
-     "instagram": 1325
-    },
     {
      "t": "2026-12-21T14:58:17+00:00",
      "youtube": 1332,
@@ -232,6 +227,11 @@
     {
      "t": "2026-12-31T15:14:07+00:00",
      "youtube": 1338,
+     "instagram": 1328
+    },
+    {
+     "t": "2026-12-31T21:28:57+00:00",
+     "youtube": 1339,
      "instagram": 1328
     }
    ],
@@ -2321,10 +2321,10 @@
    }
   }
  ],
- "updated": "2026-12-31T15:14:07+00:00",
+ "updated": "2026-12-31T21:28:57+00:00",
  "source": "Upload-Post post-analytics",
  "total_views": {
-  "youtube": 3575,
+  "youtube": 3576,
   "instagram": 8643
  },
  "ab_72h": {

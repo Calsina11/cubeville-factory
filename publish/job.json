@@ -1,39 +1,39 @@
 {
  "kind": "short",
  "branch": "asmr-assets",
- "video": "asmr_pressure.mp4",
+ "video": "asmr_tubes.mp4",
  "platforms": [
   "youtube"
  ],
- "when": "2026-12-31T05:00",
+ "when": "2026-12-31T09:00",
  "late_ok": true,
- "title": "10 vs 10000 PRESSURE 🎈 Will They Pop?",
- "description": "Same pump, more pressure every time: 10, 100, 1000, 10000. How far can the balloons go? 🎧 Sound on.",
+ "title": "How Far Can It Stretch? 😳",
+ "description": "A marble ball falls forever through rubber sleeves that get tighter every time. The first ones are easy. The last one is not. 🎧 Sound on, it loops forever.",
  "hashtags": [
   "#shorts",
   "#asmr",
   "#satisfying",
-  "#3danimation",
   "#simulation",
-  "#oddlysatisfying"
+  "#oddlysatisfying",
+  "#loop"
  ],
  "tags": [
   "asmr",
   "satisfying",
   "oddly satisfying",
+  "physics simulation",
+  "elastic",
+  "rubber",
+  "marble ball",
+  "perfect loop",
   "3d animation",
-  "blender simulation",
-  "balloon",
-  "pressure",
-  "10 vs 10000",
-  "inflation simulation",
-  "soft body simulation"
+  "blender simulation"
  ],
- "first_comment": "Which level did you think would pop? 👇",
- "request_id": "asmr-pressure-v1c",
+ "first_comment": "How many loops did you watch? 👇",
+ "request_id": "asmr-tubes-v1b",
  "no_series_tag": true,
- "note": "asmr pressure v1, YouTube 31-dic 11:00 Spain (owner 31-dic 10:41); replaces 7fd1be38",
+ "note": "asmr tubes loop v1, YouTube only, moved to 31-dic 15:00 Spain (owner 31-dic 10:41: balloons at 11, this loop at 15); replaces the 14:00 post",
  "cancel_ids": [
-  "7fd1be38ea25436c9793f2fd95a0800c"
+  "433b2aec333e4d7ba30398460e3505a9"
  ]
 }

@@ -1,1 +1,36 @@
-{"kind":"status","request_id":"cubeville-asmr-hoops-v1-1-youtube","note":"hoops 30-dic 14:06"}
+{
+ "kind": "short",
+ "branch": "asmr-assets",
+ "video": "asmr_tubes.mp4",
+ "platforms": [
+  "youtube"
+ ],
+ "when": "2026-12-31T08:00",
+ "late_ok": true,
+ "title": "How Far Can It Stretch? 😳",
+ "description": "A marble ball falls forever through rubber sleeves that get tighter every time. The first ones are easy. The last one is not. 🎧 Sound on, it loops forever.",
+ "hashtags": [
+  "#shorts",
+  "#asmr",
+  "#satisfying",
+  "#simulation",
+  "#oddlysatisfying",
+  "#loop"
+ ],
+ "tags": [
+  "asmr",
+  "satisfying",
+  "oddly satisfying",
+  "physics simulation",
+  "elastic",
+  "rubber",
+  "marble ball",
+  "perfect loop",
+  "3d animation",
+  "blender simulation"
+ ],
+ "first_comment": "How many loops did you watch? 👇",
+ "request_id": "asmr-tubes-v1",
+ "no_series_tag": true,
+ "note": "asmr tubes loop v1, YouTube only, 31-dic 14:00 Spain (owner 31-dic: two uploads today, one of them another kind of loop)"
+}

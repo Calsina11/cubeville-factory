@@ -1,0 +1,4 @@
+[cancel] delete 433b2aec333e4d7ba30398460e3505a9 200 {"success":true,"message":"Job 433b2aec333e4d7ba30398460e3505a9 cancelled and assets deleted.","credits_refunded":0}
+
+[publish] video asmr_tubes.mp4 6877829 bytes
+{"success": true, "job_id": "025894b6ee3f4531bf409d1edae871b4", "scheduled_date": "2026-12-31T09:00:00-05:00", "request_id": "cubeville-asmr-tubes-v1b-1-youtube"}

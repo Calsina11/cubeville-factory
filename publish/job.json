@@ -1,14 +1,14 @@
 {
  "kind": "short",
  "branch": "asmr-assets",
- "video": "asmr_noria.mp4",
+ "video": "asmr_climb.mp4",
  "platforms": [
   "youtube"
  ],
- "when": "2027-01-01T05:00",
+ "when": "2027-01-01T09:00",
  "late_ok": true,
- "title": "Can It Squeeze Under The Last One? 😳",
- "description": "A marble ball rolls inside a wheel that never stops. Every rubber pillow leaves less room than the last. 🎧 Sound on, it loops forever.\n\nHow high did you think it would go? 👀",
+ "title": "Can It Jump Through The Tiny One? 😳",
+ "description": "A marble ball jumps up a tower of rubber. Every hole is tighter than the last, and the tiny one keeps throwing it back. 🎧 Sound on, it loops forever.\n\nHow many tries did you count? 👇",
  "hashtags": [
   "#shorts",
   "#asmr",
@@ -22,16 +22,16 @@
   "satisfying",
   "oddly satisfying",
   "physics simulation",
+  "elastic",
   "rubber",
-  "squeeze",
+  "trampoline",
   "marble ball",
-  "wheel",
   "perfect loop",
   "3d animation",
   "blender simulation"
  ],
- "first_comment": "Which pillow was the most satisfying: 1, 2, 3 or 4? 👇",
- "request_id": "asmr-noria-v1",
+ "first_comment": "Which bounce was the most satisfying? 👇",
+ "request_id": "asmr-climb-v1",
  "no_series_tag": true,
- "note": "asmr noria loop v1, YouTube only, 1-ene 11:00 Spain (owner 31-dic 21:35: 'El noria para mañana')"
+ "note": "asmr climb loop v1, YouTube only, 1-ene 15:00 Spain; owner approved 31-dic 21:35 Spain"
 }

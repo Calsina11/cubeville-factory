@@ -1,1 +1,16 @@
-{"kind":"status","request_id":"cubeville-asmr-climb-v1-1-youtube","job_id":"c4d4746e41d148c3b0354cf3e375dc63","note":"climb loop 1-ene 15:07"}
+{
+ "kind": "short",
+ "branch": "asmr-assets",
+ "video": "asmr_power.mp4",
+ "platforms": ["youtube"],
+ "when": "2027-01-02T09:00",
+ "late_ok": true,
+ "title": "10 vs 10000 POWER 😳 Will It Fit?",
+ "description": "Same ball, same tiny hole, more power every time: 10, 100, 1000, 10000. The rubber stretches further with every hit. 🎧 Sound on.\n\nWhich power did you think would do it? 👇",
+ "hashtags": ["#shorts", "#asmr", "#satisfying", "#simulation", "#oddlysatisfying"],
+ "tags": ["asmr", "satisfying", "oddly satisfying", "physics simulation", "elastic", "rubber", "marble ball", "will it fit", "3d animation", "blender simulation"],
+ "first_comment": "Which hit was the most satisfying: 10, 100, 1000 or 10000? 👇",
+ "request_id": "asmr-power-v1",
+ "no_series_tag": true,
+ "note": "asmr power v1, YouTube only, 2-ene 15:00 Spain; owner set the time 1-ene 19:58 Spain"
+}

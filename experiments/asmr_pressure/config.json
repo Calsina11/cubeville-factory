@@ -1,0 +1,12 @@
+{
+ "theme": "blue",
+ "label_x": 800,
+ "label_y": 215,
+ "label_scale": 0.78,
+ "levels": [
+  {"name": "10 PRESSURE",    "depth": 0.16, "a": 0.13, "T": 0.55, "hold": 0.85, "needle": 0.14},
+  {"name": "100 PRESSURE",   "depth": 0.42, "a": 0.30,  "T": 1.05, "hold": 0.90, "needle": 0.40},
+  {"name": "1000 PRESSURE",  "depth": 0.72, "a": 0.74,  "T": 1.90, "hold": 1.00, "needle": 0.68},
+  {"name": "10000 PRESSURE", "depth": 1.00, "a": 1.00,  "T": 2.50, "hold": 1.45, "needle": 0.93, "creep": 1.25, "a_pop": 1.16}
+ ]
+}
